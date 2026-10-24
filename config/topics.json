@@ -199,6 +199,13 @@
                   "id": "distributed-locks",
                   "title": "Distributed locks",
                   "description": "Locking across servers with Redis, and why a lock with a TTL still needs a fencing token."
+                },
+                {
+                  "id": "fencing-tokens-stale-writes",
+                  "title": "Fencing tokens: stopping stale writers",
+                  "description": "A delayed worker applies an old plan over a newer one because its check was valid when it ran but stale when applied. The reel shows how monotonic version numbers let the store reject the late write.",
+                  "angle": "Use the October 2025 AWS DynamoDB DNS race as the opening case. Frame it as the follow-up question in lock and leader-election interviews.",
+                  "source": "auto"
                 }
               ]
             },
@@ -231,6 +238,13 @@
                   "id": "dead-letter-queues",
                   "title": "Dead-letter queues",
                   "description": "What happens to a message that fails forever: poison messages and dead-letter queues."
+                },
+                {
+                  "id": "kafka-share-groups",
+                  "title": "Kafka share groups: queues without the partition cap",
+                  "description": "Shows why a classic Kafka consumer group can't have more active consumers than partitions. Then shows how share groups (KIP-932) let consumers cooperatively pull from the same partitions with queue-style acknowledgement.",
+                  "angle": "Share groups were early access in Kafka 4.0, so check which release made them production-ready before recording.",
+                  "source": "auto"
                 }
               ]
             },
@@ -263,6 +277,13 @@
                   "id": "graceful-degradation",
                   "title": "Graceful degradation",
                   "description": "Serve a slightly worse page instead of an error page when a dependency fails."
+                },
+                {
+                  "id": "last-good-config-fail-safe",
+                  "title": "Bad config: keep the last good one",
+                  "description": "A generated config file doubles in size, exceeds a hard-coded limit and crashes every process that loads it. The reel shows validating config before it fans out, handling the error instead of panicking, keeping the last good copy, and rolling out in stages.",
+                  "angle": "Based on the November 2025 Cloudflare Bot Management outage. Verify details against Cloudflare's own postmortem before scripting.",
+                  "source": "auto"
                 }
               ]
             },

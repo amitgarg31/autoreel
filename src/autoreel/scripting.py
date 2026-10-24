@@ -281,7 +281,9 @@ def ask_json(
     problems: list[str] = []
     for attempt in range(1, max_attempts + 1):
         response = llm.complete(
-            LLMRequest(system=system, messages=messages, max_tokens=max_tokens, json_schema=schema)
+            LLMRequest(
+                system=system, messages=list(messages), max_tokens=max_tokens, json_schema=schema
+            )
         )
         try:
             parsed = model.model_validate_json(_json_object(response.text))

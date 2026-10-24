@@ -36,7 +36,24 @@ class FixtureLLM(LLMPlugin):
     def complete(self, request: LLMRequest) -> LLMResponse:
         title = (request.json_schema or {}).get("title")
         prompt = request.messages[-1].content
-        if title == "ReelSpec":
+        if request.web_search:
+            return LLMResponse(
+                text="- Fixture research note: idempotent consumers.", model="fixture"
+            )
+        if title == "ResearchResult":
+            branch = self._match(_BRANCH_ID, prompt)
+            answer: dict[str, object] = {
+                "topics": [
+                    {
+                        "branch_id": branch,
+                        "id": f"{branch}-researched-{n}",
+                        "title": f"Research {n}",
+                        "description": "Placeholder from research.",
+                    }
+                    for n in (1, 2)
+                ]
+            }
+        elif title == "ReelSpec":
             answer = self._spec_for(self._match(_TOPIC_ID, prompt))
         elif title == "FactCheckResult":
             answer = {"verdict": "approve", "issues": [], "spec": None}

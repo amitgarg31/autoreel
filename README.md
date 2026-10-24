@@ -57,6 +57,7 @@ Going live (voice, upload, Instagram) needs the rest of `.env`. The setup guides
 
 ```mermaid
 flowchart LR
+    research[weekly research<br/>web search] -->|backlog low| topics
     topics[(config/topics.json)] --> pick[pick topics]
     history[(data/history.json)] --> pick
     pick --> write
@@ -82,6 +83,11 @@ flowchart LR
 
 - **`config/topics.json`** is the only content input. Branches give direction; each leaf is
   one reel. The picker spreads reels across branches and never repeats a topic.
+- **Weekly research:** when fewer than three weeks of fresh topics remain, the weekly run
+  first has Claude search the web for what backend engineers are learning and being asked
+  right now: recent postmortems, interview questions, new releases. It then adds about ten new
+  topics under existing branches, marked `"source": "auto"`, so they show up in that run's
+  commit.
 - **The ReelSpec** (`src/autoreel/schemas/reel_spec.py`) is the contract between the LLM and
   the renderer:
   - slides, build steps and elements;
@@ -111,7 +117,8 @@ flowchart LR
 | Command | What it does |
 | --- | --- |
 | `autoreel topics list` | Print the topic tree with each leaf's status |
-| `autoreel topics suggest <branch>` | Ask Claude for new leaf ideas (written to `config/topics.suggested.json`) |
+| `autoreel topics research [--count N]` | Search the web for what to cover next and add the topics to `config/topics.json` |
+| `autoreel topics suggest <branch>` | Ask Claude for new leaf ideas (written to `config/topics.suggested.json`, for review) |
 | `autoreel generate [--count N] [--topic ID] [--dry-run]` | Pick, script, fact-check, review, voice, render, upload and queue |
 | `autoreel render <spec.json> [--tts elevenlabs]` | Render one spec; offline and silent unless `--tts` names a voice |
 | `autoreel review <spec.json>` | Run the creative review on a spec: scores, verdict, fixes |
@@ -142,8 +149,8 @@ Four workflows live in [`.github/workflows`](.github/workflows):
 | Workflow | When | What it does |
 | --- | --- | --- |
 | `ci.yml` | Every push and pull request | Lint, type-check and run the tests. Fully offline, with no secrets. |
-| `generate.yml` | Saturdays 06:00 UTC, or by hand | Makes the week's reels. They're uploaded to S3, kept for 14 days as a run artifact, and `data/` is committed back. |
-| `publish.yml` | Daily 13:35 UTC, or by hand | Publishes every reel whose slot has come, then commits `data/history.json`. |
+| `generate.yml` | Fridays 18:00 UTC, or by hand | Researches new topics if the backlog is low, then makes Saturday-to-Friday's seven reels, one for each day's slot. They're uploaded to S3, kept for 14 days as a run artifact, and `data/` and `config/topics.json` are committed back. |
+| `publish.yml` | Daily 13:35 UTC, or by hand | Publishes the reel whose slot has come (13:30 UTC daily), then commits `data/history.json`. |
 | `refresh-token.yml` | 1st of each month, or by hand | Extends the Instagram token and writes it back to the `IG_ACCESS_TOKEN` secret. |
 
 `generate` and `publish` share a concurrency group, so they never edit `data/` at the same
@@ -265,15 +272,15 @@ A connector is a platform reels are *published* to. To add, say, YouTube Shorts:
 
 ## What it costs
 
-At 3 reels a week, the roughly per-reel costs are:
+With one reel a day (about 30 a month):
 
-| Item | Cost |
+| Item | Roughly |
 | --- | --- |
-| Claude Sonnet 5.5 | About 6–10 calls (script, fact-check, a vision review, any revision, caption), a few cents in total |
-| ElevenLabs voice | About 1,000 characters |
+| Claude Sonnet 5.5 | 6–10 calls per reel (script, fact-check, vision review, revision, caption), plus a research run when the backlog is low. A few dollars a month. |
+| ElevenLabs voice | About 1,000 characters per reel, so about 30,000 a month. That's the whole allowance of a Starter plan, so check your plan's monthly characters. |
 | ElevenLabs music and effects | One-time; reused by every reel |
-| S3 | Under 1¢ a month in total |
-| GitHub Actions | About 15 minutes a week, well inside the free tier |
+| S3 | Under 1¢ a month |
+| GitHub Actions | About 200 minutes a month, inside the free tier |
 
 ## Contributing
 

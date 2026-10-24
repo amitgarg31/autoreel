@@ -103,6 +103,10 @@ class GenerateConfig(_Section):
     # Hard gates every script must pass, measured on the silent estimate: no reviewer needed.
     max_duration_s: float = Field(default=58.0, gt=0)
     max_static_s: float = Field(default=4.5, gt=0)
+    # Weekly research tops up the tree when fewer fresh topics than this remain.
+    research_topics: bool = True
+    min_fresh_topics: int = Field(default=21, ge=0)
+    research_count: int = Field(default=10, ge=1, le=20)
 
 
 class ScheduleConfig(_Section):

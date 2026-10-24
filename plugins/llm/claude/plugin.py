@@ -34,6 +34,9 @@ DEFAULT_MODEL = "claude-sonnet-5-5"
 FALLBACK_BETA = "server-side-fallback-2026-07-01"
 # The API's message when a schema is too big to compile for constrained decoding.
 GRAMMAR_TOO_LARGE = "compiled grammar is too large"
+# Searches per research call; each costs a little, and five give plenty to work from.
+WEB_SEARCHES = 5
+MAX_CONTINUATIONS = 3
 
 
 class ClaudeConfig(BaseSettings):
@@ -101,21 +104,36 @@ class ClaudePlugin(LLMPlugin):
         except anthropic.APIError as error:
             raise LLMError(f"Anthropic API error: {error}") from error
 
+        # A long server-side search can pause mid-turn; resend the turn so far and the API
+        # resumes where it stopped. Text arrives across the paused and resumed parts.
+        texts = [_text(response)]
+        paused: list[Any] = []
+        continuations = 0
+        while response.stop_reason == "pause_turn" and continuations < MAX_CONTINUATIONS:
+            continuations += 1
+            paused.append({"role": "assistant", "content": response.content})
+            try:
+                response = self._create(request, constrained=False, resumed=paused)
+            except anthropic.APIError as error:
+                raise LLMError(f"Anthropic API error: {error}") from error
+            texts.append(_text(response))
+
         if response.stop_reason == "refusal":
             category = response.stop_details.category if response.stop_details else None
             raise LLMRefusal(f"{response.model} declined the request (category: {category})")
         if response.stop_reason == "max_tokens":
             raise LLMError(f"reply hit max_tokens={request.max_tokens} before finishing")
 
-        text = "".join(block.text for block in response.content if block.type == "text")
         return LLMResponse(
-            text=text,
+            text="".join(texts),
             model=response.model,
             input_tokens=response.usage.input_tokens,
             output_tokens=response.usage.output_tokens,
         )
 
-    def _create(self, request: LLMRequest, constrained: bool) -> Any:
+    def _create(
+        self, request: LLMRequest, constrained: bool, resumed: list[Any] | None = None
+    ) -> Any:
         options: dict[str, Any] = {}
         system = request.system
         if request.json_schema is not None and constrained:
@@ -123,15 +141,24 @@ class ClaudePlugin(LLMPlugin):
             options["output_config"] = {"format": {"type": "json_schema", "schema": schema}}
         elif request.json_schema is not None:
             system += _schema_instruction(request.json_schema)
+        if request.web_search:
+            options["tools"] = [
+                {"type": "web_search_20260209", "name": "web_search", "max_uses": WEB_SEARCHES}
+            ]
+        messages: list[Any] = [_to_param(message) for message in request.messages]
         return self.client().beta.messages.create(
             model=self.model,
             max_tokens=request.max_tokens,
             system=system,
-            messages=[_to_param(message) for message in request.messages],
+            messages=messages + (resumed or []),
             betas=[FALLBACK_BETA],
             fallbacks="default",
             **options,
         )
+
+
+def _text(response: Any) -> str:
+    return "".join(block.text for block in response.content if block.type == "text")
 
 
 def _schema_instruction(schema: dict[str, Any]) -> str:

@@ -17,6 +17,7 @@ from autoreel.pipeline import generate as run_generate
 from autoreel.pipeline import make_reviewer, render_reel
 from autoreel.publishing import publish as run_publish
 from autoreel.registry import load_connector, load_plugin
+from autoreel.research import add_to_tree, research
 from autoreel.schemas.history import History, HistoryStatus
 from autoreel.schemas.queue import QueueManifest
 from autoreel.schemas.reel_spec import ReelSpec
@@ -116,6 +117,25 @@ def topics_list(context: typer.Context) -> None:
     typer.echo("")
     typer.echo(LEGEND)
     typer.echo(", ".join(f"{count} {label}" for label, count in sorted(counts.items())))
+
+
+@topics_app.command("research")
+def topics_research(
+    context: typer.Context,
+    count: Annotated[int, typer.Option(min=1, max=20, help="How many topics to add.")] = 10,
+) -> None:
+    """Search the web for what to cover next and add new topics to config/topics.json."""
+    settings = _settings(context)
+    tree = load_topic_tree(settings.paths.topics_file)
+    plugin_context = PluginContext(dry_run=False, paths=settings.paths, app=settings.app)
+    llm = load_plugin("llm", settings.app.plugins.llm, plugin_context)
+    assert isinstance(llm, LLMPlugin)
+    added = research(llm, tree, count, settings.app.generate.max_spec_retries)
+    add_to_tree(settings.paths.topics_file, added)
+    for leaf in added:
+        typer.echo(f"+ {leaf.title}  [{leaf.id}] under {leaf.branch_id}")
+        typer.echo(f"    {leaf.description}")
+    typer.echo(f"\nAdded {len(added)} topic(s) to config/topics.json, marked source: auto.")
 
 
 @topics_app.command("suggest")

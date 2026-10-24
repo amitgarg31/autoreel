@@ -165,3 +165,29 @@ def test_too_large_schema_falls_back_to_instructions_once(context: PluginContext
     assert "must match this JSON Schema" in seen[1]["system"]
     plugin.complete(REQUEST)  # remembered: no constrained attempt the second time
     assert len(seen) == 3 and "output_config" not in seen[2]
+
+
+def test_web_search_is_offered_and_paused_turns_resume(context: PluginContext) -> None:
+    paused = _message(stop_reason="pause_turn", content=[{"type": "text", "text": "Part one. "}])
+    replies = iter(
+        [
+            httpx2.Response(200, json=paused),
+            httpx2.Response(200, json=_message(content=[{"type": "text", "text": "Part two."}])),
+        ]
+    )
+    seen: list[dict[str, Any]] = []
+
+    def handler(request: httpx2.Request) -> httpx2.Response:
+        seen.append(json.loads(request.content))
+        return next(replies)
+
+    client = anthropic.Anthropic(
+        api_key="k",
+        max_retries=0,
+        http_client=anthropic.DefaultHttpxClient(transport=httpx2.MockTransport(handler)),
+    )
+    request = LLMRequest(system="S", messages=[Message("user", "research")], web_search=True)
+    response = ClaudePlugin(context, client=client).complete(request)
+    assert response.text == "Part one. Part two."
+    assert seen[0]["tools"][0]["type"] == "web_search_20260209"
+    assert seen[1]["messages"][-1]["role"] == "assistant"  # the paused turn, sent back to resume

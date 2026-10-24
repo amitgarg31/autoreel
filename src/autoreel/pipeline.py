@@ -13,12 +13,13 @@ from pathlib import Path
 from autoreel.assets import effect, pick_track
 from autoreel.audio import AudioError, SoundCue, build_narration, build_soundtrack
 from autoreel.registry import load_plugin
+from autoreel.research import add_to_tree, fresh_leaf_count, research
 from autoreel.review import ReviewResult, pacing, preview_images, review_prompt
 from autoreel.scheduling import next_free_slot
 from autoreel.schemas.history import ErrorRecord, History, HistoryEntry, HistoryStatus
 from autoreel.schemas.queue import ConnectorState, QueuedReel, QueueManifest
 from autoreel.schemas.reel_spec import ReelSpec
-from autoreel.schemas.topics import TopicDefaults
+from autoreel.schemas.topics import TopicDefaults, TopicTree
 from autoreel.scripting import (
     Reviewer,
     Script,
@@ -95,6 +96,8 @@ def generate(
     manifest = read_model(paths.manifest_file, QueueManifest, QueueManifest)
     now = now or datetime.now(UTC)
 
+    if topic_id is None:
+        tree = _top_up_topics(settings, tree, history)
     if topic_id is not None:
         leaves = [find_leaf(tree, topic_id)]
     else:
@@ -122,6 +125,28 @@ def generate(
         write_model(paths.manifest_file, manifest)
         write_model(paths.history_file, history)
     return report
+
+
+def _top_up_topics(settings: Settings, tree: TopicTree, history: History) -> TopicTree:
+    """Research and add topics when the backlog runs low. Never in a dry run: it edits config."""
+    config = settings.app.generate
+    fresh = fresh_leaf_count(tree, history)
+    if not config.research_topics or settings.dry_run or fresh >= config.min_fresh_topics:
+        return tree
+    log.info("only %d fresh topics left; researching %d more", fresh, config.research_count)
+    context = PluginContext(dry_run=False, paths=settings.paths, app=settings.app)
+    llm = load_plugin("llm", settings.app.plugins.llm, context)
+    assert isinstance(llm, LLMPlugin)
+    try:
+        added = research(llm, tree, config.research_count, config.max_spec_retries)
+    except (LLMError, ScriptError) as error:
+        # Making this week's reels matters more than growing the backlog; carry on without.
+        log.warning("topic research failed, continuing with the existing topics: %s", error)
+        return tree
+    add_to_tree(settings.paths.topics_file, added)
+    for leaf in added:
+        log.info("added topic %s under %s: %s", leaf.id, leaf.branch_id, leaf.title)
+    return load_topic_tree(settings.paths.topics_file)
 
 
 def _generate_one(

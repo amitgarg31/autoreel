@@ -20,6 +20,8 @@ class TopicNode(BaseModel):
     weight: float = Field(default=1.0, gt=0)
     tags: list[str] = Field(default_factory=list)
     enabled: bool = True
+    # "auto" marks a topic added by the weekly research rather than by a person.
+    source: Literal["auto"] | None = None
     children: list[TopicNode] | None = None
 
     @field_validator("children")

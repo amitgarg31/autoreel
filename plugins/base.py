@@ -66,6 +66,8 @@ class LLMRequest:
     # JSON Schema the reply must follow. Providers that support constrained decoding should
     # enforce it; core validates the reply either way.
     json_schema: dict[str, Any] | None = None
+    # Let the model search the web while answering (providers without search ignore it).
+    web_search: bool = False
 
 
 @dataclass(frozen=True)
