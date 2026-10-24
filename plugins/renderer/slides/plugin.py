@@ -1,8 +1,10 @@
-"""Slides renderer: Pillow draws each build step, ffmpeg swipes and fades between them."""
+"""Slides renderer: lays out each slide, animates it frame by frame, and encodes the reel."""
 
 from __future__ import annotations
 
-import tempfile
+import math
+from collections.abc import Iterator
+from dataclasses import dataclass
 from functools import cached_property
 from pathlib import Path
 
@@ -11,13 +13,22 @@ from PIL import Image, ImageDraw
 from autoreel.schemas.reel_spec import ReelSpec
 from autoreel.timing import Timeline
 from plugins.base import LayoutIssue, RendererPlugin, RenderResult
-from plugins.renderer.slides.captions import caption_states, write_caption_track
 from plugins.renderer.slides.cover import draw_cover
-from plugins.renderer.slides.ffmpeg import Frame, Overlay, encode
+from plugins.renderer.slides.ffmpeg import encode_stream
 from plugins.renderer.slides.layout import draw_chrome, fit_slide
+from plugins.renderer.slides.motion import Scene
 from plugins.renderer.slides.theme import Theme, load_theme
 
 WIDTH, HEIGHT = 1080, 1920
+
+
+@dataclass(frozen=True)
+class Keyframe:
+    """One build step, fully built and at rest: for checks, reviews and contact sheets."""
+
+    path: Path
+    duration_s: float
+    starts_slide: bool
 
 
 class SlidesRenderer(RendererPlugin):
@@ -37,50 +48,57 @@ class SlidesRenderer(RendererPlugin):
     def render(
         self, spec: ReelSpec, timeline: Timeline, audio: Path | None, out_path: Path
     ) -> RenderResult:
-        render_config = self.context.app.render
-        with tempfile.TemporaryDirectory(prefix="autoreel-frames-") as frames_dir:
-            frames = self.draw_frames(spec, timeline, Path(frames_dir))
-            cover = out_path.with_name(f"{out_path.stem}-cover.jpg")
-            self._cover_image(spec, frames).save(cover, "JPEG", quality=92)
-            overlay = self._captions(timeline, Path(frames_dir) / "captions")
-            duration = encode(
-                frames,
-                out_path,
-                fps=render_config.fps,
-                fade_s=render_config.fade_s,
-                audio=audio,
-                overlay=overlay,
-            )
+        if len(timeline.slides) != len(spec.slides):
+            raise ValueError("timeline and spec have a different number of slides")
+        config = self.context.app.render
+        scene = self.scene(spec, timeline)
+        duration = timeline.duration_s + config.fade_s
+        encode_stream(
+            self._frames(scene, duration, config.fps),
+            out_path,
+            size=(WIDTH, HEIGHT),
+            fps=config.fps,
+            duration_s=duration,
+            audio=audio,
+        )
+        cover = out_path.with_name(f"{out_path.stem}-cover.jpg")
+        self._cover_image(spec, scene).save(cover, "JPEG", quality=92)
         return RenderResult(out_path, duration, WIDTH, HEIGHT, cover_path=cover)
 
-    def _cover_image(self, spec: ReelSpec, frames: list[Frame]) -> Image.Image:
+    def scene(self, spec: ReelSpec, timeline: Timeline) -> Scene:
+        layouts = [fit_slide(slide, self.theme, self._reserved()) for slide in spec.slides]
+        return Scene(
+            spec,
+            timeline,
+            layouts,
+            self.theme,
+            self.context.app.brand.series_tag,
+            captions=self.context.app.render.captions,
+        )
+
+    @staticmethod
+    def _frames(scene: Scene, duration: float, fps: int) -> Iterator[Image.Image]:
+        for number in range(math.ceil(duration * fps)):
+            yield scene.frame(number / fps)
+
+    def _cover_image(self, spec: ReelSpec, scene: Scene) -> Image.Image:
         if spec.cover is not None:
             brand = self.context.app.brand
             return draw_cover(spec.cover, self.theme, brand.series_tag, brand.handle)
         # Older specs have no cover section; the fully built hook slide is the next best thing.
-        return Image.open(frames[len(spec.slides[0].steps) - 1].path).convert("RGB")
+        return scene.still(0)
 
     def _reserved(self) -> int:
         # Reserved whenever captions are on, voiced or not, so a spec lays out the same way in
         # a dry run as in the live render.
         return self.theme.caption_band if self.context.app.render.captions else 0
 
-    def _captions(self, timeline: Timeline, work_dir: Path) -> Overlay | None:
-        if not self.context.app.render.captions or not timeline.words:
-            return None
-        boundaries = timeline.slide_starts_s()[1:]
-        states = caption_states(timeline.words, boundaries)
-        playlist = write_caption_track(
-            states, self.theme, WIDTH, work_dir, self.context.app.render.fps
-        )
-        return Overlay(playlist, 0, self.theme.safe_area.bottom - self.theme.caption_band)
-
-    def draw_frames(self, spec: ReelSpec, timeline: Timeline, out_dir: Path) -> list[Frame]:
-        """One PNG per build step, each showing that step and every step before it."""
+    def draw_frames(self, spec: ReelSpec, timeline: Timeline, out_dir: Path) -> list[Keyframe]:
+        """One still per build step, each showing that step and every step before it."""
         if len(timeline.slides) != len(spec.slides):
             raise ValueError("timeline and spec have a different number of slides")
         series_tag = self.context.app.brand.series_tag
-        frames: list[Frame] = []
+        frames: list[Keyframe] = []
         total = len(spec.slides)
         for slide_number, (slide, timing) in enumerate(
             zip(spec.slides, timeline.slides, strict=True), start=1
@@ -94,5 +112,5 @@ class SlidesRenderer(RendererPlugin):
                     item.drawable.draw(draw, self.theme.safe_area.left, item.y)
                 path = out_dir / f"s{slide_number:02d}_{step_index:02d}.png"
                 image.save(path)
-                frames.append(Frame(path, duration, starts_slide=step_index == 0))
+                frames.append(Keyframe(path, duration, starts_slide=step_index == 0))
         return frames

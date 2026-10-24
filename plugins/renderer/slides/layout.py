@@ -79,12 +79,15 @@ def _layout(slide: Slide, theme: Theme, scale: float, reserved_bottom: int) -> S
     return SlideLayout(placed, scale, problems)
 
 
-def draw_chrome(d: Draw, theme: Theme, series_tag: str, index: int, total: int) -> None:
+def draw_chrome(
+    d: Draw, theme: Theme, series_tag: str, index: int, total: int, progress: float | None = None
+) -> None:
+    """Series tag, slide counter and progress bar. `progress` lets the bar glide mid-swipe."""
     area, colors = theme.safe_area, theme.colors
     tag = theme.font("tag")
     d.text((area.left, area.top), series_tag, font=tag, fill=colors.accent)
     d.text((area.right, area.top), f"{index}/{total}", font=tag, fill=colors.muted, anchor="ra")
     bar_y = area.top + 46
-    filled = area.left + round(area.width * index / total)
+    filled = area.left + round(area.width * (index if progress is None else progress) / total)
     d.rounded_rectangle((area.left, bar_y, area.right, bar_y + 6), radius=3, fill=colors.line)
     d.rounded_rectangle((area.left, bar_y, filled, bar_y + 6), radius=3, fill=colors.accent)

@@ -1,8 +1,8 @@
 """Word-by-word captions: short phrases with the spoken word highlighted, drawn as an overlay.
 
 Most Reels are watched muted, so the narration is also shown as text in a band at the bottom of
-the safe area. Each state (a phrase with one word lit) is a small transparent PNG. ffmpeg's
-concat demuxer plays them as a single overlay input, however many states there are.
+the safe area. Each state (a phrase with one word lit) is drawn once and reused on every frame
+it covers.
 """
 
 from __future__ import annotations
@@ -10,7 +10,6 @@ from __future__ import annotations
 import re
 from collections.abc import Sequence
 from dataclasses import dataclass
-from pathlib import Path
 
 from PIL import Image, ImageDraw
 
@@ -75,35 +74,6 @@ def caption_states(words: Sequence[WordTiming], boundaries: Sequence[float]) -> 
             states.append(CaptionState(word.start_s, max(end, word.start_s), text, position))
         cursor = phrase_end
     return states
-
-
-def write_caption_track(
-    states: Sequence[CaptionState], theme: Theme, width: int, out_dir: Path, fps: int
-) -> Path:
-    """Draw every state and write an ffconcat playlist that plays them at their times."""
-    out_dir.mkdir(parents=True, exist_ok=True)
-    blank = out_dir / "blank.png"
-    Image.new("RGBA", (width, theme.caption_band), (0, 0, 0, 0)).save(blank)
-
-    lines = ["ffconcat version 1.0"]
-    last_path = blank
-    frame = 1 / fps
-    for index, state in enumerate(states):
-        # Snap to whole frames, and drop states too short to ever be seen.
-        duration = round((state.end_s - state.start_s) / frame) * frame
-        if duration <= 0:
-            continue
-        path = blank
-        if state.words:
-            path = out_dir / f"cap_{index:04d}.png"
-            draw_state(state, theme, width).save(path)
-        lines += [f"file '{path.name}'", f"duration {duration:.4f}"]
-        last_path = path
-    # The concat demuxer ignores the last entry's duration unless the file is repeated.
-    lines.append(f"file '{last_path.name}'")
-    playlist = out_dir / "captions.ffconcat"
-    playlist.write_text("\n".join(lines) + "\n", encoding="utf-8")
-    return playlist
 
 
 def draw_state(state: CaptionState, theme: Theme, width: int) -> Image.Image:

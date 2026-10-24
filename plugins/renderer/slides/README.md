@@ -1,8 +1,7 @@
 # renderer/slides
 
-Turns a ReelSpec into a 1080×1920 H.264 reel at 30 fps. Pillow draws one still per build step,
-and ffmpeg joins them with an `xfade` chain: a swipe (`slideleft`) between slides and a fade
-between the build steps of one slide.
+Turns a ReelSpec into a 1080×1920 H.264 reel at 30 fps. Every frame is drawn with Pillow and
+streamed straight into ffmpeg, which also muxes the soundtrack.
 
 **Status:** ✅ working. It needs `ffmpeg` and `ffprobe` on `PATH` (macOS: `brew install ffmpeg`;
 Ubuntu: `apt install ffmpeg`). It makes no network calls and needs no keys.
@@ -22,6 +21,21 @@ autoreel render tests/fixtures/idempotency.json   # → out/idempotency.mp4
   example "content is 1210px tall but only 854px fit; cut text or split the slide".
 - **Code:** Pygments tokenizes it, and its tokens map to the theme's `code_*` colors.
 
+## Motion
+
+The motion is there so the reel never sits still while the voice talks:
+- **Entrances:** each element rises 36 px and fades in over 0.35 s with an ease-out curve.
+  Callouts and flow diagrams also pop, growing from 92% to full size.
+- **Slide changes:** slides swipe in from the right over 0.32 s with an ease-in-out curve, and
+  the progress bar glides along with them. A slide's first step arrives with the swipe.
+- **Camera:** a slow push-in, about 2.5% over each slide, keeps the frame alive. It is small
+  enough to stay inside Instagram's side margins, which a test checks frame by frame.
+- **Fixed layers:** the header and captions stay put on top of the moving content.
+
+Each element is drawn once into its own transparent layer, and a frame is a few pastes plus
+one affine zoom of the content's bounding box. That's about 10 ms a frame, so a 60 s reel
+draws in roughly 20 s.
+
 ## Captions
 
 When a reel has a voice and `render.captions` is on (the default), the narration is burned in
@@ -34,15 +48,18 @@ The captions live in a band (`caption_band`, 150 px) at the bottom of the safe a
 keeps that band free on every slide, and keeps it free in silent dry runs too, so a spec lays
 out the same way whether or not it has a voice.
 
-The local ffmpeg build has no subtitle filters, so captions don't use them. Each caption state
-is a small transparent PNG, and ffmpeg's concat demuxer plays them as a single `overlay` input,
-however many words the reel has.
+Each caption state (a phrase with one word lit) is drawn once and reused on every frame it
+covers.
 
 ## Cover image
 
-Every render also writes `<name>-cover.jpg`: the hook slide, fully built. The Instagram
-connector sends it as `cover_url`, so the profile grid shows the hook instead of a frame
-Instagram picks.
+Every render also writes `<name>-cover.jpg`, a poster drawn from the spec's `cover`:
+- a huge headline, with the punch words on one accent block;
+- the topic kicker, the series badge and the handle;
+- everything kept inside Instagram's 4:5 grid crop.
+
+Specs without a `cover` fall back to the fully built hook slide. The Instagram connector sends
+the cover as `cover_url`.
 
 ## Element look
 
