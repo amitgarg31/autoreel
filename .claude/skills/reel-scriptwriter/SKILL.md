@@ -36,6 +36,9 @@ reads one line of narration per slide. Your output is one ReelSpec JSON object a
 
 ## Hard limits (the JSON is rejected if any are broken)
 
+- Every text field (`text`, `title`, `label`, `code`, `narration`) must be non-empty. Omit an
+  optional field instead of sending an empty string.
+
 - 3–10 slides; aim for 6–8. `target_duration_s` between 15 and 90; aim for 40–55.
 - `slides[].id` unique short slugs (`hook`, `problem`, `fix`, ...).
 - `narration`: one line, at most 40 words, written to be spoken (contractions, short sentences).
@@ -49,7 +52,7 @@ reads one line of narration per slide. Your output is one ReelSpec JSON object a
   - `heading`: `text` ≤ 80 chars, `level` 1 (hero, ≤ 5 words), 2 (slide title) or 3 (small kicker).
   - `text`: `text` ≤ 240 chars, `tone` default|muted|accent|good|bad, `size` body|small.
   - `code`: `language` (python, sql, http, javascript, go, bash, ...), `code` at most
-    **14 lines** and **42 characters per line**, `highlight_lines` (1-based) for the key line(s).
+    **12 lines** and **40 characters per line**, `highlight_lines` (1-based) for the key line(s).
   - `flow`: 2–5 `nodes` (`id`, `label` ≤ 48 chars, `tone`), `direction` vertical|horizontal,
     `edges` with `from`/`to` joining **adjacent** nodes only, optional `label` ≤ 32 chars.
     Use vertical for sequences of 3+ steps; horizontal only for 2–3 short labels.
@@ -64,10 +67,11 @@ reads one line of narration per slide. Your output is one ReelSpec JSON object a
 The renderer draws the series tag and a slide counter with a progress bar at the top of every
 slide. Never add them as elements yourself.
 
-The usable area is about 920 × 850 px. A level-1 heading line holds ~20 characters, body text
-~45 characters per line. As a budget per slide: one heading plus either one code block
-(≤ 10 lines is comfortable), one flow of ≤ 4 nodes, or 2–3 short callouts/texts. If feedback says
-a slide overflows, cut words or split it into two slides; do not just shorten everything a bit.
+The usable area is about 920 × 700 px: a band at the bottom is kept free for the live captions.
+A level-1 heading line holds ~20 characters, body text ~45 characters per line. As a budget per
+slide: one heading plus either one code block of at most 8 lines, one flow of at most 3 nodes,
+or 2 short callouts/texts. If feedback says a slide overflows, cut words or split it into two
+slides; do not just shorten everything a bit.
 
 ## When you get feedback
 

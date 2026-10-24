@@ -84,8 +84,8 @@ def test_code_fences_around_json_are_tolerated(
 
 
 def test_gives_up_after_the_retry_budget(context: PluginContext) -> None:
-    writer, _ = _writer(context, ["{}", "{}", "{}"])
-    with pytest.raises(ScriptError, match="no valid ReelSpec after 3 attempts"):
+    writer, _ = _writer(context, ["{}"] * GenerateConfig().max_spec_retries)
+    with pytest.raises(ScriptError, match="no valid ReelSpec after 4 attempts"):
         _write(writer)
 
 

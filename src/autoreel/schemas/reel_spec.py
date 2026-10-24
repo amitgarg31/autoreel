@@ -17,7 +17,9 @@ Tone = Literal["default", "muted", "accent", "good", "bad"]
 
 MAX_NARRATION_WORDS = 40
 MAX_CODE_LINES = 14
-MAX_CODE_COLUMNS = 42
+# The skills ask for 40; the margin keeps a near miss from failing a whole attempt, and the
+# renderer's layout check still catches a line that truly does not fit.
+MAX_CODE_COLUMNS = 46
 MAX_HASHTAGS = 5
 # Instagram's caption limit, hashtags included.
 MAX_CAPTION_CHARS = 2200

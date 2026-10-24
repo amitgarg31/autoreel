@@ -32,7 +32,7 @@ is technically fine.
 - `fix`: there are problems you can correct without changing the reel's idea or structure. List
   each one in `issues` and return the **complete corrected ReelSpec** in `spec`, keeping every
   untouched field exactly as it was and respecting all the ReelSpec limits (narration ≤ 40 words,
-  cues copied verbatim from the narration, code ≤ 14 lines × 42 columns, edges join adjacent
+  cues copied verbatim from the narration, code ≤ 12 lines × 40 columns, edges join adjacent
   flow nodes, ≤ 5 hashtags).
 - `reject`: the premise is wrong, the core explanation is misleading, or fixing it would mean
   rewriting most slides. List the issues so the writer can start over. Leave `spec` null.
