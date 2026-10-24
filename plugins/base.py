@@ -159,11 +159,16 @@ class StoredObject:
     size_bytes: int
 
 
+class StorageError(RuntimeError):
+    """The storage backend refused an upload, a URL or a delete."""
+
+
 class StoragePlugin(Plugin):
     kind = "storage"
 
     @abstractmethod
-    def upload(self, local_path: Path, key: str, content_type: str) -> StoredObject: ...
+    def upload(self, local_path: Path, key: str, content_type: str) -> StoredObject:
+        """Store the file. The returned key is what fetchable_url() and delete() take."""
 
     @abstractmethod
     def fetchable_url(self, key: str, expires_in_s: int) -> str:

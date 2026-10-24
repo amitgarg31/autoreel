@@ -166,3 +166,12 @@ def _apply_env_overrides(app: AppConfig, env: EnvSettings) -> AppConfig:
     )
     connectors = env.enabled_connectors if env.enabled_connectors is not None else app.connectors
     return app.model_copy(update={"plugins": plugins, "connectors": connectors})
+
+
+def set_env_value(env_file: Path, key: str, value: str) -> None:
+    """Replace `key=` in a .env file (or append it), leaving every other line untouched."""
+    lines = env_file.read_text(encoding="utf-8").splitlines() if env_file.exists() else []
+    updated = [f"{key}={value}" if line.split("=", 1)[0].strip() == key else line for line in lines]
+    if f"{key}={value}" not in updated:
+        updated.append(f"{key}={value}")
+    env_file.write_text("\n".join(updated) + "\n", encoding="utf-8")

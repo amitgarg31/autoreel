@@ -3,6 +3,7 @@ from __future__ import annotations
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
 
+import pytest
 from typer.testing import CliRunner
 
 from autoreel.cli import app
@@ -69,7 +70,25 @@ def test_status_summarises_queue_and_history(project_root: Path) -> None:
     assert "Mode: DRY RUN" in result.output
 
 
-def test_unbuilt_commands_say_which_phase(project_root: Path) -> None:
-    result = runner.invoke(app, ["--root", str(project_root), "publish", "--next"])
-    assert result.exit_code == 2
-    assert "Phase 5" in result.output
+def test_refresh_token_saves_the_new_token_to_dotenv(
+    project_root: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    (project_root / ".env").write_text("DRY_RUN=true\nIG_ACCESS_TOKEN=old\nIG_USER_ID=1\n")
+    monkeypatch.setattr(
+        "connectors.instagram.connector.InstagramConnector.refresh_token",
+        lambda self: ("brand-new", 5183944),
+    )
+    result = runner.invoke(app, ["--root", str(project_root), "instagram", "refresh-token"])
+    assert result.exit_code == 0, result.output
+    assert "about 59 days" in result.output and "brand-new" not in result.output
+    assert (project_root / ".env").read_text() == (
+        "DRY_RUN=true\nIG_ACCESS_TOKEN=brand-new\nIG_USER_ID=1\n"
+    )
+
+
+def test_refresh_token_refuses_to_run_in_ci(
+    project_root: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setenv("GITHUB_ACTIONS", "true")
+    result = runner.invoke(app, ["--root", str(project_root), "instagram", "refresh-token"])
+    assert result.exit_code == 2 and "run it locally" in result.output

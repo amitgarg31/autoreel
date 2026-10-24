@@ -60,3 +60,8 @@ select = ["E", "F", "I", "B", "UP", "SIM"]
 python_version = "3.11"
 strict = true
 plugins = ["pydantic.mypy"]
+
+[[tool.mypy.overrides]]
+# boto3 ships without type hints; the S3 plugin wraps the few calls it makes.
+module = ["boto3", "boto3.*", "botocore.*"]
+ignore_missing_imports = true

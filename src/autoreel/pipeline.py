@@ -29,6 +29,8 @@ from plugins.base import (
     RendererPlugin,
     RenderError,
     RenderResult,
+    StorageError,
+    StoragePlugin,
     TTSError,
     TTSPlugin,
 )
@@ -48,6 +50,8 @@ class Plugins:
     llm: LLMPlugin
     tts: TTSPlugin
     renderer: RendererPlugin
+    # None in a dry run, which never uploads.
+    storage: StoragePlugin | None
 
 
 def load_plugins(settings: Settings) -> Plugins:
@@ -61,7 +65,9 @@ def load_plugins(settings: Settings) -> Plugins:
     assert isinstance(llm, LLMPlugin)
     assert isinstance(tts, TTSPlugin)
     assert isinstance(renderer, RendererPlugin)
-    return Plugins(llm, tts, renderer)
+    storage = None if settings.dry_run else load_plugin("storage", selection.storage, context)
+    assert storage is None or isinstance(storage, StoragePlugin)
+    return Plugins(llm, tts, renderer, storage)
 
 
 def generate(
@@ -185,6 +191,7 @@ def _produce(
         reel_dir / "reel.mp4",
     )
 
+    remote_key = _upload(plugins.storage, reel_dir / "reel.mp4", reel_id)
     slot = next_free_slot(
         settings.app.schedule, (item.scheduled_for for item in manifest.items), now
     )
@@ -197,7 +204,19 @@ def _produce(
         duration_s=rendered.duration_s,
         connectors={name: ConnectorState.PENDING for name in settings.app.connectors},
         dry_run=settings.dry_run,
+        remote_video_key=remote_key,
     )
+
+
+def _upload(storage: StoragePlugin | None, video: Path, reel_id: str) -> str | None:
+    """Upload now so a publish job on another machine (CI) can post it; publish retries if not."""
+    if storage is None:
+        return None
+    try:
+        return storage.upload(video, f"{reel_id}/reel.mp4", "video/mp4").key
+    except StorageError as error:
+        log.warning("%s: upload failed, publish will retry from the local file: %s", reel_id, error)
+        return None
 
 
 def render_reel(

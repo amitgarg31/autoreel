@@ -9,7 +9,7 @@ script, ElevenLabs voices it, a Pillow + ffmpeg renderer animates it, and a conn
 It is deliberately small: no database, no web server. State lives in JSON files in `data/`, and
 it runs as a CLI on your machine or on a GitHub Actions cron.
 
-**Status:** Phase 4 of 6 (voice). See [Roadmap](#roadmap).
+**Status:** Phase 5 of 6 (Instagram publishing). See [Roadmap](#roadmap).
 
 ## Quickstart
 
@@ -79,7 +79,7 @@ data/history.json ◄── publish (connectors) ◄── data/queue/ ◄──
 2. Renderer: offline `autoreel render` ✅
 3. Claude: scripting, fact-check, captions, topic suggestions ✅
 4. Voice: ElevenLabs with audio-driven timings ✅
-5. Instagram: S3 storage, publishing, token tools
+5. Instagram: S3 storage, publishing, token tools ✅
 6. CI and docs: GitHub Actions, architecture diagram, contributor guides
 
 ## License

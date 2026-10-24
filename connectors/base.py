@@ -9,12 +9,16 @@ from __future__ import annotations
 from abc import ABC, abstractmethod
 from dataclasses import dataclass, field
 from datetime import datetime
-from typing import ClassVar
+from typing import ClassVar, Protocol, runtime_checkable
 
 from pydantic_settings import BaseSettings
 
 from autoreel.schemas.queue import QueuedReel
 from plugins.base import NoConfig, PluginContext, StoragePlugin
+
+
+class PublishError(RuntimeError):
+    """The platform refused or failed the post; safe to retry on a later run."""
 
 
 @dataclass(frozen=True)
@@ -62,3 +66,10 @@ class Connector(ABC):
 
     @abstractmethod
     def publish(self, reel: QueuedReel) -> PublishResult: ...
+
+
+@runtime_checkable
+class RefreshableCredentials(Protocol):
+    """A connector whose access token can be renewed: returns (new token, seconds to expiry)."""
+
+    def refresh_token(self) -> tuple[str, int]: ...

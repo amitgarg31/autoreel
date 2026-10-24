@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import logging
+import os
 import random
 from collections import Counter
 from datetime import UTC, datetime
@@ -13,15 +14,17 @@ import typer
 
 from autoreel.pipeline import generate as run_generate
 from autoreel.pipeline import render_reel
-from autoreel.registry import load_plugin
+from autoreel.publishing import publish as run_publish
+from autoreel.registry import load_connector, load_plugin
 from autoreel.schemas.history import History, HistoryStatus
 from autoreel.schemas.queue import QueueManifest
 from autoreel.schemas.reel_spec import ReelSpec
 from autoreel.schemas.topics import TopicNode
-from autoreel.settings import Settings, load_settings
+from autoreel.settings import Settings, load_settings, set_env_value
 from autoreel.store import read_model
 from autoreel.suggest import save_suggestions, suggest_topics
 from autoreel.topics import load_topic_tree
+from connectors.base import Connector, PublishError, RefreshableCredentials
 from plugins.base import LLMPlugin, PluginContext, RendererPlugin, TTSPlugin
 
 app = typer.Typer(no_args_is_help=True, add_completion=False, help=__doc__)
@@ -50,6 +53,9 @@ def main(
 ) -> None:
     settings = load_settings(root)
     logging.basicConfig(level=settings.env.log_level, format="%(levelname)s %(name)s: %(message)s")
+    # HTTP clients log full request URLs at INFO, and Instagram's token rides in the query.
+    for noisy in ("httpx", "httpx2", "botocore", "boto3", "urllib3"):
+        logging.getLogger(noisy).setLevel(logging.WARNING)
     context.obj = settings
 
 
@@ -65,11 +71,6 @@ def _load_history(settings: Settings) -> History:
 
 def _load_manifest(settings: Settings) -> QueueManifest:
     return read_model(settings.paths.manifest_file, QueueManifest, QueueManifest)
-
-
-def _not_built_yet(phase: str) -> None:
-    typer.echo(f"Not built yet: arrives in {phase}.", err=True)
-    raise typer.Exit(code=2)
 
 
 # ── topics ───────────────────────────────────────────────────────────────────
@@ -211,7 +212,27 @@ def publish(
     ] = None,
 ) -> None:
     """Publish queued reels whose scheduled time has come."""
-    _not_built_yet("Phase 5 (Instagram)")
+    if next_only == all_due:
+        typer.echo("Pass exactly one of --next or --all-due.", err=True)
+        raise typer.Exit(code=2)
+    settings = _settings(context)
+    if dry_run is not None:
+        settings = load_settings(settings.paths.root, dry_run=dry_run)
+    typer.echo(f"Mode: {'DRY RUN' if settings.dry_run else 'LIVE'}")
+    report = run_publish(settings, all_due=all_due)
+
+    for reel_id, name in report.would_publish:
+        typer.echo(f"would publish  {reel_id} → {name}")
+    for reel_id, name, permalink in report.published:
+        typer.echo(f"published      {reel_id} → {name}  {permalink or ''}")
+    for reel_id, reason in report.skipped:
+        typer.echo(f"skipped        {reel_id}: {reason}")
+    for reel_id, name, reason in report.failed:
+        typer.echo(f"failed         {reel_id} → {name}: {reason}")
+    if not any([report.would_publish, report.published, report.skipped, report.failed]):
+        typer.echo("Nothing is due.")
+    if report.failed:
+        raise typer.Exit(code=1)
 
 
 @app.command()
@@ -244,11 +265,51 @@ def status(context: typer.Context) -> None:
 
 @instagram_app.command("check")
 def instagram_check(context: typer.Context) -> None:
-    """Validate the Instagram token, account and permissions."""
-    _not_built_yet("Phase 5 (Instagram)")
+    """Validate the Instagram token, account and publishing permission."""
+    connector = _instagram(context)
+    report = connector.validate_credentials()
+    if report.account:
+        typer.echo(f"Account: {report.account}")
+    if report.ok:
+        limits = connector.get_limits()
+        typer.echo(
+            f"Publishing quota: {limits.used}/{limits.quota} used in the last "
+            f"{limits.window_hours}h"
+        )
+        typer.echo("OK: ready to publish.")
+        return
+    for problem in report.problems:
+        typer.echo(f"problem: {problem}", err=True)
+    raise typer.Exit(code=1)
 
 
 @instagram_app.command("refresh-token")
 def instagram_refresh_token(context: typer.Context) -> None:
-    """Refresh the long-lived Instagram access token."""
-    _not_built_yet("Phase 5 (Instagram)")
+    """Extend the long-lived Instagram token by 60 days and save it to .env."""
+    if os.environ.get("GITHUB_ACTIONS") == "true":
+        # A fresh token printed in CI logs would not be masked; refresh locally and update
+        # the IG_ACCESS_TOKEN secret instead.
+        typer.echo("Refusing to refresh inside GitHub Actions; run it locally.", err=True)
+        raise typer.Exit(code=2)
+    settings = _settings(context)
+    connector = _instagram(context)
+    if not isinstance(connector, RefreshableCredentials):
+        typer.echo("This connector cannot refresh its token.", err=True)
+        raise typer.Exit(code=2)
+    try:
+        token, expires_in_s = connector.refresh_token()
+    except PublishError as error:
+        typer.echo(f"Refresh failed: {error}", err=True)
+        raise typer.Exit(code=1) from error
+    set_env_value(settings.paths.env_file, "IG_ACCESS_TOKEN", token)
+    days = expires_in_s // 86400
+    typer.echo(
+        f"Saved a new IG_ACCESS_TOKEN to .env; it expires in about {days} days. "
+        "Update the IG_ACCESS_TOKEN GitHub secret too if you use CI."
+    )
+
+
+def _instagram(context: typer.Context) -> Connector:
+    settings = _settings(context)
+    plugin_context = PluginContext(dry_run=False, paths=settings.paths, app=settings.app)
+    return load_connector("instagram", plugin_context, None)

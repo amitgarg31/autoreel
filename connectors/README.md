@@ -11,4 +11,4 @@ Turn connectors on with `ENABLED_CONNECTORS` (comma-separated) or `connectors:` 
 
 | Platform | Folder | Status |
 | --- | --- | --- |
-| Instagram Reels | [instagram](instagram/) | Phase 5 |
+| Instagram Reels | [instagram](instagram/) | ✅ |

@@ -4,12 +4,21 @@ from __future__ import annotations
 
 import json
 import subprocess
+from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
 from autoreel.audio import probe_duration
+from autoreel.schemas.queue import QueuedReel
 from autoreel.schemas.reel_spec import ReelSpec
 from autoreel.timing import Timeline
+from connectors.base import (
+    Connector,
+    CredentialReport,
+    PublishError,
+    PublishLimits,
+    PublishResult,
+)
 from plugins.base import (
     LayoutIssue,
     LLMPlugin,
@@ -19,6 +28,9 @@ from plugins.base import (
     RendererPlugin,
     RenderResult,
     SpeechClip,
+    StorageError,
+    StoragePlugin,
+    StoredObject,
     TTSPlugin,
     WordTiming,
 )
@@ -97,3 +109,48 @@ class ToneTTS(TTSPlugin):
             for i, word in enumerate(spoken)
         ]
         return SpeechClip(out_path, probe_duration(out_path), timings)
+
+
+class MemoryStorage(StoragePlugin):
+    """Keeps uploads in a dict; a shared class-level store lets tests inspect them."""
+
+    name = "memory"
+    objects: dict[str, bytes] = {}
+    fail_uploads = False
+
+    def upload(self, local_path: Path, key: str, content_type: str) -> StoredObject:
+        if MemoryStorage.fail_uploads:
+            raise StorageError("bucket unreachable")
+        MemoryStorage.objects[f"test/{key}"] = local_path.read_bytes()
+        return StoredObject(key=f"test/{key}", size_bytes=local_path.stat().st_size)
+
+    def fetchable_url(self, key: str, expires_in_s: int) -> str:
+        return f"https://storage.test/{key}?expires={expires_in_s}"
+
+    def delete(self, key: str) -> None:
+        MemoryStorage.objects.pop(key, None)
+
+
+class FakeConnector(Connector):
+    """Publishes into a list; failures and quota can be scripted per test."""
+
+    name = "fake"
+    published: list[str] = []
+    failures: list[str] = []
+    quota_used = 0
+
+    def validate_credentials(self) -> CredentialReport:
+        return CredentialReport(ok=True, account="@fake")
+
+    def get_limits(self) -> PublishLimits:
+        return PublishLimits(used=FakeConnector.quota_used, quota=50, window_hours=24)
+
+    def publish(self, reel: QueuedReel) -> PublishResult:
+        if FakeConnector.failures:
+            raise PublishError(FakeConnector.failures.pop(0))
+        FakeConnector.published.append(reel.reel_id)
+        return PublishResult(
+            remote_id=f"media-{reel.reel_id}",
+            permalink=f"https://instagram.test/reel/{reel.reel_id}",
+            published_at=datetime(2026, 10, 26, 13, 31, tzinfo=UTC),
+        )
