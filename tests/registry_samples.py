@@ -10,7 +10,14 @@ from plugins.base import SpeechClip, TTSPlugin
 class EchoTTS(TTSPlugin):
     name = "echo"
 
-    def synthesize(self, text: str, out_path: Path) -> SpeechClip:
+    def synthesize(
+        self,
+        text: str,
+        out_path: Path,
+        *,
+        previous_text: str | None = None,
+        next_text: str | None = None,
+    ) -> SpeechClip:
         return SpeechClip(path=None, duration_s=1.0)
 
 

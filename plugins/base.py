@@ -92,12 +92,27 @@ class LLMPlugin(Plugin):
 # ── Text to speech ───────────────────────────────────────────────────────────
 
 
+class TTSError(RuntimeError):
+    """The voice could not be produced: missing credentials or an API failure."""
+
+
 class TTSPlugin(Plugin):
     kind = "tts"
 
     @abstractmethod
-    def synthesize(self, text: str, out_path: Path) -> SpeechClip:
-        """Speak `text` into `out_path`. A silent plugin returns path=None and an estimate."""
+    def synthesize(
+        self,
+        text: str,
+        out_path: Path,
+        *,
+        previous_text: str | None = None,
+        next_text: str | None = None,
+    ) -> SpeechClip:
+        """Speak `text` into `out_path`. A silent plugin returns path=None and an estimate.
+
+        The neighbouring slides' narration is passed so a voice can keep its intonation
+        continuous across separately generated clips.
+        """
 
 
 # ── Renderer ─────────────────────────────────────────────────────────────────

@@ -8,13 +8,15 @@ from dataclasses import dataclass, field
 from datetime import UTC, datetime
 from pathlib import Path
 
+from autoreel.audio import AudioError, build_narration
 from autoreel.registry import load_plugin
 from autoreel.scheduling import next_free_slot
 from autoreel.schemas.history import ErrorRecord, History, HistoryEntry, HistoryStatus
 from autoreel.schemas.queue import ConnectorState, QueuedReel, QueueManifest
+from autoreel.schemas.reel_spec import ReelSpec
 from autoreel.schemas.topics import TopicDefaults
 from autoreel.scripting import Script, ScriptError, ScriptWriter, TopicSkipped, skills_from
-from autoreel.settings import Settings
+from autoreel.settings import RenderConfig, Settings
 from autoreel.skills import load_skill
 from autoreel.store import read_model, write_model
 from autoreel.timing import build_timeline
@@ -25,6 +27,8 @@ from plugins.base import (
     PluginContext,
     RendererPlugin,
     RenderError,
+    RenderResult,
+    TTSError,
     TTSPlugin,
 )
 
@@ -126,6 +130,8 @@ def _generate_one(
 
     try:
         reel = _produce(settings, plugins, leaf, script, manifest, now)
+    except (TTSError, AudioError) as error:
+        return _failed(report, leaf, "voice", error, now)
     except RenderError as error:
         return _failed(report, leaf, "render", error, now)
 
@@ -169,13 +175,14 @@ def _produce(
     (reel_dir / "spec.json").write_text(spec.model_dump_json(indent=2) + "\n", encoding="utf-8")
     (reel_dir / "caption.txt").write_text(spec.caption.render() + "\n", encoding="utf-8")
 
-    audio_dir = reel_dir / "audio"
-    clips = [
-        plugins.tts.synthesize(slide.narration, audio_dir / f"{index:02d}-{slide.id}.mp3")
-        for index, slide in enumerate(spec.slides, start=1)
-    ]
-    timeline = build_timeline(spec, clips, settings.app.render)
-    rendered = plugins.renderer.render(spec, timeline, None, reel_dir / "reel.mp4")
+    rendered = render_reel(
+        spec,
+        plugins.tts,
+        plugins.renderer,
+        settings.app.render,
+        reel_dir / "audio",
+        reel_dir / "reel.mp4",
+    )
 
     slot = next_free_slot(
         settings.app.schedule, (item.scheduled_for for item in manifest.items), now
@@ -190,6 +197,30 @@ def _produce(
         connectors={name: ConnectorState.PENDING for name in settings.app.connectors},
         dry_run=settings.dry_run,
     )
+
+
+def render_reel(
+    spec: ReelSpec,
+    tts: TTSPlugin,
+    renderer: RendererPlugin,
+    render_config: RenderConfig,
+    audio_dir: Path,
+    out_path: Path,
+) -> RenderResult:
+    """Voice every slide, time the build steps to the voice, mix the narration, render."""
+    narrations = [slide.narration for slide in spec.slides]
+    clips = [
+        tts.synthesize(
+            slide.narration,
+            audio_dir / f"{index + 1:02d}-{slide.id}.mp3",
+            previous_text=narrations[index - 1] if index > 0 else None,
+            next_text=narrations[index + 1] if index + 1 < len(narrations) else None,
+        )
+        for index, slide in enumerate(spec.slides)
+    ]
+    timeline = build_timeline(spec, clips, render_config)
+    narration = build_narration(clips, timeline, audio_dir / "narration.wav")
+    return renderer.render(spec, timeline, narration, out_path)
 
 
 def _unique_reel_id(queue_dir: Path, base: str) -> str:

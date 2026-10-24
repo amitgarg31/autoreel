@@ -9,7 +9,7 @@ script, ElevenLabs voices it, a Pillow + ffmpeg renderer animates it, and a conn
 It is deliberately small: no database, no web server. State lives in JSON files in `data/`, and
 it runs as a CLI on your machine or on a GitHub Actions cron.
 
-**Status:** Phase 3 of 6 (Claude scripting). See [Roadmap](#roadmap).
+**Status:** Phase 4 of 6 (voice). See [Roadmap](#roadmap).
 
 ## Quickstart
 
@@ -53,7 +53,7 @@ data/history.json ◄── publish (connectors) ◄── data/queue/ ◄──
 | `autoreel topics list` | Print the topic tree with each leaf's status |
 | `autoreel topics suggest <id>` | Ask Claude for new leaf ideas (written to `config/topics.suggested.json`) |
 | `autoreel generate [--count N] [--topic ID] [--dry-run]` | Pick, script, fact-check, voice, render and queue |
-| `autoreel render <spec.json>` | Render a spec offline, with no API calls |
+| `autoreel render <spec.json> [--tts elevenlabs]` | Render a spec; offline and silent unless `--tts` names a voice |
 | `autoreel publish [--next \| --all-due] [--dry-run]` | Publish due reels |
 | `autoreel status` | Queue and history summary |
 | `autoreel instagram check` / `refresh-token` | Validate or refresh the Instagram token |
@@ -78,7 +78,7 @@ data/history.json ◄── publish (connectors) ◄── data/queue/ ◄──
 1. Skeleton: schemas, registry, settings, CLI ✅
 2. Renderer: offline `autoreel render` ✅
 3. Claude: scripting, fact-check, captions, topic suggestions ✅
-4. Voice: ElevenLabs with audio-driven timings
+4. Voice: ElevenLabs with audio-driven timings ✅
 5. Instagram: S3 storage, publishing, token tools
 6. CI and docs: GitHub Actions, architecture diagram, contributor guides
 
