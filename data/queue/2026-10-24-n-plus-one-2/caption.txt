@@ -1,0 +1,6 @@
+Your page shows 100 posts. Why does your database run 101 queries?
+One query loads the posts, then each post asks for its author in a loop. That is the N+1 problem.
+A join returns posts and authors in 1 query. Batching with an IN query takes 2 queries.
+Join or batch? Tell me in the comments.
+
+#softwareengineering #backend #sql #systemdesign #codinginterview

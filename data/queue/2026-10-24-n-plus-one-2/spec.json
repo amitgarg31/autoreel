@@ -1,0 +1,330 @@
+{
+  "spec_version": 1,
+  "topic_id": "n-plus-one",
+  "title": "The N+1 query problem",
+  "target_duration_s": 51,
+  "slides": [
+    {
+      "id": "hook",
+      "narration": "[excited] Your page shows 100 posts. Your database runs 101 queries. One innocent loop did it.",
+      "steps": [
+        {
+          "cue": null,
+          "elements": [
+            {
+              "type": "heading",
+              "text": "100 posts, 1 page",
+              "level": 1
+            }
+          ]
+        },
+        {
+          "cue": "101 queries",
+          "elements": [
+            {
+              "type": "text",
+              "text": "101 database queries",
+              "tone": "bad",
+              "size": "body"
+            }
+          ]
+        },
+        {
+          "cue": "innocent loop",
+          "elements": [
+            {
+              "type": "code",
+              "language": "python",
+              "code": "for post in posts:\n    print(post.author.name)",
+              "highlight_lines": [
+                2
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "problem",
+      "narration": "One query loads the posts. Then each post asks for its author. A hundred more.",
+      "steps": [
+        {
+          "cue": null,
+          "elements": [
+            {
+              "type": "heading",
+              "text": "Where they come from",
+              "level": 2
+            }
+          ]
+        },
+        {
+          "cue": "the posts",
+          "elements": [
+            {
+              "type": "code",
+              "language": "sql",
+              "code": "SELECT * FROM posts LIMIT 100;",
+              "highlight_lines": [
+                1
+              ]
+            }
+          ]
+        },
+        {
+          "cue": "each post",
+          "elements": [
+            {
+              "type": "code",
+              "language": "sql",
+              "code": "SELECT * FROM users WHERE id = 1;\n-- ...99 more, one per post",
+              "highlight_lines": []
+            }
+          ]
+        },
+        {
+          "cue": "hundred more",
+          "elements": [
+            {
+              "type": "callout",
+              "tone": "bad",
+              "title": null,
+              "text": "1 + 100 = 101 queries"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "think",
+      "narration": "[curious] So how do you fix it? Pause and think.",
+      "steps": [
+        {
+          "cue": null,
+          "elements": [
+            {
+              "type": "heading",
+              "text": "Interview question",
+              "level": 2
+            }
+          ]
+        },
+        {
+          "cue": "fix it",
+          "elements": [
+            {
+              "type": "text",
+              "text": "How do you fix N+1?",
+              "tone": "accent",
+              "size": "body"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "reveal",
+      "narration": "[pause] [excited] Ask once, for everything you need.",
+      "steps": [
+        {
+          "cue": null,
+          "elements": [
+            {
+              "type": "heading",
+              "text": "Think for a second",
+              "level": 2
+            }
+          ]
+        },
+        {
+          "cue": "everything you need",
+          "elements": [
+            {
+              "type": "callout",
+              "tone": "good",
+              "title": "Fetch in bulk",
+              "text": "Load related rows in bulk, not one query per row."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "join",
+      "narration": "Fix one is a join. One query returns posts and their authors together. One round trip, not a hundred and one.",
+      "steps": [
+        {
+          "cue": null,
+          "elements": [
+            {
+              "type": "heading",
+              "text": "Fix 1: JOIN",
+              "level": 2
+            }
+          ]
+        },
+        {
+          "cue": "One query",
+          "elements": [
+            {
+              "type": "code",
+              "language": "sql",
+              "code": "SELECT p.*, u.name\nFROM posts p",
+              "highlight_lines": []
+            }
+          ]
+        },
+        {
+          "cue": "their authors",
+          "elements": [
+            {
+              "type": "code",
+              "language": "sql",
+              "code": "JOIN users u ON u.id = p.user_id\nLIMIT 100;",
+              "highlight_lines": [
+                1
+              ]
+            }
+          ]
+        },
+        {
+          "cue": "round trip",
+          "elements": [
+            {
+              "type": "callout",
+              "tone": "good",
+              "title": null,
+              "text": "1 query instead of 101."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "batch",
+      "narration": "Fix two is batching. Collect the author ids, then fetch every author with one IN query. Two queries total.",
+      "steps": [
+        {
+          "cue": null,
+          "elements": [
+            {
+              "type": "heading",
+              "text": "Fix 2: batch with IN",
+              "level": 2
+            }
+          ]
+        },
+        {
+          "cue": "author ids",
+          "elements": [
+            {
+              "type": "code",
+              "language": "sql",
+              "code": "SELECT * FROM posts LIMIT 100;\n-- collect user_id from each post",
+              "highlight_lines": []
+            }
+          ]
+        },
+        {
+          "cue": "every author",
+          "elements": [
+            {
+              "type": "code",
+              "language": "sql",
+              "code": "SELECT * FROM users\nWHERE id IN (4, 8, 15, 16);",
+              "highlight_lines": [
+                2
+              ]
+            }
+          ]
+        },
+        {
+          "cue": "Two queries",
+          "elements": [
+            {
+              "type": "text",
+              "text": "2 queries instead of 101.",
+              "tone": "good",
+              "size": "body"
+            }
+          ]
+        },
+        {
+          "cue": "total",
+          "elements": [
+            {
+              "type": "text",
+              "text": "ORMs: eager loading, preload, include.",
+              "tone": "muted",
+              "size": "small"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "takeaway",
+      "narration": "[confident] A query inside a loop is a smell. Count queries, not rows. Join or batch? Tell me in the comments.",
+      "steps": [
+        {
+          "cue": null,
+          "elements": [
+            {
+              "type": "heading",
+              "text": "Takeaway",
+              "level": 2
+            }
+          ]
+        },
+        {
+          "cue": "a smell",
+          "elements": [
+            {
+              "type": "callout",
+              "tone": "bad",
+              "title": null,
+              "text": "A query inside a loop is an N+1 smell."
+            }
+          ]
+        },
+        {
+          "cue": "Count queries",
+          "elements": [
+            {
+              "type": "text",
+              "text": "Count queries, not rows.",
+              "tone": "accent",
+              "size": "body"
+            }
+          ]
+        },
+        {
+          "cue": "Join or batch",
+          "elements": [
+            {
+              "type": "callout",
+              "tone": "good",
+              "title": null,
+              "text": "Join or batch the related rows."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "caption": {
+    "text": "Your page shows 100 posts. Why does your database run 101 queries?\nOne query loads the posts, then each post asks for its author in a loop. That is the N+1 problem.\nA join returns posts and authors in 1 query. Batching with an IN query takes 2 queries.\nJoin or batch? Tell me in the comments.",
+    "hashtags": [
+      "#softwareengineering",
+      "#backend",
+      "#sql",
+      "#systemdesign",
+      "#codinginterview"
+    ]
+  },
+  "cover": {
+    "headline": "101 queries?",
+    "highlight": "101",
+    "kicker": "DATABASES · PERFORMANCE"
+  }
+}

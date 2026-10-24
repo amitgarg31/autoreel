@@ -8,6 +8,7 @@
       "generated_at": "2026-10-24T16:14:39.983325Z",
       "model": null,
       "fact_check": null,
+      "review": null,
       "skip_reason": null,
       "publications": {},
       "errors": [
@@ -29,6 +30,7 @@
         "verdict": "fix",
         "issues": 1
       },
+      "review": null,
       "skip_reason": null,
       "publications": {
         "instagram": {
@@ -37,6 +39,45 @@
           "published_at": "2026-10-24T16:29:32.064274Z"
         }
       },
+      "errors": [],
+      "dry_run": false
+    },
+    {
+      "reel_id": null,
+      "topic_id": "n-plus-one",
+      "status": "failed",
+      "generated_at": "2026-10-24T17:19:59.884748Z",
+      "model": null,
+      "fact_check": null,
+      "review": null,
+      "skip_reason": null,
+      "publications": {},
+      "errors": [
+        {
+          "at": "2026-10-24T17:19:59.884748Z",
+          "stage": "script",
+          "message": "Anthropic API error: Error code: 400 - {'type': 'error', 'error': {'type': 'invalid_request_error', 'message': 'The compiled grammar is too large, which would cause performance issues. Simplify your tool schemas or reduce the number of strict tools.'}, 'request_id': 'req_011CgMSqrsnfJ7CCKgW4pNrc'}"
+        }
+      ],
+      "dry_run": false
+    },
+    {
+      "reel_id": "2026-10-24-n-plus-one-2",
+      "topic_id": "n-plus-one",
+      "status": "queued",
+      "generated_at": "2026-10-24T17:21:36.137540Z",
+      "model": "claude-sonnet-5-5",
+      "fact_check": {
+        "verdict": "fix",
+        "issues": 1
+      },
+      "review": {
+        "verdict": "pass",
+        "average": 8.0,
+        "rounds": 2
+      },
+      "skip_reason": null,
+      "publications": {},
       "errors": [],
       "dry_run": false
     }

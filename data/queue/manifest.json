@@ -1,4 +1,23 @@
 {
   "version": 1,
-  "items": []
+  "items": [
+    {
+      "reel_id": "2026-10-24-n-plus-one-2",
+      "topic_id": "n-plus-one",
+      "scheduled_for": "2026-10-26T13:30:00Z",
+      "dir": "data/queue/2026-10-24-n-plus-one-2",
+      "video": "reel.mp4",
+      "caption_file": "caption.txt",
+      "spec_file": "spec.json",
+      "remote_video_key": "autoreel/2026-10-24-n-plus-one-2/reel.mp4",
+      "cover": "reel-cover.jpg",
+      "remote_cover_key": "autoreel/2026-10-24-n-plus-one-2/cover.jpg",
+      "duration_s": 47.64,
+      "connectors": {
+        "instagram": "pending"
+      },
+      "attempts": 0,
+      "dry_run": false
+    }
+  ]
 }
