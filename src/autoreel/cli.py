@@ -340,12 +340,18 @@ def instagram_check(context: typer.Context) -> None:
 
 
 @instagram_app.command("refresh-token")
-def instagram_refresh_token(context: typer.Context) -> None:
-    """Extend the long-lived Instagram token by 60 days and save it to .env."""
-    if os.environ.get("GITHUB_ACTIONS") == "true":
-        # A fresh token printed in CI logs would not be masked; refresh locally and update
-        # the IG_ACCESS_TOKEN secret instead.
-        typer.echo("Refusing to refresh inside GitHub Actions; run it locally.", err=True)
+def instagram_refresh_token(
+    context: typer.Context,
+    write_to: Annotated[
+        Path | None,
+        typer.Option(help="Write the new token only to this file (for CI); never printed."),
+    ] = None,
+) -> None:
+    """Extend the long-lived Instagram token by 60 days and save it (to .env by default)."""
+    if os.environ.get("GITHUB_ACTIONS") == "true" and write_to is None:
+        # Saving to .env on a runner is pointless and printing would leak an unmasked secret;
+        # CI must hand the token straight to the secret store via --write-to.
+        typer.echo("In GitHub Actions, pass --write-to FILE; see refresh-token.yml.", err=True)
         raise typer.Exit(code=2)
     settings = _settings(context)
     connector = _instagram(context)
@@ -357,8 +363,13 @@ def instagram_refresh_token(context: typer.Context) -> None:
     except PublishError as error:
         typer.echo(f"Refresh failed: {error}", err=True)
         raise typer.Exit(code=1) from error
-    set_env_value(settings.paths.env_file, "IG_ACCESS_TOKEN", token)
     days = expires_in_s // 86400
+    if write_to is not None:
+        write_to.touch(mode=0o600)
+        write_to.write_text(token, encoding="utf-8")
+        typer.echo(f"Wrote the refreshed token to {write_to}; it expires in about {days} days.")
+        return
+    set_env_value(settings.paths.env_file, "IG_ACCESS_TOKEN", token)
     typer.echo(
         f"Saved a new IG_ACCESS_TOKEN to .env; it expires in about {days} days. "
         "Update the IG_ACCESS_TOKEN GitHub secret too if you use CI."

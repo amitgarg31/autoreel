@@ -1,0 +1,60 @@
+name: Publish reels
+
+on:
+  schedule:
+    # Daily, just after schedule.publish_time (13:30 UTC). Only reels whose slot has come go out.
+    - cron: "35 13 * * *"
+  workflow_dispatch:
+    inputs:
+      reel:
+        description: Publish this queued reel id now, even if it is not due (blank publishes every due reel)
+        required: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: autoreel-state
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      DRY_RUN: "false"
+      LOG_LEVEL: INFO
+      STORAGE_PROVIDER: s3
+      AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID }}
+      AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+      AWS_REGION: ${{ vars.AWS_REGION }}
+      S3_BUCKET: ${{ vars.S3_BUCKET }}
+      S3_PREFIX: ${{ vars.S3_PREFIX || 'autoreel/' }}
+      ENABLED_CONNECTORS: instagram
+      IG_USER_ID: ${{ secrets.IG_USER_ID }}
+      IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+      META_GRAPH_API_VERSION: ${{ vars.META_GRAPH_API_VERSION }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ./.github/actions/setup
+
+      - name: Publish
+        env:
+          REEL: ${{ inputs.reel }}
+        run: |
+          if [ -n "$REEL" ]; then
+            autoreel publish --reel "$REEL" --no-dry-run
+          else
+            autoreel publish --all-due --no-dry-run
+          fi
+
+      - name: Commit the history
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data
+          if git diff --cached --quiet; then echo "Nothing to commit."; exit 0; fi
+          git commit -m "Publish reels ($(date -u +%F))"
+          git pull --rebase
+          git push

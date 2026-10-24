@@ -1,0 +1,42 @@
+name: Refresh Instagram token
+
+on:
+  schedule:
+    # Long-lived tokens last 60 days; refreshing on the 1st of every month keeps a wide margin.
+    - cron: "0 5 1 * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      IG_USER_ID: ${{ secrets.IG_USER_ID }}
+      IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+      META_GRAPH_API_VERSION: ${{ vars.META_GRAPH_API_VERSION }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ./.github/actions/setup
+
+      - name: Check the current token
+        run: autoreel instagram check
+
+      - name: Refresh and store the new token
+        env:
+          # The built-in GITHUB_TOKEN cannot write secrets; this fine-grained token can
+          # (repository access: this repo only; permission: Secrets read and write).
+          GH_TOKEN: ${{ secrets.SECRETS_ADMIN_TOKEN }}
+        run: |
+          if [ -z "$GH_TOKEN" ]; then
+            echo "::error::Add a SECRETS_ADMIN_TOKEN secret (see README, 'Keeping the Instagram token alive')."
+            exit 1
+          fi
+          token_file="$RUNNER_TEMP/ig_token"
+          autoreel instagram refresh-token --write-to "$token_file"
+          echo "::add-mask::$(cat "$token_file")"
+          gh secret set IG_ACCESS_TOKEN --repo "$GITHUB_REPOSITORY" < "$token_file"
+          rm -f "$token_file"
+          echo "IG_ACCESS_TOKEN updated."

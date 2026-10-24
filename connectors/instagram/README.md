@@ -60,9 +60,10 @@ Long-lived tokens last 60 days. `autoreel instagram refresh-token` extends the t
 least 24 hours old. A token that expires can't be refreshed, so you would have to generate a new
 one in the dashboard.
 
-The command refuses to run inside GitHub Actions: the new token would be printed into the
-logs, and Actions only masks secrets it already knows. Refresh locally, then update the
-`IG_ACCESS_TOKEN` repository secret.
+In GitHub Actions the command only works with `--write-to FILE`, which never prints the token.
+`.github/workflows/refresh-token.yml` uses that mode to renew the token monthly and write it
+straight into the `IG_ACCESS_TOKEN` secret (see the README, "Keeping the Instagram token
+alive").
 
 ## Configuration
 

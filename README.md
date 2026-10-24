@@ -2,91 +2,284 @@
 
 > Working name. It will change once the real name is picked.
 
-autoreel turns a JSON tree of topics into short vertical videos (1080×1920 reels) and publishes
-them to social platforms on a schedule, fully automatically. Claude writes and fact-checks each
-script, ElevenLabs voices it, a Pillow + ffmpeg renderer animates it, and a connector publishes it.
+autoreel turns a JSON tree of topics into short vertical videos and publishes them on a
+schedule, fully automatically:
+- Claude writes the script, checks its facts, and reviews whether it will hold attention;
+- ElevenLabs voices it, with background music and sound effects;
+- a Pillow + ffmpeg renderer animates it into a 1080×1920 reel with word-by-word captions and
+  a poster thumbnail;
+- a connector posts it to Instagram.
 
-It is deliberately small: no database, no web server. State lives in JSON files in `data/`, and
-it runs as a CLI on your machine or on a GitHub Actions cron.
+It is deliberately small: no database and no server. State lives in JSON files in `data/`,
+and it runs as a CLI on your laptop or as GitHub Actions cron jobs. Every provider (LLM, voice,
+renderer, music, storage, platform) is a plugin behind a registry, so adding one means adding
+a folder, not restructuring.
 
-**Status:** Phase 5 of 6 (Instagram publishing). See [Roadmap](#roadmap).
+It was built for [@techengglabs](https://www.instagram.com/techengglabs/), a faceless page that
+teaches backend engineering.
+
+## Contents
+
+- [Quickstart](#quickstart)
+- [How it works](#how-it-works)
+- [Commands](#commands)
+- [Configuration](#configuration)
+- [Running it on GitHub Actions](#running-it-on-github-actions)
+- [How to add a plugin](#how-to-add-a-plugin)
+- [How to add a connector](#how-to-add-a-connector)
+- [What it costs](#what-it-costs)
+- [Contributing](#contributing) and [License](#license)
 
 ## Quickstart
 
+You need Python 3.11+ and ffmpeg (`brew install ffmpeg` or `apt install ffmpeg`).
+
 ```bash
-python3.11 -m venv .venv && source .venv/bin/activate   # Python 3.11+
+python3 -m venv .venv && source .venv/bin/activate
 pip install -e ".[all,dev]"
-cp .env.example .env          # then set ANTHROPIC_API_KEY
-autoreel topics list
-autoreel render tests/fixtures/idempotency.json   # offline, no keys → out/idempotency.mp4
-autoreel generate --count 1 --dry-run             # Claude writes + checks a reel; silent mp4 in data/queue/
+cp .env.example .env                               # fill in keys as you need them
+
+autoreel topics list                               # the topic tree, with each leaf's status
+autoreel render tests/fixtures/idempotency.json    # offline, no keys → out/idempotency.mp4
 ```
 
-`ffmpeg` must be installed (`brew install ffmpeg` or `apt install ffmpeg`).
+With `ANTHROPIC_API_KEY` set, you can preview a real reel. Claude writes it; it's rendered
+silent, and nothing is uploaded or posted:
+
+```bash
+autoreel generate --count 1 --dry-run
+```
+
+Going live (voice, upload, Instagram) needs the rest of `.env`. The setup guides are in
+[`plugins/`](plugins/README.md) and [`connectors/`](connectors/README.md).
 
 ## How it works
 
-```
-config/topics.json ──► pick ──► script (Claude) ──► fact-check (Claude) ──► voice (TTS)
-                                                                              │
-data/history.json ◄── publish (connectors) ◄── data/queue/ ◄── render (mp4) ◄─┘
+```mermaid
+flowchart LR
+    topics[(config/topics.json)] --> pick[pick topics]
+    history[(data/history.json)] --> pick
+    pick --> write
+
+    subgraph script [Script: Claude + skills]
+        write[reel-scriptwriter] --> check[tech-fact-checker]
+        check -->|fix / approve| review[reel-reviewer]
+        check -->|reject| write
+        review -->|revise + re-check| write
+        review -->|pass| caption[instagram-caption]
+    end
+
+    caption --> voice[voice<br/>ElevenLabs]
+    voice --> mix[soundtrack<br/>music + effects]
+    mix --> render[render<br/>motion, captions, cover]
+    render --> upload[upload<br/>S3]
+    upload --> queue[(data/queue)]
+
+    queue --> publish[publish when due]
+    publish --> ig[Instagram]
+    publish --> history
 ```
 
-- **`config/topics.json`** is the only content input. Branch nodes give direction and leaf nodes
-  are individual reels.
-- **Skills** in `.claude/skills/` are the instructions for each Claude call. The same
-  `SKILL.md` files work in Claude Code:
-  - `reel-scriptwriter` writes the reel script (a ReelSpec);
-  - `tech-fact-checker` approves, fixes or rejects it; two rejections and the topic is skipped;
-  - `reel-reviewer` looks at a silent preview (cover, slide stills, script and pacing
-    numbers) and scores it for scroll-stopping power. Weak reels go back to the writer with
-    concrete fixes before any voice or music is paid for;
-  - `instagram-caption` writes the caption and hashtags.
+- **`config/topics.json`** is the only content input. Branches give direction; each leaf is
+  one reel. The picker spreads reels across branches and never repeats a topic.
 - **The ReelSpec** (`src/autoreel/schemas/reel_spec.py`) is the contract between the LLM and
-  the renderer: slides, build steps, elements, narration and caption.
-- **Plugins** (`plugins/`) make a reel: LLM, TTS, renderer and storage.
-- **Connectors** (`connectors/`) publish it.
-- Core code never imports a provider directly. It resolves one by name through
-  `autoreel.registry`.
+  the renderer:
+  - slides, build steps and elements;
+  - narration with delivery tags such as `[excited]` and `[pause]`;
+  - the caption and the cover.
+
+  Every LLM reply is validated against it and sent back with the errors when it fails.
+- **Skills** in [`.claude/skills/`](.claude/skills) are the instructions for each Claude call,
+  and they work in Claude Code too:
+  - **reel-scriptwriter** writes the script;
+  - **tech-fact-checker** approves it, fixes it, or rejects it (two rejections skip the topic);
+  - **reel-reviewer** looks at a silent preview (the cover, slide stills, pacing numbers) and
+    sends weak scripts back with concrete fixes, before any voice or music is paid for;
+  - **instagram-caption** writes the caption.
+- **Rendering:**
+  - every frame is drawn: elements rise and pop in, slides swipe, and the camera slowly pushes
+    in;
+  - captions follow the voice word by word, and music dips under it;
+  - the cover is a separate poster built for the profile grid.
+- **Dry runs** (`DRY_RUN=true`, the default) still call Claude, but are rendered silent,
+  upload nothing, and are marked so that live publishing can never post them.
+- **Core code never imports a provider.** It resolves each plugin and connector by name
+  through `autoreel.registry`.
 
 ## Commands
 
 | Command | What it does |
 | --- | --- |
 | `autoreel topics list` | Print the topic tree with each leaf's status |
-| `autoreel topics suggest <id>` | Ask Claude for new leaf ideas (written to `config/topics.suggested.json`) |
-| `autoreel generate [--count N] [--topic ID] [--dry-run]` | Pick, script, fact-check, voice, render and queue |
-| `autoreel render <spec.json> [--tts elevenlabs]` | Render a spec; offline and silent unless `--tts` names a voice |
-| `autoreel publish [--next \| --all-due \| --reel ID] [--dry-run]` | Publish due reels, or one named reel now |
+| `autoreel topics suggest <branch>` | Ask Claude for new leaf ideas (written to `config/topics.suggested.json`) |
+| `autoreel generate [--count N] [--topic ID] [--dry-run]` | Pick, script, fact-check, review, voice, render, upload and queue |
+| `autoreel render <spec.json> [--tts elevenlabs]` | Render one spec; offline and silent unless `--tts` names a voice |
 | `autoreel review <spec.json>` | Run the creative review on a spec: scores, verdict, fixes |
+| `autoreel publish --next \| --all-due \| --reel ID [--dry-run]` | Publish the reels that are due, or one named reel now |
+| `autoreel status` | Summarise the queue and the history |
 | `autoreel assets generate` | Generate the background music and sound effects (once) |
-| `autoreel status` | Queue and history summary |
-| `autoreel instagram check` / `refresh-token` | Validate or refresh the Instagram token |
+| `autoreel instagram check` | Validate the token, account and publishing permission |
+| `autoreel instagram refresh-token [--write-to FILE]` | Extend the Instagram token by 60 days |
 
 ## Configuration
 
-- **`config/settings.yaml`:** enabled plugins and connectors, schedule, render timing, brand.
-- **`.env`:** secrets and overrides. Every key is listed and explained in
-  [`.env.example`](.env.example).
-- **`DRY_RUN=true`** is the default. Claude is still called, but TTS, uploads and publishing
-  are skipped.
+- **[`config/settings.yaml`](config/settings.yaml)** holds behaviour:
+  - which plugin does each job;
+  - the publishing schedule (days and time);
+  - render timing, captions, music level;
+  - retry and review rounds;
+  - brand (series tag, handle).
+- **`.env` / environment** holds secrets and overrides. Every key is explained in
+  [`.env.example`](.env.example), and environment variables override `settings.yaml`.
+- **[`assets/audio/library.json`](assets/audio/library.json)** lists the music tracks and
+  sound effects that `autoreel assets generate` makes.
+- **[`docs/brand/`](docs/brand)** holds the account kit: the profile picture, name and bio.
 
-## Extending
+## Running it on GitHub Actions
 
-- [Plugin catalog](plugins/README.md)
-- [Connector catalog](connectors/README.md)
-- How to add a plugin: *coming in Phase 6*
-- How to add a connector: *coming in Phase 6*
+Four workflows live in [`.github/workflows`](.github/workflows):
 
-## Roadmap
+| Workflow | When | What it does |
+| --- | --- | --- |
+| `ci.yml` | Every push and pull request | Lint, type-check and run the tests. Fully offline, with no secrets. |
+| `generate.yml` | Saturdays 06:00 UTC, or by hand | Makes the week's reels. They're uploaded to S3, kept for 14 days as a run artifact, and `data/` is committed back. |
+| `publish.yml` | Daily 13:35 UTC, or by hand | Publishes every reel whose slot has come, then commits `data/history.json`. |
+| `refresh-token.yml` | 1st of each month, or by hand | Extends the Instagram token and writes it back to the `IG_ACCESS_TOKEN` secret. |
 
-1. Skeleton: schemas, registry, settings, CLI ✅
-2. Renderer: offline `autoreel render` ✅
-3. Claude: scripting, fact-check, captions, topic suggestions ✅
-4. Voice: ElevenLabs with audio-driven timings ✅
-5. Instagram: S3 storage, publishing, token tools ✅
-6. CI and docs: GitHub Actions, architecture diagram, contributor guides
+`generate` and `publish` share a concurrency group, so they never edit `data/` at the same
+time. The generated music is licensed to your ElevenLabs account, so it isn't committed:
+`generate` makes the files once and keeps them in the Actions cache.
+
+### Secrets (Settings → Secrets and variables → Actions → Secrets)
+
+| Secret | Used by | What it is |
+| --- | --- | --- |
+| `ANTHROPIC_API_KEY` | generate | Claude |
+| `ELEVENLABS_API_KEY` | generate | Voice, music and effects (a paid plan, for commercial use) |
+| `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY` | generate, publish | An IAM user limited to the bucket ([policy](plugins/storage/s3/README.md)) |
+| `IG_USER_ID` | publish, refresh | The account's `user_id`; `autoreel instagram check` prints it |
+| `IG_ACCESS_TOKEN` | publish, refresh | The long-lived Instagram token |
+| `SECRETS_ADMIN_TOKEN` | refresh | A fine-grained GitHub token for this repo only, with **Secrets: read and write**, so the workflow can store the refreshed token |
+
+### Variables (the Variables tab next to Secrets)
+
+| Variable | Example | Notes |
+| --- | --- | --- |
+| `AWS_REGION` | `ap-south-1` | The bucket's region |
+| `S3_BUCKET` | `my-reels-bucket` | |
+| `ELEVENLABS_VOICE_ID` | `iP95p4xoKVk53GoZ742B` | The narrator voice |
+| `ELEVENLABS_MODEL_ID` | `eleven_v4` | Optional |
+| `ANTHROPIC_MODEL` | `claude-sonnet-5-5` | Optional |
+| `TTS_PROVIDER` | `elevenlabs` | Optional; `none` renders silent reels |
+| `S3_PREFIX` | `autoreel/` | Optional |
+| `META_GRAPH_API_VERSION` | `v26.0` | Optional |
+
+### Keeping the Instagram token alive
+
+Long-lived Instagram tokens last 60 days. `refresh-token.yml` renews the token monthly and
+writes it straight into the secret store, so the token is never printed. That needs the
+`SECRETS_ADMIN_TOKEN` above: on GitHub, go to Settings → Developer settings → Fine-grained
+tokens, give it access to this repository only, and set the *Secrets* permission to read and
+write.
+
+Without that token, run `autoreel instagram refresh-token` locally at least every 50 days
+and paste the new value into `IG_ACCESS_TOKEN`.
+
+## How to add a plugin
+
+A plugin is one capability used to *make* a reel. The kinds are `llm`, `tts`, `renderer`,
+`storage` and `music`, and each has an abstract base in [`plugins/base.py`](plugins/base.py).
+To add, say, a new voice:
+
+1. **Create the folder** `plugins/tts/myvoice/` with an empty `__init__.py`, a `README.md`
+   and a `plugin.py` that defines **exactly one** concrete subclass of the base:
+
+   ```python
+   from pathlib import Path
+
+   from pydantic import SecretStr
+   from pydantic_settings import BaseSettings, SettingsConfigDict
+
+   from plugins.base import SpeechClip, TTSPlugin, WordTiming
+
+
+   class MyVoiceConfig(BaseSettings):
+       model_config = SettingsConfigDict(extra="ignore")
+       myvoice_api_key: SecretStr | None = None       # read from MYVOICE_API_KEY
+
+
+   class MyVoice(TTSPlugin):
+       name = "myvoice"
+       Config = MyVoiceConfig
+       config: MyVoiceConfig
+
+       def synthesize(self, text, out_path: Path, *, previous_text=None, next_text=None):
+           ...                                         # call the API, write out_path
+           return SpeechClip(path=out_path, duration_s=..., words=[WordTiming(...), ...])
+   ```
+2. **Configuration:** declare the plugin's keys in its own `Config`, and add them to
+   `.env.example`. Core never reads a provider's keys.
+3. **Errors:** raise the kind's error type (`TTSError`, `LLMError`, `RenderError`,
+   `StorageError`, `MusicError`). The pipeline records those as a failed topic and carries on
+   with the batch.
+4. **Turn it on** by name in `config/settings.yaml` (`plugins.tts: myvoice`), or with the
+   kind's environment override (`TTS_PROVIDER=myvoice`). A plugin that lives outside this repo
+   can be named as `package.module:ClassName`.
+5. **Test it** with mocked HTTP (respx for httpx), as `tests/test_elevenlabs.py` does. No test
+   may need a real key.
+6. **Catalog it:** add a row to [`plugins/README.md`](plugins/README.md), and link the API docs
+   you built against in the plugin's own README.
+
+## How to add a connector
+
+A connector is a platform reels are *published* to. To add, say, YouTube Shorts:
+
+1. **Create the folder** `connectors/youtube/` with `__init__.py`, `README.md` and
+   `connector.py`, defining one subclass of [`Connector`](connectors/base.py):
+
+   ```python
+   from connectors.base import Connector, CredentialReport, PublishLimits, PublishResult
+
+
+   class YouTubeConnector(Connector):
+       name = "youtube"
+
+       def validate_credentials(self) -> CredentialReport: ...   # cheap, read-only checks
+       def get_limits(self) -> PublishLimits: ...                # the quota left right now
+       def publish(self, reel) -> PublishResult: ...             # post it; return id + link
+   ```
+2. **The reel:** `publish` gets a `QueuedReel`:
+   - its caption is at `reel.caption_path(root)`;
+   - its video is in storage under `reel.remote_video_key` (ask `self.storage` for a URL), or
+     on disk at `reel.video_path(root)`;
+   - `reel.remote_cover_key` holds the poster cover, when there is one.
+3. **Failures:** raise `PublishError` when the platform refuses or fails. The reel stays
+   queued and is retried on the next run, up to three times. Never print tokens: scrub them
+   from error messages, as `connectors/instagram/client.py` does.
+4. **Tokens that expire:** if the token can be renewed, implement
+   `refresh_token() -> (token, expires_in_s)` (`RefreshableCredentials`).
+5. **Turn it on** with `ENABLED_CONNECTORS=instagram,youtube`. New reels then queue a pending
+   state for each enabled connector, and `publish` posts to every one that is still pending.
+6. **Test the whole state machine** with mocked HTTP (see `tests/test_instagram.py`), and add
+   a row to [`connectors/README.md`](connectors/README.md).
+
+## What it costs
+
+At 3 reels a week, the roughly per-reel costs are:
+
+| Item | Cost |
+| --- | --- |
+| Claude Sonnet 5.5 | About 6–10 calls (script, fact-check, a vision review, any revision, caption), a few cents in total |
+| ElevenLabs voice | About 1,000 characters |
+| ElevenLabs music and effects | One-time; reused by every reel |
+| S3 | Under 1¢ a month in total |
+| GitHub Actions | About 15 minutes a week, well inside the free tier |
+
+## Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## License
 
-MIT
+[MIT](LICENSE). Bundled fonts are under the SIL Open Font License; see
+[`plugins/renderer/slides/themes/fonts/`](plugins/renderer/slides/themes/fonts).

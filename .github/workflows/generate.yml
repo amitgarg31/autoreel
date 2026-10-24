@@ -1,0 +1,95 @@
+name: Generate reels
+
+on:
+  schedule:
+    # Saturdays 06:00 UTC: next week's reels, scheduled into config/settings.yaml's slots.
+    - cron: "0 6 * * 6"
+  workflow_dispatch:
+    inputs:
+      count:
+        description: Reels to make (blank uses generate.count from settings.yaml)
+        required: false
+      topic:
+        description: Make this topic id instead of letting the picker choose
+        required: false
+      dry_run:
+        description: Dry run (silent previews, nothing uploaded, nothing publishable)
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+# generate and publish both rewrite data/*.json; never let them run at the same time.
+concurrency:
+  group: autoreel-state
+  cancel-in-progress: false
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      DRY_RUN: "false"
+      LOG_LEVEL: INFO
+      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+      ANTHROPIC_MODEL: ${{ vars.ANTHROPIC_MODEL }}
+      TTS_PROVIDER: ${{ vars.TTS_PROVIDER || 'elevenlabs' }}
+      ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+      ELEVENLABS_VOICE_ID: ${{ vars.ELEVENLABS_VOICE_ID }}
+      ELEVENLABS_MODEL_ID: ${{ vars.ELEVENLABS_MODEL_ID }}
+      STORAGE_PROVIDER: s3
+      AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID }}
+      AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+      AWS_REGION: ${{ vars.AWS_REGION }}
+      S3_BUCKET: ${{ vars.S3_BUCKET }}
+      S3_PREFIX: ${{ vars.S3_PREFIX || 'autoreel/' }}
+      ENABLED_CONNECTORS: instagram
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ./.github/actions/setup
+
+      # The generated music and effects are licensed to the account, so they are not in git.
+      # Make them once and keep them in the Actions cache; a new library.json makes new ones.
+      - name: Restore the audio library
+        uses: actions/cache@v6
+        with:
+          path: assets/audio/*.mp3
+          key: audio-library-${{ hashFiles('assets/audio/library.json') }}
+      - name: Generate missing music and effects
+        run: autoreel assets generate
+
+      - name: Generate reels
+        env:
+          COUNT: ${{ inputs.count }}
+          TOPIC: ${{ inputs.topic }}
+          AS_DRY_RUN: ${{ inputs.dry_run }}
+        run: |
+          args=()
+          if [ -n "$COUNT" ]; then args+=(--count "$COUNT"); fi
+          if [ -n "$TOPIC" ]; then args+=(--topic "$TOPIC"); fi
+          if [ "$AS_DRY_RUN" = "true" ]; then args+=(--dry-run); else args+=(--no-dry-run); fi
+          autoreel generate "${args[@]}"
+          autoreel status
+
+      - name: Keep the reels for review
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: reels-${{ github.run_id }}
+          path: |
+            data/queue/**/reel.mp4
+            data/queue/**/reel-cover.jpg
+          if-no-files-found: ignore
+          retention-days: 14
+
+      - name: Commit the queue and history
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data
+          if git diff --cached --quiet; then echo "Nothing to commit."; exit 0; fi
+          git commit -m "Generate reels ($(date -u +%F))"
+          git pull --rebase
+          git push

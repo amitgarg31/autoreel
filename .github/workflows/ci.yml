@@ -1,0 +1,23 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ./.github/actions/setup
+      - name: Lint
+        run: ruff check . && ruff format --check .
+      - name: Type-check
+        run: mypy src plugins connectors
+      - name: Test
+        # No secrets here: every test mocks its HTTP and runs offline.
+        run: pytest -q

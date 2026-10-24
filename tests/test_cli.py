@@ -86,9 +86,27 @@ def test_refresh_token_saves_the_new_token_to_dotenv(
     )
 
 
-def test_refresh_token_refuses_to_run_in_ci(
+def test_refresh_token_needs_write_to_in_ci(
     project_root: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
     monkeypatch.setenv("GITHUB_ACTIONS", "true")
     result = runner.invoke(app, ["--root", str(project_root), "instagram", "refresh-token"])
-    assert result.exit_code == 2 and "run it locally" in result.output
+    assert result.exit_code == 2 and "--write-to" in result.output
+
+
+def test_refresh_token_write_to_keeps_the_token_out_of_the_output(
+    project_root: Path, monkeypatch: pytest.MonkeyPatch, tmp_path: Path
+) -> None:
+    monkeypatch.setenv("GITHUB_ACTIONS", "true")
+    monkeypatch.setattr(
+        "connectors.instagram.connector.InstagramConnector.refresh_token",
+        lambda self: ("secret-token", 5183944),
+    )
+    target = tmp_path / "token"
+    result = runner.invoke(
+        app, ["--root", str(project_root), "instagram", "refresh-token", "--write-to", str(target)]
+    )
+    assert result.exit_code == 0, result.output
+    assert target.read_text() == "secret-token" and "secret-token" not in result.output
+    assert oct(target.stat().st_mode & 0o777) == "0o600"
+    assert not (project_root / ".env").exists()
