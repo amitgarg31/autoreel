@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import base64
 import copy
+import json
 from pathlib import Path
 from typing import Any
 
@@ -31,6 +32,8 @@ DEFAULT_MODEL = "claude-sonnet-5-5"
 # Server-side fallback: if the model declines on policy grounds, the API re-runs the request on
 # the model's default fallback inside the same call. "default" is safe on models without one.
 FALLBACK_BETA = "server-side-fallback-2026-07-01"
+# The API's message when a schema is too big to compile for constrained decoding.
+GRAMMAR_TOO_LARGE = "compiled grammar is too large"
 
 
 class ClaudeConfig(BaseSettings):
@@ -61,6 +64,8 @@ class ClaudePlugin(LLMPlugin):
     def __init__(self, context: PluginContext, client: anthropic.Anthropic | None = None) -> None:
         super().__init__(context)
         self._client = client
+        # Schemas the API refused to compile; they are sent as instructions instead.
+        self._too_large: set[str] = set()
 
     @property
     def model(self) -> str:
@@ -76,20 +81,23 @@ class ClaudePlugin(LLMPlugin):
         return self._client
 
     def complete(self, request: LLMRequest) -> LLMResponse:
-        options: dict[str, Any] = {}
-        if request.json_schema is not None:
-            schema = anthropic.transform_schema(_pin_constants(request.json_schema))
-            options["output_config"] = {"format": {"type": "json_schema", "schema": schema}}
+        schema = request.json_schema
+        key = json.dumps(schema, sort_keys=True) if schema is not None else ""
+        constrained = schema is not None and key not in self._too_large
         try:
-            response = self.client().beta.messages.create(
-                model=self.model,
-                max_tokens=request.max_tokens,
-                system=request.system,
-                messages=[_to_param(message) for message in request.messages],
-                betas=[FALLBACK_BETA],
-                fallbacks="default",
-                **options,
+            response = self._create(request, constrained)
+        except anthropic.BadRequestError as error:
+            if not (constrained and GRAMMAR_TOO_LARGE in str(error)):
+                raise LLMError(f"Anthropic API error: {error}") from error
+            # Nested schemas (a fact-check reply holds a whole ReelSpec) can exceed what the API
+            # compiles for constrained decoding. Ask for the JSON in the prompt instead; core
+            # validates and retries either way.
+            self.context.logger.info(
+                "schema %s too large to constrain; sent as instructions",
+                (schema or {}).get("title"),
             )
+            self._too_large.add(key)
+            response = self._create(request, constrained=False)
         except anthropic.APIError as error:
             raise LLMError(f"Anthropic API error: {error}") from error
 
@@ -106,6 +114,31 @@ class ClaudePlugin(LLMPlugin):
             input_tokens=response.usage.input_tokens,
             output_tokens=response.usage.output_tokens,
         )
+
+    def _create(self, request: LLMRequest, constrained: bool) -> Any:
+        options: dict[str, Any] = {}
+        system = request.system
+        if request.json_schema is not None and constrained:
+            schema = anthropic.transform_schema(_pin_constants(request.json_schema))
+            options["output_config"] = {"format": {"type": "json_schema", "schema": schema}}
+        elif request.json_schema is not None:
+            system += _schema_instruction(request.json_schema)
+        return self.client().beta.messages.create(
+            model=self.model,
+            max_tokens=request.max_tokens,
+            system=system,
+            messages=[_to_param(message) for message in request.messages],
+            betas=[FALLBACK_BETA],
+            fallbacks="default",
+            **options,
+        )
+
+
+def _schema_instruction(schema: dict[str, Any]) -> str:
+    return (
+        "\n\nReply with one JSON object and nothing else: no code fences, no commentary. "
+        f"It must match this JSON Schema:\n{json.dumps(schema, separators=(',', ':'))}"
+    )
 
 
 def _to_param(message: Message) -> BetaMessageParam:

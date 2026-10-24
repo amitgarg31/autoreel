@@ -129,3 +129,39 @@ def test_missing_key_is_a_clear_error(
     monkeypatch.delenv("ANTHROPIC_API_KEY", raising=False)
     with pytest.raises(LLMError, match="ANTHROPIC_API_KEY is not set"):
         ClaudePlugin(context).complete(REQUEST)
+
+
+def test_too_large_schema_falls_back_to_instructions_once(context: PluginContext) -> None:
+    replies = iter(
+        [
+            httpx2.Response(
+                400,
+                json={
+                    "type": "error",
+                    "error": {
+                        "type": "invalid_request_error",
+                        "message": "The compiled grammar is too large, which would cause issues.",
+                    },
+                },
+            ),
+            httpx2.Response(200, json=_message()),
+            httpx2.Response(200, json=_message()),
+        ]
+    )
+    seen: list[dict[str, Any]] = []
+
+    def handler(request: httpx2.Request) -> httpx2.Response:
+        seen.append(json.loads(request.content))
+        return next(replies)
+
+    client = anthropic.Anthropic(
+        api_key="k",
+        max_retries=0,
+        http_client=anthropic.DefaultHttpxClient(transport=httpx2.MockTransport(handler)),
+    )
+    plugin = ClaudePlugin(context, client=client)
+    assert plugin.complete(REQUEST).text == '{"ok": true}'
+    assert "output_config" in seen[0] and "output_config" not in seen[1]
+    assert "must match this JSON Schema" in seen[1]["system"]
+    plugin.complete(REQUEST)  # remembered: no constrained attempt the second time
+    assert len(seen) == 3 and "output_config" not in seen[2]
