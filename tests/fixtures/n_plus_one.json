@@ -1,0 +1,75 @@
+{
+  "spec_version": 1,
+  "topic_id": "n-plus-one",
+  "title": "The N+1 query problem",
+  "target_duration_s": 45,
+  "slides": [
+    {
+      "id": "hook",
+      "narration": "Your page lists 100 orders. Your database just ran 101 queries. Here's why.",
+      "steps": [
+        { "elements": [ { "type": "heading", "level": 1, "text": "100 rows. 101 queries." } ] },
+        { "cue": "here's why", "elements": [ { "type": "text", "tone": "muted", "text": "The N+1 query problem" } ] }
+      ]
+    },
+    {
+      "id": "loop",
+      "narration": "One query loads the orders. Then the loop asks for each order's customer, one query at a time.",
+      "steps": [
+        { "elements": [ { "type": "heading", "level": 2, "text": "The innocent loop" } ] },
+        {
+          "cue": "each order's customer",
+          "elements": [
+            { "type": "code", "language": "python", "code": "orders = Order.objects.all()\nfor order in orders:\n    print(order.customer.name)", "highlight_lines": [3] }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "queries",
+      "narration": "So you get one query for the list, plus one more for every row. That's N plus one.",
+      "steps": [
+        {
+          "elements": [
+            {
+              "type": "flow",
+              "direction": "vertical",
+              "nodes": [
+                { "id": "list", "label": "SELECT * FROM orders" },
+                { "id": "each", "label": "SELECT * FROM customers WHERE id = ?", "tone": "bad" },
+                { "id": "total", "label": "× 100 rows = 101 queries", "tone": "bad" }
+              ],
+              "edges": [ { "from": "list", "to": "each" }, { "from": "each", "to": "total" } ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fix",
+      "narration": "The fix: fetch the customers in the same query with a join, or in one batched query.",
+      "steps": [
+        { "elements": [ { "type": "heading", "level": 2, "text": "The fix: load it up front" } ] },
+        {
+          "cue": "with a join",
+          "elements": [
+            { "type": "code", "language": "python", "code": "orders = (\n    Order.objects\n    .select_related(\"customer\")\n)", "highlight_lines": [3] }
+          ]
+        },
+        { "cue": "one batched query", "elements": [ { "type": "callout", "tone": "good", "text": "1 query with a JOIN, or 2 with prefetch_related. Not 101." } ] }
+      ]
+    },
+    {
+      "id": "recap",
+      "narration": "Queries inside a loop are a smell. Load related data up front. Follow for more backend in thirty seconds.",
+      "steps": [
+        { "elements": [ { "type": "heading", "level": 1, "text": "No queries in loops." } ] },
+        { "cue": "follow", "elements": [ { "type": "text", "tone": "muted", "text": "Follow for a backend concept every week." } ] }
+      ]
+    }
+  ],
+  "caption": {
+    "text": "Why does a page with 100 rows run 101 database queries? The N+1 problem, and the one-line ORM fix.",
+    "hashtags": ["#backend", "#database", "#sql", "#django", "#softwareengineering"]
+  }
+}

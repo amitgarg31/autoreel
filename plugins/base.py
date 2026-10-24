@@ -61,6 +61,8 @@ class LLMRequest:
     system: str
     messages: list[Message]
     max_tokens: int = 4096
+    # JSON Schema the reply must follow. Providers that support constrained decoding should
+    # enforce it; core validates the reply either way.
     json_schema: dict[str, Any] | None = None
 
 
@@ -70,6 +72,14 @@ class LLMResponse:
     model: str
     input_tokens: int = 0
     output_tokens: int = 0
+
+
+class LLMError(RuntimeError):
+    """The LLM could not answer: missing credentials, API failure, or a truncated reply."""
+
+
+class LLMRefusal(LLMError):
+    """The model declined the request on policy grounds."""
 
 
 class LLMPlugin(Plugin):
@@ -106,6 +116,10 @@ class RenderResult:
     duration_s: float
     width: int
     height: int
+
+
+class RenderError(RuntimeError):
+    """The renderer could not produce the video (missing tool, encoder failure)."""
 
 
 class RendererPlugin(Plugin):

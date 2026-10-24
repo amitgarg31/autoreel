@@ -12,7 +12,16 @@ REPO_ROOT = Path(__file__).resolve().parents[1]
 FIXTURES = Path(__file__).parent / "fixtures"
 
 # Anything here in the developer's shell would leak into settings tests.
-_ENV_KEYS = ["DRY_RUN", "LOG_LEVEL", "TTS_PROVIDER", "STORAGE_PROVIDER", "ENABLED_CONNECTORS"]
+_ENV_KEYS = [
+    "DRY_RUN",
+    "LOG_LEVEL",
+    "TTS_PROVIDER",
+    "STORAGE_PROVIDER",
+    "ENABLED_CONNECTORS",
+    "ANTHROPIC_API_KEY",
+    "ANTHROPIC_MODEL",
+    "FIXTURE_LLM_DIR",
+]
 
 
 @pytest.fixture(autouse=True)

@@ -1,0 +1,140 @@
+"""Claude via the official Anthropic SDK, with structured JSON output and refusal fallback."""
+
+from __future__ import annotations
+
+import copy
+from typing import Any
+
+import anthropic
+from anthropic.types.beta import (
+    BetaAssistantMessageParam,
+    BetaMessageParam,
+    BetaUserMessageParam,
+)
+from pydantic import SecretStr, field_validator
+from pydantic_settings import BaseSettings, SettingsConfigDict
+
+from plugins.base import (
+    LLMError,
+    LLMPlugin,
+    LLMRefusal,
+    LLMRequest,
+    LLMResponse,
+    Message,
+    PluginContext,
+)
+
+DEFAULT_MODEL = "claude-sonnet-5-5"
+
+# Server-side fallback: if the model declines on policy grounds, the API re-runs the request on
+# the model's default fallback inside the same call. "default" is safe on models without one.
+FALLBACK_BETA = "server-side-fallback-2026-07-01"
+
+
+class ClaudeConfig(BaseSettings):
+    model_config = SettingsConfigDict(extra="ignore")
+
+    anthropic_api_key: SecretStr | None = None
+    anthropic_model: str = DEFAULT_MODEL
+
+    @field_validator("anthropic_api_key", mode="before")
+    @classmethod
+    def blank_key_is_unset(cls, value: object) -> object:
+        return None if value == "" else value
+
+    @field_validator("anthropic_model", mode="before")
+    @classmethod
+    def blank_model_is_default(cls, value: object) -> object:
+        return DEFAULT_MODEL if value == "" else value
+
+
+class ClaudePlugin(LLMPlugin):
+    name = "claude"
+    Config = ClaudeConfig
+    config: ClaudeConfig
+
+    def __init__(self, context: PluginContext, client: anthropic.Anthropic | None = None) -> None:
+        super().__init__(context)
+        self._client = client
+
+    @property
+    def model(self) -> str:
+        return self.config.anthropic_model
+
+    def client(self) -> anthropic.Anthropic:
+        if self._client is None:
+            if self.config.anthropic_api_key is None:
+                raise LLMError("ANTHROPIC_API_KEY is not set (add it to .env or the environment)")
+            self._client = anthropic.Anthropic(
+                api_key=self.config.anthropic_api_key.get_secret_value()
+            )
+        return self._client
+
+    def complete(self, request: LLMRequest) -> LLMResponse:
+        options: dict[str, Any] = {}
+        if request.json_schema is not None:
+            schema = anthropic.transform_schema(_pin_constants(request.json_schema))
+            options["output_config"] = {"format": {"type": "json_schema", "schema": schema}}
+        try:
+            response = self.client().beta.messages.create(
+                model=self.model,
+                max_tokens=request.max_tokens,
+                system=request.system,
+                messages=[_to_param(message) for message in request.messages],
+                betas=[FALLBACK_BETA],
+                fallbacks="default",
+                **options,
+            )
+        except anthropic.APIError as error:
+            raise LLMError(f"Anthropic API error: {error}") from error
+
+        if response.stop_reason == "refusal":
+            category = response.stop_details.category if response.stop_details else None
+            raise LLMRefusal(f"{response.model} declined the request (category: {category})")
+        if response.stop_reason == "max_tokens":
+            raise LLMError(f"reply hit max_tokens={request.max_tokens} before finishing")
+
+        text = "".join(block.text for block in response.content if block.type == "text")
+        return LLMResponse(
+            text=text,
+            model=response.model,
+            input_tokens=response.usage.input_tokens,
+            output_tokens=response.usage.output_tokens,
+        )
+
+
+def _to_param(message: Message) -> BetaMessageParam:
+    if message.role == "user":
+        return BetaUserMessageParam(role="user", content=message.content)
+    return BetaAssistantMessageParam(role="assistant", content=message.content)
+
+
+def _pin_constants(schema: dict[str, Any]) -> dict[str, Any]:
+    """Turn `const` into a one-value `enum` and require it.
+
+    The SDK's schema transform keeps `enum` but demotes `const` to a description, which would
+    let the model drop the `type` tag that ReelSpec elements are discriminated on.
+    """
+    pinned = copy.deepcopy(schema)
+
+    def visit(node: Any) -> None:
+        if isinstance(node, list):
+            for item in node:
+                visit(item)
+            return
+        if not isinstance(node, dict):
+            return
+        if "const" in node:
+            node["enum"] = [node.pop("const")]
+        properties = node.get("properties")
+        if isinstance(properties, dict):
+            constant_keys = [
+                k for k, v in properties.items() if isinstance(v, dict) and "const" in v
+            ]
+            if constant_keys:
+                node["required"] = sorted(set(node.get("required", [])) | set(constant_keys))
+        for value in node.values():
+            visit(value)
+
+    visit(pinned)
+    return pinned

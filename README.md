@@ -9,16 +9,20 @@ script, ElevenLabs voices it, a Pillow + ffmpeg renderer animates it, and a conn
 It is deliberately small: no database, no web server. State lives in JSON files in `data/`, and
 it runs as a CLI on your machine or on a GitHub Actions cron.
 
-**Status:** Phase 1 of 6 (skeleton). See [Roadmap](#roadmap).
+**Status:** Phase 3 of 6 (Claude scripting). See [Roadmap](#roadmap).
 
 ## Quickstart
 
 ```bash
 python3.11 -m venv .venv && source .venv/bin/activate   # Python 3.11+
 pip install -e ".[all,dev]"
-cp .env.example .env
+cp .env.example .env          # then set ANTHROPIC_API_KEY
 autoreel topics list
+autoreel render tests/fixtures/idempotency.json   # offline, no keys → out/idempotency.mp4
+autoreel generate --count 1 --dry-run             # Claude writes + checks a reel; silent mp4 in data/queue/
 ```
+
+`ffmpeg` must be installed (`brew install ffmpeg` or `apt install ffmpeg`).
 
 ## How it works
 
@@ -30,6 +34,11 @@ data/history.json ◄── publish (connectors) ◄── data/queue/ ◄──
 
 - **`config/topics.json`** is the only content input. Branch nodes give direction and leaf nodes
   are individual reels.
+- **Skills** in `.claude/skills/` are the instructions for each Claude call. The same
+  `SKILL.md` files work in Claude Code:
+  - `reel-scriptwriter` writes the reel script (a ReelSpec);
+  - `tech-fact-checker` approves, fixes or rejects it; two rejections and the topic is skipped;
+  - `instagram-caption` writes the caption and hashtags.
 - **The ReelSpec** (`src/autoreel/schemas/reel_spec.py`) is the contract between the LLM and
   the renderer: slides, build steps, elements, narration and caption.
 - **Plugins** (`plugins/`) make a reel: LLM, TTS, renderer and storage.
@@ -67,8 +76,8 @@ data/history.json ◄── publish (connectors) ◄── data/queue/ ◄──
 ## Roadmap
 
 1. Skeleton: schemas, registry, settings, CLI ✅
-2. Renderer: offline `autoreel render`
-3. Claude: scripting, fact-check, captions, topic suggestions
+2. Renderer: offline `autoreel render` ✅
+3. Claude: scripting, fact-check, captions, topic suggestions ✅
 4. Voice: ElevenLabs with audio-driven timings
 5. Instagram: S3 storage, publishing, token tools
 6. CI and docs: GitHub Actions, architecture diagram, contributor guides

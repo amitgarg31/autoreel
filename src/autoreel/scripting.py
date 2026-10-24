@@ -1,0 +1,245 @@
+"""Turn a topic into a fact-checked ReelSpec with a caption, using the three skills."""
+
+from __future__ import annotations
+
+import logging
+from collections.abc import Callable
+from dataclasses import dataclass
+from typing import Literal, TypeVar
+
+from pydantic import BaseModel, ConfigDict, Field, ValidationError, model_validator
+
+from autoreel.schemas.history import FactCheckSummary
+from autoreel.schemas.reel_spec import Caption, ReelSpec
+from autoreel.schemas.topics import TopicDefaults
+from autoreel.settings import BrandConfig, GenerateConfig
+from autoreel.skills import CAPTION_WRITER, FACT_CHECKER, SCRIPTWRITER
+from autoreel.topics import LeafTopic
+from plugins.base import LLMPlugin, LLMRequest, Message, RendererPlugin
+
+ModelT = TypeVar("ModelT", bound=BaseModel)
+log = logging.getLogger(__name__)
+
+# Enough for a full ReelSpec inside a fact-check reply, with room for adaptive thinking.
+MAX_TOKENS = 16000
+MAX_LISTED_ERRORS = 20
+
+
+class FactCheckIssue(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    slide_id: str
+    severity: Literal["critical", "minor"]
+    problem: str
+    correction: str
+
+
+class FactCheckResult(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    verdict: Literal["approve", "fix", "reject"]
+    issues: list[FactCheckIssue] = Field(default_factory=list)
+    spec: ReelSpec | None = None
+
+    @model_validator(mode="after")
+    def fix_carries_a_spec(self) -> FactCheckResult:
+        if self.verdict == "fix" and self.spec is None:
+            raise ValueError("a `fix` verdict must include the corrected spec")
+        return self
+
+
+class ScriptError(RuntimeError):
+    """The LLM never produced a valid reply within the retry budget."""
+
+
+class TopicSkipped(RuntimeError):
+    """The fact-checker rejected the topic too many times."""
+
+
+@dataclass(frozen=True)
+class Script:
+    spec: ReelSpec
+    fact_check: FactCheckSummary
+    model: str
+
+
+@dataclass(frozen=True)
+class Skills:
+    scriptwriter: str
+    fact_checker: str
+    caption_writer: str
+
+
+class ScriptWriter:
+    def __init__(
+        self,
+        llm: LLMPlugin,
+        renderer: RendererPlugin,
+        skills: Skills,
+        generate: GenerateConfig,
+        brand: BrandConfig,
+    ) -> None:
+        self.llm = llm
+        self.renderer = renderer
+        self.skills = skills
+        self.generate = generate
+        self.brand = brand
+        self._model = ""
+
+    def write(self, leaf: LeafTopic, defaults: TopicDefaults) -> Script:
+        self._model = ""
+        brief = self._brief(leaf, defaults)
+        spec = self._draft(leaf, brief, rejection_notes=[])
+        rejections: list[str] = []
+
+        while True:
+            verdict = self._fact_check(spec)
+            if verdict.verdict == "approve":
+                break
+            if verdict.verdict == "fix":
+                assert verdict.spec is not None
+                log.info("%s: fact-checker fixed %d issue(s)", leaf.id, len(verdict.issues))
+                spec = self._repair_layout(leaf, verdict.spec)
+                break
+            notes = [f"[{i.slide_id}] {i.problem} → {i.correction}" for i in verdict.issues]
+            rejections.append("; ".join(notes) or "rejected without details")
+            log.warning("%s: fact-checker rejected the script (%d)", leaf.id, len(rejections))
+            if len(rejections) >= self.generate.max_fact_check_rejections:
+                raise TopicSkipped(" | ".join(rejections))
+            spec = self._draft(leaf, brief, rejection_notes=notes)
+
+        caption = self._caption(spec)
+        summary = FactCheckSummary(verdict=verdict.verdict, issues=len(verdict.issues))
+        return Script(spec.model_copy(update={"caption": caption}), summary, self._model)
+
+    # ── calls ────────────────────────────────────────────────────────────────
+
+    def _draft(self, leaf: LeafTopic, brief: str, rejection_notes: list[str]) -> ReelSpec:
+        prompt = brief
+        if rejection_notes:
+            listed = "\n".join(f"- {note}" for note in rejection_notes)
+            prompt += (
+                "\n\nA fact-checker rejected the previous script for these reasons:\n"
+                f"{listed}\nWrite a new script that is correct on every point."
+            )
+        return self._ask(self.skills.scriptwriter, prompt, ReelSpec, self._spec_checker(leaf))
+
+    def _repair_layout(self, leaf: LeafTopic, spec: ReelSpec) -> ReelSpec:
+        problems = self._spec_checker(leaf)(spec)
+        if not problems:
+            return spec
+        listed = "\n".join(f"- {problem}" for problem in problems)
+        prompt = (
+            f"This ReelSpec is technically correct but does not render cleanly:\n{listed}\n\n"
+            "Fix only these problems, keep everything else, and return the full ReelSpec.\n\n"
+            f"{spec.model_dump_json(indent=2)}"
+        )
+        return self._ask(self.skills.scriptwriter, prompt, ReelSpec, self._spec_checker(leaf))
+
+    def _fact_check(self, spec: ReelSpec) -> FactCheckResult:
+        prompt = f"Review this ReelSpec.\n\n{spec.model_dump_json(indent=2)}"
+
+        def same_topic(result: FactCheckResult) -> list[str]:
+            if result.spec is not None and result.spec.topic_id != spec.topic_id:
+                return [f"the corrected spec must keep topic_id {spec.topic_id!r}"]
+            return []
+
+        return self._ask(self.skills.fact_checker, prompt, FactCheckResult, same_topic)
+
+    def _caption(self, spec: ReelSpec) -> Caption:
+        handle = f" The account handle is {self.brand.handle}." if self.brand.handle else ""
+        prompt = f"Write the caption for this reel.{handle}\n\n{spec.model_dump_json(indent=2)}"
+        return self._ask(self.skills.caption_writer, prompt, Caption, lambda _: [])
+
+    def _ask(
+        self,
+        system: str,
+        prompt: str,
+        model: type[ModelT],
+        check: Callable[[ModelT], list[str]],
+    ) -> ModelT:
+        parsed, self._model = ask_json(
+            self.llm, system, prompt, model, check, self.generate.max_spec_retries
+        )
+        return parsed
+
+    def _spec_checker(self, leaf: LeafTopic) -> Callable[[ReelSpec], list[str]]:
+        def check(spec: ReelSpec) -> list[str]:
+            problems = [] if spec.topic_id == leaf.id else [f"topic_id must be {leaf.id!r}"]
+            problems += [
+                f"slide {issue.slide_id!r}, step {issue.step_index}: {issue.message}"
+                for issue in self.renderer.check_layout(spec)
+            ]
+            return problems
+
+        return check
+
+    def _brief(self, leaf: LeafTopic, defaults: TopicDefaults) -> str:
+        return (
+            f"{leaf.prompt_context(defaults)}\n\n"
+            f'The series tag shown on every slide is "{self.brand.series_tag}".\n'
+            "Write the ReelSpec for this reel. Return only the JSON object."
+        )
+
+
+def ask_json(
+    llm: LLMPlugin,
+    system: str,
+    prompt: str,
+    model: type[ModelT],
+    check: Callable[[ModelT], list[str]],
+    max_attempts: int,
+    max_tokens: int = MAX_TOKENS,
+) -> tuple[ModelT, str]:
+    """Ask for JSON matching `model`; on bad JSON or failed checks, retry with the errors.
+
+    Returns the parsed reply and the name of the model that wrote it.
+    """
+    messages = [Message("user", prompt)]
+    schema = model.model_json_schema()
+    problems: list[str] = []
+    for attempt in range(1, max_attempts + 1):
+        response = llm.complete(
+            LLMRequest(system=system, messages=messages, max_tokens=max_tokens, json_schema=schema)
+        )
+        try:
+            parsed = model.model_validate_json(_json_object(response.text))
+        except ValidationError as error:
+            problems = _describe(error)
+        else:
+            problems = check(parsed)
+            if not problems:
+                return parsed, response.model
+        log.info("%s attempt %d failed: %s", model.__name__, attempt, "; ".join(problems[:3]))
+        listed = "\n".join(f"- {problem}" for problem in problems[:MAX_LISTED_ERRORS])
+        messages += [
+            Message("assistant", response.text),
+            Message(
+                "user",
+                f"That reply was not a valid {model.__name__}:\n{listed}\n"
+                "Return the complete corrected JSON object only.",
+            ),
+        ]
+    raise ScriptError(
+        f"no valid {model.__name__} after {max_attempts} attempts: " + "; ".join(problems[:5])
+    )
+
+
+def _json_object(text: str) -> str:
+    """The JSON object in a reply, tolerating code fences or a stray sentence around it."""
+    start, end = text.find("{"), text.rfind("}")
+    if start == -1 or end < start:
+        return text
+    return text[start : end + 1]
+
+
+def _describe(error: ValidationError) -> list[str]:
+    described = []
+    for detail in error.errors():
+        location = ".".join(str(part) for part in detail["loc"]) or "(root)"
+        described.append(f"{location}: {detail['msg']}")
+    return described
+
+
+def skills_from(load: Callable[[str], str]) -> Skills:
+    return Skills(load(SCRIPTWRITER), load(FACT_CHECKER), load(CAPTION_WRITER))

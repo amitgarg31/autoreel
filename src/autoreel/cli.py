@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import logging
 import os
+import random
 from collections import Counter
 from datetime import UTC, datetime
 from pathlib import Path
@@ -11,6 +12,7 @@ from typing import Annotated
 
 import typer
 
+from autoreel.pipeline import generate as run_generate
 from autoreel.registry import load_plugin
 from autoreel.schemas.history import History, HistoryStatus
 from autoreel.schemas.queue import QueueManifest
@@ -18,9 +20,10 @@ from autoreel.schemas.reel_spec import ReelSpec
 from autoreel.schemas.topics import TopicNode
 from autoreel.settings import Settings, load_settings
 from autoreel.store import read_model
+from autoreel.suggest import save_suggestions, suggest_topics
 from autoreel.timing import build_timeline
 from autoreel.topics import load_topic_tree
-from plugins.base import PluginContext, RendererPlugin, TTSPlugin
+from plugins.base import LLMPlugin, PluginContext, RendererPlugin, TTSPlugin
 
 app = typer.Typer(no_args_is_help=True, add_completion=False, help=__doc__)
 topics_app = typer.Typer(no_args_is_help=True, help="Inspect and grow the topic tree.")
@@ -109,9 +112,26 @@ def topics_list(context: typer.Context) -> None:
 def topics_suggest(
     context: typer.Context,
     branch_id: Annotated[str, typer.Argument(help="Branch to suggest new leaves under.")],
+    count: Annotated[int, typer.Option(min=1, max=10, help="How many ideas to ask for.")] = 5,
 ) -> None:
     """Ask the LLM for new leaf ideas under a branch (written to config/topics.suggested.json)."""
-    _not_built_yet("Phase 3 (Claude)")
+    settings = _settings(context)
+    tree = load_topic_tree(settings.paths.topics_file)
+    plugin_context = PluginContext(dry_run=settings.dry_run, paths=settings.paths, app=settings.app)
+    llm = load_plugin("llm", settings.app.plugins.llm, plugin_context)
+    assert isinstance(llm, LLMPlugin)
+    suggestions = suggest_topics(
+        llm, tree, branch_id, count, settings.app.generate.max_spec_retries
+    )
+    save_suggestions(settings.paths.suggested_topics_file, branch_id, suggestions)
+    for suggestion in suggestions:
+        typer.echo(f"+ {suggestion.title}  [{suggestion.id}]")
+        typer.echo(f"    {suggestion.description}")
+    path = settings.paths.suggested_topics_file.relative_to(settings.paths.root)
+    typer.echo(
+        f"\nWrote {len(suggestions)} suggestion(s) to {path}. "
+        "Copy the ones you want into config/topics.json."
+    )
 
 
 # ── make and publish ─────────────────────────────────────────────────────────
@@ -127,9 +147,27 @@ def generate(
     dry_run: Annotated[
         bool | None, typer.Option("--dry-run/--no-dry-run", help="Override DRY_RUN.")
     ] = None,
+    seed: Annotated[
+        int | None, typer.Option(help="Seed the topic picker (repeatable picks).")
+    ] = None,
 ) -> None:
     """Pick topics, script, fact-check, voice, render and queue them."""
-    _not_built_yet("Phase 3 (Claude)")
+    settings = _settings(context)
+    if dry_run is not None:
+        settings = load_settings(settings.paths.root, dry_run=dry_run)
+    typer.echo(f"Mode: {'DRY RUN' if settings.dry_run else 'LIVE'}")
+    rng = random.Random(seed) if seed is not None else None
+    report = run_generate(settings, count=count, topic_id=topic, rng=rng)
+
+    for reel in report.queued:
+        when = reel.scheduled_for.strftime("%a %Y-%m-%d %H:%M %Z")
+        typer.echo(f"queued   {reel.reel_id}  ({reel.duration_s:.1f}s) → {when}")
+    for topic_id, reason in report.skipped:
+        typer.echo(f"skipped  {topic_id}: {reason}")
+    for topic_id, reason in report.failed:
+        typer.echo(f"failed   {topic_id}: {reason}")
+    if report.failed and not report.queued:
+        raise typer.Exit(code=1)
 
 
 @app.command()

@@ -9,9 +9,7 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
-
-class RenderError(RuntimeError):
-    pass
+from plugins.base import RenderError
 
 
 @dataclass(frozen=True)

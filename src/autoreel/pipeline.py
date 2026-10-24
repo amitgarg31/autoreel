@@ -1,0 +1,198 @@
+"""`autoreel generate`: pick topics, script, fact-check, voice, render and queue them."""
+
+from __future__ import annotations
+
+import logging
+import random
+from dataclasses import dataclass, field
+from datetime import UTC, datetime
+from pathlib import Path
+
+from autoreel.registry import load_plugin
+from autoreel.scheduling import next_free_slot
+from autoreel.schemas.history import ErrorRecord, History, HistoryEntry, HistoryStatus
+from autoreel.schemas.queue import ConnectorState, QueuedReel, QueueManifest
+from autoreel.schemas.topics import TopicDefaults
+from autoreel.scripting import Script, ScriptError, ScriptWriter, TopicSkipped, skills_from
+from autoreel.settings import Settings
+from autoreel.skills import load_skill
+from autoreel.store import read_model, write_model
+from autoreel.timing import build_timeline
+from autoreel.topics import LeafTopic, find_leaf, load_topic_tree, pick_topics
+from plugins.base import (
+    LLMError,
+    LLMPlugin,
+    PluginContext,
+    RendererPlugin,
+    RenderError,
+    TTSPlugin,
+)
+
+log = logging.getLogger(__name__)
+
+
+@dataclass
+class GenerateReport:
+    queued: list[QueuedReel] = field(default_factory=list)
+    skipped: list[tuple[str, str]] = field(default_factory=list)
+    failed: list[tuple[str, str]] = field(default_factory=list)
+
+
+@dataclass(frozen=True)
+class Plugins:
+    llm: LLMPlugin
+    tts: TTSPlugin
+    renderer: RendererPlugin
+
+
+def load_plugins(settings: Settings) -> Plugins:
+    context = PluginContext(dry_run=settings.dry_run, paths=settings.paths, app=settings.app)
+    selection = settings.app.plugins
+    # A dry run never pays for a voice.
+    tts_name = "none" if settings.dry_run else selection.tts
+    llm = load_plugin("llm", selection.llm, context)
+    tts = load_plugin("tts", tts_name, context)
+    renderer = load_plugin("renderer", selection.renderer, context)
+    assert isinstance(llm, LLMPlugin)
+    assert isinstance(tts, TTSPlugin)
+    assert isinstance(renderer, RendererPlugin)
+    return Plugins(llm, tts, renderer)
+
+
+def generate(
+    settings: Settings,
+    *,
+    count: int | None = None,
+    topic_id: str | None = None,
+    rng: random.Random | None = None,
+    now: datetime | None = None,
+) -> GenerateReport:
+    paths = settings.paths
+    tree = load_topic_tree(paths.topics_file)
+    history = read_model(paths.history_file, History, History)
+    manifest = read_model(paths.manifest_file, QueueManifest, QueueManifest)
+    now = now or datetime.now(UTC)
+
+    if topic_id is not None:
+        leaves = [find_leaf(tree, topic_id)]
+    else:
+        leaves = pick_topics(tree, history, count or settings.app.generate.count, rng)
+    if not leaves:
+        log.warning("no topics left to generate; add leaves to config/topics.json")
+
+    plugins = load_plugins(settings)
+    writer = ScriptWriter(
+        plugins.llm,
+        plugins.renderer,
+        skills_from(lambda name: load_skill(paths.skills_dir, name)),
+        settings.app.generate,
+        settings.app.brand,
+    )
+
+    report = GenerateReport()
+    for leaf in leaves:
+        log.info("generating %s", leaf.id)
+        entry = _generate_one(settings, plugins, writer, leaf, tree.defaults, manifest, report, now)
+        history.entries.append(entry)
+        # Save after every topic so a crash halfway through a batch keeps the finished reels.
+        write_model(paths.manifest_file, manifest)
+        write_model(paths.history_file, history)
+    return report
+
+
+def _generate_one(
+    settings: Settings,
+    plugins: Plugins,
+    writer: ScriptWriter,
+    leaf: LeafTopic,
+    defaults: TopicDefaults,
+    manifest: QueueManifest,
+    report: GenerateReport,
+    now: datetime,
+) -> HistoryEntry:
+    """Make one reel and return its history entry; failures are recorded, not raised."""
+    try:
+        script = writer.write(leaf, defaults)
+    except TopicSkipped as skipped:
+        report.skipped.append((leaf.id, str(skipped)))
+        return HistoryEntry(
+            topic_id=leaf.id,
+            status=HistoryStatus.SKIPPED,
+            generated_at=now,
+            skip_reason=str(skipped),
+        )
+    except (ScriptError, LLMError) as error:
+        return _failed(report, leaf, "script", error, now)
+
+    try:
+        reel = _produce(settings, plugins, leaf, script, manifest, now)
+    except RenderError as error:
+        return _failed(report, leaf, "render", error, now)
+
+    manifest.items.append(reel)
+    report.queued.append(reel)
+    return HistoryEntry(
+        reel_id=reel.reel_id,
+        topic_id=leaf.id,
+        status=HistoryStatus.QUEUED,
+        generated_at=now,
+        model=script.model,
+        fact_check=script.fact_check,
+    )
+
+
+def _failed(
+    report: GenerateReport, leaf: LeafTopic, stage: str, error: Exception, now: datetime
+) -> HistoryEntry:
+    log.error("%s failed at %s: %s", leaf.id, stage, error)
+    report.failed.append((leaf.id, str(error)))
+    return HistoryEntry(
+        topic_id=leaf.id,
+        status=HistoryStatus.FAILED,
+        generated_at=now,
+        errors=[ErrorRecord(at=now, stage=stage, message=str(error))],
+    )
+
+
+def _produce(
+    settings: Settings,
+    plugins: Plugins,
+    leaf: LeafTopic,
+    script: Script,
+    manifest: QueueManifest,
+    now: datetime,
+) -> QueuedReel:
+    reel_id = _unique_reel_id(settings.paths.queue_dir, f"{now:%Y-%m-%d}-{leaf.id}")
+    reel_dir = settings.paths.queue_dir / reel_id
+    reel_dir.mkdir(parents=True)
+    spec = script.spec
+    (reel_dir / "spec.json").write_text(spec.model_dump_json(indent=2) + "\n", encoding="utf-8")
+    (reel_dir / "caption.txt").write_text(spec.caption.render() + "\n", encoding="utf-8")
+
+    audio_dir = reel_dir / "audio"
+    clips = [
+        plugins.tts.synthesize(slide.narration, audio_dir / f"{index:02d}-{slide.id}.mp3")
+        for index, slide in enumerate(spec.slides, start=1)
+    ]
+    timeline = build_timeline(spec, clips, settings.app.render)
+    rendered = plugins.renderer.render(spec, timeline, None, reel_dir / "reel.mp4")
+
+    slot = next_free_slot(
+        settings.app.schedule, (item.scheduled_for for item in manifest.items), now
+    )
+    log.info("queued %s for %s (%.1fs)", reel_id, slot.isoformat(), rendered.duration_s)
+    return QueuedReel(
+        reel_id=reel_id,
+        topic_id=leaf.id,
+        scheduled_for=slot,
+        dir=str(reel_dir.relative_to(settings.paths.root)),
+        duration_s=rendered.duration_s,
+        connectors={name: ConnectorState.PENDING for name in settings.app.connectors},
+    )
+
+
+def _unique_reel_id(queue_dir: Path, base: str) -> str:
+    candidate, suffix = base, 2
+    while (queue_dir / candidate).exists():
+        candidate, suffix = f"{base}-{suffix}", suffix + 1
+    return candidate
