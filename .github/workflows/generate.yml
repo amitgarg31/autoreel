@@ -84,7 +84,8 @@ jobs:
           retention-days: 14
 
       - name: Commit the queue and history
-        if: always()
+        # Dry runs are previews: keep their videos as an artifact, but never their records.
+        if: always() && inputs.dry_run != true
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
