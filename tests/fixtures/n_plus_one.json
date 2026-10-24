@@ -18,6 +18,16 @@
           ]
         },
         {
+          "cue": "101 queries",
+          "elements": [
+            {
+              "type": "text",
+              "tone": "bad",
+              "text": "101 queries"
+            }
+          ]
+        },
+        {
           "cue": "here's why",
           "elements": [
             {

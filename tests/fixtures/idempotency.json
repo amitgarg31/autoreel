@@ -133,7 +133,7 @@
     },
     {
       "id": "server-logic",
-      "narration": "On a new key, the server processes the payment and stores the response. On a key it has seen, it returns the stored response.",
+      "narration": "On a new key, the server charges and stores the response. On a key it has seen, it returns that response.",
       "steps": [
         {
           "elements": [

@@ -29,7 +29,7 @@ def test_silent_tts_estimates_from_reading_speed(context: PluginContext, tmp_pat
         "one two three four five", tmp_path / "x.mp3"
     )
     assert clip.path is None
-    assert clip.duration_s == pytest.approx(5 * 60 / 150)
+    assert clip.duration_s == pytest.approx(5 * 60 / context.app.render.silent_wpm)
 
 
 def test_module_path_loads_a_plugin_from_anywhere() -> None:
