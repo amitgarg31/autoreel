@@ -31,7 +31,8 @@ is technically fine.
 - `approve`: no technical problems. Leave `spec` null and `issues` empty (or list only trivia).
 - `fix`: there are problems you can correct without changing the reel's idea or structure. List
   each one in `issues` and return the **complete corrected ReelSpec** in `spec`, keeping every
-  untouched field exactly as it was and respecting all the ReelSpec limits (narration ≤ 40 words,
+  untouched field exactly as it was (including delivery tags like `[pause]` in the narration
+  and the `cover`), and respecting all the ReelSpec limits (narration ≤ 40 words,
   cues copied verbatim from the narration, code ≤ 12 lines × 40 columns, edges join adjacent
   flow nodes, ≤ 5 hashtags).
 - `reject`: the premise is wrong, the core explanation is misleading, or fixing it would mean

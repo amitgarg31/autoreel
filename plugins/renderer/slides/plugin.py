@@ -12,6 +12,7 @@ from autoreel.schemas.reel_spec import ReelSpec
 from autoreel.timing import Timeline
 from plugins.base import LayoutIssue, RendererPlugin, RenderResult
 from plugins.renderer.slides.captions import caption_states, write_caption_track
+from plugins.renderer.slides.cover import draw_cover
 from plugins.renderer.slides.ffmpeg import Frame, Overlay, encode
 from plugins.renderer.slides.layout import draw_chrome, fit_slide
 from plugins.renderer.slides.theme import Theme, load_theme
@@ -39,10 +40,8 @@ class SlidesRenderer(RendererPlugin):
         render_config = self.context.app.render
         with tempfile.TemporaryDirectory(prefix="autoreel-frames-") as frames_dir:
             frames = self.draw_frames(spec, timeline, Path(frames_dir))
-            # The cover is the fully built hook slide: it is what the profile grid shows.
-            hook = frames[len(spec.slides[0].steps) - 1]
             cover = out_path.with_name(f"{out_path.stem}-cover.jpg")
-            Image.open(hook.path).convert("RGB").save(cover, "JPEG", quality=92)
+            self._cover_image(spec, frames).save(cover, "JPEG", quality=92)
             overlay = self._captions(timeline, Path(frames_dir) / "captions")
             duration = encode(
                 frames,
@@ -53,6 +52,13 @@ class SlidesRenderer(RendererPlugin):
                 overlay=overlay,
             )
         return RenderResult(out_path, duration, WIDTH, HEIGHT, cover_path=cover)
+
+    def _cover_image(self, spec: ReelSpec, frames: list[Frame]) -> Image.Image:
+        if spec.cover is not None:
+            brand = self.context.app.brand
+            return draw_cover(spec.cover, self.theme, brand.series_tag, brand.handle)
+        # Older specs have no cover section; the fully built hook slide is the next best thing.
+        return Image.open(frames[len(spec.slides[0].steps) - 1].path).convert("RGB")
 
     def _reserved(self) -> int:
         # Reserved whenever captions are on, voiced or not, so a spec lays out the same way in

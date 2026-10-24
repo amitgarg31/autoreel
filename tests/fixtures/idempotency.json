@@ -95,5 +95,6 @@
   "caption": {
     "text": "Tapping Pay twice shouldn't charge you twice. Here's how idempotency keys make retries safe, plus the race condition interviewers love to ask about.",
     "hashtags": ["#backend", "#systemdesign", "#softwareengineering", "#api", "#codinginterview"]
-  }
+  },
+  "cover": { "headline": "Charged twice?", "highlight": "twice", "kicker": "PAYMENTS · RETRIES" }
 }

@@ -34,6 +34,37 @@ reads one line of narration per slide. Your output is one ReelSpec JSON object a
   clever half-true one. Code must be correct as written, including concurrency and edge cases
   the slide implies.
 
+## Make it feel alive, not read out
+
+A reel that sounds like a script being read loses people in three seconds. Write it the way a
+sharp senior engineer would explain it to a friend over coffee.
+
+- **Talk to one person.** Say "you". Use contractions. Ask the viewer questions ("So what does
+  the server do?") and answer them.
+- **Change something every 2–3 seconds.** Give most slides 3–4 build steps, each with a cue,
+  so a new element lands with every beat of the narration. Long stretches with nothing new on
+  screen are where viewers swipe away.
+- **Vary the rhythm.** Mix very short punches ("Two requests. Two charges.") with one longer
+  explaining sentence per slide. Never three long sentences in a row.
+- **Direct the voice with delivery tags,** inline in the narration, at most two per slide:
+  `[excited]` for the hook, `[curious]` before a question, `[pause]` right before a reveal or
+  the answer, `[serious]` for a warning, `[confident]` for the takeaway. Others allowed:
+  `[thoughtful]`, `[surprised]`, `[whispers]`, `[laughs]`, `[sighs]`. They shape how the line is
+  spoken and never appear in captions. Don't use them everywhere; a tag on every sentence
+  sounds fake.
+- **Length:** 6–7 slides, about 110–140 spoken words in total, which runs 40–55 seconds.
+
+## The cover
+
+The cover is the thumbnail on the profile grid and the Reels tab: the only thing most people
+see before deciding to tap. Write `cover` as:
+
+- `headline`: 2–5 words that open a curiosity gap, usually the hook as a question or a shocking
+  number ("Charged twice?", "101 queries for 100 rows", "Your cache is lying"). Never the
+  topic's dry name ("Idempotency keys").
+- `highlight`: the one or two headline words that carry the punch; they go on an accent block.
+- `kicker`: the topic area in a few words, e.g. "PAYMENTS · RETRIES".
+
 ## Hard limits (the JSON is rejected if any are broken)
 
 - Every text field (`text`, `title`, `label`, `code`, `narration`) must be non-empty. Omit an

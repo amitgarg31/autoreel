@@ -124,3 +124,22 @@ def test_captions_reserve_a_band_that_content_never_enters(
     ):
         region = Image.open(frame.path).crop(band)
         assert ImageChops.difference(region, background).getbbox() is None, frame.path.name
+
+
+def test_cover_poster_highlights_the_chosen_words() -> None:
+    from autoreel.schemas.reel_spec import Cover
+    from plugins.renderer.slides.cover import draw_cover
+
+    theme = load_theme("default")
+    image = draw_cover(Cover(headline="Charged twice?", highlight="twice"), theme, "TAG", "@me")
+    assert image.size == (1080, 1920)
+    grid_tile = image.crop((0, 285, 1080, 1635))
+    colours = dict((colour, count) for count, colour in grid_tile.getcolors(1 << 21) or [])
+    assert colours.get(theme.colors.accent, 0) > 20_000  # the accent block sits inside the crop
+
+
+def test_cover_highlight_must_come_from_the_headline() -> None:
+    from autoreel.schemas.reel_spec import Cover
+
+    with pytest.raises(ValueError, match="must be words from the headline"):
+        Cover(headline="Charged twice?", highlight="refund")

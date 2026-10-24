@@ -212,6 +212,22 @@ class Caption(_Strict):
         return f"{self.text}\n\n{' '.join(self.hashtags)}"
 
 
+class Cover(_Strict):
+    """The thumbnail: what the profile grid and the Reels tab show before anyone taps."""
+
+    headline: str = Field(min_length=1, max_length=28, description="2-5 punchy words.")
+    highlight: str = Field(
+        min_length=1, description="The headline word or words drawn on the accent block."
+    )
+    kicker: str | None = Field(default=None, max_length=32, description="Small topic label.")
+
+    @model_validator(mode="after")
+    def highlight_is_in_headline(self) -> Cover:
+        if not _contains_run(words(self.headline), words(self.highlight)):
+            raise ValueError(f"highlight {self.highlight!r} must be words from the headline")
+        return self
+
+
 class ReelSpec(_Strict):
     spec_version: Literal[1] = 1
     topic_id: str = Field(pattern=SLUG_PATTERN)
@@ -219,6 +235,7 @@ class ReelSpec(_Strict):
     target_duration_s: int = Field(ge=15, le=90)
     slides: list[Slide] = Field(min_length=3, max_length=10)
     caption: Caption
+    cover: Cover | None = None
 
     @model_validator(mode="after")
     def slide_ids_are_unique(self) -> ReelSpec:

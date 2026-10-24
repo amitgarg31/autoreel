@@ -71,5 +71,6 @@
   "caption": {
     "text": "Why does a page with 100 rows run 101 database queries? The N+1 problem, and the one-line ORM fix.",
     "hashtags": ["#backend", "#database", "#sql", "#django", "#softwareengineering"]
-  }
+  },
+  "cover": { "headline": "101 queries for 100 rows", "highlight": "101 queries", "kicker": "DATABASES · ORMS" }
 }
