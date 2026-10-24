@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "defaults": {
+    "language": "en",
+    "audience": "developers worldwide, students to 3 years experience",
+    "tone": "clear, punchy, no fluff"
+  },
+  "topics": [
+    {
+      "id": "software-engineering",
+      "title": "Software Engineering",
+      "description": "Practical engineering concepts asked in interviews and used at work.",
+      "children": [
+        {
+          "id": "backend",
+          "title": "Backend",
+          "description": "How servers, APIs and data actually work under the hood.",
+          "children": [
+            {
+              "id": "idempotency-keys",
+              "title": "Idempotency keys",
+              "description": "Why tapping Pay twice doesn't charge twice. Show the retry problem, the key, server logic, minimal code.",
+              "angle": "problem → fix → code → interview question"
+            },
+            {
+              "id": "n-plus-one",
+              "title": "The N+1 query problem",
+              "description": "Why an innocent loop makes 101 DB queries, and how to fix it."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

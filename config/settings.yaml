@@ -1,0 +1,38 @@
+# autoreel settings. Secrets never go here; they come from .env or the environment.
+# Env vars override: TTS_PROVIDER → plugins.tts, STORAGE_PROVIDER → plugins.storage,
+# ENABLED_CONNECTORS → connectors.
+
+# Which plugin handles each capability. A bare name is looked up as
+# plugins/<kind>/<name>/plugin.py; "some.module:ClassName" loads a plugin from anywhere.
+plugins:
+  llm: claude
+  tts: none
+  renderer: slides
+  storage: s3
+
+# Platforms to publish to, looked up as connectors/<name>/connector.py.
+connectors:
+  - instagram
+
+generate:
+  count: 3                       # reels per `autoreel generate` run
+  max_spec_retries: 3            # LLM attempts per call when JSON or validation fails
+  max_fact_check_rejections: 2   # after this many rejections the topic is skipped
+
+# Posts per week = number of publish days. `generate` assigns each new reel the next free slot.
+schedule:
+  timezone: UTC
+  publish_days: [mon, wed, fri]
+  publish_time: "13:30"
+
+render:
+  theme: default
+  fps: 30
+  fade_s: 0.25            # transition length between steps and slides
+  silent_wpm: 150         # reading speed used to time slides when there is no voice
+  min_step_s: 1.6         # shortest time any build step stays on screen
+  slide_padding_s: 0.35   # silence after each slide's narration
+
+brand:
+  series_tag: "BACKEND IN 30 SECONDS"
+  handle: "@yourhandle"

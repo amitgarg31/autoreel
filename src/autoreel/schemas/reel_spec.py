@@ -1,0 +1,202 @@
+"""The ReelSpec: what an LLM plugin writes and every renderer reads.
+
+Colors never appear here. Elements carry a semantic `tone` and the renderer's theme
+decides what that looks like, so one spec renders correctly under any theme.
+"""
+
+from __future__ import annotations
+
+import re
+from typing import Annotated, Literal
+
+from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
+
+from autoreel.schemas.topics import SLUG_PATTERN
+
+Tone = Literal["default", "muted", "accent", "good", "bad"]
+
+MAX_NARRATION_WORDS = 40
+MAX_CODE_LINES = 14
+MAX_CODE_COLUMNS = 42
+MAX_HASHTAGS = 5
+# Instagram's caption limit, hashtags included.
+MAX_CAPTION_CHARS = 2200
+
+_WORD = re.compile(r"[a-z0-9']+")
+_HASHTAG = re.compile(r"^#[A-Za-z0-9_]+$")
+
+
+def words(text: str) -> list[str]:
+    return _WORD.findall(text.lower())
+
+
+class _Strict(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+
+class Heading(_Strict):
+    type: Literal["heading"] = "heading"
+    text: str = Field(min_length=1, max_length=80)
+    level: Literal[1, 2, 3] = 2
+
+
+class Text(_Strict):
+    type: Literal["text"] = "text"
+    text: str = Field(min_length=1, max_length=240)
+    tone: Tone = "default"
+    size: Literal["body", "small"] = "body"
+
+
+class Code(_Strict):
+    type: Literal["code"] = "code"
+    language: str = Field(min_length=1)
+    code: str = Field(min_length=1)
+    highlight_lines: list[int] = Field(default_factory=list)
+
+    @model_validator(mode="after")
+    def fits_on_screen(self) -> Code:
+        lines = self.code.rstrip("\n").split("\n")
+        if len(lines) > MAX_CODE_LINES:
+            raise ValueError(f"code has {len(lines)} lines; the limit is {MAX_CODE_LINES}")
+        widest = max(len(line) for line in lines)
+        if widest > MAX_CODE_COLUMNS:
+            raise ValueError(f"a code line is {widest} columns; the limit is {MAX_CODE_COLUMNS}")
+        out_of_range = [n for n in self.highlight_lines if not 1 <= n <= len(lines)]
+        if out_of_range:
+            raise ValueError(f"highlight_lines {out_of_range} are outside 1..{len(lines)}")
+        return self
+
+
+class FlowNode(_Strict):
+    id: str = Field(min_length=1)
+    label: str = Field(min_length=1, max_length=48)
+    tone: Tone = "default"
+
+
+class FlowEdge(_Strict):
+    model_config = ConfigDict(extra="forbid", populate_by_name=True, serialize_by_alias=True)
+
+    source: str = Field(alias="from")
+    target: str = Field(alias="to")
+    label: str | None = Field(default=None, max_length=32)
+
+
+class Flow(_Strict):
+    type: Literal["flow"] = "flow"
+    direction: Literal["vertical", "horizontal"] = "vertical"
+    nodes: list[FlowNode] = Field(min_length=2, max_length=5)
+    edges: list[FlowEdge] = Field(default_factory=list)
+
+    @model_validator(mode="after")
+    def edges_join_neighbours(self) -> Flow:
+        position = {node.id: index for index, node in enumerate(self.nodes)}
+        if len(position) != len(self.nodes):
+            raise ValueError("flow node ids must be unique")
+        for edge in self.edges:
+            if edge.source not in position or edge.target not in position:
+                raise ValueError(f"edge {edge.source}->{edge.target} names an unknown node")
+            # The renderer lays nodes out in a line, so only neighbours can be joined cleanly.
+            if abs(position[edge.source] - position[edge.target]) != 1:
+                raise ValueError(f"edge {edge.source}->{edge.target} must join adjacent nodes")
+        return self
+
+
+class Callout(_Strict):
+    type: Literal["callout"] = "callout"
+    tone: Tone = "accent"
+    title: str | None = Field(default=None, max_length=40)
+    text: str = Field(min_length=1, max_length=200)
+
+
+Element = Annotated[Heading | Text | Code | Flow | Callout, Field(discriminator="type")]
+
+
+class BuildStep(_Strict):
+    """Elements that appear together. Steps of a slide are cumulative."""
+
+    cue: str | None = Field(
+        default=None,
+        description="Phrase from the slide's narration; the step appears as it is spoken.",
+    )
+    elements: list[Element] = Field(min_length=1, max_length=4)
+
+
+class Slide(_Strict):
+    id: str = Field(min_length=1)
+    narration: str = Field(min_length=1)
+    steps: list[BuildStep] = Field(min_length=1, max_length=6)
+
+    @field_validator("narration")
+    @classmethod
+    def one_short_line(cls, narration: str) -> str:
+        if "\n" in narration.strip():
+            raise ValueError("narration must be a single line")
+        count = len(words(narration))
+        if count > MAX_NARRATION_WORDS:
+            raise ValueError(f"narration is {count} words; the limit is {MAX_NARRATION_WORDS}")
+        return narration.strip()
+
+    @model_validator(mode="after")
+    def cues_are_spoken(self) -> Slide:
+        spoken = words(self.narration)
+        for step in self.steps:
+            if step.cue is None:
+                continue
+            cue = words(step.cue)
+            if not cue or not _contains_run(spoken, cue):
+                raise ValueError(f"cue {step.cue!r} does not appear in the narration")
+        return self
+
+
+class Caption(_Strict):
+    text: str = Field(min_length=1)
+    hashtags: list[str] = Field(default_factory=list, max_length=MAX_HASHTAGS)
+
+    @field_validator("hashtags", mode="before")
+    @classmethod
+    def add_hash_prefix(cls, hashtags: object) -> object:
+        if not isinstance(hashtags, list):
+            return hashtags
+        return [tag if str(tag).startswith("#") else f"#{tag}" for tag in hashtags]
+
+    @field_validator("hashtags")
+    @classmethod
+    def valid_and_unique(cls, hashtags: list[str]) -> list[str]:
+        for tag in hashtags:
+            if not _HASHTAG.match(tag):
+                raise ValueError(f"invalid hashtag {tag!r}")
+        if len({tag.lower() for tag in hashtags}) != len(hashtags):
+            raise ValueError("hashtags must be unique")
+        return hashtags
+
+    @model_validator(mode="after")
+    def within_instagram_limit(self) -> Caption:
+        if len(self.render()) > MAX_CAPTION_CHARS:
+            raise ValueError(f"caption is longer than {MAX_CAPTION_CHARS} characters")
+        return self
+
+    def render(self) -> str:
+        if not self.hashtags:
+            return self.text
+        return f"{self.text}\n\n{' '.join(self.hashtags)}"
+
+
+class ReelSpec(_Strict):
+    spec_version: Literal[1] = 1
+    topic_id: str = Field(pattern=SLUG_PATTERN)
+    title: str = Field(min_length=1, max_length=80)
+    target_duration_s: int = Field(ge=15, le=90)
+    slides: list[Slide] = Field(min_length=3, max_length=10)
+    caption: Caption
+
+    @model_validator(mode="after")
+    def slide_ids_are_unique(self) -> ReelSpec:
+        ids = [slide.id for slide in self.slides]
+        if len(set(ids)) != len(ids):
+            raise ValueError("slide ids must be unique")
+        return self
+
+
+def _contains_run(haystack: list[str], needle: list[str]) -> bool:
+    width = len(needle)
+    return any(haystack[i : i + width] == needle for i in range(len(haystack) - width + 1))

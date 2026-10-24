@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "defaults": { "language": "en", "audience": "developers", "tone": "punchy" },
+  "topics": [
+    {
+      "id": "backend",
+      "title": "Backend",
+      "description": "Servers and data.",
+      "children": [
+        {
+          "id": "apis",
+          "title": "APIs",
+          "description": "Designing HTTP APIs.",
+          "children": [
+            { "id": "idempotency-keys", "title": "Idempotency keys", "description": "Safe retries.", "angle": "problem → fix" },
+            { "id": "pagination", "title": "Pagination", "description": "Cursor vs offset." }
+          ]
+        },
+        {
+          "id": "databases",
+          "title": "Databases",
+          "description": "Storing data.",
+          "children": [
+            { "id": "n-plus-one", "title": "N+1 queries", "description": "The loop that makes 101 queries.", "weight": 3 },
+            { "id": "indexes", "title": "Indexes", "description": "B-trees in practice." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "frontend",
+      "title": "Frontend",
+      "description": "Browsers.",
+      "children": [
+        { "id": "event-loop", "title": "The event loop", "description": "Why setTimeout(0) waits." },
+        { "id": "hydration", "title": "Hydration", "description": "Server HTML meets client JS." }
+      ]
+    },
+    {
+      "id": "archive",
+      "title": "Archive",
+      "description": "Old ideas.",
+      "enabled": false,
+      "children": [
+        { "id": "soap", "title": "SOAP", "description": "XML envelopes." }
+      ]
+    }
+  ]
+}

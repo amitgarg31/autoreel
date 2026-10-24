@@ -1,0 +1,154 @@
+"""Base classes for the capabilities used to make a reel.
+
+A plugin lives in plugins/<kind>/<name>/plugin.py and defines exactly one concrete subclass
+of the matching base below. Core code reaches it only through autoreel.registry.
+"""
+
+from __future__ import annotations
+
+import logging
+from abc import ABC, abstractmethod
+from dataclasses import dataclass, field
+from pathlib import Path
+from typing import Any, ClassVar, Literal
+
+from pydantic_settings import BaseSettings, SettingsConfigDict
+
+from autoreel.schemas.reel_spec import ReelSpec
+from autoreel.settings import AppConfig, Paths
+from autoreel.timing import Timeline
+
+
+@dataclass(frozen=True)
+class PluginContext:
+    dry_run: bool
+    paths: Paths
+    app: AppConfig
+    logger: logging.Logger = field(default_factory=lambda: logging.getLogger("autoreel"))
+
+
+class NoConfig(BaseSettings):
+    model_config = SettingsConfigDict(extra="ignore")
+
+
+class Plugin(ABC):
+    """Common shape: a registry name and an optional env-driven Config of its own."""
+
+    kind: ClassVar[str]
+    name: ClassVar[str]
+    Config: ClassVar[type[BaseSettings]] = NoConfig
+
+    def __init__(self, context: PluginContext) -> None:
+        self.context = context
+        self.config = self.Config(_env_file=context.paths.env_file)
+
+
+# ── LLM ──────────────────────────────────────────────────────────────────────
+
+
+@dataclass(frozen=True)
+class Message:
+    role: Literal["user", "assistant"]
+    content: str
+
+
+@dataclass(frozen=True)
+class LLMRequest:
+    system: str
+    messages: list[Message]
+    max_tokens: int = 4096
+    json_schema: dict[str, Any] | None = None
+
+
+@dataclass(frozen=True)
+class LLMResponse:
+    text: str
+    model: str
+    input_tokens: int = 0
+    output_tokens: int = 0
+
+
+class LLMPlugin(Plugin):
+    kind = "llm"
+
+    @abstractmethod
+    def complete(self, request: LLMRequest) -> LLMResponse: ...
+
+
+# ── Text to speech ───────────────────────────────────────────────────────────
+
+
+@dataclass(frozen=True)
+class WordTiming:
+    word: str
+    start_s: float
+    end_s: float
+
+
+@dataclass(frozen=True)
+class SpeechClip:
+    path: Path | None
+    duration_s: float
+    words: list[WordTiming] | None = None
+
+
+class TTSPlugin(Plugin):
+    kind = "tts"
+
+    @abstractmethod
+    def synthesize(self, text: str, out_path: Path) -> SpeechClip:
+        """Speak `text` into `out_path`. A silent plugin returns path=None and an estimate."""
+
+
+# ── Renderer ─────────────────────────────────────────────────────────────────
+
+
+@dataclass(frozen=True)
+class LayoutIssue:
+    slide_id: str
+    step_index: int
+    message: str
+
+
+@dataclass(frozen=True)
+class RenderResult:
+    video_path: Path
+    duration_s: float
+    width: int
+    height: int
+
+
+class RendererPlugin(Plugin):
+    kind = "renderer"
+
+    @abstractmethod
+    def check_layout(self, spec: ReelSpec) -> list[LayoutIssue]:
+        """Problems that would make the spec render badly, phrased so an LLM can fix them."""
+
+    @abstractmethod
+    def render(
+        self, spec: ReelSpec, timeline: Timeline, audio: Path | None, out_path: Path
+    ) -> RenderResult: ...
+
+
+# ── Storage ──────────────────────────────────────────────────────────────────
+
+
+@dataclass(frozen=True)
+class StoredObject:
+    key: str
+    size_bytes: int
+
+
+class StoragePlugin(Plugin):
+    kind = "storage"
+
+    @abstractmethod
+    def upload(self, local_path: Path, key: str, content_type: str) -> StoredObject: ...
+
+    @abstractmethod
+    def fetchable_url(self, key: str, expires_in_s: int) -> str:
+        """A URL a third party (e.g. Meta's servers) can GET without credentials."""
+
+    @abstractmethod
+    def delete(self, key: str) -> None: ...
