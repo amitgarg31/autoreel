@@ -8,8 +8,35 @@
       "id": "hook",
       "narration": "You tap Pay, the app freezes, so you tap again. Were you just charged twice?",
       "steps": [
-        { "elements": [ { "type": "heading", "level": 1, "text": "Tap. Freeze. Tap again." } ] },
-        { "cue": "charged twice", "elements": [ { "type": "callout", "tone": "bad", "text": "Charged twice?" } ] }
+        {
+          "elements": [
+            {
+              "type": "heading",
+              "level": 1,
+              "text": "Tap. Freeze. Tap again."
+            }
+          ]
+        },
+        {
+          "cue": "tap again",
+          "elements": [
+            {
+              "type": "text",
+              "tone": "muted",
+              "text": "Tap #2"
+            }
+          ]
+        },
+        {
+          "cue": "charged twice",
+          "elements": [
+            {
+              "type": "callout",
+              "tone": "bad",
+              "text": "Charged twice?"
+            }
+          ]
+        }
       ]
     },
     {
@@ -18,32 +45,88 @@
       "steps": [
         {
           "elements": [
-            { "type": "heading", "level": 2, "text": "The retry problem" },
+            {
+              "type": "heading",
+              "level": 2,
+              "text": "The retry problem"
+            },
             {
               "type": "flow",
               "direction": "vertical",
               "nodes": [
-                { "id": "client", "label": "Client: POST /pay" },
-                { "id": "server", "label": "Server charges $50", "tone": "good" },
-                { "id": "lost", "label": "Response lost (timeout)", "tone": "bad" }
+                {
+                  "id": "client",
+                  "label": "Client: POST /pay"
+                },
+                {
+                  "id": "server",
+                  "label": "Server charges $50",
+                  "tone": "good"
+                },
+                {
+                  "id": "lost",
+                  "label": "Response lost (timeout)",
+                  "tone": "bad"
+                }
               ],
-              "edges": [ { "from": "client", "to": "server" }, { "from": "server", "to": "lost" } ]
+              "edges": [
+                {
+                  "from": "client",
+                  "to": "server"
+                },
+                {
+                  "from": "server",
+                  "to": "lost"
+                }
+              ]
             }
           ]
         },
-        { "cue": "client retries", "elements": [ { "type": "callout", "tone": "bad", "text": "Client retries → second $50 charge" } ] }
+        {
+          "cue": "client retries",
+          "elements": [
+            {
+              "type": "callout",
+              "tone": "bad",
+              "text": "Client retries → second $50 charge"
+            }
+          ]
+        }
       ]
     },
     {
       "id": "fix",
       "narration": "The fix: the client creates one unique key per payment and sends the same key on every retry.",
       "steps": [
-        { "elements": [ { "type": "heading", "level": 2, "text": "The fix: an idempotency key" } ] },
-        { "cue": "unique key", "elements": [ { "type": "text", "text": "One unique key per payment, created by the client." } ] },
+        {
+          "elements": [
+            {
+              "type": "heading",
+              "level": 2,
+              "text": "The fix: an idempotency key"
+            }
+          ]
+        },
+        {
+          "cue": "unique key",
+          "elements": [
+            {
+              "type": "text",
+              "text": "One unique key per payment, created by the client."
+            }
+          ]
+        },
         {
           "cue": "every retry",
           "elements": [
-            { "type": "code", "language": "http", "code": "POST /payments\nIdempotency-Key: 9f1c42ab\n\n{\"amount\": 5000}", "highlight_lines": [2] }
+            {
+              "type": "code",
+              "language": "http",
+              "code": "POST /payments\nIdempotency-Key: 9f1c42ab\n\n{\"amount\": 5000}",
+              "highlight_lines": [
+                2
+              ]
+            }
           ]
         }
       ]
@@ -52,16 +135,63 @@
       "id": "server-logic",
       "narration": "On a new key, the server processes the payment and stores the response. On a key it has seen, it returns the stored response.",
       "steps": [
-        { "elements": [ { "type": "heading", "level": 2, "text": "Server logic" } ] },
-        { "cue": "new key", "elements": [ { "type": "callout", "tone": "accent", "title": "New key", "text": "Process the payment, store the response under the key." } ] },
-        { "cue": "it has seen", "elements": [ { "type": "callout", "tone": "good", "title": "Seen key", "text": "Skip the work. Return the stored response." } ] }
+        {
+          "elements": [
+            {
+              "type": "heading",
+              "level": 2,
+              "text": "Server logic"
+            }
+          ]
+        },
+        {
+          "cue": "new key",
+          "elements": [
+            {
+              "type": "callout",
+              "tone": "accent",
+              "title": "New key",
+              "text": "Process the payment, store the response under the key."
+            }
+          ]
+        },
+        {
+          "cue": "stores the response",
+          "elements": [
+            {
+              "type": "text",
+              "tone": "muted",
+              "size": "small",
+              "text": "Saved under the key."
+            }
+          ]
+        },
+        {
+          "cue": "it has seen",
+          "elements": [
+            {
+              "type": "callout",
+              "tone": "good",
+              "title": "Seen key",
+              "text": "Skip the work. Return the stored response."
+            }
+          ]
+        }
       ]
     },
     {
       "id": "code",
       "narration": "Claim the key atomically, so two concurrent retries can't both charge. The loser returns the saved result.",
       "steps": [
-        { "elements": [ { "type": "heading", "level": 2, "text": "Minimal code" } ] },
+        {
+          "elements": [
+            {
+              "type": "heading",
+              "level": 2,
+              "text": "Minimal code"
+            }
+          ]
+        },
         {
           "cue": "atomically",
           "elements": [
@@ -69,7 +199,19 @@
               "type": "code",
               "language": "python",
               "code": "def pay(key, req):\n    # atomic: only one request wins\n    if not db.claim(key):\n        return db.result(key)\n    resp = charge(req)\n    db.save(key, resp)\n    return resp",
-              "highlight_lines": [3]
+              "highlight_lines": [
+                3
+              ]
+            }
+          ]
+        },
+        {
+          "cue": "loser returns",
+          "elements": [
+            {
+              "type": "callout",
+              "tone": "good",
+              "text": "The loser returns the saved result."
             }
           ]
         }
@@ -79,22 +221,81 @@
       "id": "interview",
       "narration": "Interview follow-up: two retries arrive at once? Use a unique constraint or SET NX, so only one request does the work.",
       "steps": [
-        { "elements": [ { "type": "heading", "level": 3, "text": "Interview question" }, { "type": "text", "text": "Two retries arrive at the same time. What happens?" } ] },
-        { "cue": "unique constraint", "elements": [ { "type": "callout", "tone": "good", "title": "Answer", "text": "Atomic claim: a unique constraint or Redis SET NX on the key. Only one request does the work." } ] }
+        {
+          "elements": [
+            {
+              "type": "heading",
+              "level": 3,
+              "text": "Interview question"
+            },
+            {
+              "type": "text",
+              "text": "Two retries arrive at the same time. What happens?"
+            }
+          ]
+        },
+        {
+          "cue": "unique constraint",
+          "elements": [
+            {
+              "type": "callout",
+              "tone": "good",
+              "title": "Answer",
+              "text": "Atomic claim: a unique constraint or Redis SET NX on the key. Only one request does the work."
+            }
+          ]
+        },
+        {
+          "cue": "only one request",
+          "elements": [
+            {
+              "type": "text",
+              "tone": "accent",
+              "text": "One winner. No double charge."
+            }
+          ]
+        }
       ]
     },
     {
       "id": "recap",
       "narration": "Same key, same result, charged once. Follow for more backend, explained.",
       "steps": [
-        { "elements": [ { "type": "heading", "level": 1, "text": "Same key. Same result." } ] },
-        { "cue": "follow", "elements": [ { "type": "text", "tone": "muted", "text": "Follow for a backend concept every week." } ] }
+        {
+          "elements": [
+            {
+              "type": "heading",
+              "level": 1,
+              "text": "Same key. Same result."
+            }
+          ]
+        },
+        {
+          "cue": "follow",
+          "elements": [
+            {
+              "type": "text",
+              "tone": "muted",
+              "text": "Follow for a backend concept every week."
+            }
+          ]
+        }
       ]
     }
   ],
   "caption": {
     "text": "Tapping Pay twice shouldn't charge you twice. Here's how idempotency keys make retries safe, plus the race condition interviewers love to ask about.",
-    "hashtags": ["#backend", "#systemdesign", "#softwareengineering", "#api", "#codinginterview"]
+    "hashtags": [
+      "#backend",
+      "#systemdesign",
+      "#softwareengineering",
+      "#api",
+      "#codinginterview"
+    ]
   },
-  "cover": { "headline": "Charged twice?", "highlight": "twice", "kicker": "PAYMENTS · RETRIES" }
+  "cover": {
+    "headline": "Charged twice?",
+    "highlight": "twice",
+    "kicker": "PAYMENTS · RETRIES"
+  }
 }

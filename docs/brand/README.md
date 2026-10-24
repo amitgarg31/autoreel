@@ -18,12 +18,12 @@ Backend, Explained
 The name field is searchable on Instagram, separately from the @handle. Using the series name
 here helps people searching "backend" find the page, while the handle stays @techengglabs.
 
-## Bio (126 of 150 characters)
+## Bio (115 of 150 characters)
 
 ```
 Backend concepts, explained in under a minute.
 APIs · databases · system design · interview prep
-New reel every Mon, Wed & Fri
+New reel every day
 ```
 
 The last line matches `schedule.publish_days` in `config/settings.yaml`. Change both together.

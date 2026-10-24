@@ -10,11 +10,11 @@ from typing import Literal, TypeVar
 
 from pydantic import BaseModel, ConfigDict, Field, ValidationError, model_validator
 
-from autoreel.review import ReviewResult
+from autoreel.review import ReviewResult, estimate_timeline, pacing
 from autoreel.schemas.history import FactCheckSummary, ReviewSummary
 from autoreel.schemas.reel_spec import Caption, ReelSpec
 from autoreel.schemas.topics import TopicDefaults
-from autoreel.settings import BrandConfig, GenerateConfig
+from autoreel.settings import BrandConfig, GenerateConfig, RenderConfig
 from autoreel.skills import CAPTION_WRITER, FACT_CHECKER, SCRIPTWRITER
 from autoreel.topics import LeafTopic
 from plugins.base import LLMPlugin, LLMRequest, Message, RendererPlugin
@@ -86,6 +86,7 @@ class ScriptWriter:
         generate: GenerateConfig,
         brand: BrandConfig,
         reviewer: Reviewer | None = None,
+        render: RenderConfig | None = None,
     ) -> None:
         self.llm = llm
         self.renderer = renderer
@@ -93,6 +94,7 @@ class ScriptWriter:
         self.generate = generate
         self.brand = brand
         self.reviewer = reviewer
+        self.render = render or RenderConfig()
         self._model = ""
 
     def write(self, leaf: LeafTopic, defaults: TopicDefaults) -> Script:
@@ -230,9 +232,26 @@ class ScriptWriter:
                 f"slide {issue.slide_id!r}, step {issue.step_index}: {issue.message}"
                 for issue in self.renderer.check_layout(spec)
             ]
-            return problems
+            return problems + self._pacing_problems(spec)
 
         return check
+
+    def _pacing_problems(self, spec: ReelSpec) -> list[str]:
+        numbers = pacing(spec, estimate_timeline(spec, self.render))
+        problems = []
+        if numbers.duration_s > self.generate.max_duration_s:
+            problems.append(
+                f"the reel runs about {numbers.duration_s:.0f} s spoken at "
+                f"{self.render.silent_wpm} words per minute; cut narration to land at 40–55 s "
+                f"(at most {self.generate.max_duration_s:.0f} s)"
+            )
+        if numbers.longest_static_s > self.generate.max_static_s:
+            problems.append(
+                f"slide {numbers.longest_static_slide!r} shows nothing new for "
+                f"{numbers.longest_static_s:.1f} s; add a cued build step or shorten its "
+                f"narration so something lands at least every {self.generate.max_static_s:.1f} s"
+            )
+        return problems
 
     def _brief(self, leaf: LeafTopic, defaults: TopicDefaults) -> str:
         return (

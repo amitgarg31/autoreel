@@ -110,6 +110,7 @@ def generate(
         settings.app.generate,
         settings.app.brand,
         reviewer=make_reviewer(settings, plugins.llm, plugins.renderer),
+        render=settings.app.render,
     )
 
     report = GenerateReport()

@@ -2,8 +2,9 @@ name: Generate reels
 
 on:
   schedule:
-    # Saturdays 06:00 UTC: next week's reels, scheduled into config/settings.yaml's slots.
-    - cron: "0 6 * * 6"
+    # Fridays 18:00 UTC: research new topics, then make Saturday-to-Friday's seven reels,
+    # each scheduled into its own day's slot (config/settings.yaml).
+    - cron: "0 18 * * 5"
   workflow_dispatch:
     inputs:
       count:

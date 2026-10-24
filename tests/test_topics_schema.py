@@ -14,7 +14,9 @@ def _tree(topics: list[dict]) -> dict:
 
 def test_repo_topics_file_is_valid() -> None:
     tree = load_topic_tree(REPO_ROOT / "config" / "topics.json")
-    assert [leaf.id for leaf in iter_leaves(tree)] == ["idempotency-keys", "n-plus-one"]
+    ids = [leaf.id for leaf in iter_leaves(tree)]
+    assert {"idempotency-keys", "n-plus-one"} <= set(ids)
+    assert len(ids) >= 60  # two months of daily reels before research has to add more
 
 
 def test_duplicate_ids_are_rejected() -> None:

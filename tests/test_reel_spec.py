@@ -114,5 +114,5 @@ def test_unknown_or_too_many_tags_are_rejected(idempotency_spec_data: dict) -> N
             )
         )
     ReelSpec.model_validate(
-        _with(idempotency_spec_data, tag("[excited] You tapped again. [pause] Charged twice?"))
+        _with(idempotency_spec_data, tag("[excited] You tap again. [pause] Charged twice?"))
     )

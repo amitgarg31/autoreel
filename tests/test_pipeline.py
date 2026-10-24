@@ -39,7 +39,8 @@ def test_dry_run_queues_reels_on_free_slots(offline_root: Path) -> None:
     report = generate(load_settings(offline_root), topic_id="n-plus-one", now=SATURDAY)
     report2 = generate(load_settings(offline_root), topic_id="idempotency-keys", now=SATURDAY)
     reels = report.queued + report2.queued
-    assert [r.scheduled_for.day for r in reels] == [26, 28]
+    # Daily schedule: Saturday 06:00 → today's 13:30 slot, then Sunday's.
+    assert [r.scheduled_for.day for r in reels] == [24, 25]
 
     reel_dir = offline_root / reels[0].dir
     assert {p.name for p in reel_dir.iterdir()} == {"spec.json", "caption.txt", "reel.mp4", "audio"}
@@ -73,7 +74,7 @@ def test_live_runs_queue_publishable_reels(offline_root: Path) -> None:
 def test_dry_run_previews_do_not_take_live_slots(offline_root: Path) -> None:
     generate(load_settings(offline_root), topic_id="pagination", now=SATURDAY)
     live = generate(load_settings(offline_root, dry_run=False), topic_id="indexes", now=SATURDAY)
-    assert live.queued[0].scheduled_for.day == 26  # Monday, despite the preview queued there
+    assert live.queued[0].scheduled_for.day == 24  # today's slot, despite the preview queued there
 
 
 def test_regenerating_a_topic_the_same_day_gets_a_new_folder(offline_root: Path) -> None:

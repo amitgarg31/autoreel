@@ -47,7 +47,9 @@ def test_overflow_is_reported_for_the_llm(
     data["slides"][0]["steps"][0]["elements"] = [long_text] * 4
     data["slides"][0]["steps"][1]["elements"] = [long_text] * 4
     issues = renderer.check_layout(ReelSpec.model_validate(data))
-    assert [(i.slide_id, i.step_index) for i in issues] == [("hook", 1)]
+    assert [(i.slide_id, i.step_index) for i in issues] == [
+        ("hook", len(data["slides"][0]["steps"]) - 1)
+    ]
     assert "cut text or split the slide" in issues[0].message
 
 

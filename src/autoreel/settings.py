@@ -95,16 +95,21 @@ class PluginSelection(_Section):
 
 
 class GenerateConfig(_Section):
-    count: int = Field(default=3, ge=1)
+    count: int = Field(default=7, ge=1)
     max_spec_retries: int = Field(default=4, ge=1)
     max_fact_check_rejections: int = Field(default=2, ge=1)
     # Creative reviews per reel; every review but the last may send the script back once.
     review_rounds: int = Field(default=2, ge=0)
+    # Hard gates every script must pass, measured on the silent estimate: no reviewer needed.
+    max_duration_s: float = Field(default=58.0, gt=0)
+    max_static_s: float = Field(default=4.5, gt=0)
 
 
 class ScheduleConfig(_Section):
     timezone: str = "UTC"
-    publish_days: list[Weekday] = Field(default=["mon", "wed", "fri"], min_length=1)
+    publish_days: list[Weekday] = Field(
+        default=["mon", "tue", "wed", "thu", "fri", "sat", "sun"], min_length=1
+    )
     publish_time: time = time(13, 30)
 
 

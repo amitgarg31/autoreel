@@ -16,15 +16,18 @@ connectors:
   - instagram
 
 generate:
-  count: 3                       # reels per `autoreel generate` run
+  count: 7                       # reels per `autoreel generate` run: one week of daily posts
   max_spec_retries: 4            # LLM attempts per call when JSON or validation fails
   max_fact_check_rejections: 2   # after this many rejections the topic is skipped
   review_rounds: 2               # creative reviews (reel-reviewer); 0 turns the review off
+  max_duration_s: 58             # scripts estimated longer than this are sent back
+  max_static_s: 4.5              # ...and so are scripts with a longer still stretch
 
 # Posts per week = number of publish days. `generate` assigns each new reel the next free slot.
+# 13:30 UTC is 19:00 India, 14:30 London, 09:30 New York.
 schedule:
   timezone: UTC
-  publish_days: [mon, wed, fri]
+  publish_days: [mon, tue, wed, thu, fri, sat, sun]
   publish_time: "13:30"
 
 render:

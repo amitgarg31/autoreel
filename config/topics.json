@@ -17,15 +17,409 @@
           "description": "How servers, APIs and data actually work under the hood.",
           "children": [
             {
-              "id": "idempotency-keys",
-              "title": "Idempotency keys",
-              "description": "Why tapping Pay twice doesn't charge twice. Show the retry problem, the key, server logic, minimal code.",
-              "angle": "problem → fix → code → interview question"
+              "id": "apis",
+              "title": "APIs and HTTP",
+              "description": "Designing and calling APIs that behave under retries, load and change.",
+              "children": [
+                {
+                  "id": "idempotency-keys",
+                  "title": "Idempotency keys",
+                  "description": "Why tapping Pay twice doesn't charge twice. Show the retry problem, the key, server logic, minimal code.",
+                  "angle": "problem → fix → code → interview question"
+                },
+                {
+                  "id": "pagination-cursor-vs-offset",
+                  "title": "Cursor vs offset pagination",
+                  "description": "Why OFFSET pagination gets slow and skips rows at page 10,000, and how cursor pagination fixes both."
+                },
+                {
+                  "id": "http-status-codes",
+                  "title": "Status codes that matter",
+                  "description": "401 vs 403, 409 vs 422, 429 and 503: the codes interviewers ask about and when each is right."
+                },
+                {
+                  "id": "api-rate-limiting",
+                  "title": "API rate limiting",
+                  "description": "Token bucket vs fixed window: how an API returns 429 fairly, with the bucket math on screen."
+                },
+                {
+                  "id": "rest-vs-grpc",
+                  "title": "REST vs gRPC",
+                  "description": "The same call two ways, JSON over HTTP vs protobuf over HTTP/2: latency, tooling and browser support."
+                },
+                {
+                  "id": "api-versioning",
+                  "title": "API versioning",
+                  "description": "URL vs header versioning, and how to change an API without breaking the clients already using it."
+                },
+                {
+                  "id": "webhooks-done-right",
+                  "title": "Webhooks done right",
+                  "description": "Why webhooks arrive twice and out of order, and how signatures, retries and idempotent handlers cope."
+                }
+              ]
             },
             {
-              "id": "n-plus-one",
-              "title": "The N+1 query problem",
-              "description": "Why an innocent loop makes 101 DB queries, and how to fix it."
+              "id": "databases",
+              "title": "Databases",
+              "description": "What actually happens inside the database when your code runs a query.",
+              "children": [
+                {
+                  "id": "n-plus-one",
+                  "title": "The N+1 query problem",
+                  "description": "Why an innocent loop makes 101 DB queries, and how to fix it."
+                },
+                {
+                  "id": "database-indexes",
+                  "title": "What an index really is",
+                  "description": "An index is a sorted B-tree: why it makes reads fast, writes slower, and when the database ignores it."
+                },
+                {
+                  "id": "composite-index-order",
+                  "title": "Composite index order",
+                  "description": "Why an index on (a, b) helps WHERE a = ? but not WHERE b = ?: the leftmost-prefix rule."
+                },
+                {
+                  "id": "transaction-isolation",
+                  "title": "Transaction isolation levels",
+                  "description": "Dirty reads, non-repeatable reads and phantoms, shown with one bank account and two transactions."
+                },
+                {
+                  "id": "optimistic-vs-pessimistic-locking",
+                  "title": "Optimistic vs pessimistic locking",
+                  "description": "Version columns vs SELECT ... FOR UPDATE: two ways to stop lost updates, and when each wins."
+                },
+                {
+                  "id": "connection-pooling",
+                  "title": "Connection pooling",
+                  "description": "Why opening a connection per request melts the database, and how a pool fixes it."
+                },
+                {
+                  "id": "explain-analyze",
+                  "title": "Reading a query plan",
+                  "description": "Seq scan vs index scan in EXPLAIN ANALYZE, and the one line that tells you why a query is slow."
+                },
+                {
+                  "id": "sql-vs-nosql",
+                  "title": "SQL vs NoSQL",
+                  "description": "When a document store really beats Postgres, and the common cases where it doesn't."
+                }
+              ]
+            },
+            {
+              "id": "caching",
+              "title": "Caching",
+              "description": "Making reads fast without serving stale or wrong data.",
+              "children": [
+                {
+                  "id": "cache-aside",
+                  "title": "Cache-aside pattern",
+                  "description": "The default caching pattern: read through the cache, fill on a miss, and the stale-data trap on writes."
+                },
+                {
+                  "id": "cache-invalidation",
+                  "title": "Cache invalidation",
+                  "description": "TTLs, delete-on-write vs write-through, and the race that puts stale data back into the cache."
+                },
+                {
+                  "id": "cache-stampede",
+                  "title": "Cache stampede",
+                  "description": "A hot key expires and a thousand requests hit the database at once: fixes with locks, early refresh and jitter."
+                },
+                {
+                  "id": "cdn-basics",
+                  "title": "How a CDN works",
+                  "description": "How a CDN serves your file from a nearby edge, and what Cache-Control headers actually control."
+                },
+                {
+                  "id": "redis-sorted-sets",
+                  "title": "Redis sorted sets",
+                  "description": "Building a real-time leaderboard with one Redis sorted set, and why it beats ORDER BY on every request."
+                }
+              ]
+            },
+            {
+              "id": "distributed-systems",
+              "title": "Distributed systems",
+              "description": "What changes when your data and code live on many machines.",
+              "children": [
+                {
+                  "id": "cap-theorem",
+                  "title": "CAP theorem without myths",
+                  "description": "During a network partition you choose consistency or availability; what that means in practice."
+                },
+                {
+                  "id": "consistent-hashing",
+                  "title": "Consistent hashing",
+                  "description": "Adding one cache server reshuffles almost every key, unless you use consistent hashing."
+                },
+                {
+                  "id": "quorum-and-leader-election",
+                  "title": "Quorums and leader election",
+                  "description": "How a cluster picks one leader, and why it needs a majority to avoid two leaders."
+                },
+                {
+                  "id": "eventual-consistency",
+                  "title": "Eventual consistency",
+                  "description": "Why a like count differs on two phones for a moment, and why that is usually fine."
+                },
+                {
+                  "id": "saga-pattern",
+                  "title": "Sagas vs two-phase commit",
+                  "description": "Keeping an order and its payment consistent across services without one big transaction."
+                },
+                {
+                  "id": "clock-skew",
+                  "title": "Why timestamps lie",
+                  "description": "Clocks drift across servers, so 'last write wins' can lose data; what logical clocks do instead."
+                }
+              ]
+            },
+            {
+              "id": "concurrency",
+              "title": "Concurrency",
+              "description": "Many requests touching the same data at the same time.",
+              "children": [
+                {
+                  "id": "race-conditions",
+                  "title": "Race conditions",
+                  "description": "Two requests read a counter, both add one, one update is lost: the race every backend hits once."
+                },
+                {
+                  "id": "deadlocks",
+                  "title": "Deadlocks",
+                  "description": "Two transactions each holding what the other needs: how deadlocks happen and how databases break them."
+                },
+                {
+                  "id": "threads-vs-async",
+                  "title": "Threads vs async",
+                  "description": "Why one request waiting on I/O shouldn't block a thousand others: threads vs async/await."
+                },
+                {
+                  "id": "distributed-locks",
+                  "title": "Distributed locks",
+                  "description": "Locking across servers with Redis, and why a lock with a TTL still needs a fencing token."
+                }
+              ]
+            },
+            {
+              "id": "messaging",
+              "title": "Queues and messaging",
+              "description": "Moving work between services without losing it or doing it twice.",
+              "children": [
+                {
+                  "id": "why-message-queues",
+                  "title": "Why use a message queue",
+                  "description": "A queue between services absorbs spikes, retries failures and lets each side scale on its own."
+                },
+                {
+                  "id": "delivery-guarantees",
+                  "title": "Delivery guarantees",
+                  "description": "At-most-once, at-least-once, exactly-once: what queues really promise, and why consumers must be idempotent."
+                },
+                {
+                  "id": "kafka-partitions",
+                  "title": "Kafka partitions",
+                  "description": "How partitions keep order per key and spread load across consumers in a group."
+                },
+                {
+                  "id": "outbox-pattern",
+                  "title": "Transactional outbox",
+                  "description": "Saving to the database and publishing an event without ever losing one of the two."
+                },
+                {
+                  "id": "dead-letter-queues",
+                  "title": "Dead-letter queues",
+                  "description": "What happens to a message that fails forever: poison messages and dead-letter queues."
+                }
+              ]
+            },
+            {
+              "id": "reliability",
+              "title": "Reliability",
+              "description": "Keeping a system up when its dependencies are slow or down.",
+              "children": [
+                {
+                  "id": "retries-with-backoff",
+                  "title": "Retries with backoff",
+                  "description": "Retrying instantly makes an outage worse: exponential backoff with jitter, with the numbers on screen."
+                },
+                {
+                  "id": "circuit-breaker",
+                  "title": "Circuit breaker",
+                  "description": "Stop calling a service that is down: the circuit breaker's closed, open and half-open states."
+                },
+                {
+                  "id": "timeouts",
+                  "title": "Timeouts",
+                  "description": "No timeout means one slow dependency can hang everything; setting timeouts that fit inside each other."
+                },
+                {
+                  "id": "liveness-vs-readiness",
+                  "title": "Liveness vs readiness",
+                  "description": "Why a process that is alive should not always get traffic: the two health checks explained."
+                },
+                {
+                  "id": "graceful-degradation",
+                  "title": "Graceful degradation",
+                  "description": "Serve a slightly worse page instead of an error page when a dependency fails."
+                }
+              ]
+            },
+            {
+              "id": "security",
+              "title": "Security",
+              "description": "The backend security basics every engineer is expected to know.",
+              "children": [
+                {
+                  "id": "password-hashing",
+                  "title": "Storing passwords",
+                  "description": "Never store passwords, only slow salted hashes like bcrypt or Argon2, and why fast hashes are dangerous."
+                },
+                {
+                  "id": "jwt-vs-sessions",
+                  "title": "JWT vs sessions",
+                  "description": "What JWTs buy you over server sessions, and why revoking a JWT early is hard."
+                },
+                {
+                  "id": "sql-injection",
+                  "title": "SQL injection",
+                  "description": "How one quote character can dump a table, and why parameterized queries stop it."
+                },
+                {
+                  "id": "oauth-explained",
+                  "title": "OAuth in one flow",
+                  "description": "Why 'Log in with Google' never gives the app your password: the authorization code flow."
+                },
+                {
+                  "id": "cors-explained",
+                  "title": "CORS explained",
+                  "description": "What CORS actually protects, and why the error shows up in the browser, not on your server."
+                }
+              ]
+            },
+            {
+              "id": "performance",
+              "title": "Performance and scale",
+              "description": "Measuring speed honestly and scaling when you need to.",
+              "children": [
+                {
+                  "id": "latency-numbers",
+                  "title": "Latency numbers to know",
+                  "description": "Memory vs SSD vs network vs another continent: the latency numbers every engineer should know."
+                },
+                {
+                  "id": "p99-latency",
+                  "title": "Why averages lie",
+                  "description": "p50, p95 and p99: tail latency is what your slowest users actually feel."
+                },
+                {
+                  "id": "load-balancing",
+                  "title": "Load balancing",
+                  "description": "Round robin vs least connections: how a load balancer picks a server, and when sticky sessions bite."
+                },
+                {
+                  "id": "horizontal-vs-vertical-scaling",
+                  "title": "Scale up or scale out",
+                  "description": "A bigger machine vs more machines: what each buys you and where each one stops."
+                },
+                {
+                  "id": "http-compression",
+                  "title": "Compressing responses",
+                  "description": "Why gzip or Brotli make JSON several times smaller, and when compression isn't worth it."
+                }
+              ]
+            },
+            {
+              "id": "system-design",
+              "title": "System design interviews",
+              "description": "Classic interview designs, reduced to the one idea that makes each work.",
+              "children": [
+                {
+                  "id": "design-url-shortener",
+                  "title": "Design a URL shortener",
+                  "description": "ID generation, the redirect path, and caching for a read-heavy system."
+                },
+                {
+                  "id": "design-rate-limiter",
+                  "title": "Design a rate limiter",
+                  "description": "Per-user counters in Redis, the sliding window, and where the race condition hides."
+                },
+                {
+                  "id": "design-news-feed",
+                  "title": "Design a news feed",
+                  "description": "Fan-out on write vs fan-out on read, and the special case for accounts with millions of followers."
+                },
+                {
+                  "id": "design-chat-app",
+                  "title": "Design a chat app",
+                  "description": "WebSockets, delivery receipts and storing messages for users who are offline."
+                },
+                {
+                  "id": "unique-id-generation",
+                  "title": "Unique IDs at scale",
+                  "description": "Auto-increment vs UUID vs Snowflake-style IDs when many servers create records at once."
+                }
+              ]
+            },
+            {
+              "id": "networking",
+              "title": "Networking",
+              "description": "What happens between the client and your server.",
+              "children": [
+                {
+                  "id": "what-happens-url",
+                  "title": "What happens when you type a URL",
+                  "description": "DNS, TCP, TLS and HTTP, step by step, from pressing Enter to the first byte."
+                },
+                {
+                  "id": "tcp-vs-udp",
+                  "title": "TCP vs UDP",
+                  "description": "Reliability vs speed, and why video calls and games choose UDP."
+                },
+                {
+                  "id": "dns-explained",
+                  "title": "How DNS works",
+                  "description": "How a name becomes an IP: resolvers, caching and TTLs, and why DNS changes take time."
+                },
+                {
+                  "id": "http2-http3",
+                  "title": "HTTP/2 and HTTP/3",
+                  "description": "Head-of-line blocking, multiplexing, and why HTTP/3's QUIC runs over UDP."
+                },
+                {
+                  "id": "websockets-vs-polling",
+                  "title": "Live updates in the browser",
+                  "description": "Polling, long polling, server-sent events and WebSockets: picking the right one."
+                }
+              ]
+            },
+            {
+              "id": "architecture",
+              "title": "Architecture",
+              "description": "How services fit together, and the trade-offs behind each style.",
+              "children": [
+                {
+                  "id": "monolith-vs-microservices",
+                  "title": "Monolith vs microservices",
+                  "description": "Microservices aren't free: the costs that often make a monolith the right place to start."
+                },
+                {
+                  "id": "event-driven-architecture",
+                  "title": "Event-driven architecture",
+                  "description": "Commands vs events: decoupling services by announcing what happened instead of calling each other."
+                },
+                {
+                  "id": "api-gateway",
+                  "title": "API gateways",
+                  "description": "One front door for many services: what an API gateway does, and what it shouldn't."
+                },
+                {
+                  "id": "cqrs",
+                  "title": "CQRS",
+                  "description": "Separate read and write models: when CQRS helps, and when it is overkill."
+                }
+              ]
             }
           ]
         }
