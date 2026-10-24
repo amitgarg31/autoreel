@@ -1,0 +1,5 @@
+Two servers held the same lock and both wrote. Why was there no error?
+A lock with a TTL can expire while its owner is paused, for example in a 10 second GC pause. Then the owner wakes up and writes anyway. A fencing token fixes this: the database rejects any write that carries an older token.
+Lock or token: which would you trust?
+
+#backend #distributedsystems #systemdesign #redis #softwareengineering

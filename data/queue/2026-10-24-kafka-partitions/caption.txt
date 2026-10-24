@@ -1,0 +1,7 @@
+Why did your order ship before it was paid, even though both events are in the same topic?
+
+Kafka only guarantees order inside one partition. Give events a key, and the same key always goes to the same partition. In one consumer group, only as many consumers as partitions do real work.
+
+How many partitions would you start with? Tell us in the comments. 👇
+
+#kafka #backend #systemdesign #softwareengineering #codinginterview

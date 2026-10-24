@@ -1,0 +1,370 @@
+{
+  "spec_version": 1,
+  "topic_id": "kafka-partitions",
+  "title": "Kafka partitions: order per key, load across consumers",
+  "target_duration_s": 50,
+  "slides": [
+    {
+      "id": "hook",
+      "narration": "[excited] Your order shipped before it was paid. Same topic. Wrong order. Why?",
+      "steps": [
+        {
+          "cue": null,
+          "elements": [
+            {
+              "type": "heading",
+              "text": "Shipped before paid?",
+              "level": 1
+            }
+          ]
+        },
+        {
+          "cue": "was paid",
+          "elements": [
+            {
+              "type": "text",
+              "text": "order-7: shipped, then paid",
+              "tone": "bad",
+              "size": "body"
+            }
+          ]
+        },
+        {
+          "cue": "Wrong order",
+          "elements": [
+            {
+              "type": "callout",
+              "tone": "accent",
+              "title": "The suspect",
+              "text": "Kafka partitions"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "partitions",
+      "narration": "A topic isn't one queue. It's split into partitions, each an ordered log. Order holds in one, never across.",
+      "steps": [
+        {
+          "cue": null,
+          "elements": [
+            {
+              "type": "heading",
+              "text": "Topic = partitions",
+              "level": 1
+            }
+          ]
+        },
+        {
+          "cue": "split into",
+          "elements": [
+            {
+              "type": "code",
+              "language": "text",
+              "code": "orders-p0: o7 paid, o7 shipped\norders-p1: o9 paid\norders-p2: o3 paid",
+              "highlight_lines": [
+                1
+              ]
+            }
+          ]
+        },
+        {
+          "cue": "ordered log",
+          "elements": [
+            {
+              "type": "text",
+              "text": "Each partition is an append-only log",
+              "tone": "muted",
+              "size": "body"
+            }
+          ]
+        },
+        {
+          "cue": "never across",
+          "elements": [
+            {
+              "type": "callout",
+              "tone": "bad",
+              "title": null,
+              "text": "No ordering guarantee across partitions"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "key",
+      "narration": "Want order? Give it a key. The producer hashes the key, so the same key always lands in one partition.",
+      "steps": [
+        {
+          "cue": null,
+          "elements": [
+            {
+              "type": "heading",
+              "text": "Same key, same partition",
+              "level": 1
+            }
+          ]
+        },
+        {
+          "cue": "a key",
+          "elements": [
+            {
+              "type": "code",
+              "language": "python",
+              "code": "producer.send(\n    \"orders\",\n    key=b\"order-7\",\n    value=b\"paid\",\n)",
+              "highlight_lines": [
+                3
+              ]
+            }
+          ]
+        },
+        {
+          "cue": "hashes the key",
+          "elements": [
+            {
+              "type": "text",
+              "text": "partition = hash(key) mod partitions",
+              "tone": "accent",
+              "size": "body"
+            }
+          ]
+        },
+        {
+          "cue": "always lands",
+          "elements": [
+            {
+              "type": "callout",
+              "tone": "good",
+              "title": null,
+              "text": "order-7 always goes to one partition"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "think",
+      "narration": "[curious] Ten consumers in one group, four partitions. How many do real work? Pause and think. Take a guess. [pause] The answer is four.",
+      "steps": [
+        {
+          "cue": null,
+          "elements": [
+            {
+              "type": "heading",
+              "text": "Interview question",
+              "level": 3
+            },
+            {
+              "type": "heading",
+              "text": "10 consumers (one group), 4 partitions",
+              "level": 1
+            }
+          ]
+        },
+        {
+          "cue": "How many",
+          "elements": [
+            {
+              "type": "text",
+              "text": "How many do real work?",
+              "tone": "default",
+              "size": "body"
+            }
+          ]
+        },
+        {
+          "cue": "Pause and think",
+          "elements": [
+            {
+              "type": "text",
+              "text": "Your guess?",
+              "tone": "muted",
+              "size": "body"
+            }
+          ]
+        },
+        {
+          "cue": "The answer",
+          "elements": [
+            {
+              "type": "text",
+              "text": "Answer: 4",
+              "tone": "good",
+              "size": "body"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "idle",
+      "narration": "One partition, one consumer per group. So four work, six sit idle. More consumers won't help.",
+      "steps": [
+        {
+          "cue": null,
+          "elements": [
+            {
+              "type": "heading",
+              "text": "Extra consumers sit idle",
+              "level": 1
+            }
+          ]
+        },
+        {
+          "cue": "four work",
+          "elements": [
+            {
+              "type": "text",
+              "text": "4 partitions = 4 working consumers",
+              "tone": "good",
+              "size": "body"
+            }
+          ]
+        },
+        {
+          "cue": "six sit idle",
+          "elements": [
+            {
+              "type": "text",
+              "text": "The other 6 do nothing",
+              "tone": "bad",
+              "size": "body"
+            }
+          ]
+        },
+        {
+          "cue": "won't help",
+          "elements": [
+            {
+              "type": "callout",
+              "tone": "muted",
+              "title": null,
+              "text": "Partition count caps parallelism per group."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "catch",
+      "narration": "[serious] One catch. Add partitions later and the mapping changes. [pause] Order 7 jumps partitions. Events can race.",
+      "steps": [
+        {
+          "cue": null,
+          "elements": [
+            {
+              "type": "heading",
+              "text": "The catch",
+              "level": 1
+            }
+          ]
+        },
+        {
+          "cue": "mapping changes",
+          "elements": [
+            {
+              "type": "text",
+              "text": "hash(key) mod 3 is not hash(key) mod 4",
+              "tone": "bad",
+              "size": "body"
+            }
+          ]
+        },
+        {
+          "cue": "jumps partitions",
+          "elements": [
+            {
+              "type": "text",
+              "text": "paid → p0 · shipped → p3",
+              "tone": "accent",
+              "size": "body"
+            }
+          ]
+        },
+        {
+          "cue": "can race",
+          "elements": [
+            {
+              "type": "callout",
+              "tone": "bad",
+              "title": null,
+              "text": "Plan your partition count early."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "takeaway",
+      "narration": "Key gives you order. Partitions give you parallelism. [confident] Same key, same partition. How many partitions would you start with? Follow for more.",
+      "steps": [
+        {
+          "cue": null,
+          "elements": [
+            {
+              "type": "heading",
+              "text": "The rule",
+              "level": 1
+            },
+            {
+              "type": "text",
+              "text": "Key: order",
+              "tone": "good",
+              "size": "body"
+            }
+          ]
+        },
+        {
+          "cue": "parallelism",
+          "elements": [
+            {
+              "type": "text",
+              "text": "Partitions: parallelism",
+              "tone": "accent",
+              "size": "body"
+            }
+          ]
+        },
+        {
+          "cue": "same partition",
+          "elements": [
+            {
+              "type": "callout",
+              "tone": "good",
+              "title": null,
+              "text": "Same key, same partition."
+            }
+          ]
+        },
+        {
+          "cue": "How many",
+          "elements": [
+            {
+              "type": "text",
+              "text": "How many partitions would you start with? 👇",
+              "tone": "default",
+              "size": "body"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "caption": {
+    "text": "Why did your order ship before it was paid, even though both events are in the same topic?\n\nKafka only guarantees order inside one partition. Give events a key, and the same key always goes to the same partition. In one consumer group, only as many consumers as partitions do real work.\n\nHow many partitions would you start with? Tell us in the comments. 👇",
+    "hashtags": [
+      "#kafka",
+      "#backend",
+      "#systemdesign",
+      "#softwareengineering",
+      "#codinginterview"
+    ]
+  },
+  "cover": {
+    "headline": "Shipped before paid?",
+    "highlight": "before paid",
+    "kicker": "KAFKA · PARTITIONS"
+  }
+}

@@ -1,0 +1,367 @@
+{
+  "spec_version": 1,
+  "topic_id": "http2-http3",
+  "title": "HTTP/2 vs HTTP/3: head-of-line blocking and QUIC",
+  "target_duration_s": 46,
+  "slides": [
+    {
+      "id": "hook",
+      "narration": "[excited] One lost packet froze fifty requests on bad Wi-Fi. Why?",
+      "steps": [
+        {
+          "cue": null,
+          "elements": [
+            {
+              "type": "heading",
+              "text": "One packet. 50 requests frozen.",
+              "level": 1
+            }
+          ]
+        },
+        {
+          "cue": "fifty requests",
+          "elements": [
+            {
+              "type": "text",
+              "text": "HTTP/2 is multiplexed. So why does everything stop?",
+              "tone": "bad",
+              "size": "body"
+            }
+          ]
+        },
+        {
+          "cue": "bad Wi-Fi",
+          "elements": [
+            {
+              "type": "callout",
+              "tone": "accent",
+              "title": "Packet loss",
+              "text": "Weak Wi-Fi and mobile networks drop packets all the time."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "http1",
+      "narration": "HTTP/1.1 serves one request at a time per connection. A slow one blocks the rest.",
+      "steps": [
+        {
+          "cue": null,
+          "elements": [
+            {
+              "type": "heading",
+              "text": "HTTP/1.1",
+              "level": 2
+            }
+          ]
+        },
+        {
+          "cue": "at a time",
+          "elements": [
+            {
+              "type": "text",
+              "text": "One connection, one request at a time",
+              "tone": "default",
+              "size": "body"
+            }
+          ]
+        },
+        {
+          "cue": "blocks the rest",
+          "elements": [
+            {
+              "type": "callout",
+              "tone": "bad",
+              "title": "Head-of-line blocking",
+              "text": "A slow response holds up everything queued behind it."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "multiplexing",
+      "narration": "HTTP/2 multiplexes. Many requests share one connection. No more waiting in line.",
+      "steps": [
+        {
+          "cue": null,
+          "elements": [
+            {
+              "type": "heading",
+              "text": "HTTP/2 multiplexing",
+              "level": 2
+            }
+          ]
+        },
+        {
+          "cue": "share one connection",
+          "elements": [
+            {
+              "type": "flow",
+              "direction": "horizontal",
+              "nodes": [
+                {
+                  "id": "streams",
+                  "label": "Streams 1, 3, 5",
+                  "tone": "accent"
+                },
+                {
+                  "id": "tcp",
+                  "label": "One TCP connection",
+                  "tone": "default"
+                },
+                {
+                  "id": "server",
+                  "label": "Server",
+                  "tone": "muted"
+                }
+              ],
+              "edges": [
+                {
+                  "from": "streams",
+                  "to": "tcp",
+                  "label": null
+                },
+                {
+                  "from": "tcp",
+                  "to": "server",
+                  "label": null
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "cue": "waiting in line",
+          "elements": [
+            {
+              "type": "text",
+              "text": "Every frame carries a stream ID, so responses interleave.",
+              "tone": "good",
+              "size": "body"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "think",
+      "narration": "[curious] Is HTTP/2 immune? Pause and think. [pause]",
+      "steps": [
+        {
+          "cue": null,
+          "elements": [
+            {
+              "type": "heading",
+              "text": "Is HTTP/2 immune?",
+              "level": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "reveal",
+      "narration": "[excited] Nope. TCP delivers bytes in order, so one lost packet stalls every stream.",
+      "steps": [
+        {
+          "cue": null,
+          "elements": [
+            {
+              "type": "callout",
+              "tone": "bad",
+              "title": "TCP head-of-line blocking",
+              "text": "TCP must deliver bytes in order. One missing packet holds back everything after it."
+            }
+          ]
+        },
+        {
+          "cue": "stalls every stream",
+          "elements": [
+            {
+              "type": "text",
+              "text": "All streams wait for the retransmit.",
+              "tone": "bad",
+              "size": "body"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "quic",
+      "narration": "[excited] Here's the fix. HTTP/3 runs on QUIC, so a loss only stalls its own stream.",
+      "steps": [
+        {
+          "cue": null,
+          "elements": [
+            {
+              "type": "heading",
+              "text": "HTTP/3 on QUIC",
+              "level": 2
+            },
+            {
+              "type": "flow",
+              "direction": "vertical",
+              "nodes": [
+                {
+                  "id": "h3",
+                  "label": "HTTP/3",
+                  "tone": "default"
+                },
+                {
+                  "id": "quic",
+                  "label": "QUIC",
+                  "tone": "good"
+                },
+                {
+                  "id": "udp",
+                  "label": "UDP",
+                  "tone": "muted"
+                }
+              ],
+              "edges": [
+                {
+                  "from": "h3",
+                  "to": "quic",
+                  "label": null
+                },
+                {
+                  "from": "quic",
+                  "to": "udp",
+                  "label": null
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "cue": "a loss",
+          "elements": [
+            {
+              "type": "callout",
+              "tone": "good",
+              "title": null,
+              "text": "A loss stalls only the affected stream."
+            }
+          ]
+        },
+        {
+          "cue": "own stream",
+          "elements": [
+            {
+              "type": "text",
+              "text": "Bonus: TLS 1.3 is built in.",
+              "tone": "accent",
+              "size": "small"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "udp",
+      "narration": "Why UDP? TCP is baked into kernels and firewalls. UDP usually gets through, so QUIC rebuilds reliability itself.",
+      "steps": [
+        {
+          "cue": null,
+          "elements": [
+            {
+              "type": "heading",
+              "text": "Why UDP?",
+              "level": 1
+            }
+          ]
+        },
+        {
+          "cue": "baked into",
+          "elements": [
+            {
+              "type": "text",
+              "text": "TCP is baked into OS kernels, NATs and firewalls.",
+              "tone": "bad",
+              "size": "body"
+            }
+          ]
+        },
+        {
+          "cue": "usually gets through",
+          "elements": [
+            {
+              "type": "text",
+              "text": "UDP is widely allowed. QUIC adds ordering and retransmits per stream.",
+              "tone": "good",
+              "size": "body"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "takeaway",
+      "narration": "[confident] TCP still blocks. QUIC fixes it. Is HTTP/3 in your prod yet? Yes or no, tell me below. Follow for more backend, explained.",
+      "steps": [
+        {
+          "cue": null,
+          "elements": [
+            {
+              "type": "text",
+              "text": "HTTP/2: multiplexed, but one TCP byte stream",
+              "tone": "bad",
+              "size": "body"
+            }
+          ]
+        },
+        {
+          "cue": "fixes it",
+          "elements": [
+            {
+              "type": "callout",
+              "tone": "good",
+              "title": "HTTP/3",
+              "text": "QUIC over UDP gives independent streams."
+            }
+          ]
+        },
+        {
+          "cue": "in your prod",
+          "elements": [
+            {
+              "type": "text",
+              "text": "Is HTTP/3 in your prod yet? Tell us below.",
+              "tone": "accent",
+              "size": "body"
+            }
+          ]
+        },
+        {
+          "cue": "Follow for more",
+          "elements": [
+            {
+              "type": "text",
+              "text": "Follow for more backend, explained.",
+              "tone": "muted",
+              "size": "small"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "caption": {
+    "text": "Why can one lost packet freeze fifty requests on bad Wi-Fi?\n\nHTTP/2 multiplexes many requests over one TCP connection, but TCP delivers bytes in order, so one missing packet stalls every stream. HTTP/3 runs on QUIC over UDP, so a loss only stalls its own stream.\n\nIs HTTP/3 in your prod yet? Yes or no, tell us below. Follow @techengglabs for more backend, explained.",
+    "hashtags": [
+      "#backend",
+      "#networking",
+      "#http3",
+      "#quic",
+      "#systemdesign"
+    ]
+  },
+  "cover": {
+    "headline": "One packet, all stuck",
+    "highlight": "all stuck",
+    "kicker": "NETWORKING · HTTP"
+  }
+}

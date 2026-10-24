@@ -1,0 +1,369 @@
+{
+  "spec_version": 1,
+  "topic_id": "http-compression",
+  "title": "Compressing responses: gzip, Brotli and when to skip",
+  "target_duration_s": 50,
+  "slides": [
+    {
+      "id": "hook",
+      "narration": "[excited] Your API sends 500 KB of JSON. [pause] One header, and it's 50.",
+      "steps": [
+        {
+          "cue": null,
+          "elements": [
+            {
+              "type": "heading",
+              "text": "500 KB → 50 KB",
+              "level": 1
+            }
+          ]
+        },
+        {
+          "cue": "One header",
+          "elements": [
+            {
+              "type": "code",
+              "language": "http",
+              "code": "Content-Encoding: gzip",
+              "highlight_lines": [
+                1
+              ]
+            }
+          ]
+        },
+        {
+          "cue": "it's 50",
+          "elements": [
+            {
+              "type": "callout",
+              "tone": "good",
+              "title": "On the wire",
+              "text": "Same data, a fraction of the bytes."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "narration": "[curious] Why does JSON shrink so much? Same keys, over and over. Compression swaps repeats for tiny references.",
+      "steps": [
+        {
+          "cue": null,
+          "elements": [
+            {
+              "type": "heading",
+              "text": "Why it shrinks",
+              "level": 2
+            },
+            {
+              "type": "code",
+              "language": "json",
+              "code": "[\n {\"id\":1,\"status\":\"active\"},\n {\"id\":2,\"status\":\"active\"},\n {\"id\":3,\"status\":\"active\"}\n]",
+              "highlight_lines": [
+                2,
+                3,
+                4
+              ]
+            }
+          ]
+        },
+        {
+          "cue": "Same keys",
+          "elements": [
+            {
+              "type": "text",
+              "text": "Every row repeats the same keys.",
+              "tone": "bad",
+              "size": "body"
+            }
+          ]
+        },
+        {
+          "cue": "tiny references",
+          "elements": [
+            {
+              "type": "text",
+              "text": "Repeats become tiny references.",
+              "tone": "good",
+              "size": "body"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "handshake",
+      "narration": "Your browser asks: gzip or br? The server picks one, then [pause] Content-Encoding tells the browser how to unpack it.",
+      "steps": [
+        {
+          "cue": null,
+          "elements": [
+            {
+              "type": "heading",
+              "text": "The handshake",
+              "level": 2
+            },
+            {
+              "type": "code",
+              "language": "http",
+              "code": "GET /users HTTP/1.1\nAccept-Encoding: gzip, br",
+              "highlight_lines": [
+                2
+              ]
+            }
+          ]
+        },
+        {
+          "cue": "picks one",
+          "elements": [
+            {
+              "type": "text",
+              "text": "Server picks br and compresses the body.",
+              "tone": "accent",
+              "size": "body"
+            }
+          ]
+        },
+        {
+          "cue": "Content-Encoding",
+          "elements": [
+            {
+              "type": "callout",
+              "tone": "good",
+              "title": "Content-Encoding: br",
+              "text": "Tells the client how to unpack the body."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "think",
+      "narration": "[curious] Gzip or Brotli, which is smaller? [pause] Brotli, usually 15 to 20 percent. But it's slower.",
+      "steps": [
+        {
+          "cue": null,
+          "elements": [
+            {
+              "type": "heading",
+              "text": "Gzip or Brotli?",
+              "level": 1
+            },
+            {
+              "type": "text",
+              "text": "Which makes JSON smaller?",
+              "tone": "accent",
+              "size": "body"
+            },
+            {
+              "type": "text",
+              "text": "Pause and think...",
+              "tone": "muted",
+              "size": "small"
+            }
+          ]
+        },
+        {
+          "cue": "percent",
+          "elements": [
+            {
+              "type": "callout",
+              "tone": "good",
+              "title": "Brotli",
+              "text": "Usually 15 to 20 percent smaller than gzip on text."
+            }
+          ]
+        },
+        {
+          "cue": "slower",
+          "elements": [
+            {
+              "type": "callout",
+              "tone": "muted",
+              "title": null,
+              "text": "Slower to compress, especially at high levels."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "skip",
+      "narration": "[serious] Don't compress everything. JPEGs and videos are already compressed. Tiny responses can even grow.",
+      "steps": [
+        {
+          "cue": null,
+          "elements": [
+            {
+              "type": "heading",
+              "text": "Skip it when",
+              "level": 1
+            }
+          ]
+        },
+        {
+          "cue": "already compressed",
+          "elements": [
+            {
+              "type": "text",
+              "text": "JPEG, MP4, ZIP: already compressed. You only burn CPU.",
+              "tone": "bad",
+              "size": "body"
+            }
+          ]
+        },
+        {
+          "cue": "Tiny responses",
+          "elements": [
+            {
+              "type": "text",
+              "text": "Under 1 KB: little gain, and the output can even grow.",
+              "tone": "bad",
+              "size": "body"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "narration": "[confident] Don't hand-roll this. Let nginx or your CDN do it. Skip tiny bodies, and always set Vary: Accept-Encoding, or caches serve the wrong copy.",
+      "steps": [
+        {
+          "cue": null,
+          "elements": [
+            {
+              "type": "heading",
+              "text": "Turn it on",
+              "level": 2
+            }
+          ]
+        },
+        {
+          "cue": "your CDN",
+          "elements": [
+            {
+              "type": "code",
+              "language": "nginx",
+              "code": "gzip on;\ngzip_types application/json;",
+              "highlight_lines": []
+            }
+          ]
+        },
+        {
+          "cue": "tiny bodies",
+          "elements": [
+            {
+              "type": "code",
+              "language": "nginx",
+              "code": "gzip_min_length 1024;",
+              "highlight_lines": [
+                1
+              ]
+            }
+          ]
+        },
+        {
+          "cue": "Vary",
+          "elements": [
+            {
+              "type": "code",
+              "language": "nginx",
+              "code": "gzip_vary on;",
+              "highlight_lines": [
+                1
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "takeaway",
+      "narration": "[confident] Cheapest speedup you'll ship. Squeeze big text, skip the rest. What's the biggest response your API ships? Tell me in the comments. Follow for more backend, explained.",
+      "steps": [
+        {
+          "cue": null,
+          "elements": [
+            {
+              "type": "heading",
+              "text": "Squeeze text",
+              "level": 1
+            }
+          ]
+        },
+        {
+          "cue": "big text",
+          "elements": [
+            {
+              "type": "text",
+              "text": "Big text: compress it.",
+              "tone": "good",
+              "size": "body"
+            }
+          ]
+        },
+        {
+          "cue": "skip the rest",
+          "elements": [
+            {
+              "type": "text",
+              "text": "Already compressed or tiny: skip it.",
+              "tone": "bad",
+              "size": "body"
+            }
+          ]
+        },
+        {
+          "cue": "biggest response",
+          "elements": [
+            {
+              "type": "callout",
+              "tone": "accent",
+              "title": null,
+              "text": "What's the biggest response your API ships?"
+            }
+          ]
+        },
+        {
+          "cue": "the comments",
+          "elements": [
+            {
+              "type": "text",
+              "text": "Tell me in the comments.",
+              "tone": "muted",
+              "size": "small"
+            }
+          ]
+        },
+        {
+          "cue": "backend, explained",
+          "elements": [
+            {
+              "type": "text",
+              "text": "Follow for more backend, explained.",
+              "tone": "accent",
+              "size": "small"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "caption": {
+    "text": "Your API sends 500 KB of JSON. What if one header made it 50 KB?\n\nJSON repeats the same keys again and again, so compression replaces repeats with tiny references. Brotli is usually 15 to 20 percent smaller than gzip on text, but it is slower to compress. Skip files that are already compressed, like JPEG, MP4 and ZIP, and tiny responses under 1 KB.\n\nWhat's the biggest response your API ships? Tell me in the comments.",
+    "hashtags": [
+      "#backend",
+      "#softwareengineering",
+      "#http",
+      "#api",
+      "#webperformance"
+    ]
+  },
+  "cover": {
+    "headline": "500 KB or 50?",
+    "highlight": "50",
+    "kicker": "PERFORMANCE · HTTP"
+  }
+}

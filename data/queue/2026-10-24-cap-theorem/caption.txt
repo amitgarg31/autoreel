@@ -1,0 +1,7 @@
+Two replicas lose their link, and a client reads a stale value. What should happen next?
+
+CAP is not "pick two of three." Partitions will happen, so during one you choose: refuse the read and stay consistent, or answer and stay available. With no partition, you get both.
+
+Payments: consistency or availability? Tell us in the comments.
+
+#backend #distributedsystems #captheorem #systemdesign #softwareengineering

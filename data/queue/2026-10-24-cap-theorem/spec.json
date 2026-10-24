@@ -1,0 +1,354 @@
+{
+  "spec_version": 1,
+  "topic_id": "cap-theorem",
+  "title": "CAP theorem without myths",
+  "target_duration_s": 48,
+  "slides": [
+    {
+      "id": "hook",
+      "narration": "[excited] Two replicas. The link just died. A client reads the stale one. Now what?",
+      "steps": [
+        {
+          "cue": null,
+          "elements": [
+            {
+              "type": "heading",
+              "text": "Link down. Which answer?",
+              "level": 2
+            },
+            {
+              "type": "flow",
+              "direction": "horizontal",
+              "nodes": [
+                {
+                  "id": "a",
+                  "label": "Replica A: x = 2",
+                  "tone": "good"
+                },
+                {
+                  "id": "b",
+                  "label": "Replica B: x = 1",
+                  "tone": "bad"
+                }
+              ],
+              "edges": [
+                {
+                  "from": "a",
+                  "to": "b",
+                  "label": "link down"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "cue": "just died",
+          "elements": [
+            {
+              "type": "callout",
+              "tone": "bad",
+              "title": "Network partition",
+              "text": "A and B can't talk to each other."
+            }
+          ]
+        },
+        {
+          "cue": "stale one",
+          "elements": [
+            {
+              "type": "text",
+              "text": "A client asks B for x. B still has 1.",
+              "tone": "bad",
+              "size": "small"
+            }
+          ]
+        },
+        {
+          "cue": "Now what",
+          "elements": [
+            {
+              "type": "text",
+              "text": "Now what?",
+              "tone": "accent",
+              "size": "body"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "myth",
+      "narration": "[serious] Pick two of three? That's the myth. Partitions aren't optional, networks fail. [pause] The real choice appears during a partition.",
+      "steps": [
+        {
+          "cue": null,
+          "elements": [
+            {
+              "type": "heading",
+              "text": "CAP: pick two of three?",
+              "level": 2
+            }
+          ]
+        },
+        {
+          "cue": "the myth",
+          "elements": [
+            {
+              "type": "text",
+              "text": "Myth: pick any two of C, A, P.",
+              "tone": "bad",
+              "size": "body"
+            }
+          ]
+        },
+        {
+          "cue": "aren't optional",
+          "elements": [
+            {
+              "type": "text",
+              "text": "Partitions will happen.",
+              "tone": "default",
+              "size": "body"
+            }
+          ]
+        },
+        {
+          "cue": "real choice",
+          "elements": [
+            {
+              "type": "callout",
+              "tone": "good",
+              "title": "The real choice",
+              "text": "During a partition: consistency or availability."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "think",
+      "narration": "[curious] B can't verify a read. Stale answer, or an error? Pause and think.",
+      "steps": [
+        {
+          "cue": null,
+          "elements": [
+            {
+              "type": "heading",
+              "text": "B can't reach A. A read arrives.",
+              "level": 2
+            }
+          ]
+        },
+        {
+          "cue": "Stale answer",
+          "elements": [
+            {
+              "type": "text",
+              "text": "Stale answer, or an error?",
+              "tone": "accent",
+              "size": "body"
+            }
+          ]
+        },
+        {
+          "cue": "Pause and think",
+          "elements": [
+            {
+              "type": "text",
+              "text": "Pause and think.",
+              "tone": "muted",
+              "size": "body"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "reveal",
+      "narration": "[pause] [serious] Here's the answer. Refusing is consistency. Answering is availability.",
+      "steps": [
+        {
+          "cue": null,
+          "elements": [
+            {
+              "type": "heading",
+              "text": "Two choices, two labels",
+              "level": 2
+            }
+          ]
+        },
+        {
+          "cue": "consistency",
+          "elements": [
+            {
+              "type": "callout",
+              "tone": "good",
+              "title": "Refuse = consistent",
+              "text": "Return an error instead of a stale value."
+            }
+          ]
+        },
+        {
+          "cue": "availability",
+          "elements": [
+            {
+              "type": "callout",
+              "tone": "accent",
+              "title": "Answer = available",
+              "text": "Reply with x = 1, even if it's stale."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "narration": "[curious] Who actually picks what? etcd and ZooKeeper refuse without a quorum. Cassandra at consistency ONE answers anyway.",
+      "steps": [
+        {
+          "cue": null,
+          "elements": [
+            {
+              "type": "heading",
+              "text": "Who picks what?",
+              "level": 2
+            }
+          ]
+        },
+        {
+          "cue": "ZooKeeper",
+          "elements": [
+            {
+              "type": "text",
+              "text": "Consistency first: etcd, ZooKeeper. No quorum, error.",
+              "tone": "good",
+              "size": "body"
+            }
+          ]
+        },
+        {
+          "cue": "answers anyway",
+          "elements": [
+            {
+              "type": "text",
+              "text": "Availability first: Cassandra at consistency ONE.",
+              "tone": "accent",
+              "size": "body"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "code",
+      "narration": "Here's a CP read. [pause] No majority, no answer. It fails fast. An AP node returns its local copy.",
+      "steps": [
+        {
+          "cue": null,
+          "elements": [
+            {
+              "type": "heading",
+              "text": "CP read, pseudocode",
+              "level": 3
+            },
+            {
+              "type": "code",
+              "language": "python",
+              "code": "def read(key):\n    acks = ask_replicas(key)\n    if len(acks) < QUORUM:\n        raise Unavailable()\n    return newest(acks)",
+              "highlight_lines": [
+                3,
+                4
+              ]
+            }
+          ]
+        },
+        {
+          "cue": "fails fast",
+          "elements": [
+            {
+              "type": "callout",
+              "tone": "accent",
+              "title": null,
+              "text": "No quorum: fail fast, don't guess."
+            }
+          ]
+        },
+        {
+          "cue": "local copy",
+          "elements": [
+            {
+              "type": "callout",
+              "tone": "muted",
+              "title": null,
+              "text": "AP: return local[key], maybe stale."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "takeaway",
+      "narration": "[confident] No partition? You get both. CAP only bites when the network breaks. Follow for more backend, explained. [curious] Payments: consistency or availability? Tell me in the comments.",
+      "steps": [
+        {
+          "cue": null,
+          "elements": [
+            {
+              "type": "heading",
+              "text": "CAP, minus the myth",
+              "level": 1
+            }
+          ]
+        },
+        {
+          "cue": "get both",
+          "elements": [
+            {
+              "type": "text",
+              "text": "No partition: you get both.",
+              "tone": "good",
+              "size": "body"
+            }
+          ]
+        },
+        {
+          "cue": "network breaks",
+          "elements": [
+            {
+              "type": "callout",
+              "tone": "accent",
+              "title": null,
+              "text": "Refuse (C) or answer (A)."
+            }
+          ]
+        },
+        {
+          "cue": "Payments",
+          "elements": [
+            {
+              "type": "callout",
+              "tone": "accent",
+              "title": null,
+              "text": "Payments: C or A?"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "caption": {
+    "text": "Two replicas lose their link, and a client reads a stale value. What should happen next?\n\nCAP is not \"pick two of three.\" Partitions will happen, so during one you choose: refuse the read and stay consistent, or answer and stay available. With no partition, you get both.\n\nPayments: consistency or availability? Tell us in the comments.",
+    "hashtags": [
+      "#backend",
+      "#distributedsystems",
+      "#captheorem",
+      "#systemdesign",
+      "#softwareengineering"
+    ]
+  },
+  "cover": {
+    "headline": "Pick two? Wrong.",
+    "highlight": "Wrong.",
+    "kicker": "DISTRIBUTED SYSTEMS · CAP"
+  }
+}

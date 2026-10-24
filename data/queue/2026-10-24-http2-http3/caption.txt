@@ -1,0 +1,7 @@
+Why can one lost packet freeze fifty requests on bad Wi-Fi?
+
+HTTP/2 multiplexes many requests over one TCP connection, but TCP delivers bytes in order, so one missing packet stalls every stream. HTTP/3 runs on QUIC over UDP, so a loss only stalls its own stream.
+
+Is HTTP/3 in your prod yet? Yes or no, tell us below. Follow @techengglabs for more backend, explained.
+
+#backend #networking #http3 #quic #systemdesign

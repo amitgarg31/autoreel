@@ -1,0 +1,7 @@
+Your API sends 500 KB of JSON. What if one header made it 50 KB?
+
+JSON repeats the same keys again and again, so compression replaces repeats with tiny references. Brotli is usually 15 to 20 percent smaller than gzip on text, but it is slower to compress. Skip files that are already compressed, like JPEG, MP4 and ZIP, and tiny responses under 1 KB.
+
+What's the biggest response your API ships? Tell me in the comments.
+
+#backend #softwareengineering #http #api #webperformance

@@ -1,0 +1,348 @@
+{
+  "spec_version": 1,
+  "topic_id": "distributed-locks",
+  "title": "Distributed locks and fencing tokens",
+  "target_duration_s": 48,
+  "slides": [
+    {
+      "id": "hook",
+      "narration": "[excited] Two servers. One lock. Both wrote. No error. Just corrupted data.",
+      "steps": [
+        {
+          "cue": null,
+          "elements": [
+            {
+              "type": "heading",
+              "text": "Two owners, one lock",
+              "level": 1
+            }
+          ]
+        },
+        {
+          "cue": "Both wrote",
+          "elements": [
+            {
+              "type": "text",
+              "text": "Server A and Server B both write.",
+              "tone": "bad",
+              "size": "body"
+            }
+          ]
+        },
+        {
+          "cue": "No error",
+          "elements": [
+            {
+              "type": "callout",
+              "tone": "bad",
+              "title": "Silent corruption",
+              "text": "Nothing crashes. The bug shows up days later."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "basic-lock",
+      "narration": "Here's the basic lock. Redis SET with NX and a TTL. Key missing, you win. Crash, and the TTL frees it.",
+      "steps": [
+        {
+          "cue": null,
+          "elements": [
+            {
+              "type": "heading",
+              "text": "A Redis lock",
+              "level": 2
+            }
+          ]
+        },
+        {
+          "cue": "Redis SET",
+          "elements": [
+            {
+              "type": "code",
+              "language": "bash",
+              "code": "SET lock:order42 <uuid> NX PX 5000",
+              "highlight_lines": [
+                1
+              ]
+            }
+          ]
+        },
+        {
+          "cue": "you win",
+          "elements": [
+            {
+              "type": "text",
+              "text": "Key missing: you hold the lock.",
+              "tone": "accent",
+              "size": "body"
+            }
+          ]
+        },
+        {
+          "cue": "Crash",
+          "elements": [
+            {
+              "type": "callout",
+              "tone": "good",
+              "title": null,
+              "text": "The TTL frees the lock if the owner crashes."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "freeze",
+      "narration": "But what if A freezes? A ten second GC pause. The TTL expires, B takes the lock.",
+      "steps": [
+        {
+          "cue": null,
+          "elements": [
+            {
+              "type": "heading",
+              "text": "The TTL trap",
+              "level": 2
+            }
+          ]
+        },
+        {
+          "cue": "GC pause",
+          "elements": [
+            {
+              "type": "text",
+              "text": "A freezes: GC pause, 10 s",
+              "tone": "bad",
+              "size": "body"
+            }
+          ]
+        },
+        {
+          "cue": "TTL expires",
+          "elements": [
+            {
+              "type": "text",
+              "text": "TTL expires, B takes the lock",
+              "tone": "muted",
+              "size": "body"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "stale-write",
+      "narration": "[pause] Then A wakes up and writes anyway. Nobody told it the lock was gone.",
+      "steps": [
+        {
+          "cue": null,
+          "elements": [
+            {
+              "type": "heading",
+              "text": "The stale writer",
+              "level": 2
+            }
+          ]
+        },
+        {
+          "cue": "writes anyway",
+          "elements": [
+            {
+              "type": "text",
+              "text": "A wakes up and writes anyway",
+              "tone": "bad",
+              "size": "body"
+            }
+          ]
+        },
+        {
+          "cue": "Nobody told",
+          "elements": [
+            {
+              "type": "text",
+              "text": "A never learns its lock expired.",
+              "tone": "muted",
+              "size": "small"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "think",
+      "narration": "[curious] How does the database spot a stale writer? Pause and think. [pause] Give every lock a number that only goes up. A fencing token.",
+      "steps": [
+        {
+          "cue": null,
+          "elements": [
+            {
+              "type": "heading",
+              "text": "How does the database spot a stale writer?",
+              "level": 2
+            }
+          ]
+        },
+        {
+          "cue": "Pause and think",
+          "elements": [
+            {
+              "type": "text",
+              "text": "Hint: what could the lock hand out?",
+              "tone": "muted",
+              "size": "body"
+            }
+          ]
+        },
+        {
+          "cue": "number",
+          "elements": [
+            {
+              "type": "text",
+              "text": "Every lock grant returns a bigger number.",
+              "tone": "accent",
+              "size": "body"
+            }
+          ]
+        },
+        {
+          "cue": "fencing token",
+          "elements": [
+            {
+              "type": "callout",
+              "tone": "good",
+              "title": "Fencing token",
+              "text": "A counter issued with each lock. The database checks it on every write."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fix",
+      "narration": "The lock service hands A token 34, then B token 35. The database rejects any write with an older token.",
+      "steps": [
+        {
+          "cue": null,
+          "elements": [
+            {
+              "type": "heading",
+              "text": "Fence the write",
+              "level": 2
+            }
+          ]
+        },
+        {
+          "cue": "token 34",
+          "elements": [
+            {
+              "type": "text",
+              "text": "A → token 34",
+              "tone": "default",
+              "size": "small"
+            }
+          ]
+        },
+        {
+          "cue": "token 35",
+          "elements": [
+            {
+              "type": "text",
+              "text": "B → token 35",
+              "tone": "accent",
+              "size": "small"
+            }
+          ]
+        },
+        {
+          "cue": "rejects",
+          "elements": [
+            {
+              "type": "code",
+              "language": "sql",
+              "code": "UPDATE accounts\nSET balance = 90, last_token = :token\nWHERE id = 7 AND last_token <= :token;",
+              "highlight_lines": [
+                3
+              ]
+            }
+          ]
+        },
+        {
+          "cue": "older token",
+          "elements": [
+            {
+              "type": "callout",
+              "tone": "good",
+              "title": null,
+              "text": "A: 34 < 35 → rejected. Zero rows updated."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "takeaway",
+      "narration": "A TTL lock is only a hint. The fencing token is the real safety. [confident] Lock or token, which would you trust?",
+      "steps": [
+        {
+          "cue": null,
+          "elements": [
+            {
+              "type": "heading",
+              "text": "TTL lock = a hint",
+              "level": 1
+            }
+          ]
+        },
+        {
+          "cue": "only a hint",
+          "elements": [
+            {
+              "type": "text",
+              "text": "A paused owner can still write.",
+              "tone": "bad",
+              "size": "small"
+            }
+          ]
+        },
+        {
+          "cue": "real safety",
+          "elements": [
+            {
+              "type": "text",
+              "text": "Fence the write, not just the lock.",
+              "tone": "good",
+              "size": "body"
+            }
+          ]
+        },
+        {
+          "cue": "which would you",
+          "elements": [
+            {
+              "type": "callout",
+              "tone": "accent",
+              "title": null,
+              "text": "Lock or token: which would you trust?"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "caption": {
+    "text": "Two servers held the same lock and both wrote. Why was there no error?\nA lock with a TTL can expire while its owner is paused, for example in a 10 second GC pause. Then the owner wakes up and writes anyway. A fencing token fixes this: the database rejects any write that carries an older token.\nLock or token: which would you trust?",
+    "hashtags": [
+      "#backend",
+      "#distributedsystems",
+      "#systemdesign",
+      "#redis",
+      "#softwareengineering"
+    ]
+  },
+  "cover": {
+    "headline": "Lock expired. Still writing?",
+    "highlight": "Still writing?",
+    "kicker": "REDIS · DISTRIBUTED LOCKS"
+  }
+}
