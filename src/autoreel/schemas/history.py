@@ -55,6 +55,8 @@ class HistoryEntry(BaseModel):
     skip_reason: str | None = None
     publications: dict[str, Publication] = Field(default_factory=dict)
     errors: list[ErrorRecord] = Field(default_factory=list)
+    # Dry runs are previews: they are recorded, but never count as having made the topic.
+    dry_run: bool = False
 
 
 class History(BaseModel):
@@ -64,11 +66,17 @@ class History(BaseModel):
     entries: list[HistoryEntry] = Field(default_factory=list)
 
     def settled_topic_ids(self) -> set[str]:
-        return {entry.topic_id for entry in self.entries if entry.status in SETTLED_STATUSES}
+        return {
+            entry.topic_id
+            for entry in self.entries
+            if entry.status in SETTLED_STATUSES and not entry.dry_run
+        }
 
     def last_generated_at(self) -> dict[str, datetime]:
         latest: dict[str, datetime] = {}
         for entry in self.entries:
+            if entry.dry_run:
+                continue
             previous = latest.get(entry.topic_id)
             if previous is None or entry.generated_at > previous:
                 latest[entry.topic_id] = entry.generated_at

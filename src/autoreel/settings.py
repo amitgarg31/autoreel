@@ -116,7 +116,7 @@ class RenderConfig(_Section):
 
 
 class BrandConfig(_Section):
-    series_tag: str = "BACKEND IN 30 SECONDS"
+    series_tag: str = "BACKEND, EXPLAINED"
     handle: str = ""
 
 

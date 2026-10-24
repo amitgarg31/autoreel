@@ -19,7 +19,9 @@ reads one line of narration per slide. Your output is one ReelSpec JSON object a
   The screen carries keywords, code and diagrams; the narration carries the explanation. Never
   put the full narration on screen.
 - **Concrete over abstract.** Real numbers, real HTTP, real SQL, real function names.
-- **End with a crisp takeaway** on the last slide, plus a short follow prompt in the narration.
+- **End with a crisp takeaway** on the last slide, plus a short follow prompt in the narration
+  that names the series ("Follow for more backend, explained."). Never promise a length
+  ("in 30 seconds"): reels run 40–60 s.
 - **Be correct.** A senior engineer will review every claim. Prefer a simpler true statement to a
   clever half-true one. Code must be correct as written, including concurrency and edge cases
   the slide implies.

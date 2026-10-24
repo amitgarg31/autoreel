@@ -56,15 +56,18 @@ def test_dry_run_queues_reels_on_free_slots(offline_root: Path) -> None:
     assert manifest.items[0].connectors == {"instagram": "pending"}
     assert manifest.items[0].dry_run is True
     history = read_model(offline_root / "data/history.json", History, History)
-    assert [(e.topic_id, e.status, e.model) for e in history.entries] == [
-        ("n-plus-one", HistoryStatus.QUEUED, "fixture"),
-        ("idempotency-keys", HistoryStatus.QUEUED, "fixture"),
+    assert [(e.topic_id, e.status, e.model, e.dry_run) for e in history.entries] == [
+        ("n-plus-one", HistoryStatus.QUEUED, "fixture", True),
+        ("idempotency-keys", HistoryStatus.QUEUED, "fixture", True),
     ]
 
 
 def test_live_runs_queue_publishable_reels(offline_root: Path) -> None:
     settings = load_settings(offline_root, dry_run=False)
     assert generate(settings, topic_id="pagination", now=SATURDAY).queued[0].dry_run is False
+    history = read_model(offline_root / "data/history.json", History, History)
+    assert history.entries[0].dry_run is False
+    assert "pagination" in history.settled_topic_ids()
 
 
 def test_regenerating_a_topic_the_same_day_gets_a_new_folder(offline_root: Path) -> None:

@@ -61,7 +61,7 @@
     },
     {
       "id": "recap",
-      "narration": "Queries inside a loop are a smell. Load related data up front. Follow for more backend in thirty seconds.",
+      "narration": "Queries inside a loop are a smell. Load related data up front. Follow for more backend, explained.",
       "steps": [
         { "elements": [ { "type": "heading", "level": 1, "text": "No queries in loops." } ] },
         { "cue": "follow", "elements": [ { "type": "text", "tone": "muted", "text": "Follow for a backend concept every week." } ] }

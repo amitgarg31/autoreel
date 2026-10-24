@@ -83,3 +83,12 @@ def test_weight_biases_the_choice_within_a_parent(tree: TopicTree) -> None:
 
 def test_returns_fewer_when_the_tree_runs_out(tree: TopicTree) -> None:
     assert len(pick_topics(tree, History(), 99, random.Random(0))) == 6
+
+
+def test_dry_run_previews_do_not_use_up_a_topic(tree: TopicTree) -> None:
+    preview = _entry("event-loop", HistoryStatus.QUEUED, days_ago=1).model_copy(
+        update={"dry_run": True}
+    )
+    history = History(entries=[preview])
+    assert "event-loop" in {leaf.id for leaf in pick_topics(tree, history, 10, random.Random(0))}
+    assert history.last_generated_at() == {}

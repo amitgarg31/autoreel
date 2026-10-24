@@ -85,7 +85,7 @@
     },
     {
       "id": "recap",
-      "narration": "Same key, same result, charged once. Follow for more backend in thirty seconds.",
+      "narration": "Same key, same result, charged once. Follow for more backend, explained.",
       "steps": [
         { "elements": [ { "type": "heading", "level": 1, "text": "Same key. Same result." } ] },
         { "cue": "follow", "elements": [ { "type": "text", "tone": "muted", "text": "Follow for a backend concept every week." } ] }

@@ -19,6 +19,7 @@ ReelSpec and the account handle. Return `text` and `hashtags` only.
   or a question that invites a comment. Pick one, not all three.
 - Keep it under ~600 characters. English, global audience: avoid idioms and slang that don't travel.
 - Every technical statement must match the ReelSpec exactly; do not add new claims.
+- Mention the account handle at most once, and only where it reads naturally.
 - At most one or two emojis in total, and only if they add meaning.
 - Do not put hashtags in `text`.
 

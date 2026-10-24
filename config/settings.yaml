@@ -35,5 +35,5 @@ render:
   slide_padding_s: 0.35   # silence after each slide's narration
 
 brand:
-  series_tag: "BACKEND IN 30 SECONDS"
-  handle: "@yourhandle"
+  series_tag: "BACKEND, EXPLAINED"
+  handle: "@techengglabs"

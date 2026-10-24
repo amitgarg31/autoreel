@@ -104,7 +104,7 @@ def generate(
     for leaf in leaves:
         log.info("generating %s", leaf.id)
         entry = _generate_one(settings, plugins, writer, leaf, tree.defaults, manifest, report, now)
-        history.entries.append(entry)
+        history.entries.append(entry.model_copy(update={"dry_run": settings.dry_run}))
         # Save after every topic so a crash halfway through a batch keeps the finished reels.
         write_model(paths.manifest_file, manifest)
         write_model(paths.history_file, history)
