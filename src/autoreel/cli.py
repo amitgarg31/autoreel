@@ -207,19 +207,26 @@ def publish(
     context: typer.Context,
     next_only: Annotated[bool, typer.Option("--next", help="Publish the next due reel.")] = False,
     all_due: Annotated[bool, typer.Option("--all-due", help="Publish every due reel.")] = False,
+    reel: Annotated[
+        str | None, typer.Option(help="Publish this queued reel now, even if it is not due.")
+    ] = None,
     dry_run: Annotated[
         bool | None, typer.Option("--dry-run/--no-dry-run", help="Override DRY_RUN.")
     ] = None,
 ) -> None:
     """Publish queued reels whose scheduled time has come."""
-    if next_only == all_due:
-        typer.echo("Pass exactly one of --next or --all-due.", err=True)
+    if [next_only, all_due, reel is not None].count(True) != 1:
+        typer.echo("Pass exactly one of --next, --all-due or --reel ID.", err=True)
         raise typer.Exit(code=2)
     settings = _settings(context)
     if dry_run is not None:
         settings = load_settings(settings.paths.root, dry_run=dry_run)
     typer.echo(f"Mode: {'DRY RUN' if settings.dry_run else 'LIVE'}")
-    report = run_publish(settings, all_due=all_due)
+    try:
+        report = run_publish(settings, all_due=all_due, reel_id=reel)
+    except KeyError as error:
+        typer.echo(str(error.args[0]), err=True)
+        raise typer.Exit(code=2) from error
 
     for reel_id, name in report.would_publish:
         typer.echo(f"would publish  {reel_id} → {name}")

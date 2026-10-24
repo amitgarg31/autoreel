@@ -54,7 +54,7 @@ data/history.json ◄── publish (connectors) ◄── data/queue/ ◄──
 | `autoreel topics suggest <id>` | Ask Claude for new leaf ideas (written to `config/topics.suggested.json`) |
 | `autoreel generate [--count N] [--topic ID] [--dry-run]` | Pick, script, fact-check, voice, render and queue |
 | `autoreel render <spec.json> [--tts elevenlabs]` | Render a spec; offline and silent unless `--tts` names a voice |
-| `autoreel publish [--next \| --all-due] [--dry-run]` | Publish due reels |
+| `autoreel publish [--next \| --all-due \| --reel ID] [--dry-run]` | Publish due reels, or one named reel now |
 | `autoreel status` | Queue and history summary |
 | `autoreel instagram check` / `refresh-token` | Validate or refresh the Instagram token |
 

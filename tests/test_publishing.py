@@ -98,6 +98,18 @@ def test_next_publishes_only_the_oldest_due_reel(root: Path) -> None:
     assert FakeConnector.published == ["a"]
 
 
+def test_a_named_reel_is_published_before_its_slot(root: Path) -> None:
+    _queue(root, ("monday", timedelta(days=2), {}), ("due", -timedelta(hours=1), {}))
+    publish(_live(root), all_due=False, reel_id="monday", now=NOW)
+    assert FakeConnector.published == ["monday"]
+
+
+def test_an_unknown_reel_is_an_error(root: Path) -> None:
+    _queue(root, ("due", -timedelta(hours=1), {}))
+    with pytest.raises(KeyError, match="no queued reel 'nope'"):
+        publish(_live(root), all_due=False, reel_id="nope", now=NOW)
+
+
 def test_dry_run_changes_nothing(root: Path) -> None:
     _queue(root, ("early", -timedelta(hours=1), {}))
     report = publish(load_settings(root), all_due=True, now=NOW)
@@ -154,7 +166,9 @@ def test_failures_are_retried_then_given_up(root: Path) -> None:
 def test_publish_command_needs_exactly_one_mode(root: Path) -> None:
     for args in ([], ["--next", "--all-due"]):
         result = runner.invoke(app, ["--root", str(root), "publish", *args])
-        assert result.exit_code == 2 and "exactly one of --next or --all-due" in result.output
+        assert (
+            result.exit_code == 2 and "exactly one of --next, --all-due or --reel" in result.output
+        )
 
 
 def test_publish_command_reports_and_fails_on_errors(root: Path) -> None:

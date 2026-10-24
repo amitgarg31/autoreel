@@ -28,14 +28,28 @@ class PublishReport:
     failed: list[tuple[str, str, str]] = field(default_factory=list)
 
 
-def publish(settings: Settings, *, all_due: bool, now: datetime | None = None) -> PublishReport:
+def publish(
+    settings: Settings,
+    *,
+    all_due: bool,
+    reel_id: str | None = None,
+    now: datetime | None = None,
+) -> PublishReport:
+    """Publish due reels; with `reel_id`, publish that one queued reel now, due or not."""
     now = now or datetime.now(UTC)
     paths = settings.paths
     manifest = read_model(paths.manifest_file, QueueManifest, QueueManifest)
     history = read_model(paths.history_file, History, History)
     report = PublishReport()
 
-    due = [item for item in manifest.due(now) if not _given_up(item)]
+    if reel_id is not None:
+        chosen = [item for item in manifest.items if item.reel_id == reel_id]
+        if not chosen:
+            raise KeyError(f"no queued reel {reel_id!r}; see `autoreel status`")
+        due = chosen
+    else:
+        due = manifest.due(now)
+    due = [item for item in due if not _given_up(item)]
     previews = [item for item in due if item.dry_run]
     for item in previews:
         report.skipped.append((item.reel_id, "dry-run preview; regenerate it live to publish"))
