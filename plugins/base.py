@@ -16,7 +16,11 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 
 from autoreel.schemas.reel_spec import ReelSpec
 from autoreel.settings import AppConfig, Paths
+
+# SpeechClip and WordTiming are re-exported so a TTS plugin imports everything from here.
+from autoreel.timing import SpeechClip as SpeechClip
 from autoreel.timing import Timeline
+from autoreel.timing import WordTiming as WordTiming
 
 
 @dataclass(frozen=True)
@@ -76,20 +80,6 @@ class LLMPlugin(Plugin):
 
 
 # ── Text to speech ───────────────────────────────────────────────────────────
-
-
-@dataclass(frozen=True)
-class WordTiming:
-    word: str
-    start_s: float
-    end_s: float
-
-
-@dataclass(frozen=True)
-class SpeechClip:
-    path: Path | None
-    duration_s: float
-    words: list[WordTiming] | None = None
 
 
 class TTSPlugin(Plugin):

@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import logging
+import os
 from collections import Counter
 from datetime import UTC, datetime
 from pathlib import Path
@@ -10,12 +11,16 @@ from typing import Annotated
 
 import typer
 
+from autoreel.registry import load_plugin
 from autoreel.schemas.history import History, HistoryStatus
 from autoreel.schemas.queue import QueueManifest
+from autoreel.schemas.reel_spec import ReelSpec
 from autoreel.schemas.topics import TopicNode
 from autoreel.settings import Settings, load_settings
 from autoreel.store import read_model
+from autoreel.timing import build_timeline
 from autoreel.topics import load_topic_tree
+from plugins.base import PluginContext, RendererPlugin, TTSPlugin
 
 app = typer.Typer(no_args_is_help=True, add_completion=False, help=__doc__)
 topics_app = typer.Typer(no_args_is_help=True, help="Inspect and grow the topic tree.")
@@ -131,10 +136,29 @@ def generate(
 def render(
     context: typer.Context,
     spec_file: Annotated[Path, typer.Argument(exists=True, dir_okay=False, help="ReelSpec JSON.")],
-    out: Annotated[Path | None, typer.Option(help="Output mp4 path.")] = None,
+    out: Annotated[Path | None, typer.Option(help="Output mp4 (default: out/<spec>.mp4).")] = None,
 ) -> None:
-    """Render a ReelSpec file to mp4 offline. No API calls."""
-    _not_built_yet("Phase 2 (renderer)")
+    """Render a ReelSpec file to a silent mp4 offline. No API calls."""
+    settings = _settings(context)
+    spec = ReelSpec.model_validate_json(spec_file.read_text(encoding="utf-8"))
+    plugin_context = PluginContext(dry_run=True, paths=settings.paths, app=settings.app)
+    renderer = load_plugin("renderer", settings.app.plugins.renderer, plugin_context)
+    silent = load_plugin("tts", "none", plugin_context)
+    assert isinstance(renderer, RendererPlugin) and isinstance(silent, TTSPlugin)
+
+    for issue in renderer.check_layout(spec):
+        typer.echo(
+            f"warning: slide {issue.slide_id} step {issue.step_index}: {issue.message}", err=True
+        )
+
+    clips = [silent.synthesize(slide.narration, Path(os.devnull)) for slide in spec.slides]
+    timeline = build_timeline(spec, clips, settings.app.render)
+    out_path = out or settings.paths.root / "out" / f"{spec_file.stem}.mp4"
+    rendered = renderer.render(spec, timeline, None, out_path)
+    typer.echo(
+        f"Rendered {rendered.video_path} ({rendered.duration_s:.1f}s, "
+        f"{rendered.width}x{rendered.height})"
+    )
 
 
 @app.command()
