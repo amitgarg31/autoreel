@@ -226,7 +226,8 @@ def status(context: typer.Context) -> None:
         states = ", ".join(f"{name}={state.value}" for name, state in item.connectors.items())
         marker = "due" if item.is_due(now) else "   "
         when = item.scheduled_for.strftime("%Y-%m-%d %H:%M %Z")
-        typer.echo(f"  {marker} {when}  {item.reel_id}  ({states or 'no connectors'})")
+        preview = "  [dry run, won't publish]" if item.dry_run else ""
+        typer.echo(f"  {marker} {when}  {item.reel_id}  ({states or 'no connectors'}){preview}")
 
     counts = Counter(entry.status.value for entry in history.entries)
     summary = ", ".join(f"{counts[s.value]} {s.value}" for s in HistoryStatus)

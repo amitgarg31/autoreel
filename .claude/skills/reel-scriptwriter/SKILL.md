@@ -49,6 +49,9 @@ reads one line of narration per slide. Your output is one ReelSpec JSON object a
 
 ## Fitting on screen
 
+The renderer draws the series tag and a slide counter with a progress bar at the top of every
+slide. Never add them as elements yourself.
+
 The usable area is about 920 × 850 px. A level-1 heading line holds ~20 characters, body text
 ~45 characters per line. As a budget per slide: one heading plus either one code block
 (≤ 10 lines is comfortable), one flow of ≤ 4 nodes, or 2–3 short callouts/texts. If feedback says

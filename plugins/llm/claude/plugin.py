@@ -40,6 +40,9 @@ class ClaudeConfig(BaseSettings):
     @field_validator("anthropic_api_key", mode="before")
     @classmethod
     def blank_key_is_unset(cls, value: object) -> object:
+        # A stray space after `=` in .env is easy to miss and turns into a 401.
+        if isinstance(value, str):
+            value = value.strip()
         return None if value == "" else value
 
     @field_validator("anthropic_model", mode="before")

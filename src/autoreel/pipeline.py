@@ -188,6 +188,7 @@ def _produce(
         dir=str(reel_dir.relative_to(settings.paths.root)),
         duration_s=rendered.duration_s,
         connectors={name: ConnectorState.PENDING for name in settings.app.connectors},
+        dry_run=settings.dry_run,
     )
 
 

@@ -99,6 +99,14 @@ class ScriptWriter:
             if verdict.verdict == "fix":
                 assert verdict.spec is not None
                 log.info("%s: fact-checker fixed %d issue(s)", leaf.id, len(verdict.issues))
+                for issue in verdict.issues:
+                    log.info(
+                        "  [%s, %s] %s → %s",
+                        issue.slide_id,
+                        issue.severity,
+                        issue.problem,
+                        issue.correction,
+                    )
                 spec = self._repair_layout(leaf, verdict.spec)
                 break
             notes = [f"[{i.slide_id}] {i.problem} → {i.correction}" for i in verdict.issues]
@@ -177,7 +185,8 @@ class ScriptWriter:
     def _brief(self, leaf: LeafTopic, defaults: TopicDefaults) -> str:
         return (
             f"{leaf.prompt_context(defaults)}\n\n"
-            f'The series tag shown on every slide is "{self.brand.series_tag}".\n'
+            f'The renderer already draws the series tag "{self.brand.series_tag}" and a slide '
+            "counter at the top of every slide; never repeat them as elements.\n"
             "Write the ReelSpec for this reel. Return only the JSON object."
         )
 

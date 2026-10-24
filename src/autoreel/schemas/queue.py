@@ -30,6 +30,8 @@ class QueuedReel(BaseModel):
     duration_s: float = Field(gt=0)
     connectors: dict[str, ConnectorState] = Field(default_factory=dict)
     attempts: int = Field(default=0, ge=0)
+    # Dry-run reels are previews (silent, never uploaded); live publishing must never post them.
+    dry_run: bool = False
 
     def is_due(self, now: datetime) -> bool:
         return self.scheduled_for <= now

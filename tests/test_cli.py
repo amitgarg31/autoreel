@@ -56,6 +56,7 @@ def test_status_summarises_queue_and_history(project_root: Path) -> None:
                     dir="data/queue/r2",
                     duration_s=40,
                     connectors={"instagram": ConnectorState.PENDING},
+                    dry_run=True,
                 ),
             ]
         ),
@@ -63,6 +64,7 @@ def test_status_summarises_queue_and_history(project_root: Path) -> None:
     result = runner.invoke(app, ["--root", str(project_root), "status"])
     assert result.exit_code == 0, result.output
     assert "Queue: 2 reel(s), 1 due now" in result.output
+    assert "r2  (instagram=pending)  [dry run, won't publish]" in result.output
     assert "History: empty" in result.output
     assert "Mode: DRY RUN" in result.output
 
