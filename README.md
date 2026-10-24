@@ -205,7 +205,7 @@ To add, say, a new voice:
 
    class MyVoiceConfig(BaseSettings):
        model_config = SettingsConfigDict(extra="ignore")
-       myvoice_api_key: SecretStr | None = None       # read from MYVOICE_API_KEY
+       myvoice_api_key: SecretStr | None = None  # read from MYVOICE_API_KEY
 
 
    class MyVoice(TTSPlugin):
@@ -214,7 +214,7 @@ To add, say, a new voice:
        config: MyVoiceConfig
 
        def synthesize(self, text, out_path: Path, *, previous_text=None, next_text=None):
-           ...                                         # call the API, write out_path
+           ...  # call the API, write out_path
            return SpeechClip(path=out_path, duration_s=..., words=[WordTiming(...), ...])
    ```
 2. **Configuration:** declare the plugin's keys in its own `Config`, and add them to
@@ -244,9 +244,9 @@ A connector is a platform reels are *published* to. To add, say, YouTube Shorts:
    class YouTubeConnector(Connector):
        name = "youtube"
 
-       def validate_credentials(self) -> CredentialReport: ...   # cheap, read-only checks
-       def get_limits(self) -> PublishLimits: ...                # the quota left right now
-       def publish(self, reel) -> PublishResult: ...             # post it; return id + link
+       def validate_credentials(self) -> CredentialReport: ...  # cheap, read-only checks
+       def get_limits(self) -> PublishLimits: ...  # the quota left right now
+       def publish(self, reel) -> PublishResult: ...  # post it; return id + link
    ```
 2. **The reel:** `publish` gets a `QueuedReel`:
    - its caption is at `reel.caption_path(root)`;
