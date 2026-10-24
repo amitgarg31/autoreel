@@ -2,7 +2,9 @@
 
 from __future__ import annotations
 
+import base64
 import copy
+from pathlib import Path
 from typing import Any
 
 import anthropic
@@ -107,9 +109,19 @@ class ClaudePlugin(LLMPlugin):
 
 
 def _to_param(message: Message) -> BetaMessageParam:
-    if message.role == "user":
+    if message.role == "assistant":
+        return BetaAssistantMessageParam(role="assistant", content=message.content)
+    if not message.images:
         return BetaUserMessageParam(role="user", content=message.content)
-    return BetaAssistantMessageParam(role="assistant", content=message.content)
+    blocks: list[Any] = [_image_block(path) for path in message.images]
+    blocks.append({"type": "text", "text": message.content})
+    return BetaUserMessageParam(role="user", content=blocks)
+
+
+def _image_block(path: Path) -> dict[str, Any]:
+    media_type = "image/png" if path.suffix.lower() == ".png" else "image/jpeg"
+    data = base64.standard_b64encode(path.read_bytes()).decode("ascii")
+    return {"type": "image", "source": {"type": "base64", "media_type": media_type, "data": data}}
 
 
 def _pin_constants(schema: dict[str, Any]) -> dict[str, Any]:

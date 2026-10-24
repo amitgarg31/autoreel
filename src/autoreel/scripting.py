@@ -5,11 +5,13 @@ from __future__ import annotations
 import logging
 from collections.abc import Callable
 from dataclasses import dataclass
+from pathlib import Path
 from typing import Literal, TypeVar
 
 from pydantic import BaseModel, ConfigDict, Field, ValidationError, model_validator
 
-from autoreel.schemas.history import FactCheckSummary
+from autoreel.review import ReviewResult
+from autoreel.schemas.history import FactCheckSummary, ReviewSummary
 from autoreel.schemas.reel_spec import Caption, ReelSpec
 from autoreel.schemas.topics import TopicDefaults
 from autoreel.settings import BrandConfig, GenerateConfig
@@ -61,6 +63,11 @@ class Script:
     spec: ReelSpec
     fact_check: FactCheckSummary
     model: str
+    review: ReviewSummary | None = None
+
+
+# Looks at a spec (cover, slides, script, pacing) and judges whether it will hold attention.
+Reviewer = Callable[[ReelSpec], ReviewResult]
 
 
 @dataclass(frozen=True)
@@ -78,12 +85,14 @@ class ScriptWriter:
         skills: Skills,
         generate: GenerateConfig,
         brand: BrandConfig,
+        reviewer: Reviewer | None = None,
     ) -> None:
         self.llm = llm
         self.renderer = renderer
         self.skills = skills
         self.generate = generate
         self.brand = brand
+        self.reviewer = reviewer
         self._model = ""
 
     def write(self, leaf: LeafTopic, defaults: TopicDefaults) -> Script:
@@ -116,9 +125,52 @@ class ScriptWriter:
                 raise TopicSkipped(" | ".join(rejections))
             spec = self._draft(leaf, brief, rejection_notes=notes)
 
+        spec, review = self._polish(leaf, spec)
         caption = self._caption(spec)
         summary = FactCheckSummary(verdict=verdict.verdict, issues=len(verdict.issues))
-        return Script(spec.model_copy(update={"caption": caption}), summary, self._model)
+        return Script(spec.model_copy(update={"caption": caption}), summary, self._model, review)
+
+    def _polish(self, leaf: LeafTopic, spec: ReelSpec) -> tuple[ReelSpec, ReviewSummary | None]:
+        """Creative review rounds: revise with the reviewer's fixes, re-check the facts, repeat."""
+        rounds = self.generate.review_rounds
+        if self.reviewer is None or rounds == 0:
+            return spec, None
+        for number in range(1, rounds + 1):
+            result = self.reviewer(spec)
+            log.info(
+                "%s: review %d %s (average %.1f) %s",
+                leaf.id,
+                number,
+                result.verdict,
+                result.scores.average,
+                result.scores.model_dump(),
+            )
+            for fix in result.fixes:
+                log.info("  fix: %s", fix)
+            if result.verdict == "pass" or number == rounds:
+                break
+            revised = self._revise(leaf, spec, result.fixes)
+            verdict = self._fact_check(revised)
+            if verdict.verdict == "reject":
+                log.warning(
+                    "%s: the fact-checker rejected the revision; keeping the last checked script",
+                    leaf.id,
+                )
+                break
+            spec = revised if verdict.spec is None else self._repair_layout(leaf, verdict.spec)
+        summary = ReviewSummary(
+            verdict=result.verdict, average=round(result.scores.average, 1), rounds=number
+        )
+        return spec, summary
+
+    def _revise(self, leaf: LeafTopic, spec: ReelSpec, fixes: list[str]) -> ReelSpec:
+        listed = "\n".join(f"- {fix}" for fix in fixes)
+        prompt = (
+            "A creative director reviewed this reel for scroll-stopping power. Apply every fix "
+            "below, keep the technical content exactly as correct as it is, and return the full "
+            f"ReelSpec.\n\nFixes:\n{listed}\n\n{spec.model_dump_json(indent=2)}"
+        )
+        return self._ask(self.skills.scriptwriter, prompt, ReelSpec, self._spec_checker(leaf))
 
     # ── calls ────────────────────────────────────────────────────────────────
 
@@ -199,12 +251,13 @@ def ask_json(
     check: Callable[[ModelT], list[str]],
     max_attempts: int,
     max_tokens: int = MAX_TOKENS,
+    images: tuple[Path, ...] = (),
 ) -> tuple[ModelT, str]:
     """Ask for JSON matching `model`; on bad JSON or failed checks, retry with the errors.
 
     Returns the parsed reply and the name of the model that wrote it.
     """
-    messages = [Message("user", prompt)]
+    messages = [Message("user", prompt, images)]
     schema = model.model_json_schema()
     problems: list[str] = []
     for attempt in range(1, max_attempts + 1):

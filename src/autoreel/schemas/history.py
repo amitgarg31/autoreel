@@ -35,6 +35,14 @@ class FactCheckSummary(BaseModel):
     issues: int = Field(ge=0)
 
 
+class ReviewSummary(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    verdict: Literal["pass", "revise"]
+    average: float = Field(ge=0, le=10)
+    rounds: int = Field(ge=1)
+
+
 class ErrorRecord(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
@@ -52,6 +60,7 @@ class HistoryEntry(BaseModel):
     generated_at: AwareDatetime
     model: str | None = None
     fact_check: FactCheckSummary | None = None
+    review: ReviewSummary | None = None
     skip_reason: str | None = None
     publications: dict[str, Publication] = Field(default_factory=dict)
     errors: list[ErrorRecord] = Field(default_factory=list)

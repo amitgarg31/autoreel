@@ -5,6 +5,7 @@ from __future__ import annotations
 import json
 import logging
 import random
+import tempfile
 from dataclasses import dataclass, field
 from datetime import UTC, datetime
 from pathlib import Path
@@ -12,14 +13,23 @@ from pathlib import Path
 from autoreel.assets import effect, pick_track
 from autoreel.audio import AudioError, SoundCue, build_narration, build_soundtrack
 from autoreel.registry import load_plugin
+from autoreel.review import ReviewResult, pacing, preview_images, review_prompt
 from autoreel.scheduling import next_free_slot
 from autoreel.schemas.history import ErrorRecord, History, HistoryEntry, HistoryStatus
 from autoreel.schemas.queue import ConnectorState, QueuedReel, QueueManifest
 from autoreel.schemas.reel_spec import ReelSpec
 from autoreel.schemas.topics import TopicDefaults
-from autoreel.scripting import Script, ScriptError, ScriptWriter, TopicSkipped, skills_from
+from autoreel.scripting import (
+    Reviewer,
+    Script,
+    ScriptError,
+    ScriptWriter,
+    TopicSkipped,
+    ask_json,
+    skills_from,
+)
 from autoreel.settings import RenderConfig, Settings
-from autoreel.skills import load_skill
+from autoreel.skills import REVIEWER, load_skill
 from autoreel.store import read_model, write_model
 from autoreel.timing import Timeline, build_timeline
 from autoreel.topics import LeafTopic, find_leaf, load_topic_tree, pick_topics
@@ -99,6 +109,7 @@ def generate(
         skills_from(lambda name: load_skill(paths.skills_dir, name)),
         settings.app.generate,
         settings.app.brand,
+        reviewer=make_reviewer(settings, plugins.llm, plugins.renderer),
     )
 
     report = GenerateReport()
@@ -152,6 +163,7 @@ def _generate_one(
         generated_at=now,
         model=script.model,
         fact_check=script.fact_check,
+        review=script.review,
     )
 
 
@@ -228,6 +240,28 @@ def _upload(storage: StoragePlugin | None, path: Path, key: str, content_type: s
     except StorageError as error:
         log.warning("%s: upload failed, publish will retry from the local file: %s", key, error)
         return None
+
+
+def make_reviewer(settings: Settings, llm: LLMPlugin, renderer: RendererPlugin) -> Reviewer:
+    """The reel-reviewer skill, judging silent previews: free to render, cheap to look at."""
+    skill = load_skill(settings.paths.skills_dir, REVIEWER)
+    render = settings.app.render
+
+    def review(spec: ReelSpec) -> ReviewResult:
+        with tempfile.TemporaryDirectory(prefix="autoreel-review-") as work_dir:
+            timeline, images = preview_images(spec, renderer, render, Path(work_dir))
+            result, _ = ask_json(
+                llm,
+                skill,
+                review_prompt(spec, pacing(spec, timeline)),
+                ReviewResult,
+                lambda _: [],
+                settings.app.generate.max_spec_retries,
+                images=tuple(images),
+            )
+        return result
+
+    return review
 
 
 def render_reel(

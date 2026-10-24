@@ -98,6 +98,8 @@ class GenerateConfig(_Section):
     count: int = Field(default=3, ge=1)
     max_spec_retries: int = Field(default=4, ge=1)
     max_fact_check_rejections: int = Field(default=2, ge=1)
+    # Creative reviews per reel; every review but the last may send the script back once.
+    review_rounds: int = Field(default=2, ge=0)
 
 
 class ScheduleConfig(_Section):

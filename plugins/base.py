@@ -54,6 +54,8 @@ class Plugin(ABC):
 class Message:
     role: Literal["user", "assistant"]
     content: str
+    # PNG or JPEG files shown to the model before the text (user messages only).
+    images: tuple[Path, ...] = ()
 
 
 @dataclass(frozen=True)
@@ -150,6 +152,10 @@ class RendererPlugin(Plugin):
     def render(
         self, spec: ReelSpec, timeline: Timeline, audio: Path | None, out_path: Path
     ) -> RenderResult: ...
+
+    @abstractmethod
+    def preview_stills(self, spec: ReelSpec, timeline: Timeline, out_dir: Path) -> list[Path]:
+        """The cover, then every slide fully built: small images for a reviewer to look at."""
 
 
 # ── Storage ──────────────────────────────────────────────────────────────────

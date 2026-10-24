@@ -7,6 +7,7 @@ from pathlib import Path
 SCRIPTWRITER = "reel-scriptwriter"
 FACT_CHECKER = "tech-fact-checker"
 CAPTION_WRITER = "instagram-caption"
+REVIEWER = "reel-reviewer"
 
 
 def load_skill(skills_dir: Path, name: str) -> str:

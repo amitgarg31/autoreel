@@ -14,7 +14,7 @@ import typer
 
 from autoreel.assets import generate_missing
 from autoreel.pipeline import generate as run_generate
-from autoreel.pipeline import render_reel
+from autoreel.pipeline import make_reviewer, render_reel
 from autoreel.publishing import publish as run_publish
 from autoreel.registry import load_connector, load_plugin
 from autoreel.schemas.history import History, HistoryStatus
@@ -212,6 +212,26 @@ def render(
         f"Rendered {rendered.video_path} ({rendered.duration_s:.1f}s, "
         f"{rendered.width}x{rendered.height})"
     )
+
+
+@app.command()
+def review(
+    context: typer.Context,
+    spec_file: Annotated[Path, typer.Argument(exists=True, dir_okay=False, help="ReelSpec JSON.")],
+) -> None:
+    """Run the reel-reviewer on a spec: scores, verdict and concrete fixes (one LLM call)."""
+    settings = _settings(context)
+    spec = ReelSpec.model_validate_json(spec_file.read_text(encoding="utf-8"))
+    plugin_context = PluginContext(dry_run=True, paths=settings.paths, app=settings.app)
+    llm = load_plugin("llm", settings.app.plugins.llm, plugin_context)
+    renderer = load_plugin("renderer", settings.app.plugins.renderer, plugin_context)
+    assert isinstance(llm, LLMPlugin) and isinstance(renderer, RendererPlugin)
+    result = make_reviewer(settings, llm, renderer)(spec)
+    for name, score in result.scores.model_dump().items():
+        typer.echo(f"{name:<16} {score:>2}/10")
+    typer.echo(f"{'average':<16} {result.scores.average:.1f}   verdict: {result.verdict}")
+    for fix in result.fixes:
+        typer.echo(f"  - {fix}")
 
 
 @app.command()

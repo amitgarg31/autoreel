@@ -65,6 +65,21 @@ class SlidesRenderer(RendererPlugin):
         self._cover_image(spec, scene).save(cover, "JPEG", quality=92)
         return RenderResult(out_path, duration, WIDTH, HEIGHT, cover_path=cover)
 
+    def preview_stills(self, spec: ReelSpec, timeline: Timeline, out_dir: Path) -> list[Path]:
+        scene = self.scene(spec, timeline)
+        images = [self._cover_image(spec, scene)]
+        images += [scene.still(index) for index in range(len(spec.slides))]
+        out_dir.mkdir(parents=True, exist_ok=True)
+        paths = []
+        for number, image in enumerate(images):
+            # Half size is plenty to judge a layout and keeps the review cheap.
+            path = out_dir / ("cover.jpg" if number == 0 else f"slide-{number:02d}.jpg")
+            image.resize((WIDTH // 2, HEIGHT // 2), Image.Resampling.LANCZOS).save(
+                path, "JPEG", quality=85
+            )
+            paths.append(path)
+        return paths
+
     def scene(self, spec: ReelSpec, timeline: Timeline) -> Scene:
         layouts = [fit_slide(slide, self.theme, self._reserved()) for slide in spec.slides]
         return Scene(

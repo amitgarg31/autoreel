@@ -71,6 +71,13 @@ class FakeRenderer(RendererPlugin):
         out_path.write_bytes(b"not really a video")
         return RenderResult(out_path, timeline.duration_s, 1080, 1920)
 
+    def preview_stills(self, spec: ReelSpec, timeline: Timeline, out_dir: Path) -> list[Path]:
+        out_dir.mkdir(parents=True, exist_ok=True)
+        paths = [out_dir / "cover.jpg", *(out_dir / f"slide-{n}.jpg" for n in range(1, 4))]
+        for path in paths:
+            path.write_bytes(b"jpeg")
+        return paths
+
 
 class ToneTTS(TTSPlugin):
     """A real audio clip per slide (a sine tone) with even word timings, made with ffmpeg."""

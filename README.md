@@ -38,6 +38,9 @@ data/history.json ◄── publish (connectors) ◄── data/queue/ ◄──
   `SKILL.md` files work in Claude Code:
   - `reel-scriptwriter` writes the reel script (a ReelSpec);
   - `tech-fact-checker` approves, fixes or rejects it; two rejections and the topic is skipped;
+  - `reel-reviewer` looks at a silent preview (cover, slide stills, script and pacing
+    numbers) and scores it for scroll-stopping power. Weak reels go back to the writer with
+    concrete fixes before any voice or music is paid for;
   - `instagram-caption` writes the caption and hashtags.
 - **The ReelSpec** (`src/autoreel/schemas/reel_spec.py`) is the contract between the LLM and
   the renderer: slides, build steps, elements, narration and caption.
@@ -55,6 +58,8 @@ data/history.json ◄── publish (connectors) ◄── data/queue/ ◄──
 | `autoreel generate [--count N] [--topic ID] [--dry-run]` | Pick, script, fact-check, voice, render and queue |
 | `autoreel render <spec.json> [--tts elevenlabs]` | Render a spec; offline and silent unless `--tts` names a voice |
 | `autoreel publish [--next \| --all-due \| --reel ID] [--dry-run]` | Publish due reels, or one named reel now |
+| `autoreel review <spec.json>` | Run the creative review on a spec: scores, verdict, fixes |
+| `autoreel assets generate` | Generate the background music and sound effects (once) |
 | `autoreel status` | Queue and history summary |
 | `autoreel instagram check` / `refresh-token` | Validate or refresh the Instagram token |
 

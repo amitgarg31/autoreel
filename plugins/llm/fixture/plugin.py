@@ -40,6 +40,20 @@ class FixtureLLM(LLMPlugin):
             answer = self._spec_for(self._match(_TOPIC_ID, prompt))
         elif title == "FactCheckResult":
             answer = {"verdict": "approve", "issues": [], "spec": None}
+        elif title == "ReviewResult":
+            scores = dict.fromkeys(
+                [
+                    "thumbnail",
+                    "hook",
+                    "visual_pacing",
+                    "conversational",
+                    "voice_direction",
+                    "interaction",
+                    "length",
+                ],
+                9,
+            )
+            answer = {"scores": scores, "verdict": "pass", "fixes": []}
         elif title == "Caption":
             answer = self._caption_from(prompt)
         elif title == "TopicSuggestions":

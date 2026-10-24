@@ -91,4 +91,4 @@ Both fonts are under the SIL Open Font License 1.1; the license texts sit next t
 The original `build.py` reference renderer, which provided:
 - the palette;
 - the `wrap` / `text` / `box` / `arrow` / `chrome` helpers;
-- the xfade chain with a silent `anullsrc` audio bed.
+- the swipe between slides and fade between steps, since rebuilt as frame-by-frame motion.

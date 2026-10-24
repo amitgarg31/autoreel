@@ -177,3 +177,83 @@ def test_llm_errors_propagate(context: PluginContext) -> None:
     writer, _ = _writer(context, [LLMError("ANTHROPIC_API_KEY is not set")])
     with pytest.raises(LLMError):
         _write(writer)
+
+
+def _review(verdict: str, fixes: list[str] | None = None, score: int = 9):
+    from autoreel.review import ReviewResult
+
+    scores = dict.fromkeys(
+        [
+            "thumbnail",
+            "hook",
+            "visual_pacing",
+            "conversational",
+            "voice_direction",
+            "interaction",
+            "length",
+        ],
+        score,
+    )
+    return ReviewResult.model_validate({"scores": scores, "verdict": verdict, "fixes": fixes or []})
+
+
+def test_review_fixes_go_back_to_the_writer_and_are_fact_checked(
+    context: PluginContext, idempotency_spec_data: dict
+) -> None:
+    revised = copy.deepcopy(idempotency_spec_data)
+    revised["title"] = "Charged twice?"
+    replies = [idempotency_spec_data, APPROVE, revised, APPROVE, CAPTION]
+    reviews = iter(
+        [_review("revise", ["cover: headline 'Charged twice?'"], score=5), _review("pass")]
+    )
+    llm = ScriptedLLM(context, replies)
+    writer = ScriptWriter(
+        llm,
+        FakeRenderer(context),
+        Skills("W", "C", "CAP"),
+        GenerateConfig(),
+        BrandConfig(),
+        reviewer=lambda spec: next(reviews),
+    )
+    script = _write(writer)
+    assert script.spec.title == "Charged twice?"
+    assert [r.system for r in llm.requests] == ["W", "C", "W", "C", "CAP"]
+    assert "cover: headline 'Charged twice?'" in llm.requests[2].messages[0].content
+    assert script.review is not None
+    assert (script.review.verdict, script.review.rounds, script.review.average) == ("pass", 2, 9.0)
+
+
+def test_a_rejected_revision_keeps_the_checked_script(
+    context: PluginContext, idempotency_spec_data: dict
+) -> None:
+    risky = copy.deepcopy(idempotency_spec_data)
+    risky["title"] = "Totally wrong now"
+    replies = [idempotency_spec_data, APPROVE, risky, _reject("made it wrong"), CAPTION]
+    writer = ScriptWriter(
+        ScriptedLLM(context, replies),
+        FakeRenderer(context),
+        Skills("W", "C", "CAP"),
+        GenerateConfig(),
+        BrandConfig(),
+        reviewer=lambda spec: _review("revise", ["punchier"], score=5),
+    )
+    script = _write(writer)
+    assert script.spec.title == idempotency_spec_data["title"]
+    assert script.review is not None and script.review.verdict == "revise"
+
+
+def test_review_rounds_zero_turns_the_review_off(
+    context: PluginContext, idempotency_spec_data: dict
+) -> None:
+    def never(spec):
+        raise AssertionError("reviewer should not run")
+
+    writer = ScriptWriter(
+        ScriptedLLM(context, [idempotency_spec_data, APPROVE, CAPTION]),
+        FakeRenderer(context),
+        Skills("W", "C", "CAP"),
+        GenerateConfig(review_rounds=0),
+        BrandConfig(),
+        reviewer=never,
+    )
+    assert _write(writer).review is None
