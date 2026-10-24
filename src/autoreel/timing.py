@@ -37,6 +37,8 @@ class SlideTiming:
 @dataclass(frozen=True)
 class Timeline:
     slides: tuple[SlideTiming, ...]
+    # Every spoken word at its absolute time in the reel; empty for a silent reel.
+    words: tuple[WordTiming, ...] = ()
 
     @property
     def duration_s(self) -> float:
@@ -53,12 +55,16 @@ class Timeline:
 def build_timeline(spec: ReelSpec, clips: Sequence[SpeechClip], render: RenderConfig) -> Timeline:
     if len(clips) != len(spec.slides):
         raise ValueError(f"{len(spec.slides)} slides but {len(clips)} speech clips")
-    return Timeline(
-        tuple(
-            _slide_timing(slide, clip, render)
-            for slide, clip in zip(spec.slides, clips, strict=True)
-        )
+    slides = tuple(
+        _slide_timing(slide, clip, render) for slide, clip in zip(spec.slides, clips, strict=True)
     )
+    timeline = Timeline(slides)
+    words = tuple(
+        WordTiming(word.word, start + word.start_s, start + word.end_s)
+        for clip, start in zip(clips, timeline.slide_starts_s(), strict=True)
+        for word in clip.words or []
+    )
+    return Timeline(slides, words)
 
 
 def _slide_timing(slide: Slide, clip: SpeechClip, render: RenderConfig) -> SlideTiming:

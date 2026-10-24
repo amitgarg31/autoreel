@@ -129,9 +129,14 @@ class InstagramConnector(Connector):
 
         caption = reel.caption_path(self.context.paths.root).read_text(encoding="utf-8").strip()
         video_url = self.storage.fetchable_url(reel.remote_video_key, VIDEO_URL_LIFETIME_S)
+        cover_url = (
+            self.storage.fetchable_url(reel.remote_cover_key, VIDEO_URL_LIFETIME_S)
+            if reel.remote_cover_key
+            else None
+        )
         client, user_id = self.client(), self._user_id()
         try:
-            container_id = client.create_reel_container(user_id, video_url, caption)
+            container_id = client.create_reel_container(user_id, video_url, caption, cover_url)
             self.context.logger.info(
                 "instagram: container %s created for %s", container_id, reel.reel_id
             )

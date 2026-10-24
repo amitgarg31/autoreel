@@ -250,3 +250,20 @@ def test_refresh_uses_the_unversioned_endpoint(connector: InstagramConnector) ->
     )
     assert connector.refresh_token() == ("NEW", 5183944)
     assert route.calls.last.request.url.params["grant_type"] == "ig_refresh_token"
+
+
+@respx.mock
+def test_cover_image_is_sent_when_uploaded(connector: InstagramConnector, reel: QueuedReel) -> None:
+    create = respx.post(f"{GRAPH}/{USER}/media").mock(
+        return_value=httpx.Response(200, json={"id": "C1"})
+    )
+    respx.get(f"{GRAPH}/C1").mock(side_effect=_statuses("FINISHED"))
+    respx.post(f"{GRAPH}/{USER}/media_publish").mock(
+        return_value=httpx.Response(200, json={"id": "M1"})
+    )
+    respx.get(f"{GRAPH}/M1").mock(return_value=httpx.Response(200, json={"id": "M1"}))
+    connector.publish(reel.model_copy(update={"remote_cover_key": "test/r1/cover.jpg"}))
+    assert (
+        _form(create.calls.last.request)["cover_url"]
+        == "https://storage.test/test/r1/cover.jpg?expires=3600"
+    )

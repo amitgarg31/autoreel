@@ -15,7 +15,9 @@ from autoreel.schemas.reel_spec import Tone
 THEMES_DIR = Path(__file__).parent / "themes"
 
 RGB = tuple[int, int, int]
-FontRole = Literal["heading_1", "heading_2", "heading_3", "body", "small", "label", "tag", "code"]
+FontRole = Literal[
+    "heading_1", "heading_2", "heading_3", "body", "small", "label", "tag", "code", "caption"
+]
 
 
 class _Strict(BaseModel):
@@ -73,6 +75,7 @@ class Theme(_Strict):
     colors: Colors
     fonts: dict[FontRole, FontSpec]
     safe_area: SafeArea
+    caption_band: int = Field(default=150, ge=0)
     source_dir: Path = THEMES_DIR
 
     @model_validator(mode="after")

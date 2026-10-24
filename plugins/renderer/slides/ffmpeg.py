@@ -28,8 +28,23 @@ def require_ffmpeg() -> str:
     return binary
 
 
+@dataclass(frozen=True)
+class Overlay:
+    """A transparent image sequence (ffconcat playlist) laid over the video at (x, y)."""
+
+    playlist: Path
+    x: int
+    y: int
+
+
 def encode(
-    frames: list[Frame], out_path: Path, *, fps: int, fade_s: float, audio: Path | None
+    frames: list[Frame],
+    out_path: Path,
+    *,
+    fps: int,
+    fade_s: float,
+    audio: Path | None,
+    overlay: Overlay | None = None,
 ) -> float:
     """Encode frames into out_path and return the video's duration in seconds.
 
@@ -64,6 +79,8 @@ def encode(
     else:
         args += ["-i", str(audio)]
     audio_input = len(frames)
+    if overlay is not None:
+        args += ["-f", "concat", "-safe", "0", "-i", str(overlay.playlist)]
 
     graph, previous, offset = [], "[0:v]", 0.0
     for index in range(1, len(frames)):
@@ -76,6 +93,11 @@ def encode(
             f"duration={fade_s:.3f}:offset={offset:.3f}{label}"
         )
         previous = label
+    if overlay is not None:
+        graph.append(f"[{audio_input + 1}:v]format=rgba,fps={fps}[caps]")
+        # eof_action=pass: once the captions end, the video carries on underneath.
+        graph.append(f"{previous}[caps]overlay={overlay.x}:{overlay.y}:eof_action=pass[withcaps]")
+        previous = "[withcaps]"
     graph.append(f"{previous}format=yuv420p[vout]")
     graph.append(f"[{audio_input}:a]apad=whole_dur={total_s:.3f}[aout]")
 

@@ -16,6 +16,7 @@ dist/
 
 # Rendered media: the manifest, spec and caption are committed, the heavy files are not
 data/queue/**/*.mp4
+data/queue/**/*-cover.jpg
 data/queue/**/audio/
 data/queue/**/frames/
 out/

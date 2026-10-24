@@ -131,6 +131,8 @@ class RenderResult:
     duration_s: float
     width: int
     height: int
+    # A still for the profile grid; platforms that take a cover image use it.
+    cover_path: Path | None = None
 
 
 class RenderError(RuntimeError):

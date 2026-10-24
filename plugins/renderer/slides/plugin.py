@@ -11,7 +11,8 @@ from PIL import Image, ImageDraw
 from autoreel.schemas.reel_spec import ReelSpec
 from autoreel.timing import Timeline
 from plugins.base import LayoutIssue, RendererPlugin, RenderResult
-from plugins.renderer.slides.ffmpeg import Frame, encode
+from plugins.renderer.slides.captions import caption_states, write_caption_track
+from plugins.renderer.slides.ffmpeg import Frame, Overlay, encode
 from plugins.renderer.slides.layout import draw_chrome, fit_slide
 from plugins.renderer.slides.theme import Theme, load_theme
 
@@ -29,7 +30,7 @@ class SlidesRenderer(RendererPlugin):
         return [
             LayoutIssue(slide.id, step_index, problem)
             for slide in spec.slides
-            for step_index, problem in fit_slide(slide, self.theme).problems
+            for step_index, problem in fit_slide(slide, self.theme, self._reserved()).problems
         ]
 
     def render(
@@ -38,10 +39,35 @@ class SlidesRenderer(RendererPlugin):
         render_config = self.context.app.render
         with tempfile.TemporaryDirectory(prefix="autoreel-frames-") as frames_dir:
             frames = self.draw_frames(spec, timeline, Path(frames_dir))
+            # The cover is the fully built hook slide: it is what the profile grid shows.
+            hook = frames[len(spec.slides[0].steps) - 1]
+            cover = out_path.with_name(f"{out_path.stem}-cover.jpg")
+            Image.open(hook.path).convert("RGB").save(cover, "JPEG", quality=92)
+            overlay = self._captions(timeline, Path(frames_dir) / "captions")
             duration = encode(
-                frames, out_path, fps=render_config.fps, fade_s=render_config.fade_s, audio=audio
+                frames,
+                out_path,
+                fps=render_config.fps,
+                fade_s=render_config.fade_s,
+                audio=audio,
+                overlay=overlay,
             )
-        return RenderResult(out_path, duration, WIDTH, HEIGHT)
+        return RenderResult(out_path, duration, WIDTH, HEIGHT, cover_path=cover)
+
+    def _reserved(self) -> int:
+        # Reserved whenever captions are on, voiced or not, so a spec lays out the same way in
+        # a dry run as in the live render.
+        return self.theme.caption_band if self.context.app.render.captions else 0
+
+    def _captions(self, timeline: Timeline, work_dir: Path) -> Overlay | None:
+        if not self.context.app.render.captions or not timeline.words:
+            return None
+        boundaries = timeline.slide_starts_s()[1:]
+        states = caption_states(timeline.words, boundaries)
+        playlist = write_caption_track(
+            states, self.theme, WIDTH, work_dir, self.context.app.render.fps
+        )
+        return Overlay(playlist, 0, self.theme.safe_area.bottom - self.theme.caption_band)
 
     def draw_frames(self, spec: ReelSpec, timeline: Timeline, out_dir: Path) -> list[Frame]:
         """One PNG per build step, each showing that step and every step before it."""
@@ -53,7 +79,7 @@ class SlidesRenderer(RendererPlugin):
         for slide_number, (slide, timing) in enumerate(
             zip(spec.slides, timeline.slides, strict=True), start=1
         ):
-            layout = fit_slide(slide, self.theme)
+            layout = fit_slide(slide, self.theme, self._reserved())
             for step_index, duration in enumerate(timing.step_durations_s):
                 image = Image.new("RGB", (WIDTH, HEIGHT), self.theme.colors.background)
                 draw = ImageDraw.Draw(image)

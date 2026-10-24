@@ -16,7 +16,8 @@ ReelSpec and the account handle. Return `text` and `hashtags` only.
 - **Then the value**, 1–3 short sentences that restate the key takeaway in plain words, so
   the caption is useful even without watching. Add one line break between ideas.
 - **Then one call to action**: save it for the interview, send it to the teammate who needs it,
-  or a question that invites a comment. Pick one, not all three.
+  or a question that invites a comment. Pick one, not all three. If the reel's last slide asks
+  viewers a question, repeat that question here: one conversation, not two.
 - Keep it under ~600 characters. English, global audience: avoid idioms and slang that don't travel.
 - Every technical statement must match the ReelSpec exactly; do not add new claims.
 - Mention the account handle at most once, and only where it reads naturally.

@@ -42,6 +42,7 @@ def _queue(root: Path, *reels: tuple[str, timedelta, dict]) -> None:
         reel_dir.mkdir(parents=True, exist_ok=True)
         (reel_dir / "reel.mp4").write_bytes(b"video")
         (reel_dir / "caption.txt").write_text("caption\n")
+        (reel_dir / "reel-cover.jpg").write_bytes(b"jpeg")
         items.append(
             QueuedReel(
                 reel_id=reel_id,
@@ -49,6 +50,7 @@ def _queue(root: Path, *reels: tuple[str, timedelta, dict]) -> None:
                 scheduled_for=NOW + offset,
                 dir=f"data/queue/{reel_id}",
                 duration_s=40,
+                cover="reel-cover.jpg",
                 connectors={"tests.fakes:FakeConnector": ConnectorState.PENDING},
                 **extra,
             )
@@ -81,7 +83,7 @@ def test_due_reel_is_uploaded_published_and_moved_to_history(root: Path) -> None
     report = publish(_live(root), all_due=True, now=NOW)
 
     assert FakeConnector.published == ["early"]
-    assert "test/early/reel.mp4" in MemoryStorage.objects
+    assert {"test/early/reel.mp4", "test/early/cover.jpg"} <= set(MemoryStorage.objects)
     assert report.published == [
         ("early", "tests.fakes:FakeConnector", "https://instagram.test/reel/early")
     ]
@@ -128,7 +130,8 @@ def test_dry_run_previews_are_never_posted_live(root: Path) -> None:
 def test_already_uploaded_reels_are_not_uploaded_again(root: Path) -> None:
     _queue(root, ("early", -timedelta(hours=1), {"remote_video_key": "test/early/reel.mp4"}))
     publish(_live(root), all_due=True, now=NOW)
-    assert MemoryStorage.objects == {} and FakeConnector.published == ["early"]
+    assert "test/early/reel.mp4" not in MemoryStorage.objects
+    assert FakeConnector.published == ["early"]
 
 
 def test_upload_failure_keeps_the_reel_queued(root: Path) -> None:

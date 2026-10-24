@@ -191,7 +191,11 @@ def _produce(
         reel_dir / "reel.mp4",
     )
 
-    remote_key = _upload(plugins.storage, reel_dir / "reel.mp4", reel_id)
+    remote_key = _upload(plugins.storage, reel_dir / "reel.mp4", f"{reel_id}/reel.mp4", "video/mp4")
+    cover = rendered.cover_path
+    remote_cover = (
+        _upload(plugins.storage, cover, f"{reel_id}/cover.jpg", "image/jpeg") if cover else None
+    )
     slot = next_free_slot(
         settings.app.schedule, (item.scheduled_for for item in manifest.items), now
     )
@@ -205,17 +209,19 @@ def _produce(
         connectors={name: ConnectorState.PENDING for name in settings.app.connectors},
         dry_run=settings.dry_run,
         remote_video_key=remote_key,
+        cover=cover.name if cover else None,
+        remote_cover_key=remote_cover,
     )
 
 
-def _upload(storage: StoragePlugin | None, video: Path, reel_id: str) -> str | None:
+def _upload(storage: StoragePlugin | None, path: Path, key: str, content_type: str) -> str | None:
     """Upload now so a publish job on another machine (CI) can post it; publish retries if not."""
     if storage is None:
         return None
     try:
-        return storage.upload(video, f"{reel_id}/reel.mp4", "video/mp4").key
+        return storage.upload(path, key, content_type).key
     except StorageError as error:
-        log.warning("%s: upload failed, publish will retry from the local file: %s", reel_id, error)
+        log.warning("%s: upload failed, publish will retry from the local file: %s", key, error)
         return None
 
 

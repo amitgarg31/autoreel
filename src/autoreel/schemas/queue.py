@@ -27,6 +27,8 @@ class QueuedReel(BaseModel):
     caption_file: str = "caption.txt"
     spec_file: str = "spec.json"
     remote_video_key: str | None = None
+    cover: str | None = None
+    remote_cover_key: str | None = None
     duration_s: float = Field(gt=0)
     connectors: dict[str, ConnectorState] = Field(default_factory=dict)
     attempts: int = Field(default=0, ge=0)
@@ -44,6 +46,9 @@ class QueuedReel(BaseModel):
 
     def caption_path(self, root: Path) -> Path:
         return root / self.dir / self.caption_file
+
+    def cover_path(self, root: Path) -> Path | None:
+        return root / self.dir / self.cover if self.cover else None
 
     def spec_path(self, root: Path) -> Path:
         return root / self.dir / self.spec_file

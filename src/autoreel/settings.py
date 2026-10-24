@@ -113,6 +113,7 @@ class RenderConfig(_Section):
     min_step_s: float = Field(default=1.6, gt=0)
     min_first_step_s: float = Field(default=0.8, gt=0)
     slide_padding_s: float = Field(default=0.35, ge=0)
+    captions: bool = True
 
 
 class BrandConfig(_Section):

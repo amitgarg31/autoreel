@@ -111,3 +111,16 @@ def test_theme_must_define_every_font_role(tmp_path: Path) -> None:
     broken.write_text(source.replace("  code: { file: JetBrainsMono-Medium.ttf, size: 32 }\n", ""))
     with pytest.raises(ValueError, match="no font for"):
         load_theme(str(broken))
+
+
+def test_captions_reserve_a_band_that_content_never_enters(
+    renderer: SlidesRenderer, idempotency_spec: ReelSpec, tmp_path: Path
+) -> None:
+    theme = renderer.theme
+    band = (0, theme.safe_area.bottom - theme.caption_band, 1080, theme.safe_area.bottom + 1)
+    background = Image.new("RGB", (band[2], band[3] - band[1]), theme.colors.background)
+    for frame in renderer.draw_frames(
+        idempotency_spec, _timeline(renderer, idempotency_spec), tmp_path
+    ):
+        region = Image.open(frame.path).crop(band)
+        assert ImageChops.difference(region, background).getbbox() is None, frame.path.name

@@ -30,7 +30,11 @@ fonts:
   label: { file: Inter-SemiBold.otf, size: 34 }
   tag: { file: Inter-Bold.otf, size: 26 }
   code: { file: JetBrainsMono-Medium.ttf, size: 32 }
+  caption: { file: Inter-Bold.otf, size: 54 }
 
 # Instagram overlays its UI on the top ~270 px, bottom ~670 px and sides ~65 px.
 # These bounds keep a little more room than that.
 safe_area: { left: 80, top: 290, right: 1000, bottom: 1240 }
+
+# Height kept free at the bottom of the safe area for burned-in captions (render.captions).
+caption_band: 150

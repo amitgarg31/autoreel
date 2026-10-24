@@ -11,8 +11,9 @@ its Content Publishing flow. No Facebook Page is needed.
 2. If a reel isn't in storage yet, it's uploaded to S3. Instagram then gets a presigned URL that
    is valid for one hour, which it uses to fetch the video.
 3. Read `content_publishing_limit` and skip the reel if the 24-hour quota is used up.
-4. `POST /{IG_USER_ID}/media` with `media_type=REELS`, `video_url`, `caption` and
-   `share_to_feed=true`. This creates a container.
+4. `POST /{IG_USER_ID}/media` with `media_type=REELS`, `video_url`, `caption`,
+   `share_to_feed=true`, and the hook slide as `cover_url` when one was uploaded. This creates a
+   container.
 5. Check the container's `status_code` once a minute for up to five minutes, as Meta
    recommends:
    - `FINISHED`: go on to publish;

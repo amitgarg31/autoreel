@@ -22,6 +22,28 @@ autoreel render tests/fixtures/idempotency.json   # → out/idempotency.mp4
   example "content is 1210px tall but only 854px fit; cut text or split the slide".
 - **Code:** Pygments tokenizes it, and its tokens map to the theme's `code_*` colors.
 
+## Captions
+
+When a reel has a voice and `render.captions` is on (the default), the narration is burned in
+word by word, for the many viewers who watch Reels muted:
+- the words are grouped into phrases of up to 4 words or 24 characters;
+- a phrase ends at a full stop, a question or a pause in the voice, and never crosses a slide;
+- the word being spoken sits on an amber pill.
+
+The captions live in a band (`caption_band`, 150 px) at the bottom of the safe area. The layout
+keeps that band free on every slide, and keeps it free in silent dry runs too, so a spec lays
+out the same way whether or not it has a voice.
+
+The local ffmpeg build has no subtitle filters, so captions don't use them. Each caption state
+is a small transparent PNG, and ffmpeg's concat demuxer plays them as a single `overlay` input,
+however many words the reel has.
+
+## Cover image
+
+Every render also writes `<name>-cover.jpg`: the hook slide, fully built. The Instagram
+connector sends it as `cover_url`, so the profile grid shows the hook instead of a frame
+Instagram picks.
+
 ## Element look
 
 | Element | Drawn as |

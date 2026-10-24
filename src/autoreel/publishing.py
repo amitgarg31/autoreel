@@ -128,6 +128,7 @@ def _ensure_uploaded(
     item: QueuedReel, storage: StoragePlugin, settings: Settings, report: PublishReport
 ) -> bool:
     """Reels made on a machine with no storage configured are uploaded at publish time."""
+    _ensure_cover_uploaded(item, storage, settings)
     if item.remote_video_key is not None:
         return True
     video = item.video_path(settings.paths.root)
@@ -140,6 +141,17 @@ def _ensure_uploaded(
         report.failed.append((item.reel_id, "storage", str(error)))
         return False
     return True
+
+
+def _ensure_cover_uploaded(item: QueuedReel, storage: StoragePlugin, settings: Settings) -> None:
+    """A missing cover only costs the nicer grid thumbnail, so failures here never block."""
+    cover = item.cover_path(settings.paths.root)
+    if item.remote_cover_key is not None or cover is None or not cover.exists():
+        return
+    try:
+        item.remote_cover_key = storage.upload(cover, f"{item.reel_id}/cover.jpg", "image/jpeg").key
+    except StorageError as error:
+        log.warning("%s: cover upload failed, publishing without it: %s", item.reel_id, error)
 
 
 def _pending(item: QueuedReel) -> list[str]:

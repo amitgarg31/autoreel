@@ -32,17 +32,20 @@ class SlideLayout:
         return [item for item in self.placed if item.step_index <= step_index]
 
 
-def fit_slide(slide: Slide, theme: Theme) -> SlideLayout:
-    """Lay out every step of the slide at once, so earlier elements never move as more appear."""
-    layout = _layout(slide, theme, SCALES[0])
+def fit_slide(slide: Slide, theme: Theme, reserved_bottom: int = 0) -> SlideLayout:
+    """Lay out every step of the slide at once, so earlier elements never move as more appear.
+
+    `reserved_bottom` keeps that many pixels free above the safe area's bottom (for captions).
+    """
+    layout = _layout(slide, theme, SCALES[0], reserved_bottom)
     for scale in SCALES[1:]:
         if not layout.problems:
             break
-        layout = _layout(slide, theme, scale)
+        layout = _layout(slide, theme, scale, reserved_bottom)
     return layout
 
 
-def _layout(slide: Slide, theme: Theme, scale: float) -> SlideLayout:
+def _layout(slide: Slide, theme: Theme, scale: float, reserved_bottom: int) -> SlideLayout:
     area = theme.safe_area
     width = area.width
     gap = round(ELEMENT_GAP * scale)
@@ -56,7 +59,7 @@ def _layout(slide: Slide, theme: Theme, scale: float) -> SlideLayout:
             problems += [(step_index, problem) for problem in drawable.problems]
 
     top = area.top + CHROME_HEIGHT
-    available = area.bottom - top
+    available = area.bottom - reserved_bottom - top
     total = sum(drawable.height for _, drawable in prepared) + gap * (len(prepared) - 1)
     if total > available:
         problems.append(

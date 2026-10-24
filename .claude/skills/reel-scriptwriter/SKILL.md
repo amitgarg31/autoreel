@@ -19,9 +19,17 @@ reads one line of narration per slide. Your output is one ReelSpec JSON object a
   The screen carries keywords, code and diagrams; the narration carries the explanation. Never
   put the full narration on screen.
 - **Concrete over abstract.** Real numbers, real HTTP, real SQL, real function names.
-- **End with a crisp takeaway** on the last slide, plus a short follow prompt in the narration
-  that names the series ("Follow for more backend, explained."). Never promise a length
-  ("in 30 seconds"): reels run 40–60 s.
+- **Make them think once.** Include one "pause and think" beat, usually the interview question:
+  put the question in the slide's first step, say "Pause and think" in the narration, and reveal
+  the answer in a later step whose cue comes at least six words after the question ends. That
+  gives the viewer about two seconds to guess before the answer appears.
+- **End with a crisp takeaway** on the last slide. Close its narration with a short question
+  viewers can answer in the comments ("Unique constraint or Redis, which would you use?"),
+  then a follow prompt that names the series ("Follow for more backend, explained."). Never
+  promise a length ("in 30 seconds"): reels run 40–60 s.
+- **Narration is also captions.** Every spoken word is burned in on screen as it is said, for
+  people watching muted. Write lines that read well as text: short sentences, no parentheses,
+  no symbols that are spoken differently from how they look (say "arrow", not "→").
 - **Be correct.** A senior engineer will review every claim. Prefer a simpler true statement to a
   clever half-true one. Code must be correct as written, including concurrency and edge cases
   the slide implies.

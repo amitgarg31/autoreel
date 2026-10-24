@@ -84,14 +84,19 @@ class InstagramClient:
             duration_s=int(config.get("quota_duration", 86400)),
         )
 
-    def create_reel_container(self, user_id: str, video_url: str, caption: str) -> str:
-        body = self._post(
-            f"{user_id}/media",
-            media_type="REELS",
-            video_url=video_url,
-            caption=caption,
-            share_to_feed="true",
-        )
+    def create_reel_container(
+        self, user_id: str, video_url: str, caption: str, cover_url: str | None = None
+    ) -> str:
+        fields = {
+            "media_type": "REELS",
+            "video_url": video_url,
+            "caption": caption,
+            "share_to_feed": "true",
+        }
+        if cover_url:
+            # Overrides thumb_offset; Instagram shows this image on the profile grid.
+            fields["cover_url"] = cover_url
+        body = self._post(f"{user_id}/media", **fields)
         return str(body["id"])
 
     def container_status(self, container_id: str) -> tuple[str, str | None]:
