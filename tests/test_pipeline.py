@@ -70,6 +70,12 @@ def test_live_runs_queue_publishable_reels(offline_root: Path) -> None:
     assert "pagination" in history.settled_topic_ids()
 
 
+def test_dry_run_previews_do_not_take_live_slots(offline_root: Path) -> None:
+    generate(load_settings(offline_root), topic_id="pagination", now=SATURDAY)
+    live = generate(load_settings(offline_root, dry_run=False), topic_id="indexes", now=SATURDAY)
+    assert live.queued[0].scheduled_for.day == 26  # Monday, despite the preview queued there
+
+
 def test_regenerating_a_topic_the_same_day_gets_a_new_folder(offline_root: Path) -> None:
     first = generate(load_settings(offline_root), topic_id="pagination", now=SATURDAY).queued[0]
     second = generate(load_settings(offline_root), topic_id="pagination", now=SATURDAY).queued[0]

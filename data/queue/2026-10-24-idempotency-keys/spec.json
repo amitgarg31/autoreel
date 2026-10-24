@@ -1,0 +1,310 @@
+{
+  "spec_version": 1,
+  "topic_id": "idempotency-keys",
+  "title": "Idempotency keys: why Pay twice charges once",
+  "target_duration_s": 52,
+  "slides": [
+    {
+      "id": "hook",
+      "narration": "You tapped Pay. The screen froze, so you tapped again. Were you charged twice?",
+      "steps": [
+        {
+          "cue": null,
+          "elements": [
+            {
+              "type": "heading",
+              "text": "Paid twice?",
+              "level": 1
+            }
+          ]
+        },
+        {
+          "cue": "tapped again",
+          "elements": [
+            {
+              "type": "text",
+              "text": "One payment. Two requests. What does the server do?",
+              "tone": "accent",
+              "size": "body"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "problem",
+      "narration": "The first request worked, but the response got lost. The client retries. The server charges again.",
+      "steps": [
+        {
+          "cue": null,
+          "elements": [
+            {
+              "type": "heading",
+              "text": "The retry problem",
+              "level": 2
+            }
+          ]
+        },
+        {
+          "cue": "response got lost",
+          "elements": [
+            {
+              "type": "flow",
+              "direction": "vertical",
+              "nodes": [
+                {
+                  "id": "c",
+                  "label": "Client sends POST /payments",
+                  "tone": "default"
+                },
+                {
+                  "id": "s",
+                  "label": "Server charges the card",
+                  "tone": "good"
+                },
+                {
+                  "id": "r",
+                  "label": "Response lost, client retries",
+                  "tone": "bad"
+                }
+              ],
+              "edges": [
+                {
+                  "from": "c",
+                  "to": "s",
+                  "label": null
+                },
+                {
+                  "from": "s",
+                  "to": "r",
+                  "label": "timeout"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "cue": "charges again",
+          "elements": [
+            {
+              "type": "text",
+              "text": "Two requests. Two charges.",
+              "tone": "bad",
+              "size": "small"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "key",
+      "narration": "The fix: an idempotency key. The client makes one unique ID per payment, and every retry reuses it.",
+      "steps": [
+        {
+          "cue": null,
+          "elements": [
+            {
+              "type": "heading",
+              "text": "Idempotency key",
+              "level": 2
+            }
+          ]
+        },
+        {
+          "cue": "unique ID",
+          "elements": [
+            {
+              "type": "code",
+              "language": "http",
+              "code": "POST /payments HTTP/1.1\nIdempotency-Key: 7f3a9c1e-42b0\nContent-Type: application/json\n\n{\"amount\": 500}",
+              "highlight_lines": [
+                2
+              ]
+            }
+          ]
+        },
+        {
+          "cue": "reuses it",
+          "elements": [
+            {
+              "type": "text",
+              "text": "Same payment, same key. Every time.",
+              "tone": "good",
+              "size": "body"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "server",
+      "narration": "The server inserts the key first, under a unique constraint. Only one request wins. No row back means a retry: return the saved response, or 409 if still processing.",
+      "steps": [
+        {
+          "cue": null,
+          "elements": [
+            {
+              "type": "heading",
+              "text": "Server logic",
+              "level": 2
+            }
+          ]
+        },
+        {
+          "cue": "unique constraint",
+          "elements": [
+            {
+              "type": "code",
+              "language": "sql",
+              "code": "-- idem_key is UNIQUE\nINSERT INTO payments (idem_key, amount)\nVALUES ('7f3a9c1e-42b0', 500)\nON CONFLICT (idem_key) DO NOTHING\nRETURNING id;",
+              "highlight_lines": [
+                4
+              ]
+            }
+          ]
+        },
+        {
+          "cue": "No row back",
+          "elements": [
+            {
+              "type": "callout",
+              "tone": "good",
+              "title": null,
+              "text": "Row back: first request, charge the card. No row: a retry. Return the saved response, or 409 if the first is still running."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "details",
+      "narration": "Save the response with the key. If the same key arrives with a different body, reject it.",
+      "steps": [
+        {
+          "cue": null,
+          "elements": [
+            {
+              "type": "heading",
+              "text": "Two details",
+              "level": 2
+            },
+            {
+              "type": "text",
+              "text": "Store the response next to the key, so retries get the same answer.",
+              "tone": "good",
+              "size": "body"
+            }
+          ]
+        },
+        {
+          "cue": "different body",
+          "elements": [
+            {
+              "type": "text",
+              "text": "Same key, different body? Reject it with a 422.",
+              "tone": "accent",
+              "size": "body"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "interview",
+      "narration": "Interview question. Why isn't disabling the Pay button enough? Pause and think. Retries also come from networks and proxies, not just double taps.",
+      "steps": [
+        {
+          "cue": null,
+          "elements": [
+            {
+              "type": "heading",
+              "text": "Interview question",
+              "level": 2
+            },
+            {
+              "type": "text",
+              "text": "Why isn't disabling the Pay button enough?",
+              "tone": "accent",
+              "size": "body"
+            }
+          ]
+        },
+        {
+          "cue": "networks",
+          "elements": [
+            {
+              "type": "callout",
+              "tone": "good",
+              "title": "The server must dedupe",
+              "text": "Retries also come from networks, proxies and client SDKs, not only from double taps."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "takeaway",
+      "narration": "A retry should repeat the result, not the charge. Unique key, unique constraint, saved response. Unique constraint or Redis, which would you use? Follow for more backend, explained.",
+      "steps": [
+        {
+          "cue": null,
+          "elements": [
+            {
+              "type": "heading",
+              "text": "Retries should be safe",
+              "level": 2
+            }
+          ]
+        },
+        {
+          "cue": "Unique key",
+          "elements": [
+            {
+              "type": "flow",
+              "direction": "vertical",
+              "nodes": [
+                {
+                  "id": "a",
+                  "label": "Client: one key per payment",
+                  "tone": "default"
+                },
+                {
+                  "id": "b",
+                  "label": "Server: insert key, unique constraint",
+                  "tone": "accent"
+                },
+                {
+                  "id": "c",
+                  "label": "Retry: return saved response",
+                  "tone": "good"
+                }
+              ],
+              "edges": [
+                {
+                  "from": "a",
+                  "to": "b",
+                  "label": null
+                },
+                {
+                  "from": "b",
+                  "to": "c",
+                  "label": null
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "caption": {
+    "text": "You tapped Pay, the screen froze, and you tapped again. Were you charged twice?\n\nNot if the API uses an idempotency key. The client creates one unique ID per payment and reuses it on every retry. The server stores the key under a unique constraint, so only one request wins. A retry should repeat the result, not the charge.\n\nUnique constraint or Redis, which would you use?",
+    "hashtags": [
+      "#backend",
+      "#softwareengineering",
+      "#systemdesign",
+      "#api",
+      "#idempotency"
+    ]
+  }
+}

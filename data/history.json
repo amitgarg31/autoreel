@@ -1,4 +1,44 @@
 {
   "version": 1,
-  "entries": []
+  "entries": [
+    {
+      "reel_id": null,
+      "topic_id": "idempotency-keys",
+      "status": "failed",
+      "generated_at": "2026-10-24T16:14:39.983325Z",
+      "model": null,
+      "fact_check": null,
+      "skip_reason": null,
+      "publications": {},
+      "errors": [
+        {
+          "at": "2026-10-24T16:14:39.983325Z",
+          "stage": "script",
+          "message": "no valid ReelSpec after 3 attempts: slides.4.steps.0.elements.1.code: Value error, a code line is 43 columns; the limit is 42"
+        }
+      ],
+      "dry_run": false
+    },
+    {
+      "reel_id": "2026-10-24-idempotency-keys",
+      "topic_id": "idempotency-keys",
+      "status": "published",
+      "generated_at": "2026-10-24T16:18:12.685551Z",
+      "model": "claude-sonnet-5-5",
+      "fact_check": {
+        "verdict": "fix",
+        "issues": 1
+      },
+      "skip_reason": null,
+      "publications": {
+        "instagram": {
+          "media_id": "18125237329902326",
+          "permalink": "https://www.instagram.com/reel/De4j_J_j3m2/",
+          "published_at": "2026-10-24T16:29:32.064274Z"
+        }
+      },
+      "errors": [],
+      "dry_run": false
+    }
+  ]
 }

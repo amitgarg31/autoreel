@@ -1,0 +1,7 @@
+You tapped Pay, the screen froze, and you tapped again. Were you charged twice?
+
+Not if the API uses an idempotency key. The client creates one unique ID per payment and reuses it on every retry. The server stores the key under a unique constraint, so only one request wins. A retry should repeat the result, not the charge.
+
+Unique constraint or Redis, which would you use?
+
+#backend #softwareengineering #systemdesign #api #idempotency

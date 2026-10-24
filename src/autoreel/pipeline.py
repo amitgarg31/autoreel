@@ -197,7 +197,10 @@ def _produce(
         _upload(plugins.storage, cover, f"{reel_id}/cover.jpg", "image/jpeg") if cover else None
     )
     slot = next_free_slot(
-        settings.app.schedule, (item.scheduled_for for item in manifest.items), now
+        settings.app.schedule,
+        # Previews never publish, so they and live reels keep separate calendars.
+        (item.scheduled_for for item in manifest.items if item.dry_run == settings.dry_run),
+        now,
     )
     log.info("queued %s for %s (%.1fs)", reel_id, slot.isoformat(), rendered.duration_s)
     return QueuedReel(
