@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "tracks": [
+    {
+      "id": "lofi-focus",
+      "prompt": "Instrumental lo-fi hip hop beat for a tech tutorial: soft electric piano, warm bass, light vinyl crackle, steady 85 BPM groove, calm and focused, no vocals, consistent energy so it loops cleanly.",
+      "length_s": 75
+    },
+    {
+      "id": "upbeat-tech",
+      "prompt": "Upbeat modern electronic background music for a fast tech explainer video: plucky synths, punchy but light drums, 110 BPM, positive and curious, no vocals, steady energy with no big drops.",
+      "length_s": 75
+    },
+    {
+      "id": "minimal-pulse",
+      "prompt": "Minimal ambient electronic pulse for an educational coding video: soft arpeggiated synth, subtle percussion, 100 BPM, clean and inquisitive, no vocals, gentle and even throughout.",
+      "length_s": 75
+    }
+  ],
+  "effects": [
+    {
+      "id": "whoosh",
+      "prompt": "Quick airy swoosh transition sound for a slide change in a short video, clean and soft, no reverb tail.",
+      "length_s": 0.8
+    },
+    {
+      "id": "pop",
+      "prompt": "Soft subtle user-interface pop, a short gentle click as text appears on screen.",
+      "length_s": 0.5
+    }
+  ]
+}

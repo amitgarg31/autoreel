@@ -17,6 +17,7 @@ from typing import cast
 from connectors.base import Connector
 from plugins.base import (
     LLMPlugin,
+    MusicPlugin,
     Plugin,
     PluginContext,
     RendererPlugin,
@@ -29,6 +30,7 @@ PLUGIN_BASES: dict[str, type[Plugin]] = {
     "tts": TTSPlugin,
     "renderer": RendererPlugin,
     "storage": StoragePlugin,
+    "music": MusicPlugin,
 }
 
 _NAME = re.compile(r"^[a-z][a-z0-9_]*$")

@@ -91,6 +91,7 @@ class PluginSelection(_Section):
     tts: str = "none"
     renderer: str = "slides"
     storage: str = "s3"
+    music: str = "elevenlabs"
 
 
 class GenerateConfig(_Section):
@@ -114,6 +115,10 @@ class RenderConfig(_Section):
     min_first_step_s: float = Field(default=0.8, gt=0)
     slide_padding_s: float = Field(default=0.35, ge=0)
     captions: bool = True
+    music: bool = True
+    # Background level under the voice, before ducking. Around -20 dB keeps the voice in front.
+    music_volume_db: float = Field(default=-20.0, le=0)
+    sound_effects: bool = True
 
 
 class BrandConfig(_Section):

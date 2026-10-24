@@ -9,6 +9,7 @@ plugins:
   tts: none
   renderer: slides
   storage: s3
+  music: elevenlabs     # makes the audio library; see `autoreel assets generate`
 
 # Platforms to publish to, looked up as connectors/<name>/connector.py.
 connectors:
@@ -34,6 +35,9 @@ render:
   min_first_step_s: 0.8   # ...except a slide's opening step, which follows the swipe
   slide_padding_s: 0.35   # silence after each slide's narration
   captions: true          # burn in word-by-word captions when the reel has a voice
+  music: true             # background track from assets/audio, ducked under the voice
+  music_volume_db: -20
+  sound_effects: true     # whoosh on slide changes, soft pop on reveals
 
 brand:
   series_tag: "BACKEND, EXPLAINED"

@@ -15,6 +15,7 @@ Pick one by name in `config/settings.yaml` under `plugins:`, or with the env ove
 | tts | [none](tts/none/) | Silent; timings estimated from word count | ✅ | `TTS_PROVIDER=none` |
 | tts | [elevenlabs](tts/elevenlabs/) | Voice per slide, with word timings | ✅ | `TTS_PROVIDER=elevenlabs` |
 | renderer | [slides](renderer/slides/) | Pillow + ffmpeg slide animation, 1080×1920 H.264 | ✅ | `plugins.renderer` |
+| music | [elevenlabs](music/elevenlabs/) | Generates the background tracks and sound effects (once) | ✅ | `plugins.music` |
 | storage | [s3](storage/s3/) | Upload mp4, presigned URL Meta can fetch | ✅ | `STORAGE_PROVIDER=s3` |
 
 A plugin kept outside this repo can be named as `package.module:ClassName`.

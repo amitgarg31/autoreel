@@ -12,6 +12,7 @@ from typing import Annotated
 
 import typer
 
+from autoreel.assets import generate_missing
 from autoreel.pipeline import generate as run_generate
 from autoreel.pipeline import render_reel
 from autoreel.publishing import publish as run_publish
@@ -25,13 +26,22 @@ from autoreel.store import read_model
 from autoreel.suggest import save_suggestions, suggest_topics
 from autoreel.topics import load_topic_tree
 from connectors.base import Connector, PublishError, RefreshableCredentials
-from plugins.base import LLMPlugin, PluginContext, RendererPlugin, TTSPlugin
+from plugins.base import (
+    LLMPlugin,
+    MusicError,
+    MusicPlugin,
+    PluginContext,
+    RendererPlugin,
+    TTSPlugin,
+)
 
 app = typer.Typer(no_args_is_help=True, add_completion=False, help=__doc__)
 topics_app = typer.Typer(no_args_is_help=True, help="Inspect and grow the topic tree.")
 instagram_app = typer.Typer(no_args_is_help=True, help="Instagram account utilities.")
 app.add_typer(topics_app, name="topics")
+assets_app = typer.Typer(no_args_is_help=True, help="The audio library (music, effects).")
 app.add_typer(instagram_app, name="instagram")
+app.add_typer(assets_app, name="assets")
 
 STATUS_MARKERS = {
     None: "○",
@@ -195,7 +205,9 @@ def render(
 
     out_path = out or settings.paths.root / "out" / f"{spec_file.stem}.mp4"
     audio_dir = out_path.with_name(f"{out_path.stem}-audio")
-    rendered = render_reel(spec, voice, renderer, settings.app.render, audio_dir, out_path)
+    rendered = render_reel(
+        spec, voice, renderer, settings.app.render, audio_dir, out_path, settings.paths.root
+    )
     typer.echo(
         f"Rendered {rendered.video_path} ({rendered.duration_s:.1f}s, "
         f"{rendered.width}x{rendered.height})"
@@ -268,6 +280,23 @@ def status(context: typer.Context) -> None:
 
 
 # ── instagram ────────────────────────────────────────────────────────────────
+
+
+@assets_app.command("generate")
+def assets_generate(context: typer.Context) -> None:
+    """Generate the background tracks and sound effects listed in assets/audio/library.json."""
+    settings = _settings(context)
+    plugin_context = PluginContext(dry_run=False, paths=settings.paths, app=settings.app)
+    music = load_plugin("music", settings.app.plugins.music, plugin_context)
+    assert isinstance(music, MusicPlugin)
+    try:
+        made = generate_missing(settings.paths.root, music)
+    except MusicError as error:
+        typer.echo(f"Generation failed: {error}", err=True)
+        raise typer.Exit(code=1) from error
+    for path in made:
+        typer.echo(f"made  {path.relative_to(settings.paths.root)}")
+    typer.echo("The audio library is complete." if made else "Nothing to do: every file exists.")
 
 
 @instagram_app.command("check")

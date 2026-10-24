@@ -24,6 +24,7 @@ from plugins.base import (
     LLMPlugin,
     LLMRequest,
     LLMResponse,
+    MusicPlugin,
     PluginContext,
     RendererPlugin,
     RenderResult,
@@ -154,3 +155,41 @@ class FakeConnector(Connector):
             permalink=f"https://instagram.test/reel/{reel.reel_id}",
             published_at=datetime(2026, 10, 26, 13, 31, tzinfo=UTC),
         )
+
+
+class ToneMusic(MusicPlugin):
+    """Writes real (quiet) tones instead of calling a music API; records what was asked for."""
+
+    name = "tone-music"
+    requests: list[tuple[str, str]] = []
+
+    def compose_track(self, prompt: str, length_s: float, out_path: Path) -> Path:
+        ToneMusic.requests.append(("track", prompt))
+        return _tone(out_path, length_s, 220, 0.5)
+
+    def compose_effect(self, prompt: str, length_s: float, out_path: Path) -> Path:
+        ToneMusic.requests.append(("effect", prompt))
+        return _tone(out_path, length_s, 880, 0.01)
+
+
+def _tone(path: Path, seconds: float, frequency: int, volume: float) -> Path:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    subprocess.run(
+        [
+            "ffmpeg",
+            "-v",
+            "error",
+            "-y",
+            "-f",
+            "lavfi",
+            "-i",
+            f"sine=frequency={frequency}:duration={seconds}",
+            "-af",
+            f"volume={volume}",
+            "-c:a",
+            "libmp3lame",
+            str(path),
+        ],
+        check=True,
+    )
+    return path

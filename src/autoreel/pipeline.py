@@ -9,7 +9,8 @@ from dataclasses import dataclass, field
 from datetime import UTC, datetime
 from pathlib import Path
 
-from autoreel.audio import AudioError, build_narration
+from autoreel.assets import effect, pick_track
+from autoreel.audio import AudioError, SoundCue, build_narration, build_soundtrack
 from autoreel.registry import load_plugin
 from autoreel.scheduling import next_free_slot
 from autoreel.schemas.history import ErrorRecord, History, HistoryEntry, HistoryStatus
@@ -189,6 +190,7 @@ def _produce(
         settings.app.render,
         reel_dir / "audio",
         reel_dir / "reel.mp4",
+        settings.paths.root,
     )
 
     remote_key = _upload(plugins.storage, reel_dir / "reel.mp4", f"{reel_id}/reel.mp4", "video/mp4")
@@ -235,8 +237,9 @@ def render_reel(
     render_config: RenderConfig,
     audio_dir: Path,
     out_path: Path,
+    root: Path,
 ) -> RenderResult:
-    """Voice every slide, time the build steps to the voice, mix the narration, render."""
+    """Voice every slide, time the build steps to the voice, mix the soundtrack, render."""
     narrations = [slide.narration for slide in spec.slides]
     clips = [
         tts.synthesize(
@@ -250,7 +253,38 @@ def render_reel(
     timeline = build_timeline(spec, clips, render_config)
     _save_timeline(spec, timeline, audio_dir / "timeline.json")
     narration = build_narration(clips, timeline, audio_dir / "narration.wav")
-    return renderer.render(spec, timeline, narration, out_path)
+    track = pick_track(root, spec.topic_id) if render_config.music else None
+    cues = _sound_cues(timeline, root) if render_config.sound_effects else []
+    soundtrack = build_soundtrack(
+        narration,
+        track,
+        cues,
+        timeline.duration_s + render_config.fade_s,
+        render_config.music_volume_db,
+        audio_dir / "soundtrack.wav",
+    )
+    return renderer.render(spec, timeline, soundtrack, out_path)
+
+
+# A whoosh leads each swipe slightly, so the sound and the motion land together.
+WHOOSH_LEAD_S = 0.12
+
+
+def _sound_cues(timeline: Timeline, root: Path) -> list[SoundCue]:
+    """A whoosh on every slide change and a soft pop on every reveal within a slide."""
+    whoosh, pop = effect(root, "whoosh"), effect(root, "pop")
+    cues: list[SoundCue] = []
+    for number, (slide, start) in enumerate(
+        zip(timeline.slides, timeline.slide_starts_s(), strict=True)
+    ):
+        if number > 0 and whoosh is not None:
+            cues.append(SoundCue(max(start - WHOOSH_LEAD_S, 0.0), whoosh, -12.0))
+        reveal = start
+        for duration in slide.step_durations_s[:-1]:
+            reveal += duration
+            if pop is not None:
+                cues.append(SoundCue(reveal, pop, -16.0))
+    return cues
 
 
 def _save_timeline(spec: ReelSpec, timeline: Timeline, path: Path) -> None:

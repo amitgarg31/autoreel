@@ -178,3 +178,23 @@ class StoragePlugin(Plugin):
 
     @abstractmethod
     def delete(self, key: str) -> None: ...
+
+
+# ── Music and sound effects ──────────────────────────────────────────────────
+
+
+class MusicError(RuntimeError):
+    """A track or sound effect could not be generated."""
+
+
+class MusicPlugin(Plugin):
+    """Makes the audio library (background tracks and effects); runs once, not per reel."""
+
+    kind = "music"
+
+    @abstractmethod
+    def compose_track(self, prompt: str, length_s: float, out_path: Path) -> Path:
+        """An instrumental background track, with no vocals."""
+
+    @abstractmethod
+    def compose_effect(self, prompt: str, length_s: float, out_path: Path) -> Path: ...

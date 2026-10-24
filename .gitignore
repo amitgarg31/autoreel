@@ -22,3 +22,6 @@ data/queue/**/frames/
 out/
 
 .DS_Store
+
+# Generated audio library (ElevenLabs output is licensed to the account, not redistributed)
+assets/audio/*.mp3
