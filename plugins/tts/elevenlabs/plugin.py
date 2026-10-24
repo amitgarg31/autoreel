@@ -14,10 +14,14 @@ from pydantic import BaseModel, SecretStr, field_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 from autoreel.audio import probe_duration
+from autoreel.schemas.reel_spec import strip_tags
 from plugins.base import PluginContext, SpeechClip, TTSError, TTSPlugin, WordTiming
 
 API_BASE = "https://api.elevenlabs.io"
-DEFAULT_MODEL = "eleven_multilingual_v2"
+DEFAULT_MODEL = "eleven_v4"
+# Models that perform inline delivery tags; for any other model the tags are removed first,
+# or they would be read out loud.
+TAG_MODELS = frozenset({"eleven_v3", "eleven_v4"})
 OUTPUT_FORMAT = "mp3_44100_128"
 # 429 means too many concurrent requests or a rate limit; 5xx is ElevenLabs' side. Both pass.
 RETRYABLE_STATUS = frozenset({429, 500, 502, 503, 504})
@@ -78,11 +82,13 @@ class ElevenLabsTTS(TTSPlugin):
             raise TTSError(
                 "ELEVENLABS_VOICE_ID is not set (pick one at elevenlabs.io/app/voice-library)"
             )
-        body: dict[str, Any] = {"text": text, "model_id": self.config.elevenlabs_model_id}
+        model = self.config.elevenlabs_model_id
+        spoken = text if model in TAG_MODELS else strip_tags(text)
+        body: dict[str, Any] = {"text": spoken, "model_id": model}
         if previous_text:
-            body["previous_text"] = previous_text
+            body["previous_text"] = strip_tags(previous_text)
         if next_text:
-            body["next_text"] = next_text
+            body["next_text"] = strip_tags(next_text)
 
         # The sidecar records what produced the clip, so re-rendering the same narration (after
         # a theme change, say) reuses the audio instead of paying for it again.
@@ -134,9 +140,10 @@ class ElevenLabsTTS(TTSPlugin):
 
 
 def words_from_alignment(alignment: _Alignment) -> list[WordTiming]:
-    """Group per-character timings into words, split on whitespace."""
+    """Group per-character timings into words, split on whitespace, skipping [tags]."""
     words: list[WordTiming] = []
     current, start, end = "", 0.0, 0.0
+    in_tag = False
     timings = zip(
         alignment.characters,
         alignment.character_start_times_seconds,
@@ -144,10 +151,14 @@ def words_from_alignment(alignment: _Alignment) -> list[WordTiming]:
         strict=True,
     )
     for character, char_start, char_end in timings:
-        if character.isspace():
+        if character == "[":
+            in_tag = True
+        if in_tag or character.isspace():
             if current:
                 words.append(WordTiming(current, start, end))
             current = ""
+            if character == "]":
+                in_tag = False
             continue
         if not current:
             start = char_start

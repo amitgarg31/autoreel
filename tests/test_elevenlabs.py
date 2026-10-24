@@ -93,7 +93,7 @@ def test_synthesize_writes_audio_and_returns_word_timings(
     assert sent.url.params["output_format"] == "mp3_44100_128"
     assert json.loads(sent.content) == {
         "text": "Tap again",
-        "model_id": "eleven_multilingual_v2",
+        "model_id": "eleven_v4",
         "previous_text": "Before.",
         "next_text": "After.",
     }
@@ -161,3 +161,36 @@ def test_same_narration_reuses_the_saved_clip(
 
     plugin.synthesize("Tap again", tmp_path / "01.mp3", next_text="Something else.")
     assert route.call_count == 2
+
+
+def test_alignment_skips_delivery_tags() -> None:
+    words = words_from_alignment(_Alignment.model_validate(_alignment("[excited] Tap [pause] now")))
+    assert [w.word for w in words] == ["Tap", "now"]
+
+
+@needs_ffmpeg
+@respx.mock
+def test_tags_are_removed_for_models_that_would_read_them_aloud(
+    plugin: ElevenLabsTTS, mp3_base64: str, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    plugin.config = plugin.config.model_copy(
+        update={"elevenlabs_model_id": "eleven_multilingual_v2"}
+    )
+    route = respx.post(URL).mock(
+        return_value=httpx.Response(200, json={"audio_base64": mp3_base64})
+    )
+    plugin.synthesize("[excited] Tap again", tmp_path / "01.mp3", previous_text="[pause] Before.")
+    sent = json.loads(route.calls.last.request.content)
+    assert (sent["text"], sent["previous_text"]) == ("Tap again", "Before.")
+
+
+@needs_ffmpeg
+@respx.mock
+def test_tags_reach_expressive_models(
+    plugin: ElevenLabsTTS, mp3_base64: str, tmp_path: Path
+) -> None:
+    route = respx.post(URL).mock(
+        return_value=httpx.Response(200, json={"audio_base64": mp3_base64})
+    )
+    plugin.synthesize("[excited] Tap again", tmp_path / "01.mp3")
+    assert json.loads(route.calls.last.request.content)["text"] == "[excited] Tap again"

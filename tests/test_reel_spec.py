@@ -86,3 +86,33 @@ def test_narration_word_limit(idempotency_spec_data: dict) -> None:
 
     with pytest.raises(ValidationError, match="words"):
         ReelSpec.model_validate(_with(idempotency_spec_data, ramble))
+
+
+def test_delivery_tags_are_not_words() -> None:
+    from autoreel.schemas.reel_spec import strip_tags, words
+
+    assert words("[excited] You tapped [pause] Pay") == ["you", "tapped", "pay"]
+    assert strip_tags("[excited] You  tapped [pause] Pay.") == "You tapped Pay."
+
+
+def test_unknown_or_too_many_tags_are_rejected(idempotency_spec_data: dict) -> None:
+    def tag(narration: str):
+        def mutate(d: dict) -> None:
+            d["slides"][0]["narration"] = narration
+
+        return mutate
+
+    with pytest.raises(ValidationError, match="unknown delivery tags"):
+        ReelSpec.model_validate(
+            _with(idempotency_spec_data, tag("[shouting] Charged twice? tapped again"))
+        )
+    with pytest.raises(ValidationError, match="at most 2 delivery tags"):
+        ReelSpec.model_validate(
+            _with(
+                idempotency_spec_data,
+                tag("[excited] a [pause] b [curious] charged twice tapped again"),
+            )
+        )
+    ReelSpec.model_validate(
+        _with(idempotency_spec_data, tag("[excited] You tapped again. [pause] Charged twice?"))
+    )

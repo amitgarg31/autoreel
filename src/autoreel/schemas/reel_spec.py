@@ -26,10 +26,33 @@ MAX_CAPTION_CHARS = 2200
 
 _WORD = re.compile(r"[a-z0-9']+")
 _HASHTAG = re.compile(r"^#[A-Za-z0-9_]+$")
+_TAG = re.compile(r"\[([^\]]*)\]")
+
+# Delivery cues an expressive voice understands, written inline as "[excited] ...". They are
+# spoken as delivery, never as words: captions, word counts and cues all ignore them.
+DELIVERY_TAGS = frozenset(
+    {
+        "excited",
+        "curious",
+        "pause",
+        "serious",
+        "thoughtful",
+        "confident",
+        "surprised",
+        "whispers",
+        "laughs",
+        "sighs",
+    }
+)
+MAX_TAGS_PER_SLIDE = 2
+
+
+def strip_tags(text: str) -> str:
+    return " ".join(_TAG.sub(" ", text).split())
 
 
 def words(text: str) -> list[str]:
-    return _WORD.findall(text.lower())
+    return _WORD.findall(strip_tags(text).lower())
 
 
 class _Strict(BaseModel):
@@ -133,6 +156,12 @@ class Slide(_Strict):
     def one_short_line(cls, narration: str) -> str:
         if "\n" in narration.strip():
             raise ValueError("narration must be a single line")
+        tags = [tag.strip().lower() for tag in _TAG.findall(narration)]
+        unknown = sorted(set(tags) - DELIVERY_TAGS)
+        if unknown:
+            raise ValueError(f"unknown delivery tags {unknown}; use only {sorted(DELIVERY_TAGS)}")
+        if len(tags) > MAX_TAGS_PER_SLIDE:
+            raise ValueError(f"at most {MAX_TAGS_PER_SLIDE} delivery tags per slide")
         count = len(words(narration))
         if count > MAX_NARRATION_WORDS:
             raise ValueError(f"narration is {count} words; the limit is {MAX_NARRATION_WORDS}")
