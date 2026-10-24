@@ -3,6 +3,8 @@
 from __future__ import annotations
 
 import base64
+import hashlib
+import json
 import time
 from pathlib import Path
 from typing import Any
@@ -71,13 +73,6 @@ class ElevenLabsTTS(TTSPlugin):
         previous_text: str | None = None,
         next_text: str | None = None,
     ) -> SpeechClip:
-        speech = self._request(text, previous_text, next_text)
-        out_path.parent.mkdir(parents=True, exist_ok=True)
-        out_path.write_bytes(base64.b64decode(speech.audio_base64))
-        words = words_from_alignment(speech.alignment) if speech.alignment else None
-        return SpeechClip(path=out_path, duration_s=probe_duration(out_path), words=words)
-
-    def _request(self, text: str, previous_text: str | None, next_text: str | None) -> _TimedSpeech:
         voice_id = self.config.elevenlabs_voice_id
         if voice_id is None:
             raise TTSError(
@@ -89,6 +84,22 @@ class ElevenLabsTTS(TTSPlugin):
         if next_text:
             body["next_text"] = next_text
 
+        # The sidecar records what produced the clip, so re-rendering the same narration (after
+        # a theme change, say) reuses the audio instead of paying for it again.
+        sidecar = out_path.with_suffix(".json")
+        fingerprint = _fingerprint(voice_id, body)
+        cached = _read_sidecar(sidecar, fingerprint) if out_path.exists() else None
+        if cached is not None:
+            return SpeechClip(path=out_path, duration_s=probe_duration(out_path), words=cached)
+
+        speech = self._request(voice_id, body)
+        out_path.parent.mkdir(parents=True, exist_ok=True)
+        out_path.write_bytes(base64.b64decode(speech.audio_base64))
+        words = words_from_alignment(speech.alignment) if speech.alignment else None
+        _write_sidecar(sidecar, fingerprint, words)
+        return SpeechClip(path=out_path, duration_s=probe_duration(out_path), words=words)
+
+    def _request(self, voice_id: str, body: dict[str, Any]) -> _TimedSpeech:
         for attempt in range(1, MAX_ATTEMPTS + 1):
             is_last = attempt == MAX_ATTEMPTS
             try:
@@ -145,6 +156,25 @@ def words_from_alignment(alignment: _Alignment) -> list[WordTiming]:
     if current:
         words.append(WordTiming(current, start, end))
     return words
+
+
+def _fingerprint(voice_id: str, body: dict[str, Any]) -> str:
+    request = {"voice_id": voice_id, "output_format": OUTPUT_FORMAT, **body}
+    return hashlib.sha256(json.dumps(request, sort_keys=True).encode()).hexdigest()
+
+
+def _read_sidecar(path: Path, fingerprint: str) -> list[WordTiming] | None:
+    if not path.exists():
+        return None
+    saved = json.loads(path.read_text(encoding="utf-8"))
+    if saved.get("fingerprint") != fingerprint or saved.get("words") is None:
+        return None
+    return [WordTiming(word, start, end) for word, start, end in saved["words"]]
+
+
+def _write_sidecar(path: Path, fingerprint: str, words: list[WordTiming] | None) -> None:
+    timings = None if words is None else [[w.word, w.start_s, w.end_s] for w in words]
+    path.write_text(json.dumps({"fingerprint": fingerprint, "words": timings}, indent=1) + "\n")
 
 
 def _retry_delay(response: httpx.Response, attempt: int) -> float:

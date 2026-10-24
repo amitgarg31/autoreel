@@ -69,7 +69,9 @@ def _slide_timing(slide: Slide, clip: SpeechClip, render: RenderConfig) -> Slide
 
     starts = _interpolate(anchors, end=speech_s)
     for index in range(1, len(starts)):
-        starts[index] = max(starts[index], starts[index - 1] + render.min_step_s)
+        # The swipe already draws the eye to a new slide, so its opening step may be shorter.
+        minimum = render.min_first_step_s if index == 1 else render.min_step_s
+        starts[index] = max(starts[index], starts[index - 1] + minimum)
 
     end = max(speech_s + render.slide_padding_s, starts[-1] + render.min_step_s)
     boundaries = [*starts, end]
@@ -82,10 +84,12 @@ def _cue_time(cue: str, narration: str, clip: SpeechClip) -> float:
     # A reveal starts with a fade, so begin it a little early to land on the word.
     lead_s = 0.1
     if clip.words:
-        spoken = [(words(timing.word) or [""])[0] for timing in clip.words]
-        start = _find_run(spoken, cue_words)
+        # One spoken token can hold several narration words ("follow-up" → follow, up), so
+        # expand each token into all of its words, each carrying the token's start time.
+        spoken = [(word, timing.start_s) for timing in clip.words for word in words(timing.word)]
+        start = _find_run([word for word, _ in spoken], cue_words)
         if start is not None:
-            return max(clip.words[start].start_s - lead_s, 0.0)
+            return max(spoken[start][1] - lead_s, 0.0)
 
     narration_words = words(narration)
     start = _find_run(narration_words, cue_words) or 0

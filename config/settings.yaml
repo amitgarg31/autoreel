@@ -31,6 +31,7 @@ render:
   fade_s: 0.25            # transition length between steps and slides
   silent_wpm: 150         # reading speed used to time slides when there is no voice
   min_step_s: 1.6         # shortest time any build step stays on screen
+  min_first_step_s: 0.8   # ...except a slide's opening step, which follows the swipe
   slide_padding_s: 0.35   # silence after each slide's narration
 
 brand:

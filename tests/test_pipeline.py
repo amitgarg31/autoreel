@@ -42,7 +42,9 @@ def test_dry_run_queues_reels_on_free_slots(offline_root: Path) -> None:
     assert [r.scheduled_for.day for r in reels] == [26, 28]
 
     reel_dir = offline_root / reels[0].dir
-    assert {p.name for p in reel_dir.iterdir()} == {"spec.json", "caption.txt", "reel.mp4"}
+    assert {p.name for p in reel_dir.iterdir()} == {"spec.json", "caption.txt", "reel.mp4", "audio"}
+    timeline = json.loads((reel_dir / "audio" / "timeline.json").read_text())
+    assert [s["id"] for s in timeline["slides"]][0] == "hook"
     assert json.loads((reel_dir / "spec.json").read_text())["topic_id"] == "n-plus-one"
     assert (reel_dir / "caption.txt").read_text().rstrip().endswith("#softwareengineering")
 

@@ -138,3 +138,26 @@ def test_missing_settings_are_clear_errors(project_root: Path, tmp_path: Path) -
     tts = ElevenLabsTTS(PluginContext(dry_run=False, paths=settings.paths, app=settings.app))
     with pytest.raises(TTSError, match="ELEVENLABS_VOICE_ID is not set"):
         tts.synthesize("Hello", tmp_path / "01.mp3")
+
+
+@needs_ffmpeg
+@respx.mock
+def test_same_narration_reuses_the_saved_clip(
+    plugin: ElevenLabsTTS, mp3_base64: str, tmp_path: Path
+) -> None:
+    route = respx.post(URL).mock(
+        return_value=httpx.Response(
+            200,
+            json={
+                "audio_base64": mp3_base64,
+                "alignment": _alignment("Tap again"),
+            },
+        )
+    )
+    first = plugin.synthesize("Tap again", tmp_path / "01.mp3", next_text="After.")
+    again = plugin.synthesize("Tap again", tmp_path / "01.mp3", next_text="After.")
+    assert route.call_count == 1
+    assert again.words == first.words
+
+    plugin.synthesize("Tap again", tmp_path / "01.mp3", next_text="Something else.")
+    assert route.call_count == 2

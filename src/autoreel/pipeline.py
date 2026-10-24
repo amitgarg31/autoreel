@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import json
 import logging
 import random
 from dataclasses import dataclass, field
@@ -19,7 +20,7 @@ from autoreel.scripting import Script, ScriptError, ScriptWriter, TopicSkipped, 
 from autoreel.settings import RenderConfig, Settings
 from autoreel.skills import load_skill
 from autoreel.store import read_model, write_model
-from autoreel.timing import build_timeline
+from autoreel.timing import Timeline, build_timeline
 from autoreel.topics import LeafTopic, find_leaf, load_topic_tree, pick_topics
 from plugins.base import (
     LLMError,
@@ -219,8 +220,34 @@ def render_reel(
         for index, slide in enumerate(spec.slides)
     ]
     timeline = build_timeline(spec, clips, render_config)
+    _save_timeline(spec, timeline, audio_dir / "timeline.json")
     narration = build_narration(clips, timeline, audio_dir / "narration.wav")
     return renderer.render(spec, timeline, narration, out_path)
+
+
+def _save_timeline(spec: ReelSpec, timeline: Timeline, path: Path) -> None:
+    """When each step appears, for checking reveals against the voice after the fact."""
+    slides = []
+    for slide, timing, start in zip(
+        spec.slides, timeline.slides, timeline.slide_starts_s(), strict=True
+    ):
+        step_starts = [start + sum(timing.step_durations_s[:i]) for i in range(len(slide.steps))]
+        slides.append(
+            {
+                "id": slide.id,
+                "start_s": round(start, 3),
+                "steps": [
+                    {"cue": step.cue, "at_s": round(at, 3)}
+                    for step, at in zip(slide.steps, step_starts, strict=True)
+                ],
+            }
+        )
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(
+        json.dumps({"duration_s": round(timeline.duration_s, 3), "slides": slides}, indent=2)
+        + "\n",
+        encoding="utf-8",
+    )
 
 
 def _unique_reel_id(queue_dir: Path, base: str) -> str:

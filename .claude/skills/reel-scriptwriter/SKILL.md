@@ -32,7 +32,9 @@ reads one line of narration per slide. Your output is one ReelSpec JSON object a
   Spoken at ~150 words per minute, so 40 words is ~16 seconds; most slides should be 12–25 words.
 - `steps`: 1–6 per slide, each with 1–4 elements. Steps are cumulative: step 2 adds to step 1.
 - `cue` on a step (optional on the first step): a phrase copied **verbatim** from that slide's
-  narration. The step appears as that phrase is spoken. Pick 1–3 word phrases.
+  narration. The step appears as that phrase is spoken. Pick 1–3 word phrases, at least four
+  words into the narration: the slide's first step needs a moment on screen, so a cue in the
+  opening words is shown late.
 - Element types:
   - `heading`: `text` ≤ 80 chars, `level` 1 (hero, ≤ 5 words), 2 (slide title) or 3 (small kicker).
   - `text`: `text` ≤ 240 chars, `tone` default|muted|accent|good|bad, `size` body|small.
