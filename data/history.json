@@ -84,7 +84,7 @@
     {
       "reel_id": "2026-10-24-kafka-partitions",
       "topic_id": "kafka-partitions",
-      "status": "queued",
+      "status": "published",
       "generated_at": "2026-10-24T18:23:19.509199Z",
       "model": "claude-sonnet-5-5",
       "fact_check": {
@@ -97,7 +97,13 @@
         "rounds": 2
       },
       "skip_reason": null,
-      "publications": {},
+      "publications": {
+        "instagram": {
+          "media_id": "18099931685428999",
+          "permalink": "https://www.instagram.com/reel/De64SpYDPf0/",
+          "published_at": "2026-10-25T14:05:23.907597Z"
+        }
+      },
       "errors": [],
       "dry_run": false
     },
