@@ -15,7 +15,7 @@ from autoreel.audio import AudioError, SoundCue, build_narration, build_soundtra
 from autoreel.registry import load_plugin
 from autoreel.research import add_to_tree, fresh_leaf_count, research
 from autoreel.review import ReviewResult, pacing, preview_images, review_prompt
-from autoreel.scheduling import next_free_slot
+from autoreel.scheduling import free_slots, next_free_slot
 from autoreel.schemas.history import ErrorRecord, History, HistoryEntry, HistoryStatus
 from autoreel.schemas.queue import ConnectorState, QueuedReel, QueueManifest
 from autoreel.schemas.reel_spec import ReelSpec
@@ -101,9 +101,10 @@ def generate(
     if topic_id is not None:
         leaves = [find_leaf(tree, topic_id)]
     else:
-        leaves = pick_topics(tree, history, count or settings.app.generate.count, rng)
-    if not leaves:
-        log.warning("no topics left to generate; add leaves to config/topics.json")
+        wanted = count if count is not None else _empty_slots(settings, manifest, now)
+        leaves = pick_topics(tree, history, wanted, rng) if wanted else []
+        if not leaves and wanted:
+            log.warning("no topics left to generate; add leaves to config/topics.json")
 
     plugins = load_plugins(settings)
     writer = ScriptWriter(
@@ -125,6 +126,15 @@ def generate(
         write_model(paths.manifest_file, manifest)
         write_model(paths.history_file, history)
     return report
+
+
+def _empty_slots(settings: Settings, manifest: QueueManifest, now: datetime) -> int:
+    """How many reels a scheduled run should make: the empty days ahead, up to `count`."""
+    config = settings.app.generate
+    taken = (item.scheduled_for for item in manifest.items if item.dry_run == settings.dry_run)
+    empty = len(free_slots(settings.app.schedule, taken, now, config.fill_days))
+    log.info("%d empty slot(s) in the next %d days", empty, config.fill_days)
+    return min(empty, config.count)
 
 
 def _top_up_topics(settings: Settings, tree: TopicTree, history: History) -> TopicTree:

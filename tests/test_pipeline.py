@@ -107,3 +107,14 @@ def test_generate_command_renders_a_real_silent_reel(offline_root: Path) -> None
     assert "Mode: DRY RUN" in result.output and "queued   " in result.output
     video = next((offline_root / "data" / "queue").glob("*/reel.mp4"))
     assert video.stat().st_size > 100_000
+
+
+def test_scheduled_runs_fill_only_empty_slots_so_repeats_make_nothing(offline_root: Path) -> None:
+    settings_file = offline_root / "config" / "settings.yaml"
+    document = yaml.safe_load(settings_file.read_text())
+    document["generate"].update(count=7, fill_days=3)
+    settings_file.write_text(yaml.safe_dump(document))
+    first = generate(load_settings(offline_root, dry_run=False), now=SATURDAY)
+    assert [r.scheduled_for.day for r in first.queued] == [24, 25, 26]
+    again = generate(load_settings(offline_root, dry_run=False), now=SATURDAY)
+    assert again.queued == [] and again.failed == []

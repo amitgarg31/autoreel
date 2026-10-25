@@ -33,3 +33,15 @@ def test_publish_time_is_in_the_schedule_timezone() -> None:
     )
     # 19:00 IST is 13:30 UTC.
     assert next_free_slot(kolkata, [], SATURDAY) == datetime(2026, 10, 26, 13, 30, tzinfo=UTC)
+
+
+def test_free_slots_lists_only_empty_days_inside_the_window() -> None:
+    from autoreel.scheduling import free_slots
+
+    daily = ScheduleConfig(
+        publish_days=["mon", "tue", "wed", "thu", "fri", "sat", "sun"], publish_time=time(13, 30)
+    )
+    friday_evening = datetime(2026, 10, 30, 18, 0, tzinfo=UTC)
+    taken = [datetime(2026, 11, 2, 13, 30, tzinfo=UTC)]  # Monday already has a reel
+    slots = free_slots(daily, taken, friday_evening, days=7)
+    assert [s.day for s in slots] == [31, 1, 3, 4, 5, 6]

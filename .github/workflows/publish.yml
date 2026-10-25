@@ -2,8 +2,12 @@ name: Publish reels
 
 on:
   schedule:
-    # Daily, just after schedule.publish_time (13:30 UTC). Only reels whose slot has come go out.
+    # Daily, just after schedule.publish_time (13:30 UTC). GitHub's scheduler is best-effort and
+    # can skip a run, so two later runs back it up; publishing only posts reels that are due and
+    # not yet posted, so the extra runs are harmless.
     - cron: "35 13 * * *"
+    - cron: "35 15 * * *"
+    - cron: "35 19 * * *"
   workflow_dispatch:
     inputs:
       reel:

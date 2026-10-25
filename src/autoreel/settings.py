@@ -95,7 +95,10 @@ class PluginSelection(_Section):
 
 
 class GenerateConfig(_Section):
+    # The most reels one run makes. A scheduled run (no explicit count) makes only as many as
+    # there are empty slots in the next `fill_days`, so a repeated run makes nothing.
     count: int = Field(default=7, ge=1)
+    fill_days: int = Field(default=7, ge=1)
     max_spec_retries: int = Field(default=4, ge=1)
     max_fact_check_rejections: int = Field(default=2, ge=1)
     # Creative reviews per reel; every review but the last may send the script back once.

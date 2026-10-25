@@ -28,3 +28,17 @@ def next_free_slot(schedule: ScheduleConfig, taken: Iterable[datetime], now: dat
         if slot > local_now:
             return slot.astimezone(UTC)
     raise ValueError("no free publish slot in the next year; check schedule.publish_days")
+
+
+def free_slots(
+    schedule: ScheduleConfig, taken: Iterable[datetime], now: datetime, days: int
+) -> list[datetime]:
+    """Every publish slot after `now` and within `days` that has no reel yet, in UTC."""
+    existing = list(taken)
+    horizon = now + timedelta(days=days)
+    slots: list[datetime] = []
+    while True:
+        slot = next_free_slot(schedule, [*existing, *slots], now)
+        if slot > horizon:
+            return slots
+        slots.append(slot)

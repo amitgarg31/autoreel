@@ -16,7 +16,8 @@ connectors:
   - instagram
 
 generate:
-  count: 7                       # reels per `autoreel generate` run: one week of daily posts
+  count: 7                       # most reels per run; one week of daily posts
+  fill_days: 7                   # without --count, make reels only for empty slots this far ahead
   max_spec_retries: 4            # LLM attempts per call when JSON or validation fails
   max_fact_check_rejections: 2   # after this many rejections the topic is skipped
   review_rounds: 2               # creative reviews (reel-reviewer); 0 turns the review off
