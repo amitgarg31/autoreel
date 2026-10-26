@@ -64,7 +64,7 @@
     {
       "reel_id": "2026-10-24-n-plus-one-2",
       "topic_id": "n-plus-one",
-      "status": "queued",
+      "status": "published",
       "generated_at": "2026-10-24T17:21:36.137540Z",
       "model": "claude-sonnet-5-5",
       "fact_check": {
@@ -77,7 +77,13 @@
         "rounds": 2
       },
       "skip_reason": null,
-      "publications": {},
+      "publications": {
+        "instagram": {
+          "media_id": "18133462747743140",
+          "permalink": "https://www.instagram.com/reel/De9nHzAEWfg/",
+          "published_at": "2026-10-26T15:33:43.034686Z"
+        }
+      },
       "errors": [
         {
           "at": "2026-10-26T15:10:39.076448Z",
