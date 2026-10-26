@@ -11,7 +11,7 @@ from autoreel.schemas.history import ErrorRecord, History, HistoryStatus, Public
 from autoreel.schemas.queue import ConnectorState, QueuedReel, QueueManifest
 from autoreel.settings import Settings
 from autoreel.store import read_model, write_model
-from connectors.base import Connector, PublishError
+from connectors.base import AccessBlocked, Connector, PublishError
 from plugins.base import PluginContext, StorageError, StoragePlugin
 
 log = logging.getLogger(__name__)
@@ -74,10 +74,15 @@ def publish(
         if not _ensure_uploaded(item, storage, settings, report):
             write_model(paths.manifest_file, manifest)
             continue
-        for name in _pending(item):
-            connector = connectors.get(name) or load_connector(name, context, storage)
-            connectors[name] = connector
-            _publish_one(item, name, connector, history, report, now)
+        try:
+            for name in _pending(item):
+                connector = connectors.get(name) or load_connector(name, context, storage)
+                connectors[name] = connector
+                _publish_one(item, name, connector, history, report, now)
+        except AccessBlocked:
+            write_model(paths.manifest_file, manifest)
+            write_model(paths.history_file, history)
+            return report
         if item.is_fully_published():
             manifest.items.remove(item)
             _set_status(history, item, HistoryStatus.PUBLISHED)
@@ -105,6 +110,12 @@ def _publish_one(
             )
             return
         result = connector.publish(item)
+    except AccessBlocked as error:
+        # Not this reel's fault: record it, keep the reel pending, and stop the run.
+        report.failed.append((item.reel_id, name, str(error)))
+        _record_error(history, item, f"publish:{name}", str(error), now)
+        log.error("%s → %s blocked, not counted as an attempt: %s", item.reel_id, name, error)
+        raise
     except (PublishError, StorageError) as error:
         item.attempts += 1
         if item.attempts >= MAX_ATTEMPTS:

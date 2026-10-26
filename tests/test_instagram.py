@@ -267,3 +267,21 @@ def test_cover_image_is_sent_when_uploaded(connector: InstagramConnector, reel: 
         _form(create.calls.last.request)["cover_url"]
         == "https://storage.test/test/r1/cover.jpg?expires=3600"
     )
+
+
+@respx.mock
+def test_api_access_blocked_is_an_access_block(
+    connector: InstagramConnector, reel: QueuedReel
+) -> None:
+    from connectors.base import AccessBlocked
+
+    respx.post(f"{GRAPH}/{USER}/media").mock(
+        return_value=httpx.Response(
+            400,
+            json={
+                "error": {"message": "API access blocked.", "type": "OAuthException", "code": 200}
+            },
+        )
+    )
+    with pytest.raises(AccessBlocked, match="refusing this account or app"):
+        connector.publish(reel)

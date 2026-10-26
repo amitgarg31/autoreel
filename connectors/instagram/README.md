@@ -65,6 +65,23 @@ In GitHub Actions the command only works with `--write-to FILE`, which never pri
 straight into the `IG_ACCESS_TOKEN` secret (see the README, "Keeping the Instagram token
 alive").
 
+## When access is blocked
+
+If every call, even `GET /me`, fails with **error 200 "API access blocked"** (or 190 for an
+invalid token), Meta is refusing the app or the account, and retrying won't help. The publish
+run stops and leaves every reel queued without using up their attempts. Then, as a person:
+
+1. Open the app at https://developers.facebook.com/apps and read any banner, and the **Alerts**
+   inbox. Look for a pending confirmation of your developer account, a data-use checkup, a
+   policy restriction, or a two-factor authentication requirement. Complete whatever it asks.
+2. Check whether the app was switched from **Development** to **Live** mode. A personal page
+   only needs Development mode, and the switch can block every call.
+3. In the Instagram app, look for a security prompt, and check *Settings → Account status*.
+4. Generate a new token (*Instagram → API setup with Instagram login → Generate token*), put it
+   in `.env` and the `IG_ACCESS_TOKEN` secret, and run `autoreel instagram check`.
+
+Once `check` says OK, run the **Publish reels** workflow by hand to catch up on any due reel.
+
 ## Configuration
 
 | Key | Default | Notes |

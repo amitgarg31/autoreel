@@ -181,3 +181,25 @@ def test_publish_command_reports_and_fails_on_errors(root: Path) -> None:
     result = runner.invoke(app, ["--root", str(root), "publish", "--all-due", "--no-dry-run"])
     assert result.exit_code == 1
     assert "failed         early → tests.fakes:FakeConnector: boom" in result.output
+
+
+def test_an_access_block_stops_the_run_without_using_attempts(
+    root: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    from connectors.base import AccessBlocked
+
+    _queue(root, ("first", -timedelta(hours=2), {}), ("second", -timedelta(hours=1), {}))
+
+    def blocked(self, reel):
+        raise AccessBlocked("Instagram error 200: API access blocked.")
+
+    monkeypatch.setattr(FakeConnector, "publish", blocked)
+    report = publish(_live(root), all_due=True, now=NOW)
+    assert [(r, reason) for r, _, reason in report.failed] == [
+        ("first", "Instagram error 200: API access blocked.")
+    ]  # the run stopped at the first reel instead of hammering a blocked account
+    manifest, _ = _state(root)
+    assert [(i.attempts, i.connectors["tests.fakes:FakeConnector"]) for i in manifest.items] == [
+        (0, ConnectorState.PENDING),
+        (0, ConnectorState.PENDING),
+    ]

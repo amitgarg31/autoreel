@@ -12,6 +12,7 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 
 from autoreel.schemas.queue import QueuedReel
 from connectors.base import (
+    AccessBlocked,
     Connector,
     CredentialReport,
     PublishError,
@@ -114,7 +115,7 @@ class InstagramConnector(Connector):
         try:
             quota = self.client().publishing_quota(self._user_id())
         except GraphError as error:
-            raise PublishError(str(error)) from error
+            raise _publish_error(error) from error
         return PublishLimits(
             used=quota.used, quota=quota.total, window_hours=quota.duration_s // 3600
         )
@@ -144,7 +145,7 @@ class InstagramConnector(Connector):
             media_id = client.publish_container(user_id, container_id)
             permalink = client.permalink(media_id)
         except GraphError as error:
-            raise PublishError(str(error)) from error
+            raise _publish_error(error) from error
         return PublishResult(
             remote_id=media_id, permalink=permalink, published_at=datetime.now(UTC)
         )
@@ -153,7 +154,7 @@ class InstagramConnector(Connector):
         try:
             refreshed = self.client().refresh_token()
         except GraphError as error:
-            raise PublishError(str(error)) from error
+            raise _publish_error(error) from error
         return refreshed.access_token, refreshed.expires_in_s
 
     def _wait_until_ready(self, client: InstagramClient, container_id: str) -> None:
@@ -179,3 +180,17 @@ class InstagramConnector(Connector):
         if self.config.ig_user_id is None:
             raise PublishError("IG_USER_ID is not set (run `autoreel instagram check` to find it)")
         return self.config.ig_user_id
+
+
+# Graph error codes that mean the token or app is refused, not that this one post failed:
+# 10 permission denied, 190 invalid or expired token, 200 permissions / "API access blocked".
+ACCESS_CODES = frozenset({10, 190, 200})
+
+
+def _publish_error(error: GraphError) -> PublishError:
+    if error.code in ACCESS_CODES or error.status in (401, 403):
+        return AccessBlocked(
+            f"{error}. Instagram is refusing this account or app; check the Meta app dashboard "
+            "and the token (see connectors/instagram/README.md, 'When access is blocked')."
+        )
+    return PublishError(str(error))

@@ -21,6 +21,14 @@ class PublishError(RuntimeError):
     """The platform refused or failed the post; safe to retry on a later run."""
 
 
+class AccessBlocked(PublishError):
+    """The platform refuses this account or app outright (bad token, blocked app).
+
+    Retrying cannot help until a person fixes the access, so it must not use up a reel's
+    attempts; the publish run stops and every reel stays queued.
+    """
+
+
 @dataclass(frozen=True)
 class CredentialReport:
     ok: bool
