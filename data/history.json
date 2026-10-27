@@ -122,7 +122,7 @@
     {
       "reel_id": "2026-10-24-distributed-locks",
       "topic_id": "distributed-locks",
-      "status": "queued",
+      "status": "published",
       "generated_at": "2026-10-24T18:23:19.509199Z",
       "model": "claude-sonnet-5-5",
       "fact_check": {
@@ -135,7 +135,13 @@
         "rounds": 2
       },
       "skip_reason": null,
-      "publications": {},
+      "publications": {
+        "instagram": {
+          "media_id": "18113422895135119",
+          "permalink": "https://www.instagram.com/reel/DfAjDOLkpxA/",
+          "published_at": "2026-10-27T18:55:08.052483Z"
+        }
+      },
       "errors": [],
       "dry_run": false
     },
