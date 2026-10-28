@@ -148,7 +148,7 @@
     {
       "reel_id": "2026-10-24-http-compression",
       "topic_id": "http-compression",
-      "status": "queued",
+      "status": "published",
       "generated_at": "2026-10-24T18:23:19.509199Z",
       "model": "claude-sonnet-5-5",
       "fact_check": {
@@ -161,7 +161,13 @@
         "rounds": 2
       },
       "skip_reason": null,
-      "publications": {},
+      "publications": {
+        "instagram": {
+          "media_id": "18500989036096991",
+          "permalink": "https://www.instagram.com/reel/DfDI_hyDF5s/",
+          "published_at": "2026-10-28T19:05:15.404412Z"
+        }
+      },
       "errors": [],
       "dry_run": false
     },

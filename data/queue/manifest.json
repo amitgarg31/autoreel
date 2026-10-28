@@ -2,24 +2,6 @@
   "version": 1,
   "items": [
     {
-      "reel_id": "2026-10-24-http-compression",
-      "topic_id": "http-compression",
-      "scheduled_for": "2026-10-28T13:30:00Z",
-      "dir": "data/queue/2026-10-24-http-compression",
-      "video": "reel.mp4",
-      "caption_file": "caption.txt",
-      "spec_file": "spec.json",
-      "remote_video_key": "autoreel/2026-10-24-http-compression/reel.mp4",
-      "cover": "reel-cover.jpg",
-      "remote_cover_key": "autoreel/2026-10-24-http-compression/cover.jpg",
-      "duration_s": 61.182856,
-      "connectors": {
-        "instagram": "pending"
-      },
-      "attempts": 0,
-      "dry_run": false
-    },
-    {
       "reel_id": "2026-10-24-http2-http3",
       "topic_id": "http2-http3",
       "scheduled_for": "2026-10-29T13:30:00Z",
