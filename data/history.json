@@ -174,7 +174,7 @@
     {
       "reel_id": "2026-10-24-http2-http3",
       "topic_id": "http2-http3",
-      "status": "queued",
+      "status": "published",
       "generated_at": "2026-10-24T18:23:19.509199Z",
       "model": "claude-sonnet-5-5",
       "fact_check": {
@@ -187,7 +187,13 @@
         "rounds": 2
       },
       "skip_reason": null,
-      "publications": {},
+      "publications": {
+        "instagram": {
+          "media_id": "18015592439969485",
+          "permalink": "https://www.instagram.com/reel/DfFuqP7D6kl/",
+          "published_at": "2026-10-29T19:13:08.143055Z"
+        }
+      },
       "errors": [],
       "dry_run": false
     },
