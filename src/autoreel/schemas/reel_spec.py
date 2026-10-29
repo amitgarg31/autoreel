@@ -143,13 +143,119 @@ class BuildStep(_Strict):
         default=None,
         description="Phrase from the slide's narration; the step appears as it is spoken.",
     )
-    elements: list[Element] = Field(min_length=1, max_length=4)
+    elements: list[Element] = Field(
+        default_factory=list,
+        max_length=4,
+        description="At least one, except on a scene slide, where the beat can carry the step.",
+    )
+
+
+# ── Scenes: icons acting out a real-life analogy ─────────────────────────────
+
+MAX_ACTORS = 6
+MarkKind = Literal["good", "bad", "wait", "idea", "question", "alert"]
+
+
+class Actor(_Strict):
+    id: str = Field(min_length=1, max_length=24)
+    icon: str = Field(min_length=1, description="A name from the renderer's icon catalog.")
+    label: str = Field(min_length=1, max_length=14, description="Who or what it is, 1-2 words.")
+    size: Literal["small", "medium", "large"] = "medium"
+
+
+class Placement(_Strict):
+    actor: str
+    col: int = Field(ge=1, le=5, description="1 is the far left, 5 the far right.")
+    row: int = Field(default=2, ge=1, le=3, description="1 top, 2 middle, 3 bottom.")
+
+
+class Speech(_Strict):
+    actor: str
+    text: str = Field(min_length=1, max_length=32)
+
+
+class Prop(_Strict):
+    actor: str
+    icon: str = Field(min_length=1, description="An icon the actor holds; it moves with them.")
+
+
+class Mark(_Strict):
+    actor: str
+    kind: MarkKind
+
+
+class Tag(_Strict):
+    actor: str
+    text: str = Field(
+        min_length=1, max_length=16, description='The tech meaning, e.g. "= API". Stays shown.'
+    )
+
+
+class Beat(_Strict):
+    """What changes on stage as the matching build step is spoken."""
+
+    place: list[Placement] = Field(
+        default_factory=list, description="Actors that enter, or move to a new spot."
+    )
+    leave: list[str] = Field(default_factory=list, description="Actors that exit.")
+    say: list[Speech] = Field(default_factory=list, max_length=2)
+    carry: list[Prop] = Field(default_factory=list, max_length=3)
+    mark: list[Mark] = Field(default_factory=list, max_length=3)
+    tag: list[Tag] = Field(default_factory=list, max_length=3)
+
+
+class Scene(_Strict):
+    """Actors keep their spot until moved; speech, props and marks last one beat."""
+
+    actors: list[Actor] = Field(min_length=1, max_length=MAX_ACTORS)
+    beats: list[Beat] = Field(min_length=1, max_length=6)
+
+    @model_validator(mode="after")
+    def beats_are_consistent(self) -> Scene:
+        known = {actor.id for actor in self.actors}
+        if len(known) != len(self.actors):
+            raise ValueError("scene actor ids must be unique")
+        if not self.beats[0].place:
+            raise ValueError("the first beat must place at least one actor")
+        for number, positions in enumerate(self.positions(), start=1):
+            beat = self.beats[number - 1]
+            for actor in [p.actor for p in beat.place] + beat.leave:
+                if actor not in known:
+                    raise ValueError(f"beat {number} names unknown actor {actor!r}")
+            acting = [
+                *(speech.actor for speech in beat.say),
+                *(prop.actor for prop in beat.carry),
+                *(mark.actor for mark in beat.mark),
+                *(tag.actor for tag in beat.tag),
+            ]
+            for actor in acting:
+                if actor not in positions:
+                    raise ValueError(f"beat {number}: {actor!r} is not on stage")
+            spots = list(positions.values())
+            if len(set(spots)) != len(spots):
+                raise ValueError(f"beat {number} puts two actors on the same spot")
+        return self
+
+    def positions(self) -> list[dict[str, tuple[int, int]]]:
+        """Each beat's on-stage actors and their (col, row), carried forward from earlier beats."""
+        on_stage: dict[str, tuple[int, int]] = {}
+        result = []
+        for beat in self.beats:
+            for actor in beat.leave:
+                on_stage.pop(actor, None)
+            for placement in beat.place:
+                on_stage[placement.actor] = (placement.col, placement.row)
+            result.append(dict(on_stage))
+        return result
 
 
 class Slide(_Strict):
     id: str = Field(min_length=1)
     narration: str = Field(min_length=1)
     steps: list[BuildStep] = Field(min_length=1, max_length=6)
+    scene: Scene | None = Field(
+        default=None, description="Optional; one beat per build step, drawn above the elements."
+    )
 
     @field_validator("narration")
     @classmethod
@@ -176,6 +282,20 @@ class Slide(_Strict):
             cue = words(step.cue)
             if not cue or not _contains_run(spoken, cue):
                 raise ValueError(f"cue {step.cue!r} does not appear in the narration")
+        return self
+
+    @model_validator(mode="after")
+    def every_step_shows_something(self) -> Slide:
+        if self.scene is not None:
+            if len(self.scene.beats) != len(self.steps):
+                raise ValueError(
+                    f"the scene has {len(self.scene.beats)} beats but the slide has "
+                    f"{len(self.steps)} steps; give every step exactly one beat"
+                )
+            return self
+        for number, step in enumerate(self.steps, start=1):
+            if not step.elements:
+                raise ValueError(f"step {number} has no elements and the slide has no scene")
         return self
 
 

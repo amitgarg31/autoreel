@@ -25,6 +25,10 @@ You receive:
    - Bad: a definition, or "In this video…".
 3. **visual_pacing.** Does something new land on screen at least every 3 seconds? Use the
    longest-gap number: over 4 s scores 4 or less. Check that slides aren't walls of text.
+   Slides with icons on a stage act out a real-life story: check it reads at a glance (who is
+   who, what just happened) and that each tech name lands on a character the story already
+   introduced. A reel whose cover kicker says BASICS but shows only text and code scores 5 or
+   less here: beginners need the story before the jargon.
 4. **conversational.** Does it sound like a person talking to *you*, not a script being read?
    - Good: "you", contractions, questions, short punchy lines mixed with one longer
      explanation.

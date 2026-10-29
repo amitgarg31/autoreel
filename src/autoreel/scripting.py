@@ -96,6 +96,12 @@ class ScriptWriter:
         self.reviewer = reviewer
         self.render = render or RenderConfig()
         self._model = ""
+        notes = renderer.prompt_notes()
+        # Every scriptwriter call sees the renderer's rules, revisions included, so a fix that
+        # adds a scene still uses real icon names.
+        self._writer_system = skills.scriptwriter
+        if notes:
+            self._writer_system += f"\n\n## This renderer\n\n{notes}"
 
     def write(self, leaf: LeafTopic, defaults: TopicDefaults) -> Script:
         self._model = ""
@@ -172,7 +178,7 @@ class ScriptWriter:
             "below, keep the technical content exactly as correct as it is, and return the full "
             f"ReelSpec.\n\nFixes:\n{listed}\n\n{spec.model_dump_json(indent=2)}"
         )
-        return self._ask(self.skills.scriptwriter, prompt, ReelSpec, self._spec_checker(leaf))
+        return self._ask(self._writer_system, prompt, ReelSpec, self._spec_checker(leaf))
 
     # ── calls ────────────────────────────────────────────────────────────────
 
@@ -184,7 +190,7 @@ class ScriptWriter:
                 "\n\nA fact-checker rejected the previous script for these reasons:\n"
                 f"{listed}\nWrite a new script that is correct on every point."
             )
-        return self._ask(self.skills.scriptwriter, prompt, ReelSpec, self._spec_checker(leaf))
+        return self._ask(self._writer_system, prompt, ReelSpec, self._spec_checker(leaf))
 
     def _repair_layout(self, leaf: LeafTopic, spec: ReelSpec) -> ReelSpec:
         problems = self._spec_checker(leaf)(spec)
@@ -196,7 +202,7 @@ class ScriptWriter:
             "Fix only these problems, keep everything else, and return the full ReelSpec.\n\n"
             f"{spec.model_dump_json(indent=2)}"
         )
-        return self._ask(self.skills.scriptwriter, prompt, ReelSpec, self._spec_checker(leaf))
+        return self._ask(self._writer_system, prompt, ReelSpec, self._spec_checker(leaf))
 
     def _fact_check(self, spec: ReelSpec) -> FactCheckResult:
         prompt = f"Review this ReelSpec.\n\n{spec.model_dump_json(indent=2)}"

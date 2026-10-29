@@ -82,7 +82,12 @@ flowchart LR
 ```
 
 - **`config/topics.json`** is the only content input. Branches give direction; each leaf is
-  one reel. The picker spreads reels across branches and never repeats a topic.
+  one reel. The picker spreads reels across branches and never repeats a topic. To run a
+  themed week, set `generate.focus` to topic or branch ids and `generate.focus_until` to a
+  date: those topics are picked first until then.
+- **Two tracks:** *Backend basics* for freshers, where every idea is acted out as a real-life
+  story with 3D icons (an API is a waiter, a cache is your fridge) before its tech name; and
+  *Software engineering*, the deeper backend topics with code and diagrams.
 - **Weekly research:** when fewer than three weeks of fresh topics remain, the weekly run
   first has Claude search the web for what backend engineers are learning and being asked
   right now: recent postmortems, interview questions, new releases. It then adds about ten new
@@ -90,7 +95,8 @@ flowchart LR
   commit.
 - **The ReelSpec** (`src/autoreel/schemas/reel_spec.py`) is the contract between the LLM and
   the renderer:
-  - slides, build steps and elements;
+  - slides, build steps and elements, and optional scenes (icons acting out a story, one
+    beat per build step);
   - narration with delivery tags such as `[excited]` and `[pause]`;
   - the caption and the cover.
 

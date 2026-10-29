@@ -17,6 +17,7 @@ from plugins.renderer.slides.cover import draw_cover
 from plugins.renderer.slides.ffmpeg import encode_stream
 from plugins.renderer.slides.layout import draw_chrome, fit_slide
 from plugins.renderer.slides.motion import Scene
+from plugins.renderer.slides.stage import draw_stage, prompt_notes
 from plugins.renderer.slides.theme import Theme, load_theme
 
 WIDTH, HEIGHT = 1080, 1920
@@ -44,6 +45,9 @@ class SlidesRenderer(RendererPlugin):
             for slide in spec.slides
             for step_index, problem in fit_slide(slide, self.theme, self._reserved()).problems
         ]
+
+    def prompt_notes(self) -> str:
+        return prompt_notes()
 
     def render(
         self, spec: ReelSpec, timeline: Timeline, audio: Path | None, out_path: Path
@@ -125,6 +129,11 @@ class SlidesRenderer(RendererPlugin):
                 draw_chrome(draw, self.theme, series_tag, slide_number, total)
                 for item in layout.visible_at(step_index):
                     item.drawable.draw(draw, self.theme.safe_area.left, item.y)
+                if layout.stage is not None:
+                    overlay = Image.new("RGBA", image.size, (0, 0, 0, 0))
+                    left = self.theme.safe_area.left
+                    draw_stage(overlay, layout.stage, left, layout.stage_y, step_index)
+                    image.paste(overlay, (0, 0), overlay)
                 path = out_dir / f"s{slide_number:02d}_{step_index:02d}.png"
                 image.save(path)
                 frames.append(Keyframe(path, duration, starts_slide=step_index == 0))

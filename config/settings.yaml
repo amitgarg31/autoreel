@@ -26,6 +26,8 @@ generate:
   research_topics: true          # web-research new topics when the backlog runs low
   min_fresh_topics: 21           # three weeks of daily reels
   research_count: 10             # topics added per research run
+  focus: [basics]                # pick these topic ids (or branches) first...
+  focus_until: 2026-11-05        # ...until this date (UTC); then all branches take turns
 
 # Posts per week = number of publish days. `generate` assigns each new reel the next free slot.
 # 13:30 UTC is 19:00 India, 14:30 London, 09:30 New York.

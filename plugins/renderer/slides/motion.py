@@ -17,6 +17,7 @@ from autoreel.timing import Timeline
 from plugins.renderer.slides.captions import CaptionState, caption_states, draw_state
 from plugins.renderer.slides.elements import CalloutBlock, FlowBlock
 from plugins.renderer.slides.layout import SlideLayout, draw_chrome
+from plugins.renderer.slides.stage import StageClock, beat_at, draw_stage
 from plugins.renderer.slides.theme import Theme
 
 WIDTH, HEIGHT = 1080, 1920
@@ -39,6 +40,10 @@ class _Layer:
     appear_s: float
     pops: bool
     animated: bool
+
+
+def _step_starts(step_durations: tuple[float, ...], start: float) -> tuple[float, ...]:
+    return tuple(start + sum(step_durations[:i]) for i in range(len(step_durations)))
 
 
 def _ease_out(progress: float) -> float:
@@ -64,11 +69,16 @@ class Scene:
         self.total = len(spec.slides)
         self.starts = timeline.slide_starts_s()
         self.durations = [slide.duration_s for slide in timeline.slides]
+        self.layouts = layouts
         self.layers = [
             self._layers(layout, timing.step_durations_s, start, first_slide=index == 0)
             for index, (layout, timing, start) in enumerate(
                 zip(layouts, timeline.slides, self.starts, strict=True)
             )
+        ]
+        self.clocks = [
+            StageClock(_step_starts(timing.step_durations_s, start), animate_first=index == 0)
+            for index, (timing, start) in enumerate(zip(timeline.slides, self.starts, strict=True))
         ]
         boundaries = self.starts[1:]
         self.captions: list[CaptionState] = (
@@ -116,7 +126,7 @@ class Scene:
         start: float,
         first_slide: bool,
     ) -> list[_Layer]:
-        step_starts = [start + sum(step_durations[:i]) for i in range(len(step_durations))]
+        step_starts = _step_starts(step_durations, start)
         left = self.theme.safe_area.left
         layers = []
         for item in layout.placed:
@@ -148,6 +158,18 @@ class Scene:
                 continue
             progress = min((t - layer.appear_s) / ENTRANCE_S, 1.0) if layer.animated else 1.0
             self._paste_layer(layer_canvas, layer, _ease_out(progress))
+        stage = self.layouts[index].stage
+        if stage is not None:
+            clock = self.clocks[index]
+            draw_stage(
+                layer_canvas,
+                stage,
+                self.theme.safe_area.left,
+                self.layouts[index].stage_y,
+                beat_at(clock, t),
+                clock,
+                t,
+            )
         return self._zoom(layer_canvas, self._zoom_at(index, t))
 
     def _settled_content(self, index: int) -> Image.Image:
@@ -156,6 +178,12 @@ class Scene:
             layer_canvas = Image.new("RGBA", (WIDTH, HEIGHT), (0, 0, 0, 0))
             for layer in self.layers[index]:
                 self._paste_layer(layer_canvas, layer, 1.0)
+            layout = self.layouts[index]
+            if layout.stage is not None:
+                last_beat = len(layout.stage.scene.beats) - 1
+                draw_stage(
+                    layer_canvas, layout.stage, self.theme.safe_area.left, layout.stage_y, last_beat
+                )
             self._settled[index] = self._zoom(layer_canvas, self._zoom_at(index, end))
         return self._settled[index]
 

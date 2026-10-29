@@ -1,0 +1,213 @@
+{
+  "spec_version": 1,
+  "topic_id": "what-is-an-api",
+  "title": "What is an API?",
+  "target_duration_s": 45,
+  "caption": {
+    "text": "An API is just a waiter between your app and the server. Explained with pizza. Which app do you think sends the most orders?",
+    "hashtags": ["#backend", "#api", "#programming", "#webdevelopment", "#codingforbeginners"]
+  },
+  "cover": {
+    "headline": "What is an API?",
+    "highlight": "API",
+    "kicker": "BASICS · APIS"
+  },
+  "slides": [
+    {
+      "id": "hook",
+      "narration": "[curious] You want pizza, but you can't walk into the kitchen. So how does your order get there?",
+      "scene": {
+        "actors": [
+          { "id": "you", "icon": "customer", "label": "You" },
+          { "id": "door", "icon": "no-entry", "label": "Staff only", "size": "small" },
+          { "id": "chef", "icon": "chef", "label": "Kitchen" }
+        ],
+        "beats": [
+          {
+            "place": [{ "actor": "you", "col": 1 }],
+            "say": [{ "actor": "you", "text": "One pizza, please!" }]
+          },
+          {
+            "place": [
+              { "actor": "door", "col": 3 },
+              { "actor": "chef", "col": 5 }
+            ]
+          },
+          { "mark": [{ "actor": "you", "kind": "question" }] }
+        ]
+      },
+      "steps": [
+        { "elements": [] },
+        { "cue": "can't walk into the kitchen", "elements": [] },
+        {
+          "cue": "how does your order get there",
+          "elements": [{ "type": "heading", "level": 2, "text": "Who carries your order?" }]
+        }
+      ]
+    },
+    {
+      "id": "waiter",
+      "narration": "Here's the trick: a waiter. You tell the waiter your order, it goes to the kitchen, and your pizza comes back.",
+      "scene": {
+        "actors": [
+          { "id": "you", "icon": "customer", "label": "You" },
+          { "id": "waiter", "icon": "waiter", "label": "Waiter" },
+          { "id": "chef", "icon": "chef", "label": "Kitchen" }
+        ],
+        "beats": [
+          {
+            "place": [
+              { "actor": "you", "col": 1 },
+              { "actor": "chef", "col": 5 }
+            ]
+          },
+          { "place": [{ "actor": "waiter", "col": 3 }] },
+          { "say": [{ "actor": "you", "text": "Pizza, no onions!" }] },
+          {
+            "place": [{ "actor": "waiter", "col": 4 }],
+            "carry": [{ "actor": "waiter", "icon": "receipt" }]
+          },
+          {
+            "place": [{ "actor": "waiter", "col": 2 }],
+            "carry": [{ "actor": "waiter", "icon": "pizza" }],
+            "mark": [{ "actor": "you", "kind": "good" }]
+          }
+        ]
+      },
+      "steps": [
+        { "elements": [] },
+        { "cue": "a waiter", "elements": [] },
+        { "cue": "tell the waiter your order", "elements": [] },
+        { "cue": "goes to the kitchen", "elements": [] },
+        { "cue": "your pizza comes back", "elements": [] }
+      ]
+    },
+    {
+      "id": "mapping",
+      "narration": "[excited] That waiter is an API. Your app is the customer, and the server is the kitchen.",
+      "scene": {
+        "actors": [
+          { "id": "app", "icon": "phone", "label": "Customer" },
+          { "id": "waiter", "icon": "waiter", "label": "Waiter" },
+          { "id": "chef", "icon": "chef", "label": "Kitchen" }
+        ],
+        "beats": [
+          {
+            "place": [
+              { "actor": "app", "col": 1 },
+              { "actor": "waiter", "col": 3 },
+              { "actor": "chef", "col": 5 }
+            ],
+            "tag": [{ "actor": "waiter", "text": "= API" }]
+          },
+          { "tag": [{ "actor": "app", "text": "= Your app" }] },
+          { "tag": [{ "actor": "chef", "text": "= Server" }] }
+        ]
+      },
+      "steps": [
+        { "elements": [] },
+        { "cue": "your app is the customer", "elements": [] },
+        {
+          "cue": "the server is the kitchen",
+          "elements": [
+            {
+              "type": "flow",
+              "direction": "horizontal",
+              "nodes": [
+                { "id": "app", "label": "App" },
+                { "id": "api", "label": "API", "tone": "accent" },
+                { "id": "server", "label": "Server" }
+              ],
+              "edges": [
+                { "from": "app", "to": "api" },
+                { "from": "api", "to": "server" }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "narration": "Why not just walk in? Because the API only takes orders from the menu. Safe, simple, and the kitchen stays private.",
+      "scene": {
+        "actors": [
+          { "id": "you", "icon": "customer", "label": "You" },
+          { "id": "waiter", "icon": "waiter", "label": "API" },
+          { "id": "chef", "icon": "chef", "label": "Kitchen" }
+        ],
+        "beats": [
+          {
+            "place": [
+              { "actor": "you", "col": 1 },
+              { "actor": "waiter", "col": 3 },
+              { "actor": "chef", "col": 5 }
+            ]
+          },
+          {
+            "carry": [{ "actor": "waiter", "icon": "clipboard" }],
+            "say": [{ "actor": "waiter", "text": "Here's the menu." }]
+          },
+          { "mark": [{ "actor": "chef", "kind": "good" }] }
+        ]
+      },
+      "steps": [
+        { "elements": [] },
+        { "cue": "only takes orders from the menu", "elements": [] },
+        {
+          "cue": "the kitchen stays private",
+          "elements": [
+            {
+              "type": "callout",
+              "tone": "good",
+              "text": "An API is a menu of things you're allowed to ask for."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "recap",
+      "narration": "Next time an app loads, picture the waiter running. Which app do you think sends the most orders? Comment below, and follow for more backend, explained.",
+      "scene": {
+        "actors": [
+          { "id": "app", "icon": "phone", "label": "Your app" },
+          { "id": "waiter", "icon": "waiter", "label": "API" },
+          { "id": "server", "icon": "chef", "label": "Server" }
+        ],
+        "beats": [
+          {
+            "place": [
+              { "actor": "app", "col": 1 },
+              { "actor": "waiter", "col": 2 },
+              { "actor": "server", "col": 5 }
+            ]
+          },
+          {
+            "place": [{ "actor": "waiter", "col": 4 }],
+            "carry": [{ "actor": "waiter", "icon": "receipt" }]
+          },
+          { "mark": [{ "actor": "app", "kind": "question" }] },
+          {},
+          {}
+        ]
+      },
+      "steps": [
+        { "elements": [] },
+        { "cue": "picture the waiter running", "elements": [] },
+        {
+          "cue": "which app do you think",
+          "elements": [{ "type": "heading", "level": 2, "text": "Which app sends the most orders?" }]
+        },
+        {
+          "cue": "comment below",
+          "elements": [{ "type": "text", "tone": "muted", "text": "Drop your guess in the comments." }]
+        },
+        {
+          "cue": "follow for more",
+          "elements": [{ "type": "text", "tone": "accent", "text": "Follow for more." }]
+        }
+      ]
+    }
+  ]
+}

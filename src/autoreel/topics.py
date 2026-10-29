@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import random
-from collections.abc import Iterator
+from collections.abc import Collection, Iterator
 from dataclasses import dataclass
 from datetime import UTC, datetime
 from pathlib import Path
@@ -94,17 +94,38 @@ def find_node(tree: TopicTree, node_id: str) -> tuple[TopicNode, tuple[TopicNode
 
 
 def pick_topics(
-    tree: TopicTree, history: History, count: int, rng: random.Random | None = None
+    tree: TopicTree,
+    history: History,
+    count: int,
+    rng: random.Random | None = None,
+    focus: Collection[str] = (),
 ) -> list[LeafTopic]:
     """Choose up to `count` fresh leaves, spread across top-level branches, weighted within one.
 
     Branches take turns, least recently used first, so one deep branch can't crowd out the rest.
     Inside a branch, a pick avoids a parent already used in this batch when it has another option.
+    Leaves under a `focus` id go first; the rest only fill what the focus can't.
     """
     rng = rng or random.Random()
     settled = history.settled_topic_ids()
     candidates = [leaf for leaf in iter_leaves(tree) if leaf.id not in settled]
+    focused = [leaf for leaf in candidates if _under(leaf, focus)]
+    picked = _spread(tree, history, focused, count, rng)
+    others = [leaf for leaf in candidates if not _under(leaf, focus)]
+    return picked + _spread(tree, history, others, count - len(picked), rng)
 
+
+def _under(leaf: LeafTopic, focus: Collection[str]) -> bool:
+    return leaf.id in focus or any(ancestor.id in focus for ancestor in leaf.ancestors)
+
+
+def _spread(
+    tree: TopicTree,
+    history: History,
+    candidates: list[LeafTopic],
+    count: int,
+    rng: random.Random,
+) -> list[LeafTopic]:
     by_branch: dict[str, list[LeafTopic]] = {}
     for leaf in candidates:
         by_branch.setdefault(leaf.branch_id, []).append(leaf)

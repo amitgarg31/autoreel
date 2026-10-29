@@ -6,6 +6,7 @@ from dataclasses import dataclass
 
 from autoreel.schemas.reel_spec import Slide
 from plugins.renderer.slides.elements import Draw, Drawable, prepare
+from plugins.renderer.slides.stage import StageLayout, prepare_stage
 from plugins.renderer.slides.theme import Theme
 
 # Room for the series tag and progress bar at the top of the safe area.
@@ -27,6 +28,8 @@ class SlideLayout:
     placed: list[Placed]
     scale: float
     problems: list[tuple[int, str]]
+    stage: StageLayout | None = None
+    stage_y: int = 0
 
     def visible_at(self, step_index: int) -> list[Placed]:
         return [item for item in self.placed if item.step_index <= step_index]
@@ -58,9 +61,16 @@ def _layout(slide: Slide, theme: Theme, scale: float, reserved_bottom: int) -> S
             prepared.append((step_index, drawable))
             problems += [(step_index, problem) for problem in drawable.problems]
 
+    stage = None
+    blocks = [drawable.height for _, drawable in prepared]
+    if slide.scene is not None:
+        stage = prepare_stage(slide.scene, theme, width, scale)
+        problems += stage.problems
+        blocks.insert(0, stage.height)
+
     top = area.top + CHROME_HEIGHT
     available = area.bottom - reserved_bottom - top
-    total = sum(drawable.height for _, drawable in prepared) + gap * (len(prepared) - 1)
+    total = sum(blocks) + gap * (len(blocks) - 1)
     if total > available:
         problems.append(
             (
@@ -72,11 +82,14 @@ def _layout(slide: Slide, theme: Theme, scale: float, reserved_bottom: int) -> S
 
     # Centre the slide's content vertically; short slides (hooks, recaps) read better.
     y = top + max((available - total) // 2, 0)
+    stage_y = y
+    if stage is not None:
+        y += stage.height + gap
     placed: list[Placed] = []
     for step_index, drawable in prepared:
         placed.append(Placed(step_index, drawable, y))
         y += drawable.height + gap
-    return SlideLayout(placed, scale, problems)
+    return SlideLayout(placed, scale, problems, stage, stage_y)
 
 
 def draw_chrome(

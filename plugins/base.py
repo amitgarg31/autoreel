@@ -159,6 +159,10 @@ class RendererPlugin(Plugin):
     def preview_stills(self, spec: ReelSpec, timeline: Timeline, out_dir: Path) -> list[Path]:
         """The cover, then every slide fully built: small images for a reviewer to look at."""
 
+    def prompt_notes(self) -> str:
+        """What a scriptwriter must know about this renderer, such as its icon catalog."""
+        return ""
+
 
 # ── Storage ──────────────────────────────────────────────────────────────────
 

@@ -102,7 +102,8 @@ def generate(
         leaves = [find_leaf(tree, topic_id)]
     else:
         wanted = count if count is not None else _empty_slots(settings, manifest, now)
-        leaves = pick_topics(tree, history, wanted, rng) if wanted else []
+        focus = settings.app.generate.focus_on(now.date())
+        leaves = pick_topics(tree, history, wanted, rng, focus) if wanted else []
         if not leaves and wanted:
             log.warning("no topics left to generate; add leaves to config/topics.json")
 

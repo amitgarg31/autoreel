@@ -7,6 +7,162 @@
   },
   "topics": [
     {
+      "id": "basics",
+      "title": "Backend basics",
+      "description": "For freshers and complete beginners. Every idea is first acted out as an everyday real-life story with scenes (icons on a stage), then each character is mapped to its tech name. No jargon before the analogy, no code unless a single tiny line truly helps.",
+      "angle": "real-life story → map each character to the tech → why it matters → comment question",
+      "children": [
+        {
+          "id": "web-basics",
+          "title": "How the web works",
+          "description": "What happens between an app and a server, told with everyday errands.",
+          "children": [
+            {
+              "id": "what-is-an-api",
+              "weight": 4,
+              "title": "What is an API?",
+              "description": "An API is the waiter between you (the app) and the kitchen (the server): you order from a menu, it carries the order in and the food back.",
+              "angle": "restaurant: customer, waiter, kitchen"
+            },
+            {
+              "id": "client-and-server",
+              "title": "Client and server",
+              "description": "The client asks, the server answers: you at a shop counter asking the shopkeeper for something from the back.",
+              "angle": "shop counter: customer asks, shopkeeper fetches"
+            },
+            {
+              "id": "http-request-and-response",
+              "title": "Request and response",
+              "description": "Every HTTP call is a letter and its reply: an address, what you want, and a reply with a result.",
+              "angle": "post office: letter out, reply back"
+            },
+            {
+              "id": "status-codes-simply",
+              "title": "Status codes, simply",
+              "description": "200, 404, 403 and 500 as parcel delivery outcomes: delivered, wrong address, not allowed in, the shop broke down.",
+              "angle": "parcel delivery outcomes"
+            },
+            {
+              "id": "dns-like-contacts",
+              "title": "DNS is your contacts app",
+              "description": "You call 'Mom', not a phone number. DNS turns a name like google.com into the server's number, the IP address.",
+              "angle": "phone contacts: name → number"
+            },
+            {
+              "id": "frontend-vs-backend",
+              "title": "Frontend vs backend",
+              "description": "The dining area is the frontend you see; the kitchen is the backend that does the work.",
+              "angle": "restaurant: dining room vs kitchen"
+            },
+            {
+              "id": "what-is-a-port",
+              "title": "What is a port?",
+              "description": "The IP address is the building, the port is the flat number: one server, many services behind different doors.",
+              "angle": "apartment building: address and flat numbers"
+            },
+            {
+              "id": "what-is-json",
+              "title": "What is JSON?",
+              "description": "JSON is a filled-in form with labels and values that any app can read.",
+              "angle": "a labelled form or lunchbox"
+            },
+            {
+              "id": "rest-simply",
+              "title": "REST, simply",
+              "description": "Resources are the books in a library; GET, POST, PUT and DELETE are borrowing, donating, swapping and removing a book.",
+              "angle": "library: books and what you can do with them"
+            },
+            {
+              "id": "cookies-and-sessions",
+              "title": "Cookies and sessions",
+              "description": "A cloakroom token: the server keeps your coat (the session) and gives you a token (the cookie) to show next time.",
+              "angle": "cloakroom token"
+            },
+            {
+              "id": "login-vs-permissions",
+              "title": "Login vs permissions",
+              "description": "Authentication is the guard checking your ID at the gate; authorization is which rooms your key card opens.",
+              "angle": "office: ID check at the gate, key card for rooms"
+            }
+          ]
+        },
+        {
+          "id": "data-basics",
+          "title": "Where data lives",
+          "description": "Storing and finding data, told with libraries, cabinets and fridges.",
+          "children": [
+            {
+              "id": "what-is-a-database",
+              "title": "What is a database?",
+              "description": "A database is an organised filing cabinet that many people can read and write at once without losing papers.",
+              "angle": "office filing cabinet with a clerk"
+            },
+            {
+              "id": "tables-vs-documents",
+              "title": "Tables vs documents",
+              "description": "SQL tables are forms with fixed boxes; document databases are labelled folders where each one can hold different papers.",
+              "angle": "fixed forms vs flexible folders"
+            },
+            {
+              "id": "what-is-an-index",
+              "title": "What is an index?",
+              "description": "Finding a topic by reading every page vs jumping straight there with the book's index.",
+              "angle": "book index vs reading every page"
+            },
+            {
+              "id": "what-is-a-cache",
+              "title": "What is a cache?",
+              "description": "Milk in your fridge vs a trip to the supermarket: a cache keeps what you need often close by.",
+              "angle": "fridge vs supermarket"
+            }
+          ]
+        },
+        {
+          "id": "scale-basics",
+          "title": "Handling lots of users",
+          "description": "What happens when many people show up at once, told with banks, queues and trucks.",
+          "children": [
+            {
+              "id": "what-is-a-load-balancer",
+              "title": "What is a load balancer?",
+              "description": "A guard at the bank door sends each customer to a free counter, so no single counter drowns.",
+              "angle": "bank: guard and counters"
+            },
+            {
+              "id": "scale-up-vs-scale-out",
+              "title": "Scale up vs scale out",
+              "description": "A bigger truck (scale up) vs more trucks (scale out), and why the second one wins at some point.",
+              "angle": "one big truck vs many trucks"
+            },
+            {
+              "id": "what-is-a-queue",
+              "title": "What is a message queue?",
+              "description": "A token queue at a bakery: orders wait in line and bakers take the next one when free, so nobody is turned away.",
+              "angle": "bakery token queue"
+            },
+            {
+              "id": "what-is-rate-limiting",
+              "title": "What is rate limiting?",
+              "description": "A bouncer lets in only so many people per minute so the club stays safe for everyone inside.",
+              "angle": "club bouncer"
+            },
+            {
+              "id": "what-is-a-cdn",
+              "title": "What is a CDN?",
+              "description": "Local warehouses near you instead of one far-away factory: copies of files kept close to users so they arrive fast.",
+              "angle": "factory vs local warehouses"
+            },
+            {
+              "id": "why-timeouts",
+              "title": "Why timeouts matter",
+              "description": "Waiting on a friend who never picks up: a timeout is deciding when to hang up and try again.",
+              "angle": "phone call that never gets answered"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "software-engineering",
       "title": "Software Engineering",
       "description": "Practical engineering concepts asked in interviews and used at work.",

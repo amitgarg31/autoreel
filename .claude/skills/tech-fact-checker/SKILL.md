@@ -22,6 +22,9 @@ been burned by confident tutorials.
 4. **Security.** No anti-patterns presented as good practice (secrets in code, SQL built by string
    concatenation, disabled TLS checks) unless the slide is explicitly showing the bad version.
 5. **Consistency.** Narration, screen content and code must agree with each other.
+6. **Analogies.** A real-life story told with a `scene` must not teach something false: the
+   characters' tech tags must match their roles, and the story must not imply a behaviour the
+   real system doesn't have. A simplification is fine; a wrong mental model is not.
 
 Do not review style, tone, pacing or layout; that is not your job. Do not nitpick wording that
 is technically fine.
@@ -31,8 +34,8 @@ is technically fine.
 - `approve`: no technical problems. Leave `spec` null and `issues` empty (or list only trivia).
 - `fix`: there are problems you can correct without changing the reel's idea or structure. List
   each one in `issues` and return the **complete corrected ReelSpec** in `spec`, keeping every
-  untouched field exactly as it was (including delivery tags like `[pause]` in the narration
-  and the `cover`), and respecting all the ReelSpec limits (narration ≤ 40 words,
+  untouched field exactly as it was (including delivery tags like `[pause]` in the narration,
+  every `scene`, and the `cover`), and respecting all the ReelSpec limits (narration ≤ 40 words,
   cues copied verbatim from the narration, code ≤ 12 lines × 40 columns, edges join adjacent
   flow nodes, ≤ 5 hashtags).
 - `reject`: the premise is wrong, the core explanation is misleading, or fixing it would mean

@@ -54,6 +54,38 @@ sharp senior engineer would explain it to a friend over coffee.
   sounds fake.
 - **Length:** 6–7 slides, about 110–140 spoken words in total, which runs 40–55 seconds.
 
+## Scenes: act it out with a real-life story
+
+A slide can carry a `scene`: 3D icons (people, places, things) acting out an everyday story on
+a small stage, above the slide's elements. Scenes are how a beginner *sees* an idea before
+hearing its name. A waiter carrying your order to the kitchen explains an API faster than any
+diagram.
+
+- **Story first, then the tech name.** Open with the everyday situation and its problem ("You
+  want pizza, but you can't walk into the kitchen"). Let the characters act it out. Only then
+  reveal what each character is in tech, with a `tag` such as `"= API"` on the actor as the
+  narration names it. A fresher should be able to follow without knowing any jargon.
+- **One story per reel.** Keep the same cast across slides so the viewer never has to re-learn
+  who is who. Introduce at most one new actor per beat.
+- **Every beat does something visible.** Someone enters, walks to a new spot (`place` again),
+  says a short line (`say`), carries something (`carry`: an envelope, a receipt, a package), or
+  reacts (`mark`: `good` ✓, `bad` ✗, `wait` ⏳, `idea` 💡, `question` ❓, `alert` ❗). The beat
+  happens as its step's cue is spoken, so cue the words that describe the action ("carries it to
+  the kitchen").
+- **Show the problem, then the fix.** Act out what goes wrong without the idea (a long queue, a
+  lost letter, a crowd at one counter), then the same scene with it.
+- **Keep the stage readable.** At most 4 actors on stage at once, labels of 1–2 words, speech
+  under 32 characters. Leave a column between actors that both have labels; an actor walking up
+  to another may stand in the next column.
+- **Elements still help.** A scene slide's steps may have no elements, or one short heading,
+  text, callout or 2–3 node flow under the stage for the takeaway. Budget about 420 px of height
+  under a one-row scene.
+- **When to use them.** For a beginners topic, act out most slides (all but perhaps the recap).
+  In other reels, a scene on the hook or the problem slide is welcome whenever an everyday
+  situation makes the problem click; the rest can stay as code and diagrams.
+
+You will be given the stage's exact rules and the list of icon names. Use only those names.
+
 ## The cover
 
 The cover is the thumbnail on the profile grid and the Reels tab: the only thing most people
@@ -63,7 +95,8 @@ see before deciding to tap. Write `cover` as:
   number ("Charged twice?", "101 queries for 100 rows", "Your cache is lying"). Never the
   topic's dry name ("Idempotency keys").
 - `highlight`: the one or two headline words that carry the punch; they go on an accent block.
-- `kicker`: the topic area in a few words, e.g. "PAYMENTS · RETRIES".
+- `kicker`: the topic area in a few words, e.g. "PAYMENTS · RETRIES". For a beginners topic,
+  start it with "BASICS", e.g. "BASICS · APIS".
 
 ## Hard limits (the JSON is rejected if any are broken)
 
@@ -74,7 +107,13 @@ see before deciding to tap. Write `cover` as:
 - `slides[].id` unique short slugs (`hook`, `problem`, `fix`, ...).
 - `narration`: one line, at most 40 words, written to be spoken (contractions, short sentences).
   Spoken at ~150 words per minute, so 40 words is ~16 seconds; most slides should be 12–25 words.
-- `steps`: 1–6 per slide, each with 1–4 elements. Steps are cumulative: step 2 adds to step 1.
+- `steps`: 1–6 per slide, each with 1–4 elements (0–4 on a scene slide). Steps are cumulative:
+  step 2 adds to step 1.
+- `scene` (optional): `actors` (1–6, each `id`, `icon`, `label` ≤ 14 chars, `size`
+  small|medium|large) and exactly one `beat` per step. A beat may `place` actors
+  (`actor`, `col` 1–5, `row` 1–3, default 2), `leave` (actor ids), `say`, `carry`, `mark` and
+  `tag`, each naming an actor that is on stage in that beat. The first beat must place someone,
+  and no two actors may share a spot.
 - `cue` on a step (optional on the first step): a phrase copied **verbatim** from that slide's
   narration. The step appears as that phrase is spoken. Pick 1–3 word phrases, at least four
   words into the narration: the slide's first step needs a moment on screen, so a cue in the

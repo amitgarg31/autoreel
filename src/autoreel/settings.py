@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
-from datetime import time
+from datetime import date, time
 from pathlib import Path
 from typing import Annotated, Literal
 
@@ -110,6 +110,15 @@ class GenerateConfig(_Section):
     research_topics: bool = True
     min_fresh_topics: int = Field(default=21, ge=0)
     research_count: int = Field(default=10, ge=1, le=20)
+    # Topic ids (leaves or whole branches) picked before any others, until `focus_until`
+    # (inclusive, in UTC). After that, branches simply take turns again.
+    focus: list[str] = Field(default_factory=list)
+    focus_until: date | None = None
+
+    def focus_on(self, today: date) -> list[str]:
+        if self.focus_until is not None and today > self.focus_until:
+            return []
+        return self.focus
 
 
 class ScheduleConfig(_Section):

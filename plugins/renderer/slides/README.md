@@ -21,6 +21,23 @@ autoreel render tests/fixtures/idempotency.json   # → out/idempotency.mp4
   example "content is 1210px tall but only 854px fit; cut text or split the slide".
 - **Code:** Pygments tokenizes it, and its tokens map to the theme's `code_*` colors.
 
+## Scenes
+
+A slide with a `scene` acts out a real-life story above its elements: 3D icons stand on a stage
+card, walk, talk and react, one beat per build step.
+- **Stage:** 5 columns by up to 3 rows. Only the rows a scene uses take up height, and room for
+  speech bubbles is kept above the top row. Column centres sit 120 px in from the edges so a
+  medium icon in col 1 or 5 stays inside the safe area.
+- **Icons:** 144 [Fluent Emoji 3D](https://github.com/microsoft/fluentui-emoji) PNGs (MIT,
+  © Microsoft) in [`themes/icons/`](themes/icons), named in `icons.json`. The scriptwriter is
+  given the full list through `prompt_notes()`, and `check_layout()` reports any other name
+  with the closest matches.
+- **Each beat:** actors enter (pop in), move (walk with a small hop, 0.6 s), or leave (fade).
+  Speech bubbles, marks (✓ ✗ ⏳ 💡 ❓ ❗) and new tags wait until everyone has arrived. Props
+  travel in the actor's hand. Actors bob gently while on stage.
+- **Checks:** `check_layout()` reports labels that collide, a speech bubble covering another
+  actor, and speech that needs more than two lines.
+
 ## Motion
 
 The motion is there so the reel never sits still while the voice talks:
@@ -77,6 +94,13 @@ A theme is a yaml file in [`themes/`](themes/) holding colors, fonts and the saf
 with `render.theme` in `config/settings.yaml`, by name (`default`) or by path (`my/theme.yaml`).
 Font paths are relative to the theme's `fonts/` folder or absolute. The series tag at the top
 of each slide comes from `brand.series_tag`.
+
+## Bundled icons
+
+[`themes/icons/`](themes/icons) holds a selection of Microsoft's
+[Fluent Emoji](https://github.com/microsoft/fluentui-emoji) 3D icons, resized to 192 px, under
+the MIT License (see `themes/icons/LICENSE`). To add one, copy its PNG in and add a line to
+`icons.json`.
 
 ## Bundled fonts
 

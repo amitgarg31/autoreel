@@ -92,3 +92,19 @@ def test_dry_run_previews_do_not_use_up_a_topic(tree: TopicTree) -> None:
     history = History(entries=[preview])
     assert "event-loop" in {leaf.id for leaf in pick_topics(tree, history, 10, random.Random(0))}
     assert history.last_generated_at() == {}
+
+
+def test_focus_topics_are_picked_first(tree: TopicTree) -> None:
+    picked = pick_topics(tree, History(), 3, random.Random(1), focus=["frontend"])
+    assert [leaf.branch_id for leaf in picked][:2] == ["frontend", "frontend"]
+    assert picked[2].branch_id == "backend"  # the focus ran out, so others fill the batch
+
+
+def test_focus_ends_after_its_date() -> None:
+    from datetime import date
+
+    from autoreel.settings import GenerateConfig
+
+    config = GenerateConfig(focus=["basics"], focus_until=date(2026, 11, 5))
+    assert config.focus_on(date(2026, 11, 5)) == ["basics"]
+    assert config.focus_on(date(2026, 11, 6)) == []
