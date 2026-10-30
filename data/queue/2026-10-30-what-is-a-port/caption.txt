@@ -1,0 +1,5 @@
+One street address, fifty flats. How does a courier know which door to knock on?
+Your server has the same problem: a website and a database can live behind one IP address. The IP address finds the building, and the port finds the flat. Together they reach one exact service.
+Which port did your app fight over last? 3000? 8080? Tell us below.
+
+#backend #networking #programming #webdev #systemdesign

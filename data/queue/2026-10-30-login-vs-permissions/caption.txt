@@ -1,0 +1,7 @@
+You are logged in, so why does the server room still say no?
+
+Login (authentication) proves who you are. Permissions (authorization) decide what you can open. A valid ID does not open every door, and apps work the same way: 401 means login is missing, 403 means you are logged in but not allowed.
+
+Which one tripped you up?
+
+#backend #programming #authentication #authorization #webdev

@@ -1,0 +1,6 @@
+What should your app do when a server never answers?
+It keeps waiting, and everyone behind it waits too, until the whole app is stuck. A timeout fixes this: hang up after a set time, then retry if it is safe or use a backup.
+Too short, and you hang up on a slow server. Too long, and you get stuck again.
+Ten or thirty seconds for a payment call? Tell us in the comments.
+
+#backend #softwareengineering #timeouts #systemdesign #codinginterview

@@ -222,6 +222,145 @@
       },
       "errors": [],
       "dry_run": false
+    },
+    {
+      "reel_id": null,
+      "topic_id": "http-request-and-response",
+      "status": "failed",
+      "generated_at": "2026-10-30T21:46:05.589820Z",
+      "model": null,
+      "fact_check": null,
+      "review": null,
+      "skip_reason": null,
+      "publications": {},
+      "errors": [
+        {
+          "at": "2026-10-30T21:46:05.589820Z",
+          "stage": "script",
+          "message": "no valid ReelSpec after 4 attempts: slide 'takeaway' shows nothing new for 4.8 s; add a cued build step or shorten its narration so something lands at least every 4.5 s"
+        }
+      ],
+      "dry_run": false
+    },
+    {
+      "reel_id": "2026-10-30-tables-vs-documents",
+      "topic_id": "tables-vs-documents",
+      "status": "queued",
+      "generated_at": "2026-10-30T21:46:05.589820Z",
+      "model": "claude-sonnet-5-5",
+      "fact_check": {
+        "verdict": "fix",
+        "issues": 2
+      },
+      "review": {
+        "verdict": "revise",
+        "average": 7.4,
+        "rounds": 2
+      },
+      "skip_reason": null,
+      "publications": {},
+      "errors": [],
+      "dry_run": false
+    },
+    {
+      "reel_id": "2026-10-30-why-timeouts",
+      "topic_id": "why-timeouts",
+      "status": "queued",
+      "generated_at": "2026-10-30T21:46:05.589820Z",
+      "model": "claude-sonnet-5-5",
+      "fact_check": {
+        "verdict": "fix",
+        "issues": 1
+      },
+      "review": {
+        "verdict": "revise",
+        "average": 7.6,
+        "rounds": 2
+      },
+      "skip_reason": null,
+      "publications": {},
+      "errors": [],
+      "dry_run": false
+    },
+    {
+      "reel_id": "2026-10-30-what-is-a-port",
+      "topic_id": "what-is-a-port",
+      "status": "queued",
+      "generated_at": "2026-10-30T21:46:05.589820Z",
+      "model": "claude-sonnet-5-5",
+      "fact_check": {
+        "verdict": "fix",
+        "issues": 1
+      },
+      "review": {
+        "verdict": "revise",
+        "average": 7.4,
+        "rounds": 2
+      },
+      "skip_reason": null,
+      "publications": {},
+      "errors": [],
+      "dry_run": false
+    },
+    {
+      "reel_id": "2026-10-30-cookies-and-sessions",
+      "topic_id": "cookies-and-sessions",
+      "status": "queued",
+      "generated_at": "2026-10-30T21:46:05.589820Z",
+      "model": "claude-sonnet-5-5",
+      "fact_check": {
+        "verdict": "approve",
+        "issues": 2
+      },
+      "review": {
+        "verdict": "revise",
+        "average": 6.1,
+        "rounds": 2
+      },
+      "skip_reason": null,
+      "publications": {},
+      "errors": [],
+      "dry_run": false
+    },
+    {
+      "reel_id": "2026-10-30-login-vs-permissions",
+      "topic_id": "login-vs-permissions",
+      "status": "queued",
+      "generated_at": "2026-10-30T21:46:05.589820Z",
+      "model": "claude-sonnet-5-5",
+      "fact_check": {
+        "verdict": "approve",
+        "issues": 1
+      },
+      "review": {
+        "verdict": "revise",
+        "average": 7.3,
+        "rounds": 2
+      },
+      "skip_reason": null,
+      "publications": {},
+      "errors": [],
+      "dry_run": false
+    },
+    {
+      "reel_id": "2026-10-30-scale-up-vs-scale-out",
+      "topic_id": "scale-up-vs-scale-out",
+      "status": "queued",
+      "generated_at": "2026-10-30T21:46:05.589820Z",
+      "model": "claude-sonnet-5-5",
+      "fact_check": {
+        "verdict": "approve",
+        "issues": 1
+      },
+      "review": {
+        "verdict": "revise",
+        "average": 8.1,
+        "rounds": 2
+      },
+      "skip_reason": null,
+      "publications": {},
+      "errors": [],
+      "dry_run": false
     }
   ]
 }

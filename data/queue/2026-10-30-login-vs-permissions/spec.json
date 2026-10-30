@@ -1,0 +1,794 @@
+{
+  "spec_version": 1,
+  "topic_id": "login-vs-permissions",
+  "title": "Login vs permissions: the gate and the key card",
+  "target_duration_s": 46,
+  "slides": [
+    {
+      "id": "hook",
+      "narration": "[excited] You show your ID. The guard waves you in. Then the server room beeps red. [curious] Why?",
+      "steps": [
+        {
+          "cue": null,
+          "elements": [
+            {
+              "type": "heading",
+              "text": "Inside, but locked out?",
+              "level": 2
+            }
+          ]
+        },
+        {
+          "cue": "guard waves",
+          "elements": []
+        },
+        {
+          "cue": "beeps red",
+          "elements": []
+        },
+        {
+          "cue": "Why",
+          "elements": []
+        }
+      ],
+      "scene": {
+        "actors": [
+          {
+            "id": "you",
+            "icon": "office-worker",
+            "label": "You",
+            "size": "medium"
+          },
+          {
+            "id": "guard",
+            "icon": "guard",
+            "label": "Guard",
+            "size": "medium"
+          },
+          {
+            "id": "door",
+            "icon": "door",
+            "label": "Server room",
+            "size": "medium"
+          }
+        ],
+        "beats": [
+          {
+            "place": [
+              {
+                "actor": "you",
+                "col": 1,
+                "row": 2
+              },
+              {
+                "actor": "guard",
+                "col": 3,
+                "row": 2
+              }
+            ],
+            "leave": [],
+            "say": [],
+            "carry": [
+              {
+                "actor": "you",
+                "icon": "id-card"
+              }
+            ],
+            "mark": [],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [
+              {
+                "actor": "guard",
+                "text": "Welcome in!"
+              }
+            ],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "guard",
+                "kind": "good"
+              },
+              {
+                "actor": "you",
+                "kind": "good"
+              }
+            ],
+            "tag": []
+          },
+          {
+            "place": [
+              {
+                "actor": "you",
+                "col": 3,
+                "row": 2
+              },
+              {
+                "actor": "door",
+                "col": 5,
+                "row": 2
+              }
+            ],
+            "leave": [
+              "guard"
+            ],
+            "say": [
+              {
+                "actor": "door",
+                "text": "Beep. Access denied."
+              }
+            ],
+            "carry": [],
+            "mark": [],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "you",
+                "kind": "question"
+              },
+              {
+                "actor": "door",
+                "kind": "bad"
+              }
+            ],
+            "tag": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "login",
+      "narration": "Now the guard asks: who are you? He checks your ID. That's login. Real name: authentication.",
+      "steps": [
+        {
+          "cue": null,
+          "elements": []
+        },
+        {
+          "cue": "who are you",
+          "elements": []
+        },
+        {
+          "cue": "checks your ID",
+          "elements": []
+        },
+        {
+          "cue": "That's login",
+          "elements": []
+        },
+        {
+          "cue": "Real name",
+          "elements": []
+        },
+        {
+          "cue": "authentication",
+          "elements": [
+            {
+              "type": "heading",
+              "text": "Authentication = who you are",
+              "level": 2
+            }
+          ]
+        }
+      ],
+      "scene": {
+        "actors": [
+          {
+            "id": "you",
+            "icon": "office-worker",
+            "label": "You",
+            "size": "medium"
+          },
+          {
+            "id": "guard",
+            "icon": "guard",
+            "label": "Guard",
+            "size": "medium"
+          }
+        ],
+        "beats": [
+          {
+            "place": [
+              {
+                "actor": "you",
+                "col": 1,
+                "row": 2
+              },
+              {
+                "actor": "guard",
+                "col": 3,
+                "row": 2
+              }
+            ],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [
+              {
+                "actor": "guard",
+                "text": "Who are you?"
+              }
+            ],
+            "carry": [],
+            "mark": [],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [
+              {
+                "actor": "you",
+                "text": "Here's my ID."
+              }
+            ],
+            "carry": [
+              {
+                "actor": "you",
+                "icon": "id-card"
+              }
+            ],
+            "mark": [],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "you",
+                "kind": "good"
+              }
+            ],
+            "tag": [
+              {
+                "actor": "guard",
+                "text": "= Login"
+              }
+            ]
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [],
+            "tag": [
+              {
+                "actor": "guard",
+                "text": "= Authentication"
+              }
+            ]
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "guard",
+                "kind": "idea"
+              }
+            ],
+            "tag": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "permissions",
+      "narration": "Now your key card. It opens the office, not the server room. That's authorization.",
+      "steps": [
+        {
+          "cue": null,
+          "elements": []
+        },
+        {
+          "cue": "office",
+          "elements": []
+        },
+        {
+          "cue": "server room",
+          "elements": []
+        },
+        {
+          "cue": "authorization",
+          "elements": [
+            {
+              "type": "heading",
+              "text": "Authorization = what you can open",
+              "level": 2
+            }
+          ]
+        }
+      ],
+      "scene": {
+        "actors": [
+          {
+            "id": "you",
+            "icon": "office-worker",
+            "label": "You",
+            "size": "medium"
+          },
+          {
+            "id": "office",
+            "icon": "office",
+            "label": "Office floor",
+            "size": "medium"
+          },
+          {
+            "id": "vault",
+            "icon": "lock",
+            "label": "Server room",
+            "size": "medium"
+          }
+        ],
+        "beats": [
+          {
+            "place": [
+              {
+                "actor": "you",
+                "col": 1,
+                "row": 2
+              }
+            ],
+            "leave": [],
+            "say": [],
+            "carry": [
+              {
+                "actor": "you",
+                "icon": "key"
+              }
+            ],
+            "mark": [],
+            "tag": [
+              {
+                "actor": "you",
+                "text": "Key card"
+              }
+            ]
+          },
+          {
+            "place": [
+              {
+                "actor": "you",
+                "col": 2,
+                "row": 2
+              },
+              {
+                "actor": "office",
+                "col": 3,
+                "row": 2
+              }
+            ],
+            "leave": [],
+            "say": [
+              {
+                "actor": "office",
+                "text": "Door opens!"
+              }
+            ],
+            "carry": [
+              {
+                "actor": "you",
+                "icon": "key"
+              }
+            ],
+            "mark": [
+              {
+                "actor": "office",
+                "kind": "good"
+              }
+            ],
+            "tag": []
+          },
+          {
+            "place": [
+              {
+                "actor": "vault",
+                "col": 5,
+                "row": 2
+              }
+            ],
+            "leave": [],
+            "say": [],
+            "carry": [
+              {
+                "actor": "you",
+                "icon": "key"
+              }
+            ],
+            "mark": [
+              {
+                "actor": "vault",
+                "kind": "bad"
+              }
+            ],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [],
+            "carry": [
+              {
+                "actor": "you",
+                "icon": "key"
+              }
+            ],
+            "mark": [
+              {
+                "actor": "you",
+                "kind": "idea"
+              }
+            ],
+            "tag": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "quiz",
+      "narration": "[curious] Valid ID. Every door opens? Pause and think. Take a guess. [pause] Nope. The key card decides.",
+      "steps": [
+        {
+          "cue": null,
+          "elements": [
+            {
+              "type": "text",
+              "text": "Valid ID. Every door opens?",
+              "tone": "accent",
+              "size": "body"
+            }
+          ]
+        },
+        {
+          "cue": "Pause and think",
+          "elements": []
+        },
+        {
+          "cue": "Nope",
+          "elements": []
+        },
+        {
+          "cue": "key card",
+          "elements": []
+        }
+      ],
+      "scene": {
+        "actors": [
+          {
+            "id": "you",
+            "icon": "office-worker",
+            "label": "You",
+            "size": "medium"
+          },
+          {
+            "id": "lock",
+            "icon": "lock",
+            "label": "Server room",
+            "size": "medium"
+          }
+        ],
+        "beats": [
+          {
+            "place": [
+              {
+                "actor": "you",
+                "col": 2,
+                "row": 2
+              }
+            ],
+            "leave": [],
+            "say": [],
+            "carry": [
+              {
+                "actor": "you",
+                "icon": "id-card"
+              }
+            ],
+            "mark": [],
+            "tag": []
+          },
+          {
+            "place": [
+              {
+                "actor": "lock",
+                "col": 4,
+                "row": 2
+              }
+            ],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "you",
+                "kind": "question"
+              }
+            ],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [
+              {
+                "actor": "lock",
+                "text": "Denied."
+              }
+            ],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "lock",
+                "kind": "bad"
+              }
+            ],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [],
+            "carry": [
+              {
+                "actor": "you",
+                "icon": "key"
+              }
+            ],
+            "mark": [
+              {
+                "actor": "you",
+                "kind": "idea"
+              }
+            ],
+            "tag": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "apps-401",
+      "narration": "Apps work alike. Not logged in? Four oh one.",
+      "steps": [
+        {
+          "cue": null,
+          "elements": []
+        },
+        {
+          "cue": "Four oh one",
+          "elements": [
+            {
+              "type": "callout",
+              "tone": "bad",
+              "title": "401 Unauthorized",
+              "text": "Login missing."
+            }
+          ]
+        }
+      ],
+      "scene": {
+        "actors": [
+          {
+            "id": "you",
+            "icon": "office-worker",
+            "label": "You",
+            "size": "medium"
+          },
+          {
+            "id": "guard",
+            "icon": "guard",
+            "label": "Guard",
+            "size": "medium"
+          }
+        ],
+        "beats": [
+          {
+            "place": [
+              {
+                "actor": "you",
+                "col": 1,
+                "row": 2
+              },
+              {
+                "actor": "guard",
+                "col": 3,
+                "row": 2
+              }
+            ],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "guard",
+                "kind": "question"
+              }
+            ],
+            "tag": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "apps-403",
+      "narration": "Logged in, but blocked? Four oh three. Wrong door.",
+      "steps": [
+        {
+          "cue": null,
+          "elements": []
+        },
+        {
+          "cue": "Four oh three",
+          "elements": [
+            {
+              "type": "callout",
+              "tone": "bad",
+              "title": "403 Forbidden",
+              "text": "Logged in, not allowed."
+            }
+          ]
+        }
+      ],
+      "scene": {
+        "actors": [
+          {
+            "id": "you",
+            "icon": "office-worker",
+            "label": "You",
+            "size": "medium"
+          },
+          {
+            "id": "lock",
+            "icon": "lock",
+            "label": "Server room",
+            "size": "medium"
+          }
+        ],
+        "beats": [
+          {
+            "place": [
+              {
+                "actor": "you",
+                "col": 1,
+                "row": 2
+              },
+              {
+                "actor": "lock",
+                "col": 4,
+                "row": 2
+              }
+            ],
+            "leave": [],
+            "say": [],
+            "carry": [
+              {
+                "actor": "you",
+                "icon": "id-card"
+              }
+            ],
+            "mark": [],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "lock",
+                "kind": "bad"
+              }
+            ],
+            "tag": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "takeaway",
+      "narration": "[confident] Login proves who you are. Permissions decide what you can open.",
+      "steps": [
+        {
+          "cue": null,
+          "elements": [
+            {
+              "type": "heading",
+              "text": "Who vs What",
+              "level": 1
+            },
+            {
+              "type": "callout",
+              "tone": "good",
+              "title": "Login",
+              "text": "Proves who you are."
+            }
+          ]
+        },
+        {
+          "cue": "Permissions decide",
+          "elements": [
+            {
+              "type": "callout",
+              "tone": "accent",
+              "title": "Permissions",
+              "text": "Decide what you can open."
+            }
+          ]
+        }
+      ],
+      "scene": null
+    },
+    {
+      "id": "outro",
+      "narration": "[curious] Which one tripped you up? Follow for more backend, explained.",
+      "steps": [
+        {
+          "cue": null,
+          "elements": [
+            {
+              "type": "heading",
+              "text": "Which one tripped you up?",
+              "level": 2
+            }
+          ]
+        },
+        {
+          "cue": "Follow for more",
+          "elements": [
+            {
+              "type": "text",
+              "text": "Follow for more backend, explained.",
+              "tone": "accent",
+              "size": "body"
+            }
+          ]
+        }
+      ],
+      "scene": null
+    }
+  ],
+  "caption": {
+    "text": "You are logged in, so why does the server room still say no?\n\nLogin (authentication) proves who you are. Permissions (authorization) decide what you can open. A valid ID does not open every door, and apps work the same way: 401 means login is missing, 403 means you are logged in but not allowed.\n\nWhich one tripped you up?",
+    "hashtags": [
+      "#backend",
+      "#programming",
+      "#authentication",
+      "#authorization",
+      "#webdev"
+    ]
+  },
+  "cover": {
+    "headline": "Logged in, still denied?",
+    "highlight": "still denied",
+    "kicker": "BASICS · LOGIN & ACCESS"
+  }
+}

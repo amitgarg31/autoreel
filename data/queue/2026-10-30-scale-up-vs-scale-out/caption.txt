@@ -1,0 +1,7 @@
+Your app just went viral and you only have one server. Now what?
+
+Scale up means a bigger machine: quick, but it costs a lot, and if it breaks, everything stops. Scale out means more machines, with a load balancer sending each request to a free server.
+
+Scale up or out, which would you pick first? Tell us in the comments.
+
+#backend #systemdesign #scalability #softwareengineering #programming

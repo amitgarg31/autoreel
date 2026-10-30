@@ -1,0 +1,813 @@
+{
+  "spec_version": 1,
+  "topic_id": "tables-vs-documents",
+  "title": "Tables vs documents: fixed forms vs flexible folders",
+  "target_duration_s": 45,
+  "slides": [
+    {
+      "id": "hook",
+      "narration": "[excited] You're joining a gym. The form has fixed boxes. Name, phone, age. Where does your injury go?",
+      "steps": [
+        {
+          "cue": null,
+          "elements": []
+        },
+        {
+          "cue": "fixed boxes",
+          "elements": []
+        },
+        {
+          "cue": "injury",
+          "elements": [
+            {
+              "type": "callout",
+              "tone": "bad",
+              "title": null,
+              "text": "No box for your injury."
+            }
+          ]
+        }
+      ],
+      "scene": {
+        "actors": [
+          {
+            "id": "you",
+            "icon": "customer",
+            "label": "You",
+            "size": "medium"
+          },
+          {
+            "id": "form",
+            "icon": "clipboard",
+            "label": "Form",
+            "size": "medium"
+          }
+        ],
+        "beats": [
+          {
+            "place": [
+              {
+                "actor": "you",
+                "col": 1,
+                "row": 2
+              },
+              {
+                "actor": "form",
+                "col": 3,
+                "row": 2
+              }
+            ],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [
+              {
+                "actor": "form",
+                "text": "Name. Phone. Age."
+              }
+            ],
+            "carry": [],
+            "mark": [],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [
+              {
+                "actor": "you",
+                "text": "Where do I write my injury?"
+              }
+            ],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "form",
+                "kind": "bad"
+              }
+            ],
+            "tag": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "table",
+      "narration": "That form is a table. Every row gets the same boxes. Strict, but predictable.",
+      "steps": [
+        {
+          "cue": null,
+          "elements": []
+        },
+        {
+          "cue": "same boxes",
+          "elements": []
+        },
+        {
+          "cue": "predictable",
+          "elements": [
+            {
+              "type": "text",
+              "text": "Strict form, predictable data.",
+              "tone": "good",
+              "size": "body"
+            }
+          ]
+        }
+      ],
+      "scene": {
+        "actors": [
+          {
+            "id": "form",
+            "icon": "clipboard",
+            "label": "Form",
+            "size": "medium"
+          },
+          {
+            "id": "clerk",
+            "icon": "office-worker",
+            "label": "Clerk",
+            "size": "medium"
+          }
+        ],
+        "beats": [
+          {
+            "place": [
+              {
+                "actor": "form",
+                "col": 2,
+                "row": 2
+              },
+              {
+                "actor": "clerk",
+                "col": 4,
+                "row": 2
+              }
+            ],
+            "leave": [],
+            "say": [
+              {
+                "actor": "clerk",
+                "text": "Found you!"
+              }
+            ],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "clerk",
+                "kind": "idea"
+              }
+            ],
+            "tag": [
+              {
+                "actor": "form",
+                "text": "= Table"
+              }
+            ]
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [
+              {
+                "actor": "form",
+                "text": "Same boxes, every row"
+              }
+            ],
+            "carry": [],
+            "mark": [],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "form",
+                "kind": "good"
+              }
+            ],
+            "tag": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "folders",
+      "narration": "Each folder is a document. Sam's has an injury note. Ana's, a diet plan.",
+      "steps": [
+        {
+          "cue": null,
+          "elements": []
+        },
+        {
+          "cue": "document",
+          "elements": []
+        },
+        {
+          "cue": "injury note",
+          "elements": []
+        },
+        {
+          "cue": "diet plan",
+          "elements": []
+        }
+      ],
+      "scene": {
+        "actors": [
+          {
+            "id": "sam",
+            "icon": "folder",
+            "label": "Sam",
+            "size": "medium"
+          },
+          {
+            "id": "ana",
+            "icon": "folder",
+            "label": "Ana",
+            "size": "medium"
+          },
+          {
+            "id": "injury",
+            "icon": "memo",
+            "label": "Injury note",
+            "size": "small"
+          },
+          {
+            "id": "diet",
+            "icon": "notebook",
+            "label": "Diet plan",
+            "size": "small"
+          }
+        ],
+        "beats": [
+          {
+            "place": [
+              {
+                "actor": "sam",
+                "col": 2,
+                "row": 2
+              },
+              {
+                "actor": "ana",
+                "col": 4,
+                "row": 2
+              }
+            ],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [],
+            "tag": [
+              {
+                "actor": "sam",
+                "text": "= Document"
+              },
+              {
+                "actor": "ana",
+                "text": "= Document"
+              }
+            ]
+          },
+          {
+            "place": [
+              {
+                "actor": "injury",
+                "col": 2,
+                "row": 1
+              }
+            ],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "injury",
+                "kind": "good"
+              }
+            ],
+            "tag": []
+          },
+          {
+            "place": [
+              {
+                "actor": "diet",
+                "col": 4,
+                "row": 1
+              }
+            ],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "diet",
+                "kind": "good"
+              }
+            ],
+            "tag": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "think",
+      "narration": "[curious] A shop sells laptops and shirts. Table or documents? Pause and think.",
+      "steps": [
+        {
+          "cue": null,
+          "elements": [
+            {
+              "type": "heading",
+              "text": "Laptops vs shirts",
+              "level": 2
+            }
+          ]
+        },
+        {
+          "cue": "shirts",
+          "elements": []
+        },
+        {
+          "cue": "Table or documents",
+          "elements": [
+            {
+              "type": "text",
+              "text": "Table or documents?",
+              "tone": "default",
+              "size": "body"
+            }
+          ]
+        },
+        {
+          "cue": "Pause and think",
+          "elements": [
+            {
+              "type": "text",
+              "text": "Pause and think.",
+              "tone": "accent",
+              "size": "body"
+            }
+          ]
+        }
+      ],
+      "scene": {
+        "actors": [
+          {
+            "id": "laptop",
+            "icon": "laptop",
+            "label": "Laptop",
+            "size": "medium"
+          },
+          {
+            "id": "shirt",
+            "icon": "coat",
+            "label": "Shirt",
+            "size": "medium"
+          }
+        ],
+        "beats": [
+          {
+            "place": [
+              {
+                "actor": "laptop",
+                "col": 2,
+                "row": 2
+              }
+            ],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [],
+            "tag": []
+          },
+          {
+            "place": [
+              {
+                "actor": "shirt",
+                "col": 4,
+                "row": 2
+              }
+            ],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "laptop",
+                "kind": "question"
+              },
+              {
+                "actor": "shirt",
+                "kind": "question"
+              }
+            ],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "laptop",
+                "kind": "wait"
+              },
+              {
+                "actor": "shirt",
+                "kind": "wait"
+              }
+            ],
+            "tag": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "reveal",
+      "narration": "[pause] Documents. Each product keeps its own fields.",
+      "steps": [
+        {
+          "cue": null,
+          "elements": [
+            {
+              "type": "heading",
+              "text": "Documents",
+              "level": 2
+            }
+          ]
+        },
+        {
+          "cue": "its own",
+          "elements": []
+        },
+        {
+          "cue": "fields",
+          "elements": [
+            {
+              "type": "callout",
+              "tone": "good",
+              "title": null,
+              "text": "Each product keeps its own fields."
+            }
+          ]
+        }
+      ],
+      "scene": {
+        "actors": [
+          {
+            "id": "laptop",
+            "icon": "laptop",
+            "label": "RAM, screen",
+            "size": "medium"
+          },
+          {
+            "id": "shirt",
+            "icon": "coat",
+            "label": "size, color",
+            "size": "medium"
+          }
+        ],
+        "beats": [
+          {
+            "place": [
+              {
+                "actor": "laptop",
+                "col": 2,
+                "row": 2
+              },
+              {
+                "actor": "shirt",
+                "col": 4,
+                "row": 2
+              }
+            ],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [],
+            "carry": [
+              {
+                "actor": "laptop",
+                "icon": "folder"
+              },
+              {
+                "actor": "shirt",
+                "icon": "folder"
+              }
+            ],
+            "mark": [],
+            "tag": [
+              {
+                "actor": "laptop",
+                "text": "= Document"
+              },
+              {
+                "actor": "shirt",
+                "text": "= Document"
+              }
+            ]
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "laptop",
+                "kind": "good"
+              },
+              {
+                "actor": "shirt",
+                "kind": "good"
+              }
+            ],
+            "tag": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "catch",
+      "narration": "[serious] But flexible has a price. Sam's folder says phone. Ana's says tel. Searching for phone misses Ana.",
+      "steps": [
+        {
+          "cue": null,
+          "elements": []
+        },
+        {
+          "cue": "says phone",
+          "elements": []
+        },
+        {
+          "cue": "says tel",
+          "elements": []
+        },
+        {
+          "cue": "misses",
+          "elements": [
+            {
+              "type": "callout",
+              "tone": "bad",
+              "title": null,
+              "text": "Search for phone misses Ana."
+            }
+          ]
+        }
+      ],
+      "scene": {
+        "actors": [
+          {
+            "id": "sam",
+            "icon": "folder",
+            "label": "Sam",
+            "size": "medium"
+          },
+          {
+            "id": "ana",
+            "icon": "folder",
+            "label": "Ana",
+            "size": "medium"
+          }
+        ],
+        "beats": [
+          {
+            "place": [
+              {
+                "actor": "sam",
+                "col": 2,
+                "row": 2
+              },
+              {
+                "actor": "ana",
+                "col": 4,
+                "row": 2
+              }
+            ],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [
+              {
+                "actor": "sam",
+                "text": "phone: 555-0101"
+              }
+            ],
+            "carry": [],
+            "mark": [],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [
+              {
+                "actor": "ana",
+                "text": "tel: 555-0102"
+              }
+            ],
+            "carry": [],
+            "mark": [],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "ana",
+                "kind": "bad"
+              }
+            ],
+            "tag": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "takeaway",
+      "narration": "[confident] Payments? Tables. Shapes that keep changing? Documents. Profile page: table or documents? Tell me below. Follow for more backend, explained.",
+      "steps": [
+        {
+          "cue": null,
+          "elements": []
+        },
+        {
+          "cue": "Documents",
+          "elements": []
+        },
+        {
+          "cue": "Profile page",
+          "elements": [
+            {
+              "type": "callout",
+              "tone": "accent",
+              "title": null,
+              "text": "Profile page: table or documents?"
+            }
+          ]
+        },
+        {
+          "cue": "Tell me below",
+          "elements": [
+            {
+              "type": "text",
+              "text": "Drop your answer below.",
+              "tone": "muted",
+              "size": "small"
+            }
+          ]
+        }
+      ],
+      "scene": {
+        "actors": [
+          {
+            "id": "form",
+            "icon": "clipboard",
+            "label": "Form",
+            "size": "medium"
+          },
+          {
+            "id": "folder",
+            "icon": "folder",
+            "label": "Folder",
+            "size": "medium"
+          }
+        ],
+        "beats": [
+          {
+            "place": [
+              {
+                "actor": "form",
+                "col": 2,
+                "row": 2
+              },
+              {
+                "actor": "folder",
+                "col": 4,
+                "row": 2
+              }
+            ],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "form",
+                "kind": "good"
+              }
+            ],
+            "tag": [
+              {
+                "actor": "form",
+                "text": "= SQL table"
+              },
+              {
+                "actor": "folder",
+                "text": "= Document"
+              }
+            ]
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "folder",
+                "kind": "good"
+              }
+            ],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "form",
+                "kind": "question"
+              },
+              {
+                "actor": "folder",
+                "kind": "question"
+              }
+            ],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [
+              {
+                "actor": "folder",
+                "text": "Your pick?"
+              }
+            ],
+            "carry": [],
+            "mark": [],
+            "tag": []
+          }
+        ]
+      }
+    }
+  ],
+  "caption": {
+    "text": "Where does your injury go on a gym form with fixed boxes?\n\nThat form is a table: every row gets the same boxes, so the data is strict but predictable. Documents are like folders, where each item keeps its own fields. The catch: if one folder says phone and another says tel, a search for phone misses one.\n\nProfile page: table or documents? Tell us below.",
+    "hashtags": [
+      "#backend",
+      "#softwareengineering",
+      "#databases",
+      "#sql",
+      "#nosql"
+    ]
+  },
+  "cover": {
+    "headline": "Form or folder?",
+    "highlight": "folder",
+    "kicker": "BASICS · DATABASES"
+  }
+}

@@ -1,0 +1,6 @@
+How does a website know it's you, an hour after you first arrived?
+A cookie works like a cloakroom ticket. Your browser holds only a small ID, and the server keeps your session data.
+Whoever holds the ticket gets the coat, so guard it like a key.
+Session or token, which would you pick? Tell me in the comments.
+
+#backend #programming #webdev #cookies #sessions

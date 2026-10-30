@@ -1,0 +1,832 @@
+{
+  "spec_version": 1,
+  "topic_id": "why-timeouts",
+  "title": "Why timeouts matter",
+  "target_duration_s": 52,
+  "slides": [
+    {
+      "id": "hook",
+      "narration": "[excited] You call a friend. It rings. And rings. Nobody picks up. Wait forever?",
+      "steps": [
+        {
+          "cue": null,
+          "elements": [
+            {
+              "type": "heading",
+              "text": "No answer",
+              "level": 1
+            }
+          ]
+        },
+        {
+          "cue": "It rings",
+          "elements": []
+        },
+        {
+          "cue": "Nobody picks up",
+          "elements": []
+        },
+        {
+          "cue": "Wait forever",
+          "elements": [
+            {
+              "type": "text",
+              "text": "Waiting forever?",
+              "tone": "bad",
+              "size": "body"
+            }
+          ]
+        }
+      ],
+      "scene": {
+        "actors": [
+          {
+            "id": "you",
+            "icon": "person",
+            "label": "You",
+            "size": "medium"
+          },
+          {
+            "id": "friend",
+            "icon": "man",
+            "label": "Friend",
+            "size": "medium"
+          },
+          {
+            "id": "wait",
+            "icon": "hourglass",
+            "label": "Waiting",
+            "size": "small"
+          }
+        ],
+        "beats": [
+          {
+            "place": [
+              {
+                "actor": "you",
+                "col": 1,
+                "row": 2
+              },
+              {
+                "actor": "friend",
+                "col": 5,
+                "row": 2
+              }
+            ],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [
+              {
+                "actor": "you",
+                "text": "Ring... ring... ring..."
+              }
+            ],
+            "carry": [
+              {
+                "actor": "you",
+                "icon": "telephone"
+              }
+            ],
+            "mark": [],
+            "tag": []
+          },
+          {
+            "place": [
+              {
+                "actor": "wait",
+                "col": 3,
+                "row": 2
+              }
+            ],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "friend",
+                "kind": "question"
+              },
+              {
+                "actor": "you",
+                "kind": "wait"
+              }
+            ],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [
+              {
+                "actor": "you",
+                "text": "Hello?? Anyone?"
+              }
+            ],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "you",
+                "kind": "alert"
+              }
+            ],
+            "tag": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "same",
+      "narration": "Your app does the same. It sends a request. The server never answers. So your app waits.",
+      "steps": [
+        {
+          "cue": null,
+          "elements": [
+            {
+              "type": "heading",
+              "text": "Same thing in an app",
+              "level": 2
+            }
+          ]
+        },
+        {
+          "cue": "a request",
+          "elements": []
+        },
+        {
+          "cue": "The server",
+          "elements": []
+        },
+        {
+          "cue": "never answers",
+          "elements": [
+            {
+              "type": "text",
+              "text": "Request sent. No reply.",
+              "tone": "bad",
+              "size": "body"
+            }
+          ]
+        }
+      ],
+      "scene": {
+        "actors": [
+          {
+            "id": "you",
+            "icon": "person",
+            "label": "You",
+            "size": "medium"
+          },
+          {
+            "id": "friend",
+            "icon": "man",
+            "label": "Friend",
+            "size": "medium"
+          }
+        ],
+        "beats": [
+          {
+            "place": [
+              {
+                "actor": "you",
+                "col": 1,
+                "row": 2
+              },
+              {
+                "actor": "friend",
+                "col": 5,
+                "row": 2
+              }
+            ],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [],
+            "tag": [
+              {
+                "actor": "you",
+                "text": "= App"
+              }
+            ]
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [
+              {
+                "actor": "you",
+                "text": "Got a minute?"
+              }
+            ],
+            "carry": [
+              {
+                "actor": "you",
+                "icon": "envelope"
+              }
+            ],
+            "mark": [],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [],
+            "tag": [
+              {
+                "actor": "friend",
+                "text": "= Server"
+              }
+            ]
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "friend",
+                "kind": "question"
+              },
+              {
+                "actor": "you",
+                "kind": "wait"
+              }
+            ],
+            "tag": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "danger",
+      "narration": "[serious] While you wait, everyone behind you waits too. The line grows. Soon your whole app is stuck.",
+      "steps": [
+        {
+          "cue": null,
+          "elements": []
+        },
+        {
+          "cue": "behind you",
+          "elements": []
+        },
+        {
+          "cue": "The line grows",
+          "elements": []
+        },
+        {
+          "cue": "app is stuck",
+          "elements": [
+            {
+              "type": "callout",
+              "tone": "bad",
+              "title": "No timeout",
+              "text": "Hung calls hold on to workers until none are left."
+            }
+          ]
+        }
+      ],
+      "scene": {
+        "actors": [
+          {
+            "id": "crowd",
+            "icon": "crowd",
+            "label": "Others",
+            "size": "medium"
+          },
+          {
+            "id": "you",
+            "icon": "person",
+            "label": "You",
+            "size": "medium"
+          },
+          {
+            "id": "friend",
+            "icon": "man",
+            "label": "Friend",
+            "size": "medium"
+          }
+        ],
+        "beats": [
+          {
+            "place": [
+              {
+                "actor": "crowd",
+                "col": 1,
+                "row": 2
+              },
+              {
+                "actor": "you",
+                "col": 3,
+                "row": 2
+              },
+              {
+                "actor": "friend",
+                "col": 5,
+                "row": 2
+              }
+            ],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [
+              {
+                "actor": "crowd",
+                "text": "Me too!"
+              }
+            ],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "crowd",
+                "kind": "wait"
+              }
+            ],
+            "tag": [
+              {
+                "actor": "crowd",
+                "text": "= Users"
+              }
+            ]
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [
+              {
+                "actor": "crowd",
+                "text": "Hurry up!"
+              }
+            ],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "crowd",
+                "kind": "alert"
+              }
+            ],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "you",
+                "kind": "bad"
+              }
+            ],
+            "tag": [
+              {
+                "actor": "you",
+                "text": "= Your app"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "think",
+      "narration": "Interview time. A server never answers. [curious] What should your app do? Pause and think. [pause] Hang up after a set time. That's a timeout.",
+      "steps": [
+        {
+          "cue": null,
+          "elements": [
+            {
+              "type": "heading",
+              "text": "Interview question",
+              "level": 3
+            }
+          ]
+        },
+        {
+          "cue": "never answers",
+          "elements": [
+            {
+              "type": "text",
+              "text": "A server never answers. What should your app do?",
+              "tone": "accent",
+              "size": "body"
+            }
+          ]
+        },
+        {
+          "cue": "Pause and think",
+          "elements": []
+        },
+        {
+          "cue": "a set time",
+          "elements": [
+            {
+              "type": "text",
+              "text": "Hang up after a set time.",
+              "tone": "good",
+              "size": "body"
+            }
+          ]
+        },
+        {
+          "cue": "timeout",
+          "elements": []
+        }
+      ],
+      "scene": {
+        "actors": [
+          {
+            "id": "you",
+            "icon": "person",
+            "label": "You",
+            "size": "medium"
+          },
+          {
+            "id": "timer",
+            "icon": "stopwatch",
+            "label": "Timer",
+            "size": "medium"
+          }
+        ],
+        "beats": [
+          {
+            "place": [
+              {
+                "actor": "you",
+                "col": 2,
+                "row": 2
+              }
+            ],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "you",
+                "kind": "question"
+              }
+            ],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "you",
+                "kind": "wait"
+              }
+            ],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [
+              {
+                "actor": "you",
+                "text": "Hanging up!"
+              }
+            ],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "you",
+                "kind": "good"
+              }
+            ],
+            "tag": []
+          },
+          {
+            "place": [
+              {
+                "actor": "timer",
+                "col": 4,
+                "row": 2
+              }
+            ],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "timer",
+                "kind": "idea"
+              }
+            ],
+            "tag": [
+              {
+                "actor": "timer",
+                "text": "= Timeout"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "fix",
+      "narration": "After ten seconds, you hang up. Then you try again if it's safe. Or call someone else.",
+      "steps": [
+        {
+          "cue": null,
+          "elements": [
+            {
+              "type": "heading",
+              "text": "Set a time limit",
+              "level": 2
+            }
+          ]
+        },
+        {
+          "cue": "hang up",
+          "elements": []
+        },
+        {
+          "cue": "try again",
+          "elements": []
+        },
+        {
+          "cue": "if it's safe",
+          "elements": []
+        },
+        {
+          "cue": "call someone else",
+          "elements": [
+            {
+              "type": "text",
+              "text": "Retry if safe, or use a backup.",
+              "tone": "good",
+              "size": "body"
+            }
+          ]
+        }
+      ],
+      "scene": {
+        "actors": [
+          {
+            "id": "you",
+            "icon": "person",
+            "label": "You",
+            "size": "medium"
+          },
+          {
+            "id": "timer",
+            "icon": "stopwatch",
+            "label": "Timer",
+            "size": "small"
+          },
+          {
+            "id": "friend",
+            "icon": "man",
+            "label": "Friend",
+            "size": "medium"
+          },
+          {
+            "id": "backup",
+            "icon": "woman",
+            "label": "Backup",
+            "size": "medium"
+          }
+        ],
+        "beats": [
+          {
+            "place": [
+              {
+                "actor": "you",
+                "col": 1,
+                "row": 2
+              },
+              {
+                "actor": "timer",
+                "col": 3,
+                "row": 2
+              },
+              {
+                "actor": "friend",
+                "col": 5,
+                "row": 2
+              }
+            ],
+            "leave": [],
+            "say": [],
+            "carry": [
+              {
+                "actor": "you",
+                "icon": "telephone"
+              }
+            ],
+            "mark": [
+              {
+                "actor": "friend",
+                "kind": "question"
+              }
+            ],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [
+              "friend"
+            ],
+            "say": [
+              {
+                "actor": "you",
+                "text": "Time's up. Hang up!"
+              }
+            ],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "timer",
+                "kind": "alert"
+              },
+              {
+                "actor": "you",
+                "kind": "good"
+              }
+            ],
+            "tag": [
+              {
+                "actor": "timer",
+                "text": "= Timeout"
+              }
+            ]
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [
+              {
+                "actor": "you",
+                "text": "Try again."
+              }
+            ],
+            "carry": [
+              {
+                "actor": "you",
+                "icon": "repeat"
+              }
+            ],
+            "mark": [],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "you",
+                "kind": "idea"
+              }
+            ],
+            "tag": []
+          },
+          {
+            "place": [
+              {
+                "actor": "backup",
+                "col": 5,
+                "row": 2
+              }
+            ],
+            "leave": [],
+            "say": [
+              {
+                "actor": "backup",
+                "text": "Hi, I'm here!"
+              }
+            ],
+            "carry": [],
+            "mark": [],
+            "tag": [
+              {
+                "actor": "backup",
+                "text": "= Backup server"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "takeaway",
+      "narration": "[confident] So never wait forever. Too short, you drop slow friends. Too long, you freeze.",
+      "steps": [
+        {
+          "cue": null,
+          "elements": [
+            {
+              "type": "heading",
+              "text": "Always set a timeout",
+              "level": 2
+            }
+          ]
+        },
+        {
+          "cue": "Too short",
+          "elements": [
+            {
+              "type": "callout",
+              "tone": "bad",
+              "title": "Too short",
+              "text": "You hang up on a slow friend."
+            }
+          ]
+        },
+        {
+          "cue": "Too long",
+          "elements": [
+            {
+              "type": "callout",
+              "tone": "bad",
+              "title": "Too long",
+              "text": "You sit stuck again."
+            }
+          ]
+        }
+      ],
+      "scene": null
+    },
+    {
+      "id": "question",
+      "narration": "Alright, your turn now. Ten or thirty seconds for a payment call? Follow for more backend, explained.",
+      "steps": [
+        {
+          "cue": null,
+          "elements": [
+            {
+              "type": "heading",
+              "text": "Payment call timeout?",
+              "level": 2
+            }
+          ]
+        },
+        {
+          "cue": "Ten or thirty",
+          "elements": [
+            {
+              "type": "text",
+              "text": "Ten or thirty seconds?",
+              "tone": "accent",
+              "size": "body"
+            }
+          ]
+        },
+        {
+          "cue": "Follow for more",
+          "elements": [
+            {
+              "type": "text",
+              "text": "Backend, explained.",
+              "tone": "muted",
+              "size": "small"
+            }
+          ]
+        }
+      ],
+      "scene": null
+    }
+  ],
+  "caption": {
+    "text": "What should your app do when a server never answers?\nIt keeps waiting, and everyone behind it waits too, until the whole app is stuck. A timeout fixes this: hang up after a set time, then retry if it is safe or use a backup.\nToo short, and you hang up on a slow server. Too long, and you get stuck again.\nTen or thirty seconds for a payment call? Tell us in the comments.",
+    "hashtags": [
+      "#backend",
+      "#softwareengineering",
+      "#timeouts",
+      "#systemdesign",
+      "#codinginterview"
+    ]
+  },
+  "cover": {
+    "headline": "Nobody picks up",
+    "highlight": "Nobody",
+    "kicker": "BASICS · YOUR APP DOES THIS TOO"
+  }
+}

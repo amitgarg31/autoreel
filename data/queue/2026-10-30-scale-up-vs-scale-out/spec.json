@@ -1,0 +1,809 @@
+{
+  "spec_version": 1,
+  "topic_id": "scale-up-vs-scale-out",
+  "title": "Scale up vs scale out: one big truck vs many trucks",
+  "target_duration_s": 50,
+  "slides": [
+    {
+      "id": "hook",
+      "narration": "[excited] Your app just went viral. Thousands of orders, and you've got one truck. Now what?",
+      "steps": [
+        {
+          "cue": null,
+          "elements": []
+        },
+        {
+          "cue": "Thousands",
+          "elements": []
+        },
+        {
+          "cue": "one truck",
+          "elements": []
+        },
+        {
+          "cue": "Now what",
+          "elements": [
+            {
+              "type": "heading",
+              "text": "One truck. Too many orders.",
+              "level": 2
+            }
+          ]
+        }
+      ],
+      "scene": {
+        "actors": [
+          {
+            "id": "truck",
+            "icon": "truck",
+            "label": "Truck",
+            "size": "medium"
+          },
+          {
+            "id": "orders",
+            "icon": "package",
+            "label": "Orders",
+            "size": "large"
+          }
+        ],
+        "beats": [
+          {
+            "place": [
+              {
+                "actor": "truck",
+                "col": 2,
+                "row": 2
+              }
+            ],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [],
+            "tag": []
+          },
+          {
+            "place": [
+              {
+                "actor": "orders",
+                "col": 4,
+                "row": 2
+              }
+            ],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "orders",
+                "kind": "alert"
+              }
+            ],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [],
+            "tag": [
+              {
+                "actor": "truck",
+                "text": "= Server"
+              }
+            ]
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "truck",
+                "kind": "question"
+              }
+            ],
+            "tag": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "scale-up",
+      "narration": "Easy fix: buy a bigger truck. Same driver, same road, more room. That's scaling up.",
+      "steps": [
+        {
+          "cue": null,
+          "elements": []
+        },
+        {
+          "cue": "bigger truck",
+          "elements": []
+        },
+        {
+          "cue": "more room",
+          "elements": []
+        },
+        {
+          "cue": "scaling up",
+          "elements": [
+            {
+              "type": "heading",
+              "text": "Scale up = a bigger machine",
+              "level": 2
+            }
+          ]
+        }
+      ],
+      "scene": {
+        "actors": [
+          {
+            "id": "truck",
+            "icon": "truck",
+            "label": "Truck",
+            "size": "small"
+          },
+          {
+            "id": "lorry",
+            "icon": "lorry",
+            "label": "Big truck",
+            "size": "large"
+          },
+          {
+            "id": "orders",
+            "icon": "package",
+            "label": "Orders",
+            "size": "medium"
+          }
+        ],
+        "beats": [
+          {
+            "place": [
+              {
+                "actor": "truck",
+                "col": 1,
+                "row": 2
+              },
+              {
+                "actor": "orders",
+                "col": 4,
+                "row": 2
+              }
+            ],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [],
+            "tag": []
+          },
+          {
+            "place": [
+              {
+                "actor": "lorry",
+                "col": 2,
+                "row": 2
+              }
+            ],
+            "leave": [
+              "truck"
+            ],
+            "say": [],
+            "carry": [],
+            "mark": [],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [],
+            "carry": [
+              {
+                "actor": "lorry",
+                "icon": "package"
+              }
+            ],
+            "mark": [],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "lorry",
+                "kind": "good"
+              }
+            ],
+            "tag": [
+              {
+                "actor": "lorry",
+                "text": "= Scale up"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "limit",
+      "narration": "[serious] But trucks only get so big. The biggest costs a fortune. And if it breaks, everything stops.",
+      "steps": [
+        {
+          "cue": null,
+          "elements": []
+        },
+        {
+          "cue": "costs a fortune",
+          "elements": []
+        },
+        {
+          "cue": "if it breaks",
+          "elements": []
+        },
+        {
+          "cue": "everything stops",
+          "elements": [
+            {
+              "type": "callout",
+              "tone": "bad",
+              "title": "Single point of failure",
+              "text": "One machine breaks and every order waits."
+            }
+          ]
+        }
+      ],
+      "scene": {
+        "actors": [
+          {
+            "id": "lorry",
+            "icon": "lorry",
+            "label": "Big truck",
+            "size": "large"
+          },
+          {
+            "id": "price",
+            "icon": "money-bag",
+            "label": "Price",
+            "size": "small"
+          },
+          {
+            "id": "orders",
+            "icon": "package",
+            "label": "Orders",
+            "size": "medium"
+          },
+          {
+            "id": "wait",
+            "icon": "hourglass",
+            "label": "Waiting",
+            "size": "medium"
+          }
+        ],
+        "beats": [
+          {
+            "place": [
+              {
+                "actor": "lorry",
+                "col": 1,
+                "row": 2
+              },
+              {
+                "actor": "orders",
+                "col": 5,
+                "row": 2
+              }
+            ],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [],
+            "tag": []
+          },
+          {
+            "place": [
+              {
+                "actor": "price",
+                "col": 3,
+                "row": 2
+              }
+            ],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "price",
+                "kind": "alert"
+              }
+            ],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [
+              "price"
+            ],
+            "say": [
+              {
+                "actor": "lorry",
+                "text": "Engine dead..."
+              }
+            ],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "lorry",
+                "kind": "bad"
+              }
+            ],
+            "tag": []
+          },
+          {
+            "place": [
+              {
+                "actor": "wait",
+                "col": 3,
+                "row": 2
+              }
+            ],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "orders",
+                "kind": "wait"
+              }
+            ],
+            "tag": [
+              {
+                "actor": "orders",
+                "text": "Fails = all wait"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "scale-out",
+      "narration": "[curious] Pause and think. One truck can't get bigger. What would you do? Take a second. Make your guess. [pause] Buy lots of normal trucks. That's scaling out.",
+      "steps": [
+        {
+          "cue": null,
+          "elements": [
+            {
+              "type": "text",
+              "text": "The truck can't grow. What would you do?",
+              "tone": "accent",
+              "size": "body"
+            }
+          ]
+        },
+        {
+          "cue": "get bigger",
+          "elements": []
+        },
+        {
+          "cue": "Take a second",
+          "elements": []
+        },
+        {
+          "cue": "Buy lots",
+          "elements": []
+        },
+        {
+          "cue": "scaling out",
+          "elements": [
+            {
+              "type": "heading",
+              "text": "Scale out = more machines",
+              "level": 2
+            }
+          ]
+        }
+      ],
+      "scene": {
+        "actors": [
+          {
+            "id": "lorry",
+            "icon": "lorry",
+            "label": "Big truck",
+            "size": "large"
+          },
+          {
+            "id": "t1",
+            "icon": "truck",
+            "label": "Truck",
+            "size": "medium"
+          },
+          {
+            "id": "t2",
+            "icon": "truck",
+            "label": "Truck",
+            "size": "medium"
+          },
+          {
+            "id": "t3",
+            "icon": "truck",
+            "label": "Truck",
+            "size": "medium"
+          }
+        ],
+        "beats": [
+          {
+            "place": [
+              {
+                "actor": "lorry",
+                "col": 3,
+                "row": 2
+              }
+            ],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "lorry",
+                "kind": "bad"
+              }
+            ],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "lorry",
+                "kind": "question"
+              }
+            ],
+            "tag": []
+          },
+          {
+            "place": [
+              {
+                "actor": "t1",
+                "col": 1,
+                "row": 2
+              },
+              {
+                "actor": "t2",
+                "col": 3,
+                "row": 2
+              },
+              {
+                "actor": "t3",
+                "col": 5,
+                "row": 2
+              }
+            ],
+            "leave": [
+              "lorry"
+            ],
+            "say": [],
+            "carry": [],
+            "mark": [],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "t2",
+                "kind": "good"
+              }
+            ],
+            "tag": [
+              {
+                "actor": "t2",
+                "text": "= Scale out"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "balancer",
+      "narration": "But who picks the truck? A dispatcher. Each order goes to a free one.",
+      "steps": [
+        {
+          "cue": null,
+          "elements": []
+        },
+        {
+          "cue": "A dispatcher",
+          "elements": []
+        },
+        {
+          "cue": "free one",
+          "elements": [
+            {
+              "type": "text",
+              "text": "A load balancer sends each request to a free server.",
+              "tone": "good",
+              "size": "small"
+            }
+          ]
+        }
+      ],
+      "scene": {
+        "actors": [
+          {
+            "id": "t1",
+            "icon": "truck",
+            "label": "Truck",
+            "size": "medium"
+          },
+          {
+            "id": "disp",
+            "icon": "office-worker",
+            "label": "Dispatcher",
+            "size": "medium"
+          },
+          {
+            "id": "t2",
+            "icon": "truck",
+            "label": "Truck",
+            "size": "medium"
+          }
+        ],
+        "beats": [
+          {
+            "place": [
+              {
+                "actor": "t1",
+                "col": 1,
+                "row": 2
+              },
+              {
+                "actor": "t2",
+                "col": 5,
+                "row": 2
+              }
+            ],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "t1",
+                "kind": "wait"
+              }
+            ],
+            "tag": []
+          },
+          {
+            "place": [
+              {
+                "actor": "disp",
+                "col": 3,
+                "row": 2
+              }
+            ],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [],
+            "tag": [
+              {
+                "actor": "disp",
+                "text": "= Load balancer"
+              }
+            ]
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [
+              {
+                "actor": "disp",
+                "text": "Truck two, go!"
+              }
+            ],
+            "carry": [
+              {
+                "actor": "disp",
+                "icon": "package"
+              }
+            ],
+            "mark": [
+              {
+                "actor": "t2",
+                "kind": "good"
+              }
+            ],
+            "tag": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "takeaway",
+      "narration": "[confident] Bigger is quick. More lasts longer. Scale up or out, which would you pick first? Follow for more backend, explained.",
+      "steps": [
+        {
+          "cue": null,
+          "elements": [
+            {
+              "type": "text",
+              "text": "Scale up: one bigger server.",
+              "tone": "accent",
+              "size": "small"
+            }
+          ]
+        },
+        {
+          "cue": "More lasts longer",
+          "elements": [
+            {
+              "type": "text",
+              "text": "Scale out: many servers.",
+              "tone": "good",
+              "size": "small"
+            }
+          ]
+        },
+        {
+          "cue": "which would you",
+          "elements": [
+            {
+              "type": "text",
+              "text": "Which would you pick first?",
+              "tone": "accent",
+              "size": "small"
+            },
+            {
+              "type": "text",
+              "text": "Up or out? Comment below.",
+              "tone": "default",
+              "size": "small"
+            }
+          ]
+        },
+        {
+          "cue": "Follow for",
+          "elements": [
+            {
+              "type": "text",
+              "text": "Follow for more backend, explained.",
+              "tone": "muted",
+              "size": "small"
+            }
+          ]
+        }
+      ],
+      "scene": {
+        "actors": [
+          {
+            "id": "lorry",
+            "icon": "lorry",
+            "label": "Scale up",
+            "size": "small"
+          },
+          {
+            "id": "t1",
+            "icon": "truck",
+            "label": "Out",
+            "size": "small"
+          },
+          {
+            "id": "t2",
+            "icon": "truck",
+            "label": "Out",
+            "size": "small"
+          },
+          {
+            "id": "t3",
+            "icon": "truck",
+            "label": "Out",
+            "size": "small"
+          }
+        ],
+        "beats": [
+          {
+            "place": [
+              {
+                "actor": "lorry",
+                "col": 1,
+                "row": 2
+              }
+            ],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [],
+            "tag": []
+          },
+          {
+            "place": [
+              {
+                "actor": "t1",
+                "col": 3,
+                "row": 2
+              },
+              {
+                "actor": "t2",
+                "col": 4,
+                "row": 2
+              },
+              {
+                "actor": "t3",
+                "col": 5,
+                "row": 2
+              }
+            ],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "t2",
+                "kind": "good"
+              }
+            ],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "lorry",
+                "kind": "question"
+              },
+              {
+                "actor": "t2",
+                "kind": "question"
+              }
+            ],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [],
+            "tag": []
+          }
+        ]
+      }
+    }
+  ],
+  "caption": {
+    "text": "Your app just went viral and you only have one server. Now what?\n\nScale up means a bigger machine: quick, but it costs a lot, and if it breaks, everything stops. Scale out means more machines, with a load balancer sending each request to a free server.\n\nScale up or out, which would you pick first? Tell us in the comments.",
+    "hashtags": [
+      "#backend",
+      "#systemdesign",
+      "#scalability",
+      "#softwareengineering",
+      "#programming"
+    ]
+  },
+  "cover": {
+    "headline": "One truck or ten?",
+    "highlight": "ten",
+    "kicker": "VIRAL APP, ONE SERVER"
+  }
+}

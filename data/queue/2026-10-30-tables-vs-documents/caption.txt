@@ -1,0 +1,7 @@
+Where does your injury go on a gym form with fixed boxes?
+
+That form is a table: every row gets the same boxes, so the data is strict but predictable. Documents are like folders, where each item keeps its own fields. The catch: if one folder says phone and another says tel, a search for phone misses one.
+
+Profile page: table or documents? Tell us below.
+
+#backend #softwareengineering #databases #sql #nosql

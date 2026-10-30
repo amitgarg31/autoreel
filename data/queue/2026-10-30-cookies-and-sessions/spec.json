@@ -1,0 +1,846 @@
+{
+  "spec_version": 1,
+  "topic_id": "cookies-and-sessions",
+  "title": "Cookies and sessions: the cloakroom token",
+  "target_duration_s": 50,
+  "slides": [
+    {
+      "id": "hook",
+      "narration": "[excited] Say you hand your coat to a cloakroom. An hour later, how do they know it's yours?",
+      "steps": [
+        {
+          "cue": null,
+          "elements": [
+            {
+              "type": "heading",
+              "text": "Which coat is mine?",
+              "level": 1
+            }
+          ]
+        },
+        {
+          "cue": "coat",
+          "elements": []
+        },
+        {
+          "cue": "cloakroom",
+          "elements": []
+        },
+        {
+          "cue": "hour later",
+          "elements": []
+        },
+        {
+          "cue": "it's yours",
+          "elements": []
+        }
+      ],
+      "scene": {
+        "actors": [
+          {
+            "id": "you",
+            "icon": "customer",
+            "label": "You",
+            "size": "medium"
+          },
+          {
+            "id": "clerk",
+            "icon": "office-worker",
+            "label": "Attendant",
+            "size": "medium"
+          }
+        ],
+        "beats": [
+          {
+            "place": [
+              {
+                "actor": "you",
+                "col": 1,
+                "row": 2
+              },
+              {
+                "actor": "clerk",
+                "col": 3,
+                "row": 2
+              }
+            ],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [
+              {
+                "actor": "you",
+                "text": "My coat, please"
+              }
+            ],
+            "carry": [
+              {
+                "actor": "you",
+                "icon": "coat"
+              }
+            ],
+            "mark": [],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [
+              {
+                "actor": "clerk",
+                "text": "Got it"
+              }
+            ],
+            "carry": [
+              {
+                "actor": "clerk",
+                "icon": "coat"
+              }
+            ],
+            "mark": [],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "you",
+                "kind": "wait"
+              }
+            ],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "clerk",
+                "kind": "question"
+              }
+            ],
+            "tag": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "ticket",
+      "narration": "They keep the coat in back and give you a numbered ticket. [pause] Just a number.",
+      "steps": [
+        {
+          "cue": null,
+          "elements": []
+        },
+        {
+          "cue": "in back",
+          "elements": []
+        },
+        {
+          "cue": "numbered ticket",
+          "elements": []
+        },
+        {
+          "cue": "Just a number",
+          "elements": []
+        }
+      ],
+      "scene": {
+        "actors": [
+          {
+            "id": "you",
+            "icon": "customer",
+            "label": "You",
+            "size": "medium"
+          },
+          {
+            "id": "clerk",
+            "icon": "office-worker",
+            "label": "Attendant",
+            "size": "medium"
+          },
+          {
+            "id": "coat",
+            "icon": "coat",
+            "label": "Coat",
+            "size": "medium"
+          }
+        ],
+        "beats": [
+          {
+            "place": [
+              {
+                "actor": "you",
+                "col": 1,
+                "row": 2
+              },
+              {
+                "actor": "clerk",
+                "col": 3,
+                "row": 2
+              }
+            ],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [],
+            "tag": []
+          },
+          {
+            "place": [
+              {
+                "actor": "coat",
+                "col": 5,
+                "row": 2
+              }
+            ],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [
+              {
+                "actor": "clerk",
+                "text": "Number 42"
+              }
+            ],
+            "carry": [
+              {
+                "actor": "you",
+                "icon": "ticket"
+              }
+            ],
+            "mark": [],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "you",
+                "kind": "idea"
+              }
+            ],
+            "tag": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "names",
+      "narration": "Now the names. You're the browser. The attendant's the server. The coat's the session. The ticket? That's the cookie.",
+      "steps": [
+        {
+          "cue": null,
+          "elements": []
+        },
+        {
+          "cue": "browser",
+          "elements": []
+        },
+        {
+          "cue": "server",
+          "elements": []
+        },
+        {
+          "cue": "session",
+          "elements": []
+        },
+        {
+          "cue": "cookie",
+          "elements": [
+            {
+              "type": "callout",
+              "tone": "accent",
+              "title": "Ticket = cookie",
+              "text": "A small ID the browser holds on to."
+            }
+          ]
+        }
+      ],
+      "scene": {
+        "actors": [
+          {
+            "id": "you",
+            "icon": "customer",
+            "label": "You",
+            "size": "medium"
+          },
+          {
+            "id": "clerk",
+            "icon": "office-worker",
+            "label": "Attendant",
+            "size": "medium"
+          },
+          {
+            "id": "coat",
+            "icon": "coat",
+            "label": "Coat",
+            "size": "medium"
+          }
+        ],
+        "beats": [
+          {
+            "place": [
+              {
+                "actor": "you",
+                "col": 1,
+                "row": 2
+              },
+              {
+                "actor": "clerk",
+                "col": 3,
+                "row": 2
+              },
+              {
+                "actor": "coat",
+                "col": 5,
+                "row": 2
+              }
+            ],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [],
+            "tag": [
+              {
+                "actor": "you",
+                "text": "= Browser"
+              }
+            ]
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [],
+            "tag": [
+              {
+                "actor": "clerk",
+                "text": "= Server"
+              }
+            ]
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [],
+            "tag": [
+              {
+                "actor": "coat",
+                "text": "= Session"
+              }
+            ]
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [],
+            "carry": [
+              {
+                "actor": "you",
+                "icon": "ticket"
+              }
+            ],
+            "mark": [],
+            "tag": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "return",
+      "narration": "Each request, your browser shows the ticket. The server finds your coat and knows it's you.",
+      "steps": [
+        {
+          "cue": null,
+          "elements": []
+        },
+        {
+          "cue": "shows the ticket",
+          "elements": []
+        },
+        {
+          "cue": "finds your coat",
+          "elements": []
+        },
+        {
+          "cue": "knows it's you",
+          "elements": []
+        }
+      ],
+      "scene": {
+        "actors": [
+          {
+            "id": "you",
+            "icon": "customer",
+            "label": "You",
+            "size": "medium"
+          },
+          {
+            "id": "clerk",
+            "icon": "office-worker",
+            "label": "Attendant",
+            "size": "medium"
+          },
+          {
+            "id": "coat",
+            "icon": "coat",
+            "label": "Coat",
+            "size": "medium"
+          }
+        ],
+        "beats": [
+          {
+            "place": [
+              {
+                "actor": "you",
+                "col": 1,
+                "row": 2
+              },
+              {
+                "actor": "clerk",
+                "col": 3,
+                "row": 2
+              },
+              {
+                "actor": "coat",
+                "col": 5,
+                "row": 2
+              }
+            ],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [],
+            "tag": [
+              {
+                "actor": "you",
+                "text": "= Browser"
+              },
+              {
+                "actor": "clerk",
+                "text": "= Server"
+              },
+              {
+                "actor": "coat",
+                "text": "= Session"
+              }
+            ]
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [
+              {
+                "actor": "you",
+                "text": "Ticket 42"
+              }
+            ],
+            "carry": [
+              {
+                "actor": "you",
+                "icon": "ticket"
+              }
+            ],
+            "mark": [],
+            "tag": []
+          },
+          {
+            "place": [
+              {
+                "actor": "clerk",
+                "col": 4,
+                "row": 2
+              }
+            ],
+            "leave": [],
+            "say": [
+              {
+                "actor": "clerk",
+                "text": "Found it"
+              }
+            ],
+            "carry": [],
+            "mark": [],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "you",
+                "kind": "good"
+              }
+            ],
+            "tag": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "quiz",
+      "narration": "[curious] Is your login in the cookie, or the server? Pause and think. [pause] Here's the answer. The server keeps it. The cookie holds only the ID.",
+      "steps": [
+        {
+          "cue": null,
+          "elements": [
+            {
+              "type": "heading",
+              "text": "Quick quiz",
+              "level": 2
+            },
+            {
+              "type": "text",
+              "text": "Is your login in the cookie, or on the server?",
+              "tone": "accent",
+              "size": "body"
+            }
+          ]
+        },
+        {
+          "cue": "Pause and think",
+          "elements": [
+            {
+              "type": "text",
+              "text": "Guess before the answer.",
+              "tone": "muted",
+              "size": "small"
+            }
+          ]
+        },
+        {
+          "cue": "server keeps it",
+          "elements": [
+            {
+              "type": "callout",
+              "tone": "good",
+              "title": "Answer",
+              "text": "The server keeps the session data."
+            }
+          ]
+        },
+        {
+          "cue": "The cookie holds",
+          "elements": [
+            {
+              "type": "code",
+              "language": "http",
+              "code": "Cookie: session_id=a91f3c7e",
+              "highlight_lines": [
+                1
+              ]
+            }
+          ]
+        }
+      ],
+      "scene": null
+    },
+    {
+      "id": "takeaway",
+      "narration": "[confident] Guard it like a key. Whoever holds the ticket gets the coat.",
+      "steps": [
+        {
+          "cue": null,
+          "elements": []
+        },
+        {
+          "cue": "key",
+          "elements": [
+            {
+              "type": "callout",
+              "tone": "accent",
+              "title": "Remember",
+              "text": "Cookie = ticket ID. Session = your data on the server."
+            }
+          ]
+        },
+        {
+          "cue": "holds the ticket",
+          "elements": []
+        },
+        {
+          "cue": "gets the coat",
+          "elements": []
+        }
+      ],
+      "scene": {
+        "actors": [
+          {
+            "id": "thief",
+            "icon": "ghost",
+            "label": "Stranger",
+            "size": "large"
+          },
+          {
+            "id": "clerk",
+            "icon": "office-worker",
+            "label": "Attendant",
+            "size": "medium"
+          },
+          {
+            "id": "coat",
+            "icon": "coat",
+            "label": "Coat",
+            "size": "medium"
+          }
+        ],
+        "beats": [
+          {
+            "place": [
+              {
+                "actor": "thief",
+                "col": 1,
+                "row": 2
+              },
+              {
+                "actor": "clerk",
+                "col": 3,
+                "row": 2
+              },
+              {
+                "actor": "coat",
+                "col": 5,
+                "row": 2
+              }
+            ],
+            "leave": [],
+            "say": [],
+            "carry": [
+              {
+                "actor": "thief",
+                "icon": "ticket"
+              }
+            ],
+            "mark": [],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [],
+            "carry": [
+              {
+                "actor": "thief",
+                "icon": "ticket"
+              }
+            ],
+            "mark": [
+              {
+                "actor": "thief",
+                "kind": "alert"
+              }
+            ],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [
+              {
+                "actor": "thief",
+                "text": "Coat, please"
+              }
+            ],
+            "carry": [
+              {
+                "actor": "thief",
+                "icon": "ticket"
+              }
+            ],
+            "mark": [],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [
+              {
+                "actor": "clerk",
+                "text": "Ticket's valid"
+              }
+            ],
+            "carry": [
+              {
+                "actor": "thief",
+                "icon": "ticket"
+              }
+            ],
+            "mark": [
+              {
+                "actor": "coat",
+                "kind": "alert"
+              }
+            ],
+            "tag": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "cta",
+      "narration": "[curious] Session or token, which would you pick? Tell me below. Follow for more.",
+      "steps": [
+        {
+          "cue": null,
+          "elements": [
+            {
+              "type": "callout",
+              "tone": "accent",
+              "title": "Session or token?",
+              "text": "Comment below"
+            }
+          ]
+        },
+        {
+          "cue": "would you pick",
+          "elements": []
+        },
+        {
+          "cue": "Tell me below",
+          "elements": []
+        },
+        {
+          "cue": "Follow for more",
+          "elements": [
+            {
+              "type": "text",
+              "text": "Follow for more",
+              "tone": "accent",
+              "size": "body"
+            }
+          ]
+        }
+      ],
+      "scene": {
+        "actors": [
+          {
+            "id": "you",
+            "icon": "customer",
+            "label": "You",
+            "size": "medium"
+          },
+          {
+            "id": "clerk",
+            "icon": "office-worker",
+            "label": "Attendant",
+            "size": "medium"
+          }
+        ],
+        "beats": [
+          {
+            "place": [
+              {
+                "actor": "you",
+                "col": 2,
+                "row": 2
+              },
+              {
+                "actor": "clerk",
+                "col": 4,
+                "row": 2
+              }
+            ],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "you",
+                "kind": "question"
+              }
+            ],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [
+              {
+                "actor": "you",
+                "text": "Tell me below"
+              }
+            ],
+            "carry": [],
+            "mark": [],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [
+              {
+                "actor": "clerk",
+                "text": "See you next time"
+              }
+            ],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "you",
+                "kind": "good"
+              }
+            ],
+            "tag": []
+          }
+        ]
+      }
+    }
+  ],
+  "caption": {
+    "text": "How does a website know it's you, an hour after you first arrived?\nA cookie works like a cloakroom ticket. Your browser holds only a small ID, and the server keeps your session data.\nWhoever holds the ticket gets the coat, so guard it like a key.\nSession or token, which would you pick? Tell me in the comments.",
+    "hashtags": [
+      "#backend",
+      "#programming",
+      "#webdev",
+      "#cookies",
+      "#sessions"
+    ]
+  },
+  "cover": {
+    "headline": "Who are you again?",
+    "highlight": "again",
+    "kicker": "BASICS · COOKIES"
+  }
+}

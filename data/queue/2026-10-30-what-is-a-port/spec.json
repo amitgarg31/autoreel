@@ -1,0 +1,782 @@
+{
+  "spec_version": 1,
+  "topic_id": "what-is-a-port",
+  "title": "What is a port?",
+  "target_duration_s": 50,
+  "slides": [
+    {
+      "id": "hook",
+      "narration": "[excited] Fifty flats. One address. Your courier is lost. [curious] Who gets the package?",
+      "steps": [
+        {
+          "cue": null,
+          "elements": [
+            {
+              "type": "heading",
+              "text": "One address. Many doors.",
+              "level": 1
+            }
+          ]
+        },
+        {
+          "cue": "Your courier",
+          "elements": []
+        },
+        {
+          "cue": "Who gets",
+          "elements": []
+        }
+      ],
+      "scene": {
+        "actors": [
+          {
+            "id": "courier",
+            "icon": "delivery-person",
+            "label": "Courier",
+            "size": "medium"
+          },
+          {
+            "id": "building",
+            "icon": "office",
+            "label": "Building",
+            "size": "large"
+          }
+        ],
+        "beats": [
+          {
+            "place": [
+              {
+                "actor": "courier",
+                "col": 1,
+                "row": 2
+              },
+              {
+                "actor": "building",
+                "col": 4,
+                "row": 2
+              }
+            ],
+            "leave": [],
+            "say": [
+              {
+                "actor": "courier",
+                "text": "Which flat?"
+              }
+            ],
+            "carry": [
+              {
+                "actor": "courier",
+                "icon": "package"
+              }
+            ],
+            "mark": [],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [
+              {
+                "actor": "building",
+                "text": "Flats 1 to 50"
+              }
+            ],
+            "carry": [],
+            "mark": [],
+            "tag": [
+              {
+                "actor": "building",
+                "text": "50 flats"
+              }
+            ]
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "courier",
+                "kind": "question"
+              }
+            ],
+            "tag": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "problem",
+      "narration": "Your server is the same. One address, but a website and a database live inside.",
+      "steps": [
+        {
+          "cue": null,
+          "elements": [
+            {
+              "type": "heading",
+              "text": "One server, many services",
+              "level": 2
+            }
+          ]
+        },
+        {
+          "cue": "website",
+          "elements": []
+        },
+        {
+          "cue": "database",
+          "elements": []
+        }
+      ],
+      "scene": {
+        "actors": [
+          {
+            "id": "building",
+            "icon": "office",
+            "label": "Building",
+            "size": "medium"
+          },
+          {
+            "id": "web",
+            "icon": "globe",
+            "label": "Website",
+            "size": "small"
+          },
+          {
+            "id": "db",
+            "icon": "file-cabinet",
+            "label": "Database",
+            "size": "small"
+          }
+        ],
+        "beats": [
+          {
+            "place": [
+              {
+                "actor": "building",
+                "col": 1,
+                "row": 2
+              }
+            ],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [],
+            "tag": [
+              {
+                "actor": "building",
+                "text": "= Server"
+              }
+            ]
+          },
+          {
+            "place": [
+              {
+                "actor": "web",
+                "col": 3,
+                "row": 2
+              }
+            ],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [],
+            "tag": []
+          },
+          {
+            "place": [
+              {
+                "actor": "db",
+                "col": 5,
+                "row": 2
+              }
+            ],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [],
+            "tag": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "address",
+      "narration": "The street address is the IP address. It finds the building, but not the right flat.",
+      "steps": [
+        {
+          "cue": null,
+          "elements": []
+        },
+        {
+          "cue": "IP address",
+          "elements": [
+            {
+              "type": "text",
+              "text": "Street address = IP address",
+              "tone": "accent",
+              "size": "body"
+            }
+          ]
+        },
+        {
+          "cue": "finds the building",
+          "elements": []
+        },
+        {
+          "cue": "but not the",
+          "elements": [
+            {
+              "type": "text",
+              "text": "Still lost: which flat?",
+              "tone": "bad",
+              "size": "small"
+            }
+          ]
+        }
+      ],
+      "scene": {
+        "actors": [
+          {
+            "id": "courier",
+            "icon": "delivery-person",
+            "label": "Courier",
+            "size": "medium"
+          },
+          {
+            "id": "building",
+            "icon": "office",
+            "label": "Building",
+            "size": "large"
+          }
+        ],
+        "beats": [
+          {
+            "place": [
+              {
+                "actor": "courier",
+                "col": 1,
+                "row": 2
+              },
+              {
+                "actor": "building",
+                "col": 4,
+                "row": 2
+              }
+            ],
+            "leave": [],
+            "say": [],
+            "carry": [
+              {
+                "actor": "courier",
+                "icon": "package"
+              }
+            ],
+            "mark": [],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [],
+            "tag": [
+              {
+                "actor": "building",
+                "text": "= IP address"
+              }
+            ]
+          },
+          {
+            "place": [
+              {
+                "actor": "courier",
+                "col": 3,
+                "row": 2
+              }
+            ],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "building",
+                "kind": "good"
+              }
+            ],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "courier",
+                "kind": "question"
+              }
+            ],
+            "tag": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "think",
+      "narration": "[curious] What's the flat number in networking called? Pause and think. Take a guess. [pause] It's called a port.",
+      "steps": [
+        {
+          "cue": null,
+          "elements": [
+            {
+              "type": "heading",
+              "text": "Flat number = ?",
+              "level": 3
+            }
+          ]
+        },
+        {
+          "cue": "networking called",
+          "elements": [
+            {
+              "type": "text",
+              "text": "Take a guess",
+              "tone": "accent",
+              "size": "small"
+            }
+          ]
+        },
+        {
+          "cue": "Pause and think",
+          "elements": []
+        },
+        {
+          "cue": "It's called",
+          "elements": [
+            {
+              "type": "callout",
+              "tone": "good",
+              "title": null,
+              "text": "The answer: Port = the flat number"
+            }
+          ]
+        }
+      ],
+      "scene": {
+        "actors": [
+          {
+            "id": "courier",
+            "icon": "delivery-person",
+            "label": "Courier",
+            "size": "medium"
+          },
+          {
+            "id": "building",
+            "icon": "office",
+            "label": "Building",
+            "size": "medium"
+          }
+        ],
+        "beats": [
+          {
+            "place": [
+              {
+                "actor": "courier",
+                "col": 1,
+                "row": 2
+              },
+              {
+                "actor": "building",
+                "col": 4,
+                "row": 2
+              }
+            ],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "courier",
+                "kind": "question"
+              }
+            ],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [
+              {
+                "actor": "courier",
+                "text": "What's it called?"
+              }
+            ],
+            "carry": [],
+            "mark": [],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "courier",
+                "kind": "wait"
+              }
+            ],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "courier",
+                "kind": "idea"
+              }
+            ],
+            "tag": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "numbers",
+      "narration": "Usually, your HTTPS website is flat 443. Postgres is flat 5432. Email is flat 25. [pause] That number is the port.",
+      "steps": [
+        {
+          "cue": null,
+          "elements": [
+            {
+              "type": "heading",
+              "text": "Common default ports",
+              "level": 3
+            }
+          ]
+        },
+        {
+          "cue": "443",
+          "elements": []
+        },
+        {
+          "cue": "5432",
+          "elements": []
+        },
+        {
+          "cue": "25",
+          "elements": []
+        },
+        {
+          "cue": "That number",
+          "elements": [
+            {
+              "type": "text",
+              "text": "Ports run from 0 to 65535",
+              "tone": "accent",
+              "size": "small"
+            }
+          ]
+        }
+      ],
+      "scene": {
+        "actors": [
+          {
+            "id": "web",
+            "icon": "globe",
+            "label": "Website",
+            "size": "small"
+          },
+          {
+            "id": "db",
+            "icon": "file-cabinet",
+            "label": "Database",
+            "size": "small"
+          },
+          {
+            "id": "mail",
+            "icon": "envelope",
+            "label": "Email",
+            "size": "small"
+          }
+        ],
+        "beats": [
+          {
+            "place": [
+              {
+                "actor": "web",
+                "col": 1,
+                "row": 2
+              },
+              {
+                "actor": "db",
+                "col": 3,
+                "row": 2
+              },
+              {
+                "actor": "mail",
+                "col": 5,
+                "row": 2
+              }
+            ],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [],
+            "tag": [
+              {
+                "actor": "web",
+                "text": "= port 443"
+              }
+            ]
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [],
+            "tag": [
+              {
+                "actor": "db",
+                "text": "= port 5432"
+              }
+            ]
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [],
+            "tag": [
+              {
+                "actor": "mail",
+                "text": "= port 25"
+              }
+            ]
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "web",
+                "kind": "idea"
+              }
+            ],
+            "tag": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "takeaway",
+      "narration": "[confident] IP address finds the building. Port finds the flat. Together they reach one exact service. [curious] Which port did your app fight over last? 3000? 8080? Tell me below. Follow for more backend, explained.",
+      "steps": [
+        {
+          "cue": null,
+          "elements": []
+        },
+        {
+          "cue": "building",
+          "elements": []
+        },
+        {
+          "cue": "flat",
+          "elements": []
+        },
+        {
+          "cue": "exact service",
+          "elements": [
+            {
+              "type": "callout",
+              "tone": "good",
+              "title": null,
+              "text": "IP address + port = one exact service"
+            }
+          ]
+        },
+        {
+          "cue": "Which port",
+          "elements": []
+        },
+        {
+          "cue": "8080",
+          "elements": []
+        }
+      ],
+      "scene": {
+        "actors": [
+          {
+            "id": "courier",
+            "icon": "delivery-person",
+            "label": "Courier",
+            "size": "medium"
+          },
+          {
+            "id": "building",
+            "icon": "office",
+            "label": "Building",
+            "size": "large"
+          },
+          {
+            "id": "door",
+            "icon": "door",
+            "label": "Flat",
+            "size": "small"
+          }
+        ],
+        "beats": [
+          {
+            "place": [
+              {
+                "actor": "courier",
+                "col": 1,
+                "row": 2
+              },
+              {
+                "actor": "building",
+                "col": 3,
+                "row": 2
+              },
+              {
+                "actor": "door",
+                "col": 5,
+                "row": 2
+              }
+            ],
+            "leave": [],
+            "say": [],
+            "carry": [
+              {
+                "actor": "courier",
+                "icon": "package"
+              }
+            ],
+            "mark": [],
+            "tag": []
+          },
+          {
+            "place": [
+              {
+                "actor": "courier",
+                "col": 2,
+                "row": 2
+              }
+            ],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "building",
+                "kind": "good"
+              }
+            ],
+            "tag": [
+              {
+                "actor": "building",
+                "text": "= IP address"
+              }
+            ]
+          },
+          {
+            "place": [
+              {
+                "actor": "courier",
+                "col": 4,
+                "row": 2
+              }
+            ],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "door",
+                "kind": "good"
+              }
+            ],
+            "tag": [
+              {
+                "actor": "door",
+                "text": "= port"
+              }
+            ]
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "courier",
+                "kind": "good"
+              }
+            ],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "door",
+                "kind": "alert"
+              }
+            ],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "courier",
+                "kind": "idea"
+              }
+            ],
+            "tag": []
+          }
+        ]
+      }
+    }
+  ],
+  "caption": {
+    "text": "One street address, fifty flats. How does a courier know which door to knock on?\nYour server has the same problem: a website and a database can live behind one IP address. The IP address finds the building, and the port finds the flat. Together they reach one exact service.\nWhich port did your app fight over last? 3000? 8080? Tell us below.",
+    "hashtags": [
+      "#backend",
+      "#networking",
+      "#programming",
+      "#webdev",
+      "#systemdesign"
+    ]
+  },
+  "cover": {
+    "headline": "One address, fifty flats",
+    "highlight": "fifty flats",
+    "kicker": "BASICS · PORTS"
+  }
+}
