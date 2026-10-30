@@ -200,7 +200,7 @@
     {
       "reel_id": "2026-10-24-cap-theorem",
       "topic_id": "cap-theorem",
-      "status": "queued",
+      "status": "published",
       "generated_at": "2026-10-24T18:23:19.509199Z",
       "model": "claude-sonnet-5-5",
       "fact_check": {
@@ -213,7 +213,13 @@
         "rounds": 2
       },
       "skip_reason": null,
-      "publications": {},
+      "publications": {
+        "instagram": {
+          "media_id": "17924213667222110",
+          "permalink": "https://www.instagram.com/reel/DfIQ56_mIaw/",
+          "published_at": "2026-10-30T18:51:16.621841Z"
+        }
+      },
       "errors": [],
       "dry_run": false
     }
