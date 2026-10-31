@@ -245,7 +245,7 @@
     {
       "reel_id": "2026-10-30-tables-vs-documents",
       "topic_id": "tables-vs-documents",
-      "status": "queued",
+      "status": "published",
       "generated_at": "2026-10-30T21:46:05.589820Z",
       "model": "claude-sonnet-5-5",
       "fact_check": {
@@ -258,7 +258,13 @@
         "rounds": 2
       },
       "skip_reason": null,
-      "publications": {},
+      "publications": {
+        "instagram": {
+          "media_id": "18097689746667342",
+          "permalink": "https://www.instagram.com/reel/DfKvh-Pjxcy/",
+          "published_at": "2026-10-31T17:56:41.952448Z"
+        }
+      },
       "errors": [],
       "dry_run": false
     },
