@@ -1,0 +1,741 @@
+{
+  "spec_version": 1,
+  "topic_id": "dns-like-contacts",
+  "title": "DNS is your contacts app",
+  "target_duration_s": 45,
+  "slides": [
+    {
+      "id": "hook",
+      "narration": "[excited] You never type Mom's number. So why do you type google.com?",
+      "steps": [
+        {
+          "cue": null,
+          "elements": []
+        },
+        {
+          "cue": "number",
+          "elements": []
+        },
+        {
+          "cue": "google.com",
+          "elements": []
+        }
+      ],
+      "scene": {
+        "actors": [
+          {
+            "id": "you",
+            "icon": "person",
+            "label": "You",
+            "size": "medium"
+          },
+          {
+            "id": "mom",
+            "icon": "woman",
+            "label": "Mom",
+            "size": "medium"
+          }
+        ],
+        "beats": [
+          {
+            "place": [
+              {
+                "actor": "you",
+                "col": 1,
+                "row": 2
+              },
+              {
+                "actor": "mom",
+                "col": 5,
+                "row": 2
+              }
+            ],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [
+              {
+                "actor": "you",
+                "text": "Just tap Mom."
+              }
+            ],
+            "carry": [
+              {
+                "actor": "you",
+                "icon": "telephone"
+              }
+            ],
+            "mark": [
+              {
+                "actor": "mom",
+                "kind": "good"
+              }
+            ],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [
+              {
+                "actor": "you",
+                "text": "Type google.com?!"
+              }
+            ],
+            "carry": [
+              {
+                "actor": "you",
+                "icon": "laptop"
+              }
+            ],
+            "mark": [
+              {
+                "actor": "you",
+                "kind": "question"
+              }
+            ],
+            "tag": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "problem",
+      "narration": "[curious] Phones only dial numbers. Remember them all? No way. Names win.",
+      "steps": [
+        {
+          "cue": null,
+          "elements": []
+        },
+        {
+          "cue": "them all",
+          "elements": []
+        },
+        {
+          "cue": "Names win",
+          "elements": [
+            {
+              "type": "text",
+              "text": "Numbers: hard. Names: easy.",
+              "tone": "accent",
+              "size": "body"
+            }
+          ]
+        }
+      ],
+      "scene": {
+        "actors": [
+          {
+            "id": "you",
+            "icon": "person",
+            "label": "You",
+            "size": "medium"
+          },
+          {
+            "id": "mom",
+            "icon": "woman",
+            "label": "Mom",
+            "size": "medium"
+          }
+        ],
+        "beats": [
+          {
+            "place": [
+              {
+                "actor": "you",
+                "col": 1,
+                "row": 2
+              },
+              {
+                "actor": "mom",
+                "col": 5,
+                "row": 2
+              }
+            ],
+            "leave": [],
+            "say": [
+              {
+                "actor": "you",
+                "text": "What's Mom's number?"
+              }
+            ],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "you",
+                "kind": "question"
+              }
+            ],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [
+              {
+                "actor": "you",
+                "text": "Hundreds of them?!"
+              }
+            ],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "you",
+                "kind": "wait"
+              }
+            ],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [
+              {
+                "actor": "you",
+                "text": "Names stick!"
+              }
+            ],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "you",
+                "kind": "idea"
+              }
+            ],
+            "tag": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "contacts",
+      "narration": "So your phone keeps contacts. Tap Mom, it finds her number, then dials.",
+      "steps": [
+        {
+          "cue": null,
+          "elements": []
+        },
+        {
+          "cue": "contacts",
+          "elements": []
+        },
+        {
+          "cue": "Tap Mom",
+          "elements": []
+        },
+        {
+          "cue": "finds her number",
+          "elements": []
+        },
+        {
+          "cue": "then dials",
+          "elements": []
+        }
+      ],
+      "scene": {
+        "actors": [
+          {
+            "id": "you",
+            "icon": "person",
+            "label": "You",
+            "size": "medium"
+          },
+          {
+            "id": "contacts",
+            "icon": "card-index",
+            "label": "Contacts",
+            "size": "medium"
+          },
+          {
+            "id": "mom",
+            "icon": "woman",
+            "label": "Mom",
+            "size": "medium"
+          }
+        ],
+        "beats": [
+          {
+            "place": [
+              {
+                "actor": "you",
+                "col": 1,
+                "row": 2
+              },
+              {
+                "actor": "mom",
+                "col": 5,
+                "row": 2
+              }
+            ],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [],
+            "tag": []
+          },
+          {
+            "place": [
+              {
+                "actor": "contacts",
+                "col": 3,
+                "row": 2
+              }
+            ],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [
+              {
+                "actor": "you",
+                "text": "Call Mom"
+              }
+            ],
+            "carry": [],
+            "mark": [],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [
+              {
+                "actor": "contacts",
+                "text": "Mom is 555-0142"
+              }
+            ],
+            "carry": [],
+            "mark": [],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [],
+            "carry": [
+              {
+                "actor": "you",
+                "icon": "telephone"
+              }
+            ],
+            "mark": [
+              {
+                "actor": "mom",
+                "kind": "good"
+              }
+            ],
+            "tag": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "web",
+      "narration": "Same thing online. You're the browser, Mom is the server. Servers want numbers.",
+      "steps": [
+        {
+          "cue": null,
+          "elements": []
+        },
+        {
+          "cue": "the browser",
+          "elements": [
+            {
+              "type": "text",
+              "text": "google.com is a name",
+              "tone": "accent",
+              "size": "body"
+            }
+          ]
+        },
+        {
+          "cue": "the server",
+          "elements": []
+        },
+        {
+          "cue": "want numbers",
+          "elements": [
+            {
+              "type": "text",
+              "text": "Servers want a number",
+              "tone": "bad",
+              "size": "body"
+            }
+          ]
+        }
+      ],
+      "scene": {
+        "actors": [
+          {
+            "id": "you",
+            "icon": "person",
+            "label": "You",
+            "size": "medium"
+          },
+          {
+            "id": "mom",
+            "icon": "woman",
+            "label": "Mom",
+            "size": "medium"
+          }
+        ],
+        "beats": [
+          {
+            "place": [
+              {
+                "actor": "you",
+                "col": 1,
+                "row": 2
+              },
+              {
+                "actor": "mom",
+                "col": 5,
+                "row": 2
+              }
+            ],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [
+              {
+                "actor": "you",
+                "text": "google.com"
+              }
+            ],
+            "carry": [],
+            "mark": [],
+            "tag": [
+              {
+                "actor": "you",
+                "text": "= Browser"
+              }
+            ]
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [],
+            "tag": [
+              {
+                "actor": "mom",
+                "text": "= Server"
+              }
+            ]
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [
+              {
+                "actor": "mom",
+                "text": "Numbers only!"
+              }
+            ],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "you",
+                "kind": "question"
+              }
+            ],
+            "tag": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "map",
+      "narration": "[confident] That contacts list? It's called DNS. It turns a name into an IP address, the server's number.",
+      "steps": [
+        {
+          "cue": null,
+          "elements": []
+        },
+        {
+          "cue": "called DNS",
+          "elements": []
+        },
+        {
+          "cue": "IP address",
+          "elements": []
+        },
+        {
+          "cue": "server's number",
+          "elements": [
+            {
+              "type": "callout",
+              "tone": "good",
+              "title": "DNS",
+              "text": "Name in, IP address out."
+            }
+          ]
+        }
+      ],
+      "scene": {
+        "actors": [
+          {
+            "id": "you",
+            "icon": "person",
+            "label": "You",
+            "size": "medium"
+          },
+          {
+            "id": "contacts",
+            "icon": "card-index",
+            "label": "Contacts",
+            "size": "medium"
+          },
+          {
+            "id": "mom",
+            "icon": "woman",
+            "label": "Mom",
+            "size": "medium"
+          }
+        ],
+        "beats": [
+          {
+            "place": [
+              {
+                "actor": "you",
+                "col": 1,
+                "row": 2
+              },
+              {
+                "actor": "mom",
+                "col": 5,
+                "row": 2
+              }
+            ],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [],
+            "tag": [
+              {
+                "actor": "you",
+                "text": "= Browser"
+              }
+            ]
+          },
+          {
+            "place": [
+              {
+                "actor": "contacts",
+                "col": 3,
+                "row": 2
+              }
+            ],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [],
+            "tag": [
+              {
+                "actor": "contacts",
+                "text": "= DNS"
+              }
+            ]
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [
+              {
+                "actor": "contacts",
+                "text": "142.250.80.46"
+              }
+            ],
+            "carry": [],
+            "mark": [],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "mom",
+                "kind": "good"
+              }
+            ],
+            "tag": [
+              {
+                "actor": "mom",
+                "text": "= Server"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "quiz",
+      "narration": "[curious] Pause and think. What does DNS return for google.com? [pause] An IP address.",
+      "steps": [
+        {
+          "cue": null,
+          "elements": [
+            {
+              "type": "heading",
+              "text": "Pause and think",
+              "level": 3
+            },
+            {
+              "type": "heading",
+              "text": "What does DNS return for google.com?",
+              "level": 2
+            }
+          ]
+        },
+        {
+          "cue": "DNS",
+          "elements": [
+            {
+              "type": "text",
+              "text": "A name?",
+              "tone": "muted",
+              "size": "small"
+            }
+          ]
+        },
+        {
+          "cue": "return",
+          "elements": [
+            {
+              "type": "text",
+              "text": "A picture?",
+              "tone": "muted",
+              "size": "small"
+            }
+          ]
+        },
+        {
+          "cue": "google.com",
+          "elements": [
+            {
+              "type": "text",
+              "text": "A number?",
+              "tone": "muted",
+              "size": "small"
+            }
+          ]
+        },
+        {
+          "cue": "IP address",
+          "elements": [
+            {
+              "type": "callout",
+              "tone": "good",
+              "title": "Answer",
+              "text": "An IP address, the server's number."
+            }
+          ]
+        }
+      ],
+      "scene": null
+    },
+    {
+      "id": "takeaway",
+      "narration": "[confident] DNS is the internet's contacts app. Names for you, numbers for computers. Which number do you know by heart? Follow for more backend, explained.",
+      "steps": [
+        {
+          "cue": null,
+          "elements": [
+            {
+              "type": "heading",
+              "text": "DNS = contacts app",
+              "level": 1
+            }
+          ]
+        },
+        {
+          "cue": "Names for you",
+          "elements": [
+            {
+              "type": "flow",
+              "direction": "horizontal",
+              "nodes": [
+                {
+                  "id": "name",
+                  "label": "google.com",
+                  "tone": "accent"
+                },
+                {
+                  "id": "ip",
+                  "label": "142.250.80.46",
+                  "tone": "good"
+                }
+              ],
+              "edges": [
+                {
+                  "from": "name",
+                  "to": "ip",
+                  "label": null
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "cue": "Which number",
+          "elements": [
+            {
+              "type": "callout",
+              "tone": "accent",
+              "title": "Tell us in the comments",
+              "text": "Which phone number do you know by heart?"
+            }
+          ]
+        },
+        {
+          "cue": "Follow for more",
+          "elements": [
+            {
+              "type": "text",
+              "text": "Follow for more backend, explained.",
+              "tone": "muted",
+              "size": "small"
+            }
+          ]
+        }
+      ],
+      "scene": null
+    }
+  ],
+  "caption": {
+    "text": "You never type Mom's number, so why do you type google.com?\nYour phone looks up Mom's number from her name in your contacts. DNS does the same online: you give a name, and it returns an IP address, the server's number.\nWhich phone number do you know by heart? Tell us in the comments.",
+    "hashtags": [
+      "#backend",
+      "#programming",
+      "#dns",
+      "#networking",
+      "#webdevelopment"
+    ]
+  },
+  "cover": {
+    "headline": "Internet has contacts?",
+    "highlight": "contacts",
+    "kicker": "BASICS · DNS"
+  }
+}

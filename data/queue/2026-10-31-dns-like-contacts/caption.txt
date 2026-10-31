@@ -1,0 +1,5 @@
+You never type Mom's number, so why do you type google.com?
+Your phone looks up Mom's number from her name in your contacts. DNS does the same online: you give a name, and it returns an IP address, the server's number.
+Which phone number do you know by heart? Tell us in the comments.
+
+#backend #programming #dns #networking #webdevelopment

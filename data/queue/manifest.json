@@ -108,6 +108,24 @@
       },
       "attempts": 0,
       "dry_run": false
+    },
+    {
+      "reel_id": "2026-10-31-dns-like-contacts",
+      "topic_id": "dns-like-contacts",
+      "scheduled_for": "2026-11-06T13:30:00Z",
+      "dir": "data/queue/2026-10-31-dns-like-contacts",
+      "video": "reel.mp4",
+      "caption_file": "caption.txt",
+      "spec_file": "spec.json",
+      "remote_video_key": "autoreel/2026-10-31-dns-like-contacts/reel.mp4",
+      "cover": "reel-cover.jpg",
+      "remote_cover_key": "autoreel/2026-10-31-dns-like-contacts/cover.jpg",
+      "duration_s": 51.647756,
+      "connectors": {
+        "instagram": "pending"
+      },
+      "attempts": 0,
+      "dry_run": false
     }
   ]
 }
