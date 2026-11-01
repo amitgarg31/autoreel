@@ -271,7 +271,7 @@
     {
       "reel_id": "2026-10-30-why-timeouts",
       "topic_id": "why-timeouts",
-      "status": "queued",
+      "status": "published",
       "generated_at": "2026-10-30T21:46:05.589820Z",
       "model": "claude-sonnet-5-5",
       "fact_check": {
@@ -284,7 +284,13 @@
         "rounds": 2
       },
       "skip_reason": null,
-      "publications": {},
+      "publications": {
+        "instagram": {
+          "media_id": "18138046096641874",
+          "permalink": "https://www.instagram.com/reel/DfNYhQwFDRe/",
+          "published_at": "2026-11-01T18:33:21.604948Z"
+        }
+      },
       "errors": [],
       "dry_run": false
     },
