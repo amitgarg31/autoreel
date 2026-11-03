@@ -323,7 +323,7 @@
     {
       "reel_id": "2026-10-30-cookies-and-sessions",
       "topic_id": "cookies-and-sessions",
-      "status": "queued",
+      "status": "published",
       "generated_at": "2026-10-30T21:46:05.589820Z",
       "model": "claude-sonnet-5-5",
       "fact_check": {
@@ -336,7 +336,13 @@
         "rounds": 2
       },
       "skip_reason": null,
-      "publications": {},
+      "publications": {
+        "instagram": {
+          "media_id": "18128369096312599",
+          "permalink": "https://www.instagram.com/reel/DfSuDl0DBX1/",
+          "published_at": "2026-11-03T20:17:30.289741Z"
+        }
+      },
       "errors": [],
       "dry_run": false
     },
