@@ -349,7 +349,7 @@
     {
       "reel_id": "2026-10-30-login-vs-permissions",
       "topic_id": "login-vs-permissions",
-      "status": "queued",
+      "status": "published",
       "generated_at": "2026-10-30T21:46:05.589820Z",
       "model": "claude-sonnet-5-5",
       "fact_check": {
@@ -362,7 +362,13 @@
         "rounds": 2
       },
       "skip_reason": null,
-      "publications": {},
+      "publications": {
+        "instagram": {
+          "media_id": "18079933661730795",
+          "permalink": "https://www.instagram.com/reel/DfVUocXinm-/",
+          "published_at": "2026-11-04T20:33:16.373422Z"
+        }
+      },
       "errors": [],
       "dry_run": false
     },

@@ -2,24 +2,6 @@
   "version": 1,
   "items": [
     {
-      "reel_id": "2026-10-30-login-vs-permissions",
-      "topic_id": "login-vs-permissions",
-      "scheduled_for": "2026-11-04T13:30:00Z",
-      "dir": "data/queue/2026-10-30-login-vs-permissions",
-      "video": "reel.mp4",
-      "caption_file": "caption.txt",
-      "spec_file": "spec.json",
-      "remote_video_key": "autoreel/2026-10-30-login-vs-permissions/reel.mp4",
-      "cover": "reel-cover.jpg",
-      "remote_cover_key": "autoreel/2026-10-30-login-vs-permissions/cover.jpg",
-      "duration_s": 50.653878,
-      "connectors": {
-        "instagram": "pending"
-      },
-      "attempts": 0,
-      "dry_run": false
-    },
-    {
       "reel_id": "2026-10-30-scale-up-vs-scale-out",
       "topic_id": "scale-up-vs-scale-out",
       "scheduled_for": "2026-11-05T13:30:00Z",
