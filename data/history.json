@@ -375,7 +375,7 @@
     {
       "reel_id": "2026-10-30-scale-up-vs-scale-out",
       "topic_id": "scale-up-vs-scale-out",
-      "status": "queued",
+      "status": "published",
       "generated_at": "2026-10-30T21:46:05.589820Z",
       "model": "claude-sonnet-5-5",
       "fact_check": {
@@ -388,7 +388,13 @@
         "rounds": 2
       },
       "skip_reason": null,
-      "publications": {},
+      "publications": {
+        "instagram": {
+          "media_id": "18113584961579750",
+          "permalink": "https://www.instagram.com/reel/DfX7UXPD7JB/",
+          "published_at": "2026-11-05T20:49:47.755598Z"
+        }
+      },
       "errors": [],
       "dry_run": false
     },
