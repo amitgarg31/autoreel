@@ -401,7 +401,7 @@
     {
       "reel_id": "2026-10-31-dns-like-contacts",
       "topic_id": "dns-like-contacts",
-      "status": "queued",
+      "status": "published",
       "generated_at": "2026-10-31T01:29:39.915788Z",
       "model": "claude-sonnet-5-5",
       "fact_check": {
@@ -414,7 +414,13 @@
         "rounds": 2
       },
       "skip_reason": null,
-      "publications": {},
+      "publications": {
+        "instagram": {
+          "media_id": "18117625237839808",
+          "permalink": "https://www.instagram.com/reel/DfabJk-AWlX/",
+          "published_at": "2026-11-06T20:06:30.747968Z"
+        }
+      },
       "errors": [],
       "dry_run": false
     }
