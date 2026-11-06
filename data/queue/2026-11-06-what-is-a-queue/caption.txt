@@ -1,0 +1,7 @@
+What happens when 50 people show up and only one baker is working?
+
+A message queue works like a bakery token line. Work waits in order until a worker is free, so bursts wait and workers don't drown.
+
+Your turn: where would you add a queue first, emails or payments?
+
+#backend #systemdesign #messagequeue #softwareengineering #codinginterview

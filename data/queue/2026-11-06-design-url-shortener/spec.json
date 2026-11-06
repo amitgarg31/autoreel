@@ -1,0 +1,523 @@
+{
+  "spec_version": 1,
+  "topic_id": "design-url-shortener",
+  "title": "Design a URL shortener",
+  "target_duration_s": 50,
+  "slides": [
+    {
+      "id": "hook",
+      "narration": "[excited] Some links hit 200 characters. Nobody can text that. So how does aZ3 bring it back?",
+      "steps": [
+        {
+          "cue": null,
+          "elements": [
+            {
+              "type": "heading",
+              "text": "Long link, tiny code",
+              "level": 1
+            },
+            {
+              "type": "text",
+              "text": "shop.com/shoes?size=42 &utm_source=email &utm_campaign=spring",
+              "tone": "muted",
+              "size": "small"
+            }
+          ]
+        },
+        {
+          "cue": "Nobody can text",
+          "elements": [
+            {
+              "type": "text",
+              "text": "200+ characters. Unshareable.",
+              "tone": "bad",
+              "size": "body"
+            }
+          ]
+        },
+        {
+          "cue": "So how does",
+          "elements": [
+            {
+              "type": "flow",
+              "direction": "horizontal",
+              "nodes": [
+                {
+                  "id": "short",
+                  "label": "sho.rt/aZ3",
+                  "tone": "accent"
+                },
+                {
+                  "id": "long",
+                  "label": "Long URL",
+                  "tone": "good"
+                }
+              ],
+              "edges": [
+                {
+                  "from": "short",
+                  "to": "long",
+                  "label": "finds"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "scene": null
+    },
+    {
+      "id": "guess",
+      "narration": "[curious] How do you make unique codes? Pause and think.",
+      "steps": [
+        {
+          "cue": null,
+          "elements": [
+            {
+              "type": "text",
+              "text": "How do you make unique codes?",
+              "tone": "accent",
+              "size": "body"
+            }
+          ]
+        },
+        {
+          "cue": "Pause and think",
+          "elements": [
+            {
+              "type": "text",
+              "text": "Take a guess...",
+              "tone": "muted",
+              "size": "small"
+            }
+          ]
+        }
+      ],
+      "scene": null
+    },
+    {
+      "id": "ids",
+      "narration": "[pause] So use one simple counter, written in base 62. Seven characters cover 3.5 trillion links.",
+      "steps": [
+        {
+          "cue": null,
+          "elements": [
+            {
+              "type": "heading",
+              "text": "The answer: a counter",
+              "level": 3
+            }
+          ]
+        },
+        {
+          "cue": "counter",
+          "elements": [
+            {
+              "type": "code",
+              "language": "python",
+              "code": "import string\nA = string.digits + string.ascii_letters\ndef encode(n):\n    s = \"\"\n    while n:\n        n, r = divmod(n, 62)\n        s = A[r] + s\n    return s or \"0\"",
+              "highlight_lines": [
+                6
+              ]
+            }
+          ]
+        },
+        {
+          "cue": "Seven characters",
+          "elements": [
+            {
+              "type": "callout",
+              "tone": "good",
+              "title": null,
+              "text": "62^7 = 3.5 trillion codes"
+            }
+          ]
+        }
+      ],
+      "scene": null
+    },
+    {
+      "id": "blocks",
+      "narration": "One counter is a bottleneck. Every server waits on it. So lease blocks. Server A takes 1 to 1000. Server B takes 1001 to 2000.",
+      "steps": [
+        {
+          "cue": null,
+          "elements": [
+            {
+              "type": "heading",
+              "text": "The catch",
+              "level": 2
+            }
+          ]
+        },
+        {
+          "cue": "bottleneck",
+          "elements": []
+        },
+        {
+          "cue": "Every server",
+          "elements": []
+        },
+        {
+          "cue": "lease blocks",
+          "elements": []
+        },
+        {
+          "cue": "Server A",
+          "elements": []
+        },
+        {
+          "cue": "Server B",
+          "elements": [
+            {
+              "type": "text",
+              "text": "Each server counts locally.",
+              "tone": "good",
+              "size": "body"
+            }
+          ]
+        }
+      ],
+      "scene": {
+        "actors": [
+          {
+            "id": "counter",
+            "icon": "ledger",
+            "label": "Counter",
+            "size": "medium"
+          },
+          {
+            "id": "srva",
+            "icon": "desktop",
+            "label": "Server A",
+            "size": "medium"
+          },
+          {
+            "id": "srvb",
+            "icon": "desktop",
+            "label": "Server B",
+            "size": "medium"
+          }
+        ],
+        "beats": [
+          {
+            "place": [
+              {
+                "actor": "counter",
+                "col": 3,
+                "row": 2
+              }
+            ],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "counter",
+                "kind": "alert"
+              }
+            ],
+            "tag": [
+              {
+                "actor": "counter",
+                "text": "= bottleneck"
+              }
+            ]
+          },
+          {
+            "place": [
+              {
+                "actor": "srva",
+                "col": 1,
+                "row": 2
+              },
+              {
+                "actor": "srvb",
+                "col": 5,
+                "row": 2
+              }
+            ],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "srva",
+                "kind": "wait"
+              },
+              {
+                "actor": "srvb",
+                "kind": "wait"
+              }
+            ],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [
+              {
+                "actor": "counter",
+                "text": "Take a block each"
+              }
+            ],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "counter",
+                "kind": "idea"
+              }
+            ],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "srva",
+                "kind": "good"
+              }
+            ],
+            "tag": [
+              {
+                "actor": "srva",
+                "text": "1-1000"
+              }
+            ]
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "srvb",
+                "kind": "good"
+              }
+            ],
+            "tag": [
+              {
+                "actor": "srvb",
+                "text": "1001-2000"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "redirect",
+      "narration": "Now the redirect. The browser asks for aZ3. [pause] The server looks it up and sends back a 302.",
+      "steps": [
+        {
+          "cue": null,
+          "elements": [
+            {
+              "type": "heading",
+              "text": "The redirect",
+              "level": 2
+            }
+          ]
+        },
+        {
+          "cue": "asks for",
+          "elements": [
+            {
+              "type": "code",
+              "language": "http",
+              "code": "GET /aZ3 HTTP/1.1\nHost: sho.rt",
+              "highlight_lines": []
+            }
+          ]
+        },
+        {
+          "cue": "sends back",
+          "elements": [
+            {
+              "type": "code",
+              "language": "http",
+              "code": "HTTP/1.1 302 Found\nLocation: https://shop.com/shoes",
+              "highlight_lines": [
+                1,
+                2
+              ]
+            }
+          ]
+        },
+        {
+          "cue": "302",
+          "elements": [
+            {
+              "type": "callout",
+              "tone": "muted",
+              "title": "302 Found",
+              "text": "Temporary redirect. The browser follows Location."
+            }
+          ]
+        }
+      ],
+      "scene": null
+    },
+    {
+      "id": "cache",
+      "narration": "[curious] Reads beat writes a hundred to one. So what do you check first? [pause] The cache. The database only sees misses.",
+      "steps": [
+        {
+          "cue": null,
+          "elements": [
+            {
+              "type": "heading",
+              "text": "100 reads : 1 write",
+              "level": 2
+            }
+          ]
+        },
+        {
+          "cue": "So what",
+          "elements": [
+            {
+              "type": "text",
+              "text": "What do you check first?",
+              "tone": "accent",
+              "size": "body"
+            }
+          ]
+        },
+        {
+          "cue": "The cache",
+          "elements": [
+            {
+              "type": "flow",
+              "direction": "vertical",
+              "nodes": [
+                {
+                  "id": "req",
+                  "label": "GET /aZ3",
+                  "tone": "default"
+                },
+                {
+                  "id": "redis",
+                  "label": "Redis cache",
+                  "tone": "good"
+                },
+                {
+                  "id": "db",
+                  "label": "Database",
+                  "tone": "muted"
+                }
+              ],
+              "edges": [
+                {
+                  "from": "req",
+                  "to": "redis",
+                  "label": "lookup"
+                },
+                {
+                  "from": "redis",
+                  "to": "db",
+                  "label": "only on a miss"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "cue": "only sees",
+          "elements": [
+            {
+              "type": "text",
+              "text": "Hit: return it. Miss: query the DB, then cache it.",
+              "tone": "good",
+              "size": "small"
+            }
+          ]
+        }
+      ],
+      "scene": null
+    },
+    {
+      "id": "takeaway",
+      "narration": "[curious] Counter or random hash? Tell me why in the comments. Follow for more.",
+      "steps": [
+        {
+          "cue": null,
+          "elements": [
+            {
+              "type": "heading",
+              "text": "Counter, blocks, cache",
+              "level": 1
+            },
+            {
+              "type": "text",
+              "text": "Counter + base 62 = unique codes",
+              "tone": "good",
+              "size": "body"
+            },
+            {
+              "type": "text",
+              "text": "Id blocks = no bottleneck",
+              "tone": "good",
+              "size": "body"
+            },
+            {
+              "type": "text",
+              "text": "Cache = fast reads",
+              "tone": "good",
+              "size": "body"
+            }
+          ]
+        },
+        {
+          "cue": "Tell me why",
+          "elements": [
+            {
+              "type": "callout",
+              "tone": "accent",
+              "title": null,
+              "text": "Counter or random hash?"
+            }
+          ]
+        },
+        {
+          "cue": "Follow for more",
+          "elements": [
+            {
+              "type": "text",
+              "text": "Follow for more.",
+              "tone": "muted",
+              "size": "small"
+            }
+          ]
+        }
+      ],
+      "scene": null
+    }
+  ],
+  "caption": {
+    "text": "How does a 200-character link turn into a code like aZ3?\n\nA counter written in base 62 gives unique codes, and seven characters cover 3.5 trillion links. Each server leases a block of ids so one counter is not a bottleneck, and a cache answers most reads so the database only sees misses.\n\nCounter or random hash? Tell me why in the comments.",
+    "hashtags": [
+      "#systemdesign",
+      "#backend",
+      "#softwareengineering",
+      "#codinginterview",
+      "#caching"
+    ]
+  },
+  "cover": {
+    "headline": "Where does aZ3 go?",
+    "highlight": "aZ3",
+    "kicker": "SYSTEM DESIGN · URL SHORTENER"
+  }
+}

@@ -423,6 +423,145 @@
       },
       "errors": [],
       "dry_run": false
+    },
+    {
+      "reel_id": "2026-11-06-design-url-shortener",
+      "topic_id": "design-url-shortener",
+      "status": "queued",
+      "generated_at": "2026-11-06T22:29:52.976851Z",
+      "model": "claude-sonnet-5-5",
+      "fact_check": {
+        "verdict": "approve",
+        "issues": 1
+      },
+      "review": {
+        "verdict": "revise",
+        "average": 7.3,
+        "rounds": 2
+      },
+      "skip_reason": null,
+      "publications": {},
+      "errors": [],
+      "dry_run": false
+    },
+    {
+      "reel_id": "2026-11-06-what-is-a-queue",
+      "topic_id": "what-is-a-queue",
+      "status": "queued",
+      "generated_at": "2026-11-06T22:29:52.976851Z",
+      "model": "claude-sonnet-5-5",
+      "fact_check": {
+        "verdict": "fix",
+        "issues": 4
+      },
+      "review": {
+        "verdict": "revise",
+        "average": 7.6,
+        "rounds": 2
+      },
+      "skip_reason": null,
+      "publications": {},
+      "errors": [],
+      "dry_run": false
+    },
+    {
+      "reel_id": null,
+      "topic_id": "fencing-tokens-stale-writes",
+      "status": "failed",
+      "generated_at": "2026-11-06T22:29:52.976851Z",
+      "model": null,
+      "fact_check": null,
+      "review": null,
+      "skip_reason": null,
+      "publications": {},
+      "errors": [
+        {
+          "at": "2026-11-06T22:29:52.976851Z",
+          "stage": "script",
+          "message": "reply hit max_tokens=16000 before finishing"
+        }
+      ],
+      "dry_run": false
+    },
+    {
+      "reel_id": "2026-11-06-rest-simply",
+      "topic_id": "rest-simply",
+      "status": "queued",
+      "generated_at": "2026-11-06T22:29:52.976851Z",
+      "model": "claude-sonnet-5-5",
+      "fact_check": {
+        "verdict": "fix",
+        "issues": 2
+      },
+      "review": {
+        "verdict": "revise",
+        "average": 7.6,
+        "rounds": 2
+      },
+      "skip_reason": null,
+      "publications": {},
+      "errors": [],
+      "dry_run": false
+    },
+    {
+      "reel_id": "2026-11-06-consistent-hashing",
+      "topic_id": "consistent-hashing",
+      "status": "queued",
+      "generated_at": "2026-11-06T22:29:52.976851Z",
+      "model": "claude-sonnet-5-5",
+      "fact_check": {
+        "verdict": "approve",
+        "issues": 1
+      },
+      "review": {
+        "verdict": "revise",
+        "average": 6.6,
+        "rounds": 2
+      },
+      "skip_reason": null,
+      "publications": {},
+      "errors": [],
+      "dry_run": false
+    },
+    {
+      "reel_id": "2026-11-06-what-is-an-index",
+      "topic_id": "what-is-an-index",
+      "status": "queued",
+      "generated_at": "2026-11-06T22:29:52.976851Z",
+      "model": "claude-sonnet-5-5",
+      "fact_check": {
+        "verdict": "fix",
+        "issues": 1
+      },
+      "review": {
+        "verdict": "revise",
+        "average": 7.6,
+        "rounds": 2
+      },
+      "skip_reason": null,
+      "publications": {},
+      "errors": [],
+      "dry_run": false
+    },
+    {
+      "reel_id": "2026-11-06-horizontal-vs-vertical-scaling",
+      "topic_id": "horizontal-vs-vertical-scaling",
+      "status": "queued",
+      "generated_at": "2026-11-06T22:29:52.976851Z",
+      "model": "claude-sonnet-5-5",
+      "fact_check": {
+        "verdict": "approve",
+        "issues": 1
+      },
+      "review": {
+        "verdict": "revise",
+        "average": 7.7,
+        "rounds": 2
+      },
+      "skip_reason": null,
+      "publications": {},
+      "errors": [],
+      "dry_run": false
     }
   ]
 }

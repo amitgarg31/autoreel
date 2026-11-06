@@ -1,0 +1,5 @@
+Ten thousand books, and you want only one. How do you ask for it?
+In REST, each book has an address like /books/42, so the book is a resource. GET reads it, POST adds a new one, PUT replaces it, and DELETE removes it.
+Which verb do you mix up?
+
+#backend #programming #api #rest #webdev

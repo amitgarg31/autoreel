@@ -1,0 +1,780 @@
+{
+  "spec_version": 1,
+  "topic_id": "what-is-an-index",
+  "title": "What is an index? Book index vs reading every page",
+  "target_duration_s": 50,
+  "slides": [
+    {
+      "id": "hook",
+      "narration": "[excited] You need one topic in a 900-page book. Read every page? Minutes gone.",
+      "steps": [
+        {
+          "cue": null,
+          "elements": [
+            {
+              "type": "heading",
+              "text": "900 pages",
+              "level": 1
+            }
+          ]
+        },
+        {
+          "cue": "Read every page",
+          "elements": []
+        },
+        {
+          "cue": "Minutes gone",
+          "elements": [
+            {
+              "type": "text",
+              "text": "Page by page by page",
+              "tone": "bad",
+              "size": "body"
+            }
+          ]
+        }
+      ],
+      "scene": {
+        "actors": [
+          {
+            "id": "student",
+            "icon": "student",
+            "label": "You",
+            "size": "medium"
+          },
+          {
+            "id": "book",
+            "icon": "open-book",
+            "label": "Big book",
+            "size": "large"
+          }
+        ],
+        "beats": [
+          {
+            "place": [
+              {
+                "actor": "student",
+                "col": 2,
+                "row": 2
+              },
+              {
+                "actor": "book",
+                "col": 4,
+                "row": 2
+              }
+            ],
+            "leave": [],
+            "say": [
+              {
+                "actor": "student",
+                "text": "Where's the joins chapter?"
+              }
+            ],
+            "carry": [],
+            "mark": [],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [],
+            "carry": [
+              {
+                "actor": "student",
+                "icon": "magnifier"
+              }
+            ],
+            "mark": [],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [
+              {
+                "actor": "student",
+                "text": "Page 1... page 2..."
+              }
+            ],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "student",
+                "kind": "wait"
+              }
+            ],
+            "tag": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "problem",
+      "narration": "A database has this problem. The book is a table. Each page, a row. No help? It reads every row.",
+      "steps": [
+        {
+          "cue": null,
+          "elements": []
+        },
+        {
+          "cue": "a table",
+          "elements": []
+        },
+        {
+          "cue": "a row",
+          "elements": []
+        },
+        {
+          "cue": "reads every row",
+          "elements": [
+            {
+              "type": "callout",
+              "tone": "bad",
+              "title": null,
+              "text": "Full table scan: every row gets read."
+            }
+          ]
+        }
+      ],
+      "scene": {
+        "actors": [
+          {
+            "id": "student",
+            "icon": "student",
+            "label": "You",
+            "size": "medium"
+          },
+          {
+            "id": "book",
+            "icon": "open-book",
+            "label": "Big book",
+            "size": "large"
+          }
+        ],
+        "beats": [
+          {
+            "place": [
+              {
+                "actor": "student",
+                "col": 2,
+                "row": 2
+              },
+              {
+                "actor": "book",
+                "col": 4,
+                "row": 2
+              }
+            ],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [],
+            "tag": [
+              {
+                "actor": "student",
+                "text": "= database"
+              }
+            ]
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [],
+            "tag": [
+              {
+                "actor": "book",
+                "text": "= table"
+              }
+            ]
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [
+              {
+                "actor": "student",
+                "text": "Row 1... row 2..."
+              }
+            ],
+            "carry": [],
+            "mark": [],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "student",
+                "kind": "bad"
+              }
+            ],
+            "tag": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "fix",
+      "narration": "So what does a smart reader do? [pause] Opens the index. Finds the topic. Jumps to page 212.",
+      "steps": [
+        {
+          "cue": null,
+          "elements": []
+        },
+        {
+          "cue": "Opens the index",
+          "elements": []
+        },
+        {
+          "cue": "Finds the topic",
+          "elements": [
+            {
+              "type": "text",
+              "text": "Look up: Joins → page 212",
+              "tone": "muted",
+              "size": "body"
+            }
+          ]
+        },
+        {
+          "cue": "Jumps to page",
+          "elements": [
+            {
+              "type": "text",
+              "text": "One jump, no scanning",
+              "tone": "good",
+              "size": "body"
+            }
+          ]
+        }
+      ],
+      "scene": {
+        "actors": [
+          {
+            "id": "student",
+            "icon": "student",
+            "label": "You",
+            "size": "medium"
+          },
+          {
+            "id": "index",
+            "icon": "card-index",
+            "label": "Index",
+            "size": "medium"
+          },
+          {
+            "id": "book",
+            "icon": "open-book",
+            "label": "Big book",
+            "size": "large"
+          }
+        ],
+        "beats": [
+          {
+            "place": [
+              {
+                "actor": "student",
+                "col": 1,
+                "row": 2
+              },
+              {
+                "actor": "book",
+                "col": 5,
+                "row": 2
+              }
+            ],
+            "leave": [],
+            "say": [
+              {
+                "actor": "student",
+                "text": "Reading all this? No way."
+              }
+            ],
+            "carry": [],
+            "mark": [],
+            "tag": []
+          },
+          {
+            "place": [
+              {
+                "actor": "index",
+                "col": 3,
+                "row": 2
+              }
+            ],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "student",
+                "kind": "idea"
+              }
+            ],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [
+              {
+                "actor": "index",
+                "text": "Joins: page 212"
+              }
+            ],
+            "carry": [],
+            "mark": [],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [],
+            "carry": [
+              {
+                "actor": "student",
+                "icon": "bookmark"
+              }
+            ],
+            "mark": [
+              {
+                "actor": "book",
+                "kind": "good"
+              }
+            ],
+            "tag": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "mapping",
+      "narration": "A database index works the same way. It's a sorted list pointing straight to each row.",
+      "steps": [
+        {
+          "cue": null,
+          "elements": []
+        },
+        {
+          "cue": "sorted list",
+          "elements": []
+        },
+        {
+          "cue": "pointing straight",
+          "elements": [
+            {
+              "type": "callout",
+              "tone": "accent",
+              "title": "Index",
+              "text": "Sorted values, each with its row location."
+            }
+          ]
+        }
+      ],
+      "scene": {
+        "actors": [
+          {
+            "id": "student",
+            "icon": "student",
+            "label": "You",
+            "size": "medium"
+          },
+          {
+            "id": "index",
+            "icon": "card-index",
+            "label": "Index",
+            "size": "medium"
+          },
+          {
+            "id": "book",
+            "icon": "open-book",
+            "label": "Table",
+            "size": "large"
+          }
+        ],
+        "beats": [
+          {
+            "place": [
+              {
+                "actor": "student",
+                "col": 1,
+                "row": 2
+              },
+              {
+                "actor": "index",
+                "col": 3,
+                "row": 2
+              },
+              {
+                "actor": "book",
+                "col": 5,
+                "row": 2
+              }
+            ],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [],
+            "tag": [
+              {
+                "actor": "index",
+                "text": "= DB index"
+              }
+            ]
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [
+              {
+                "actor": "index",
+                "text": "Ann: row 4812"
+              }
+            ],
+            "carry": [],
+            "mark": [],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [
+              {
+                "actor": "student",
+                "text": "Found it!"
+              }
+            ],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "book",
+                "kind": "good"
+              }
+            ],
+            "tag": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "think",
+      "narration": "[curious] Why not index every column? Pause and think. Got a guess?",
+      "steps": [
+        {
+          "cue": null,
+          "elements": [
+            {
+              "type": "heading",
+              "text": "Why not index every column?",
+              "level": 2
+            }
+          ]
+        },
+        {
+          "cue": "Pause and think",
+          "elements": []
+        },
+        {
+          "cue": "Got a guess",
+          "elements": []
+        }
+      ],
+      "scene": {
+        "actors": [
+          {
+            "id": "student",
+            "icon": "student",
+            "label": "You",
+            "size": "medium"
+          },
+          {
+            "id": "book",
+            "icon": "open-book",
+            "label": "Table",
+            "size": "large"
+          },
+          {
+            "id": "index",
+            "icon": "card-index",
+            "label": "Index",
+            "size": "medium"
+          }
+        ],
+        "beats": [
+          {
+            "place": [
+              {
+                "actor": "student",
+                "col": 1,
+                "row": 2
+              },
+              {
+                "actor": "book",
+                "col": 3,
+                "row": 2
+              },
+              {
+                "actor": "index",
+                "col": 5,
+                "row": 2
+              }
+            ],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "student",
+                "kind": "question"
+              }
+            ],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [
+              {
+                "actor": "student",
+                "text": "Hmm, all of them?"
+              }
+            ],
+            "carry": [],
+            "mark": [],
+            "tag": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "reveal",
+      "narration": "[pause] Every new row updates every index. Reads speed up. Writes slow down.",
+      "steps": [
+        {
+          "cue": null,
+          "elements": []
+        },
+        {
+          "cue": "every index",
+          "elements": [
+            {
+              "type": "callout",
+              "tone": "accent",
+              "title": null,
+              "text": "Every new row updates every index."
+            }
+          ]
+        },
+        {
+          "cue": "Reads speed up",
+          "elements": [
+            {
+              "type": "text",
+              "text": "Reads speed up. Writes slow down.",
+              "tone": "bad",
+              "size": "body"
+            }
+          ]
+        }
+      ],
+      "scene": {
+        "actors": [
+          {
+            "id": "student",
+            "icon": "student",
+            "label": "You",
+            "size": "medium"
+          },
+          {
+            "id": "book",
+            "icon": "open-book",
+            "label": "Table",
+            "size": "large"
+          },
+          {
+            "id": "index",
+            "icon": "card-index",
+            "label": "Index",
+            "size": "medium"
+          }
+        ],
+        "beats": [
+          {
+            "place": [
+              {
+                "actor": "student",
+                "col": 1,
+                "row": 2
+              },
+              {
+                "actor": "book",
+                "col": 3,
+                "row": 2
+              },
+              {
+                "actor": "index",
+                "col": 5,
+                "row": 2
+              }
+            ],
+            "leave": [],
+            "say": [
+              {
+                "actor": "student",
+                "text": "New row!"
+              }
+            ],
+            "carry": [
+              {
+                "actor": "student",
+                "icon": "memo"
+              }
+            ],
+            "mark": [],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [
+              {
+                "actor": "index",
+                "text": "Update me too!"
+              }
+            ],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "index",
+                "kind": "wait"
+              }
+            ],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [
+              {
+                "actor": "student",
+                "text": "Another row!"
+              },
+              {
+                "actor": "index",
+                "text": "Update me too!"
+              }
+            ],
+            "carry": [
+              {
+                "actor": "student",
+                "icon": "memo"
+              }
+            ],
+            "mark": [],
+            "tag": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "takeaway",
+      "narration": "[confident] An index is a shortcut. Faster reads, slower writes. Index what you search by. [curious] Which column would you index first? Drop your pick in the comments. Follow for more backend, explained.",
+      "steps": [
+        {
+          "cue": null,
+          "elements": [
+            {
+              "type": "heading",
+              "text": "Index = shortcut",
+              "level": 1
+            }
+          ]
+        },
+        {
+          "cue": "Faster reads",
+          "elements": [
+            {
+              "type": "callout",
+              "tone": "accent",
+              "title": null,
+              "text": "Faster reads, slower writes."
+            }
+          ]
+        },
+        {
+          "cue": "Index what",
+          "elements": [
+            {
+              "type": "text",
+              "text": "Index what you search by.",
+              "tone": "good",
+              "size": "body"
+            }
+          ]
+        },
+        {
+          "cue": "Which column",
+          "elements": [
+            {
+              "type": "text",
+              "text": "Which column first?",
+              "tone": "muted",
+              "size": "body"
+            }
+          ]
+        },
+        {
+          "cue": "Drop your pick",
+          "elements": [
+            {
+              "type": "text",
+              "text": "Drop your pick below.",
+              "tone": "default",
+              "size": "small"
+            }
+          ]
+        },
+        {
+          "cue": "Follow for more",
+          "elements": [
+            {
+              "type": "text",
+              "text": "Backend, explained.",
+              "tone": "accent",
+              "size": "small"
+            }
+          ]
+        }
+      ],
+      "scene": null
+    }
+  ],
+  "caption": {
+    "text": "Need one topic in a 900-page book. Do you read every page?\n\nA database has the same problem: without help, it reads every row. An index is a sorted list that points straight to each row, so reads get faster. The trade-off is that writes get slower, because every new row updates every index.\n\nWhich column would you index first? Drop your pick in the comments.",
+    "hashtags": [
+      "#backend",
+      "#databases",
+      "#sql",
+      "#softwareengineering",
+      "#codinginterview"
+    ]
+  },
+  "cover": {
+    "headline": "Read every page?",
+    "highlight": "every page",
+    "kicker": "BASICS · INDEXES"
+  }
+}

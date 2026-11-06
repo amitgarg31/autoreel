@@ -1,0 +1,7 @@
+How does a 200-character link turn into a code like aZ3?
+
+A counter written in base 62 gives unique codes, and seven characters cover 3.5 trillion links. Each server leases a block of ids so one counter is not a bottleneck, and a cache answers most reads so the database only sees misses.
+
+Counter or random hash? Tell me why in the comments.
+
+#systemdesign #backend #softwareengineering #codinginterview #caching

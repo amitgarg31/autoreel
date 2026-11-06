@@ -1,0 +1,577 @@
+{
+  "spec_version": 1,
+  "topic_id": "consistent-hashing",
+  "title": "Consistent hashing: add a cache server without a reshuffle",
+  "target_duration_s": 50,
+  "slides": [
+    {
+      "id": "hook",
+      "narration": "[excited] You added one cache server. Now 75% of your keys miss.",
+      "steps": [
+        {
+          "cue": null,
+          "elements": []
+        },
+        {
+          "cue": "75%",
+          "elements": []
+        },
+        {
+          "cue": "keys miss",
+          "elements": [
+            {
+              "type": "callout",
+              "tone": "bad",
+              "title": null,
+              "text": "Going from 3 to 4 servers, about 75% of keys now map elsewhere."
+            }
+          ]
+        }
+      ],
+      "scene": {
+        "actors": [
+          {
+            "id": "cache",
+            "icon": "desktop",
+            "label": "Cache",
+            "size": "medium"
+          },
+          {
+            "id": "reqs",
+            "icon": "crowd",
+            "label": "Requests",
+            "size": "medium"
+          }
+        ],
+        "beats": [
+          {
+            "place": [
+              {
+                "actor": "cache",
+                "col": 2,
+                "row": 2
+              }
+            ],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "cache",
+                "kind": "good"
+              }
+            ],
+            "tag": []
+          },
+          {
+            "place": [
+              {
+                "actor": "reqs",
+                "col": 4,
+                "row": 2
+              }
+            ],
+            "leave": [],
+            "say": [
+              {
+                "actor": "reqs",
+                "text": "Key 7, please!"
+              }
+            ],
+            "carry": [],
+            "mark": [],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [
+              {
+                "actor": "cache",
+                "text": "Never heard of it"
+              }
+            ],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "cache",
+                "kind": "bad"
+              }
+            ],
+            "tag": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "problem",
+      "narration": "[excited] Key seven jumps from server one to three. Every miss slams your database.",
+      "steps": [
+        {
+          "cue": null,
+          "elements": [
+            {
+              "type": "text",
+              "text": "7 % 3 = 1, but 7 % 4 = 3",
+              "tone": "bad",
+              "size": "body"
+            }
+          ]
+        },
+        {
+          "cue": "to three",
+          "elements": []
+        },
+        {
+          "cue": "Every miss",
+          "elements": []
+        },
+        {
+          "cue": "database",
+          "elements": [
+            {
+              "type": "callout",
+              "tone": "bad",
+              "title": null,
+              "text": "Mass cache misses flood your database."
+            }
+          ]
+        }
+      ],
+      "scene": {
+        "actors": [
+          {
+            "id": "s1",
+            "icon": "desktop",
+            "label": "Server 1",
+            "size": "medium"
+          },
+          {
+            "id": "key",
+            "icon": "package",
+            "label": "Key 7",
+            "size": "small"
+          },
+          {
+            "id": "s3",
+            "icon": "desktop",
+            "label": "Server 3",
+            "size": "medium"
+          },
+          {
+            "id": "db",
+            "icon": "file-cabinet",
+            "label": "Database",
+            "size": "medium"
+          }
+        ],
+        "beats": [
+          {
+            "place": [
+              {
+                "actor": "s1",
+                "col": 1,
+                "row": 2
+              },
+              {
+                "actor": "key",
+                "col": 3,
+                "row": 2
+              }
+            ],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "s1",
+                "kind": "good"
+              }
+            ],
+            "tag": []
+          },
+          {
+            "place": [
+              {
+                "actor": "s3",
+                "col": 5,
+                "row": 2
+              },
+              {
+                "actor": "key",
+                "col": 4,
+                "row": 2
+              }
+            ],
+            "leave": [
+              "s1"
+            ],
+            "say": [
+              {
+                "actor": "s3",
+                "text": "Never saw it"
+              }
+            ],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "s3",
+                "kind": "bad"
+              }
+            ],
+            "tag": []
+          },
+          {
+            "place": [
+              {
+                "actor": "db",
+                "col": 1,
+                "row": 2
+              },
+              {
+                "actor": "key",
+                "col": 3,
+                "row": 2
+              }
+            ],
+            "leave": [],
+            "say": [
+              {
+                "actor": "key",
+                "text": "Try the database!"
+              }
+            ],
+            "carry": [],
+            "mark": [],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "db",
+                "kind": "alert"
+              }
+            ],
+            "tag": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "think",
+      "narration": "[curious] How do you add a server without moving every key? Pause and think. [pause] Put servers and keys on one ring.",
+      "steps": [
+        {
+          "cue": null,
+          "elements": [
+            {
+              "type": "text",
+              "text": "How do you add a server without moving every key?",
+              "tone": "accent",
+              "size": "body"
+            }
+          ]
+        },
+        {
+          "cue": "Pause and think",
+          "elements": []
+        },
+        {
+          "cue": "one ring",
+          "elements": [
+            {
+              "type": "callout",
+              "tone": "good",
+              "title": "The answer",
+              "text": "Hash servers and keys onto the same ring."
+            }
+          ]
+        }
+      ],
+      "scene": {
+        "actors": [
+          {
+            "id": "dev",
+            "icon": "technologist",
+            "label": "You",
+            "size": "medium"
+          }
+        ],
+        "beats": [
+          {
+            "place": [
+              {
+                "actor": "dev",
+                "col": 3,
+                "row": 2
+              }
+            ],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "dev",
+                "kind": "question"
+              }
+            ],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [
+              {
+                "actor": "dev",
+                "text": "Hmm..."
+              }
+            ],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "dev",
+                "kind": "wait"
+              }
+            ],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "dev",
+                "kind": "idea"
+              }
+            ],
+            "tag": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "ring",
+      "narration": "Hash your servers onto a ring. Hash the key too. Now walk clockwise. [pause] The first server you meet owns the key.",
+      "steps": [
+        {
+          "cue": null,
+          "elements": [
+            {
+              "type": "heading",
+              "text": "Walk the ring",
+              "level": 2
+            },
+            {
+              "type": "text",
+              "text": "1. Hash servers onto the ring",
+              "tone": "default",
+              "size": "body"
+            }
+          ]
+        },
+        {
+          "cue": "Hash the key",
+          "elements": [
+            {
+              "type": "text",
+              "text": "2. Hash the key onto it too",
+              "tone": "default",
+              "size": "body"
+            }
+          ]
+        },
+        {
+          "cue": "walk clockwise",
+          "elements": [
+            {
+              "type": "text",
+              "text": "3. Walk clockwise to the next server",
+              "tone": "accent",
+              "size": "body"
+            }
+          ]
+        },
+        {
+          "cue": "first server",
+          "elements": [
+            {
+              "type": "callout",
+              "tone": "good",
+              "title": null,
+              "text": "First server you meet owns the key."
+            }
+          ]
+        }
+      ],
+      "scene": null
+    },
+    {
+      "id": "payoff",
+      "narration": "Add server D and it takes only the keys before it. Everything else stays put.",
+      "steps": [
+        {
+          "cue": null,
+          "elements": [
+            {
+              "type": "heading",
+              "text": "Add server D",
+              "level": 2
+            }
+          ]
+        },
+        {
+          "cue": "takes only",
+          "elements": [
+            {
+              "type": "text",
+              "text": "D takes only the keys right before it on the ring.",
+              "tone": "default",
+              "size": "body"
+            }
+          ]
+        },
+        {
+          "cue": "Everything else",
+          "elements": [
+            {
+              "type": "callout",
+              "tone": "good",
+              "title": "3 servers to 4",
+              "text": "On average, about 1 in 4 keys move, not 3 in 4."
+            }
+          ]
+        }
+      ],
+      "scene": null
+    },
+    {
+      "id": "virtual",
+      "narration": "Here's the catch: you'd get uneven slices. So give each server many virtual nodes.",
+      "steps": [
+        {
+          "cue": null,
+          "elements": [
+            {
+              "type": "heading",
+              "text": "Virtual nodes",
+              "level": 2
+            }
+          ]
+        },
+        {
+          "cue": "uneven slices",
+          "elements": [
+            {
+              "type": "text",
+              "text": "Few points on the ring means uneven load.",
+              "tone": "bad",
+              "size": "body"
+            }
+          ]
+        },
+        {
+          "cue": "virtual nodes",
+          "elements": [
+            {
+              "type": "code",
+              "language": "python",
+              "code": "for i in range(100):\n    ring[h(f\"A#{i}\")] = \"A\"",
+              "highlight_lines": [
+                2
+              ]
+            }
+          ]
+        }
+      ],
+      "scene": null
+    },
+    {
+      "id": "takeaway",
+      "narration": "[confident] A new server moves only a fraction of keys.",
+      "steps": [
+        {
+          "cue": null,
+          "elements": [
+            {
+              "type": "heading",
+              "text": "Few keys move",
+              "level": 1
+            }
+          ]
+        },
+        {
+          "cue": "only a fraction",
+          "elements": [
+            {
+              "type": "callout",
+              "tone": "good",
+              "title": null,
+              "text": "Add or remove a server and only its slice of keys moves."
+            }
+          ]
+        }
+      ],
+      "scene": null
+    },
+    {
+      "id": "ask",
+      "narration": "[curious] Where would you use a hash ring? Follow for more backend, explained.",
+      "steps": [
+        {
+          "cue": null,
+          "elements": [
+            {
+              "type": "text",
+              "text": "Where would you use a hash ring?",
+              "tone": "accent",
+              "size": "body"
+            }
+          ]
+        },
+        {
+          "cue": "hash ring",
+          "elements": [
+            {
+              "type": "text",
+              "text": "Caches, shards, load balancers.",
+              "tone": "muted",
+              "size": "body"
+            }
+          ]
+        },
+        {
+          "cue": "Follow for",
+          "elements": [
+            {
+              "type": "heading",
+              "text": "Backend, explained",
+              "level": 3
+            }
+          ]
+        }
+      ],
+      "scene": null
+    }
+  ],
+  "caption": {
+    "text": "You added one cache server. Why do 75% of your keys miss?\n\nWith modulo hashing, going from 3 to 4 servers moves about 75% of keys. On a hash ring, the new server takes only the keys right before it, about 1 in 4 on average. Virtual nodes keep the load even.\n\nWhere would you use a hash ring?",
+    "hashtags": [
+      "#softwareengineering",
+      "#backend",
+      "#systemdesign",
+      "#caching",
+      "#distributedsystems"
+    ]
+  },
+  "cover": {
+    "headline": "75% cache misses?",
+    "highlight": "75%",
+    "kicker": "DISTRIBUTED · CACHING"
+  }
+}

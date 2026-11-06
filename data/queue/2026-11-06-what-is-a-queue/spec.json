@@ -1,0 +1,768 @@
+{
+  "spec_version": 1,
+  "topic_id": "what-is-a-queue",
+  "title": "What is a message queue?",
+  "target_duration_s": 52,
+  "slides": [
+    {
+      "id": "hook",
+      "narration": "[excited] Fifty people walk into a bakery. One baker. [curious] Now what?",
+      "steps": [
+        {
+          "cue": null,
+          "elements": [
+            {
+              "type": "heading",
+              "text": "Bakery rush hour",
+              "level": 1
+            }
+          ]
+        },
+        {
+          "cue": "One baker",
+          "elements": []
+        },
+        {
+          "cue": "Now what",
+          "elements": [
+            {
+              "type": "text",
+              "text": "50 orders. 1 baker.",
+              "tone": "accent",
+              "size": "body"
+            }
+          ]
+        }
+      ],
+      "scene": {
+        "actors": [
+          {
+            "id": "crowd",
+            "icon": "crowd",
+            "label": "50 customers",
+            "size": "large"
+          },
+          {
+            "id": "chef",
+            "icon": "chef",
+            "label": "Baker",
+            "size": "medium"
+          }
+        ],
+        "beats": [
+          {
+            "place": [
+              {
+                "actor": "crowd",
+                "col": 1,
+                "row": 2
+              }
+            ],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [],
+            "tag": []
+          },
+          {
+            "place": [
+              {
+                "actor": "chef",
+                "col": 4,
+                "row": 2
+              }
+            ],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [
+              {
+                "actor": "crowd",
+                "text": "Me first!"
+              }
+            ],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "chef",
+                "kind": "question"
+              }
+            ],
+            "tag": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "problem",
+      "narration": "Everyone shouts at once. The baker panics, and half the crowd walks out.",
+      "steps": [
+        {
+          "cue": null,
+          "elements": [
+            {
+              "type": "heading",
+              "text": "No system, no order",
+              "level": 2
+            }
+          ]
+        },
+        {
+          "cue": "panics",
+          "elements": []
+        },
+        {
+          "cue": "walks out",
+          "elements": [
+            {
+              "type": "text",
+              "text": "Orders lost. Customers gone.",
+              "tone": "bad",
+              "size": "body"
+            }
+          ]
+        }
+      ],
+      "scene": {
+        "actors": [
+          {
+            "id": "crowd",
+            "icon": "crowd",
+            "label": "50 customers",
+            "size": "large"
+          },
+          {
+            "id": "chef",
+            "icon": "chef",
+            "label": "Baker",
+            "size": "medium"
+          }
+        ],
+        "beats": [
+          {
+            "place": [
+              {
+                "actor": "crowd",
+                "col": 1,
+                "row": 2
+              },
+              {
+                "actor": "chef",
+                "col": 4,
+                "row": 2
+              }
+            ],
+            "leave": [],
+            "say": [
+              {
+                "actor": "crowd",
+                "text": "Me first!"
+              }
+            ],
+            "carry": [],
+            "mark": [],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "chef",
+                "kind": "alert"
+              }
+            ],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "chef",
+                "kind": "bad"
+              }
+            ],
+            "tag": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "tokens",
+      "narration": "So she hands out tokens. You grab one and wait. Orders line up, calm and orderly.",
+      "steps": [
+        {
+          "cue": null,
+          "elements": [
+            {
+              "type": "heading",
+              "text": "The token trick",
+              "level": 2
+            }
+          ]
+        },
+        {
+          "cue": "You grab one",
+          "elements": []
+        },
+        {
+          "cue": "and wait",
+          "elements": []
+        },
+        {
+          "cue": "line up",
+          "elements": [
+            {
+              "type": "text",
+              "text": "Take a token. Wait your turn.",
+              "tone": "good",
+              "size": "body"
+            }
+          ]
+        }
+      ],
+      "scene": {
+        "actors": [
+          {
+            "id": "customer",
+            "icon": "customer",
+            "label": "You",
+            "size": "medium"
+          },
+          {
+            "id": "token",
+            "icon": "ticket",
+            "label": "Token",
+            "size": "medium"
+          },
+          {
+            "id": "queue",
+            "icon": "queue",
+            "label": "The line",
+            "size": "medium"
+          },
+          {
+            "id": "chef",
+            "icon": "chef",
+            "label": "Baker",
+            "size": "medium"
+          }
+        ],
+        "beats": [
+          {
+            "place": [
+              {
+                "actor": "customer",
+                "col": 1,
+                "row": 2
+              },
+              {
+                "actor": "token",
+                "col": 3,
+                "row": 2
+              },
+              {
+                "actor": "chef",
+                "col": 5,
+                "row": 2
+              }
+            ],
+            "leave": [],
+            "say": [
+              {
+                "actor": "customer",
+                "text": "One cake, please"
+              }
+            ],
+            "carry": [],
+            "mark": [],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [
+              "token"
+            ],
+            "say": [],
+            "carry": [
+              {
+                "actor": "customer",
+                "icon": "ticket"
+              }
+            ],
+            "mark": [],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "customer",
+                "kind": "wait"
+              }
+            ],
+            "tag": []
+          },
+          {
+            "place": [
+              {
+                "actor": "queue",
+                "col": 3,
+                "row": 2
+              }
+            ],
+            "leave": [],
+            "say": [],
+            "carry": [
+              {
+                "actor": "queue",
+                "icon": "ticket"
+              }
+            ],
+            "mark": [
+              {
+                "actor": "queue",
+                "kind": "good"
+              }
+            ],
+            "tag": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "serve",
+      "narration": "When she's free, she grabs the next token. Bake, hand over, repeat.",
+      "steps": [
+        {
+          "cue": null,
+          "elements": [
+            {
+              "type": "heading",
+              "text": "One at a time",
+              "level": 2
+            }
+          ]
+        },
+        {
+          "cue": "grabs the next token",
+          "elements": []
+        },
+        {
+          "cue": "Bake",
+          "elements": []
+        },
+        {
+          "cue": "hand over",
+          "elements": [
+            {
+              "type": "text",
+              "text": "One order at a time.",
+              "tone": "good",
+              "size": "body"
+            }
+          ]
+        }
+      ],
+      "scene": {
+        "actors": [
+          {
+            "id": "queue",
+            "icon": "queue",
+            "label": "The line",
+            "size": "medium"
+          },
+          {
+            "id": "chef",
+            "icon": "chef",
+            "label": "Baker",
+            "size": "medium"
+          },
+          {
+            "id": "customer",
+            "icon": "customer",
+            "label": "Customer",
+            "size": "medium"
+          }
+        ],
+        "beats": [
+          {
+            "place": [
+              {
+                "actor": "queue",
+                "col": 1,
+                "row": 2
+              },
+              {
+                "actor": "chef",
+                "col": 3,
+                "row": 2
+              },
+              {
+                "actor": "customer",
+                "col": 5,
+                "row": 2
+              }
+            ],
+            "leave": [],
+            "say": [],
+            "carry": [
+              {
+                "actor": "queue",
+                "icon": "ticket"
+              }
+            ],
+            "mark": [
+              {
+                "actor": "chef",
+                "kind": "good"
+              }
+            ],
+            "tag": []
+          },
+          {
+            "place": [
+              {
+                "actor": "chef",
+                "col": 2,
+                "row": 2
+              }
+            ],
+            "leave": [],
+            "say": [],
+            "carry": [
+              {
+                "actor": "chef",
+                "icon": "ticket"
+              }
+            ],
+            "mark": [],
+            "tag": []
+          },
+          {
+            "place": [
+              {
+                "actor": "chef",
+                "col": 3,
+                "row": 2
+              }
+            ],
+            "leave": [],
+            "say": [],
+            "carry": [
+              {
+                "actor": "chef",
+                "icon": "bread"
+              }
+            ],
+            "mark": [],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [
+              {
+                "actor": "customer",
+                "text": "Thanks!"
+              }
+            ],
+            "carry": [
+              {
+                "actor": "customer",
+                "icon": "bread"
+              }
+            ],
+            "mark": [
+              {
+                "actor": "customer",
+                "kind": "good"
+              }
+            ],
+            "tag": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "think",
+      "narration": "[curious] Your server's flooded with requests. Where do they wait? Pause and think. [pause] They wait in a queue until a worker's free.",
+      "steps": [
+        {
+          "cue": null,
+          "elements": [
+            {
+              "type": "callout",
+              "tone": "accent",
+              "title": "Interview question",
+              "text": "Your server is flooded with requests. Where do they wait?"
+            }
+          ]
+        },
+        {
+          "cue": "Pause and think",
+          "elements": [
+            {
+              "type": "text",
+              "text": "What's your guess?",
+              "tone": "muted",
+              "size": "body"
+            }
+          ]
+        },
+        {
+          "cue": "queue",
+          "elements": [
+            {
+              "type": "flow",
+              "direction": "horizontal",
+              "nodes": [
+                {
+                  "id": "req",
+                  "label": "Requests",
+                  "tone": "default"
+                },
+                {
+                  "id": "q",
+                  "label": "Queue",
+                  "tone": "accent"
+                },
+                {
+                  "id": "w",
+                  "label": "Worker",
+                  "tone": "good"
+                }
+              ],
+              "edges": [
+                {
+                  "from": "req",
+                  "to": "q",
+                  "label": null
+                },
+                {
+                  "from": "q",
+                  "to": "w",
+                  "label": null
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "cue": "until a worker's free",
+          "elements": [
+            {
+              "type": "text",
+              "text": "Spikes buffered. Workers not swamped.",
+              "tone": "good",
+              "size": "body"
+            }
+          ]
+        }
+      ],
+      "scene": null
+    },
+    {
+      "id": "names",
+      "narration": "Now the names. [pause] Token equals message. Line equals queue. Baker equals worker.",
+      "steps": [
+        {
+          "cue": null,
+          "elements": [
+            {
+              "type": "heading",
+              "text": "Bakery to backend",
+              "level": 2
+            }
+          ]
+        },
+        {
+          "cue": "message",
+          "elements": []
+        },
+        {
+          "cue": "queue",
+          "elements": []
+        },
+        {
+          "cue": "worker",
+          "elements": [
+            {
+              "type": "text",
+              "text": "Work waits. Workers take the next one.",
+              "tone": "muted",
+              "size": "small"
+            }
+          ]
+        }
+      ],
+      "scene": {
+        "actors": [
+          {
+            "id": "token",
+            "icon": "ticket",
+            "label": "Token",
+            "size": "medium"
+          },
+          {
+            "id": "queue",
+            "icon": "queue",
+            "label": "The line",
+            "size": "medium"
+          },
+          {
+            "id": "chef",
+            "icon": "chef",
+            "label": "Baker",
+            "size": "medium"
+          }
+        ],
+        "beats": [
+          {
+            "place": [
+              {
+                "actor": "token",
+                "col": 1,
+                "row": 2
+              },
+              {
+                "actor": "queue",
+                "col": 3,
+                "row": 2
+              },
+              {
+                "actor": "chef",
+                "col": 5,
+                "row": 2
+              }
+            ],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [],
+            "tag": [
+              {
+                "actor": "token",
+                "text": "= Message"
+              }
+            ]
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [],
+            "tag": [
+              {
+                "actor": "queue",
+                "text": "= Queue"
+              }
+            ]
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [],
+            "tag": [
+              {
+                "actor": "chef",
+                "text": "= Worker"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "takeaway",
+      "narration": "[confident] A queue holds the work until a worker's free. Bursts wait, workers don't drown. Your turn. Where would you add one first, emails or payments?",
+      "steps": [
+        {
+          "cue": null,
+          "elements": [
+            {
+              "type": "callout",
+              "tone": "good",
+              "title": "Message queue",
+              "text": "Work waits in line until a worker is free."
+            }
+          ]
+        },
+        {
+          "cue": "Bursts wait",
+          "elements": [
+            {
+              "type": "text",
+              "text": "Bursts wait, workers don't drown.",
+              "tone": "good",
+              "size": "body"
+            }
+          ]
+        },
+        {
+          "cue": "Your turn",
+          "elements": [
+            {
+              "type": "text",
+              "text": "Your turn.",
+              "tone": "muted",
+              "size": "small"
+            }
+          ]
+        },
+        {
+          "cue": "emails or payments",
+          "elements": [
+            {
+              "type": "text",
+              "text": "Emails or payments?",
+              "tone": "accent",
+              "size": "body"
+            }
+          ]
+        }
+      ],
+      "scene": null
+    }
+  ],
+  "caption": {
+    "text": "What happens when 50 people show up and only one baker is working?\n\nA message queue works like a bakery token line. Work waits in order until a worker is free, so bursts wait and workers don't drown.\n\nYour turn: where would you add a queue first, emails or payments?",
+    "hashtags": [
+      "#backend",
+      "#systemdesign",
+      "#messagequeue",
+      "#softwareengineering",
+      "#codinginterview"
+    ]
+  },
+  "cover": {
+    "headline": "50 orders, 1 baker",
+    "highlight": "1 baker",
+    "kicker": "BASICS · MESSAGE QUEUES"
+  }
+}

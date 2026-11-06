@@ -1,0 +1,922 @@
+{
+  "spec_version": 1,
+  "topic_id": "rest-simply",
+  "title": "REST, simply: a library of books",
+  "target_duration_s": 50,
+  "slides": [
+    {
+      "id": "hook",
+      "narration": "[excited] Ten thousand books. You want ONE. [curious] How do you ask for it?",
+      "steps": [
+        {
+          "cue": null,
+          "elements": [
+            {
+              "type": "heading",
+              "text": "Ask for one book",
+              "level": 1
+            }
+          ]
+        },
+        {
+          "cue": "want ONE",
+          "elements": []
+        },
+        {
+          "cue": "ask for it",
+          "elements": []
+        }
+      ],
+      "scene": {
+        "actors": [
+          {
+            "id": "you",
+            "icon": "person",
+            "label": "You",
+            "size": "medium"
+          },
+          {
+            "id": "books",
+            "icon": "books",
+            "label": "Books",
+            "size": "medium"
+          }
+        ],
+        "beats": [
+          {
+            "place": [
+              {
+                "actor": "you",
+                "col": 1,
+                "row": 2
+              },
+              {
+                "actor": "books",
+                "col": 5,
+                "row": 2
+              }
+            ],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [
+              {
+                "actor": "you",
+                "text": "I want that one!"
+              }
+            ],
+            "carry": [],
+            "mark": [],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "you",
+                "kind": "question"
+              }
+            ],
+            "tag": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "resources",
+      "narration": "Each book has an address: slash books slash 42. The book is a resource.",
+      "steps": [
+        {
+          "cue": null,
+          "elements": []
+        },
+        {
+          "cue": "slash books",
+          "elements": [
+            {
+              "type": "text",
+              "text": "/books/42",
+              "tone": "accent",
+              "size": "body"
+            }
+          ]
+        },
+        {
+          "cue": "a resource",
+          "elements": [
+            {
+              "type": "text",
+              "text": "Shelf address = URL",
+              "tone": "muted",
+              "size": "small"
+            }
+          ]
+        }
+      ],
+      "scene": {
+        "actors": [
+          {
+            "id": "you",
+            "icon": "person",
+            "label": "You",
+            "size": "medium"
+          },
+          {
+            "id": "book",
+            "icon": "open-book",
+            "label": "Book 42",
+            "size": "medium"
+          }
+        ],
+        "beats": [
+          {
+            "place": [
+              {
+                "actor": "you",
+                "col": 1,
+                "row": 2
+              },
+              {
+                "actor": "book",
+                "col": 5,
+                "row": 2
+              }
+            ],
+            "leave": [],
+            "say": [
+              {
+                "actor": "you",
+                "text": "Where is book 42?"
+              }
+            ],
+            "carry": [],
+            "mark": [],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "book",
+                "kind": "idea"
+              }
+            ],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [],
+            "tag": [
+              {
+                "actor": "book",
+                "text": "= Resource"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "get",
+      "narration": "You ask the librarian for book 42. That's a GET. She brings a copy.",
+      "steps": [
+        {
+          "cue": null,
+          "elements": []
+        },
+        {
+          "cue": "That's a GET",
+          "elements": [
+            {
+              "type": "code",
+              "language": "http",
+              "code": "GET /books/42",
+              "highlight_lines": [
+                1
+              ]
+            }
+          ]
+        },
+        {
+          "cue": "brings a copy",
+          "elements": [
+            {
+              "type": "text",
+              "text": "Read only. Nothing changes.",
+              "tone": "good",
+              "size": "small"
+            }
+          ]
+        }
+      ],
+      "scene": {
+        "actors": [
+          {
+            "id": "you",
+            "icon": "person",
+            "label": "You",
+            "size": "medium"
+          },
+          {
+            "id": "lib",
+            "icon": "office-worker",
+            "label": "Librarian",
+            "size": "medium"
+          },
+          {
+            "id": "book",
+            "icon": "open-book",
+            "label": "Book 42",
+            "size": "medium"
+          }
+        ],
+        "beats": [
+          {
+            "place": [
+              {
+                "actor": "you",
+                "col": 1,
+                "row": 2
+              },
+              {
+                "actor": "lib",
+                "col": 3,
+                "row": 2
+              },
+              {
+                "actor": "book",
+                "col": 5,
+                "row": 2
+              }
+            ],
+            "leave": [],
+            "say": [
+              {
+                "actor": "you",
+                "text": "Book 42, please!"
+              }
+            ],
+            "carry": [],
+            "mark": [],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [],
+            "tag": [
+              {
+                "actor": "lib",
+                "text": "= Server"
+              }
+            ]
+          },
+          {
+            "place": [
+              {
+                "actor": "lib",
+                "col": 2,
+                "row": 2
+              }
+            ],
+            "leave": [],
+            "say": [],
+            "carry": [
+              {
+                "actor": "lib",
+                "icon": "open-book"
+              }
+            ],
+            "mark": [
+              {
+                "actor": "book",
+                "kind": "good"
+              }
+            ],
+            "tag": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "post",
+      "narration": "Wrote your own book? Donate it. That's a POST. She shelves it as number 43.",
+      "steps": [
+        {
+          "cue": null,
+          "elements": []
+        },
+        {
+          "cue": "That's a POST",
+          "elements": [
+            {
+              "type": "code",
+              "language": "http",
+              "code": "POST /books",
+              "highlight_lines": [
+                1
+              ]
+            }
+          ]
+        },
+        {
+          "cue": "number 43",
+          "elements": [
+            {
+              "type": "text",
+              "text": "Created: /books/43",
+              "tone": "good",
+              "size": "body"
+            }
+          ]
+        }
+      ],
+      "scene": {
+        "actors": [
+          {
+            "id": "you",
+            "icon": "person",
+            "label": "You",
+            "size": "medium"
+          },
+          {
+            "id": "lib",
+            "icon": "office-worker",
+            "label": "Librarian",
+            "size": "medium"
+          },
+          {
+            "id": "book",
+            "icon": "notebook",
+            "label": "Book 43",
+            "size": "medium"
+          }
+        ],
+        "beats": [
+          {
+            "place": [
+              {
+                "actor": "you",
+                "col": 1,
+                "row": 2
+              },
+              {
+                "actor": "lib",
+                "col": 3,
+                "row": 2
+              }
+            ],
+            "leave": [],
+            "say": [
+              {
+                "actor": "you",
+                "text": "I wrote a book!"
+              }
+            ],
+            "carry": [
+              {
+                "actor": "you",
+                "icon": "notebook"
+              }
+            ],
+            "mark": [],
+            "tag": []
+          },
+          {
+            "place": [
+              {
+                "actor": "you",
+                "col": 2,
+                "row": 2
+              }
+            ],
+            "leave": [],
+            "say": [],
+            "carry": [
+              {
+                "actor": "you",
+                "icon": "notebook"
+              }
+            ],
+            "mark": [],
+            "tag": []
+          },
+          {
+            "place": [
+              {
+                "actor": "book",
+                "col": 5,
+                "row": 2
+              }
+            ],
+            "leave": [],
+            "say": [],
+            "carry": [
+              {
+                "actor": "lib",
+                "icon": "notebook"
+              }
+            ],
+            "mark": [
+              {
+                "actor": "book",
+                "kind": "good"
+              }
+            ],
+            "tag": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "typo",
+      "narration": "Typo in book 42. [curious] Which verb fixes it? Pause and think.",
+      "steps": [
+        {
+          "cue": null,
+          "elements": [
+            {
+              "type": "heading",
+              "text": "Which verb fixes it?",
+              "level": 2
+            }
+          ]
+        },
+        {
+          "cue": "fixes it",
+          "elements": []
+        },
+        {
+          "cue": "Pause and think",
+          "elements": [
+            {
+              "type": "text",
+              "text": "GET · POST · PUT · DELETE",
+              "tone": "muted",
+              "size": "small"
+            }
+          ]
+        }
+      ],
+      "scene": {
+        "actors": [
+          {
+            "id": "you",
+            "icon": "person",
+            "label": "You",
+            "size": "medium"
+          },
+          {
+            "id": "lib",
+            "icon": "office-worker",
+            "label": "Librarian",
+            "size": "medium"
+          },
+          {
+            "id": "book",
+            "icon": "open-book",
+            "label": "Book 42",
+            "size": "medium"
+          }
+        ],
+        "beats": [
+          {
+            "place": [
+              {
+                "actor": "you",
+                "col": 1,
+                "row": 2
+              },
+              {
+                "actor": "lib",
+                "col": 3,
+                "row": 2
+              },
+              {
+                "actor": "book",
+                "col": 5,
+                "row": 2
+              }
+            ],
+            "leave": [],
+            "say": [
+              {
+                "actor": "you",
+                "text": "Typo on page 9!"
+              }
+            ],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "book",
+                "kind": "bad"
+              }
+            ],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "you",
+                "kind": "question"
+              }
+            ],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "lib",
+                "kind": "question"
+              }
+            ],
+            "tag": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "put",
+      "narration": "[pause] Reprint the whole book. The new edition replaces the old one. That's a PUT.",
+      "steps": [
+        {
+          "cue": null,
+          "elements": []
+        },
+        {
+          "cue": "new edition",
+          "elements": []
+        },
+        {
+          "cue": "That's a PUT",
+          "elements": [
+            {
+              "type": "code",
+              "language": "http",
+              "code": "PUT /books/42",
+              "highlight_lines": [
+                1
+              ]
+            }
+          ]
+        }
+      ],
+      "scene": {
+        "actors": [
+          {
+            "id": "you",
+            "icon": "person",
+            "label": "You",
+            "size": "medium"
+          },
+          {
+            "id": "lib",
+            "icon": "office-worker",
+            "label": "Librarian",
+            "size": "medium"
+          },
+          {
+            "id": "book",
+            "icon": "open-book",
+            "label": "Old book",
+            "size": "medium"
+          },
+          {
+            "id": "new",
+            "icon": "notebook",
+            "label": "New edition",
+            "size": "medium"
+          }
+        ],
+        "beats": [
+          {
+            "place": [
+              {
+                "actor": "you",
+                "col": 1,
+                "row": 2
+              },
+              {
+                "actor": "lib",
+                "col": 3,
+                "row": 2
+              },
+              {
+                "actor": "book",
+                "col": 5,
+                "row": 2
+              }
+            ],
+            "leave": [],
+            "say": [
+              {
+                "actor": "you",
+                "text": "Reprint it!"
+              }
+            ],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "book",
+                "kind": "bad"
+              }
+            ],
+            "tag": []
+          },
+          {
+            "place": [
+              {
+                "actor": "new",
+                "col": 5,
+                "row": 2
+              }
+            ],
+            "leave": [
+              "book"
+            ],
+            "say": [],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "new",
+                "kind": "good"
+              }
+            ],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [],
+            "tag": [
+              {
+                "actor": "new",
+                "text": "= Replaced"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "delete",
+      "narration": "Outdated book? Remove it. That's a DELETE. Into the bin. [pause] Ask again... [curious] not found.",
+      "steps": [
+        {
+          "cue": null,
+          "elements": []
+        },
+        {
+          "cue": "That's a DELETE",
+          "elements": [
+            {
+              "type": "code",
+              "language": "http",
+              "code": "DELETE /books/42",
+              "highlight_lines": [
+                1
+              ]
+            }
+          ]
+        },
+        {
+          "cue": "the bin",
+          "elements": []
+        },
+        {
+          "cue": "Ask again",
+          "elements": []
+        },
+        {
+          "cue": "not found",
+          "elements": [
+            {
+              "type": "text",
+              "text": "404 Not Found",
+              "tone": "bad",
+              "size": "body"
+            }
+          ]
+        }
+      ],
+      "scene": {
+        "actors": [
+          {
+            "id": "you",
+            "icon": "person",
+            "label": "You",
+            "size": "medium"
+          },
+          {
+            "id": "lib",
+            "icon": "office-worker",
+            "label": "Librarian",
+            "size": "medium"
+          },
+          {
+            "id": "book",
+            "icon": "open-book",
+            "label": "Book 42",
+            "size": "medium"
+          },
+          {
+            "id": "bin",
+            "icon": "wastebasket",
+            "label": "Bin",
+            "size": "medium"
+          }
+        ],
+        "beats": [
+          {
+            "place": [
+              {
+                "actor": "you",
+                "col": 1,
+                "row": 2
+              },
+              {
+                "actor": "lib",
+                "col": 3,
+                "row": 2
+              },
+              {
+                "actor": "book",
+                "col": 5,
+                "row": 2
+              }
+            ],
+            "leave": [],
+            "say": [
+              {
+                "actor": "you",
+                "text": "Remove book 42, please."
+              }
+            ],
+            "carry": [],
+            "mark": [],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "lib",
+                "kind": "idea"
+              }
+            ],
+            "tag": []
+          },
+          {
+            "place": [
+              {
+                "actor": "bin",
+                "col": 5,
+                "row": 2
+              }
+            ],
+            "leave": [
+              "book"
+            ],
+            "say": [],
+            "carry": [],
+            "mark": [],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [
+              {
+                "actor": "you",
+                "text": "Book 42 again, please?"
+              }
+            ],
+            "carry": [],
+            "mark": [],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "lib",
+                "kind": "bad"
+              }
+            ],
+            "tag": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "recap",
+      "narration": "[confident] GET reads, POST adds, PUT replaces, DELETE removes. [curious] Which verb do you mix up? Follow for more backend, explained.",
+      "steps": [
+        {
+          "cue": null,
+          "elements": [
+            {
+              "type": "heading",
+              "text": "Books + 4 verbs",
+              "level": 2
+            },
+            {
+              "type": "text",
+              "text": "GET = read a book",
+              "tone": "accent",
+              "size": "body"
+            },
+            {
+              "type": "text",
+              "text": "POST = donate a new one",
+              "tone": "accent",
+              "size": "body"
+            }
+          ]
+        },
+        {
+          "cue": "PUT replaces",
+          "elements": [
+            {
+              "type": "text",
+              "text": "PUT = swap for a new edition",
+              "tone": "accent",
+              "size": "body"
+            }
+          ]
+        },
+        {
+          "cue": "DELETE removes",
+          "elements": [
+            {
+              "type": "text",
+              "text": "DELETE = remove it",
+              "tone": "accent",
+              "size": "body"
+            }
+          ]
+        },
+        {
+          "cue": "Follow for more",
+          "elements": [
+            {
+              "type": "callout",
+              "tone": "good",
+              "title": null,
+              "text": "Resources are the nouns. The verbs say what to do with them."
+            }
+          ]
+        }
+      ],
+      "scene": null
+    }
+  ],
+  "caption": {
+    "text": "Ten thousand books, and you want only one. How do you ask for it?\nIn REST, each book has an address like /books/42, so the book is a resource. GET reads it, POST adds a new one, PUT replaces it, and DELETE removes it.\nWhich verb do you mix up?",
+    "hashtags": [
+      "#backend",
+      "#programming",
+      "#api",
+      "#rest",
+      "#webdev"
+    ]
+  },
+  "cover": {
+    "headline": "REST is a library",
+    "highlight": "library",
+    "kicker": "REST IN 50 SECONDS"
+  }
+}

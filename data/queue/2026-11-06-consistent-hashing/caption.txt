@@ -1,0 +1,7 @@
+You added one cache server. Why do 75% of your keys miss?
+
+With modulo hashing, going from 3 to 4 servers moves about 75% of keys. On a hash ring, the new server takes only the keys right before it, about 1 in 4 on average. Virtual nodes keep the load even.
+
+Where would you use a hash ring?
+
+#softwareengineering #backend #systemdesign #caching #distributedsystems

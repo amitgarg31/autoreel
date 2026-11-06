@@ -1,0 +1,7 @@
+Ten thousand users hit one server. Do you buy a bigger machine or add more?
+
+Scaling up is simple, but it has one ceiling and one point of failure. Scaling out grows further and tolerates a server failing, as long as your servers are stateless, with sessions kept in Redis or a database.
+
+Scale up or scale out: which would you do first? Tell us in the comments.
+
+#backend #systemdesign #scalability #softwareengineering #codinginterview

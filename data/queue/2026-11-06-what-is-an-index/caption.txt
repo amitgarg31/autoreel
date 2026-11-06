@@ -1,0 +1,7 @@
+Need one topic in a 900-page book. Do you read every page?
+
+A database has the same problem: without help, it reads every row. An index is a sorted list that points straight to each row, so reads get faster. The trade-off is that writes get slower, because every new row updates every index.
+
+Which column would you index first? Drop your pick in the comments.
+
+#backend #databases #sql #softwareengineering #codinginterview

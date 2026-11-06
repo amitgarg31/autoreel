@@ -1,4 +1,113 @@
 {
   "version": 1,
-  "items": []
+  "items": [
+    {
+      "reel_id": "2026-11-06-design-url-shortener",
+      "topic_id": "design-url-shortener",
+      "scheduled_for": "2026-11-07T13:30:00Z",
+      "dir": "data/queue/2026-11-06-design-url-shortener",
+      "video": "reel.mp4",
+      "caption_file": "caption.txt",
+      "spec_file": "spec.json",
+      "remote_video_key": "autoreel/2026-11-06-design-url-shortener/reel.mp4",
+      "cover": "reel-cover.jpg",
+      "remote_cover_key": "autoreel/2026-11-06-design-url-shortener/cover.jpg",
+      "duration_s": 54.813877999999995,
+      "connectors": {
+        "instagram": "pending"
+      },
+      "attempts": 0,
+      "dry_run": false
+    },
+    {
+      "reel_id": "2026-11-06-what-is-a-queue",
+      "topic_id": "what-is-a-queue",
+      "scheduled_for": "2026-11-08T13:30:00Z",
+      "dir": "data/queue/2026-11-06-what-is-a-queue",
+      "video": "reel.mp4",
+      "caption_file": "caption.txt",
+      "spec_file": "spec.json",
+      "remote_video_key": "autoreel/2026-11-06-what-is-a-queue/reel.mp4",
+      "cover": "reel-cover.jpg",
+      "remote_cover_key": "autoreel/2026-11-06-what-is-a-queue/cover.jpg",
+      "duration_s": 53.13653,
+      "connectors": {
+        "instagram": "pending"
+      },
+      "attempts": 0,
+      "dry_run": false
+    },
+    {
+      "reel_id": "2026-11-06-rest-simply",
+      "topic_id": "rest-simply",
+      "scheduled_for": "2026-11-09T13:30:00Z",
+      "dir": "data/queue/2026-11-06-rest-simply",
+      "video": "reel.mp4",
+      "caption_file": "caption.txt",
+      "spec_file": "spec.json",
+      "remote_video_key": "autoreel/2026-11-06-rest-simply/reel.mp4",
+      "cover": "reel-cover.jpg",
+      "remote_cover_key": "autoreel/2026-11-06-rest-simply/cover.jpg",
+      "duration_s": 54.034285,
+      "connectors": {
+        "instagram": "pending"
+      },
+      "attempts": 0,
+      "dry_run": false
+    },
+    {
+      "reel_id": "2026-11-06-consistent-hashing",
+      "topic_id": "consistent-hashing",
+      "scheduled_for": "2026-11-10T13:30:00Z",
+      "dir": "data/queue/2026-11-06-consistent-hashing",
+      "video": "reel.mp4",
+      "caption_file": "caption.txt",
+      "spec_file": "spec.json",
+      "remote_video_key": "autoreel/2026-11-06-consistent-hashing/reel.mp4",
+      "cover": "reel-cover.jpg",
+      "remote_cover_key": "autoreel/2026-11-06-consistent-hashing/cover.jpg",
+      "duration_s": 50.878571,
+      "connectors": {
+        "instagram": "pending"
+      },
+      "attempts": 0,
+      "dry_run": false
+    },
+    {
+      "reel_id": "2026-11-06-what-is-an-index",
+      "topic_id": "what-is-an-index",
+      "scheduled_for": "2026-11-11T13:30:00Z",
+      "dir": "data/queue/2026-11-06-what-is-an-index",
+      "video": "reel.mp4",
+      "caption_file": "caption.txt",
+      "spec_file": "spec.json",
+      "remote_video_key": "autoreel/2026-11-06-what-is-an-index/reel.mp4",
+      "cover": "reel-cover.jpg",
+      "remote_cover_key": "autoreel/2026-11-06-what-is-an-index/cover.jpg",
+      "duration_s": 53.354287,
+      "connectors": {
+        "instagram": "pending"
+      },
+      "attempts": 0,
+      "dry_run": false
+    },
+    {
+      "reel_id": "2026-11-06-horizontal-vs-vertical-scaling",
+      "topic_id": "horizontal-vs-vertical-scaling",
+      "scheduled_for": "2026-11-12T13:30:00Z",
+      "dir": "data/queue/2026-11-06-horizontal-vs-vertical-scaling",
+      "video": "reel.mp4",
+      "caption_file": "caption.txt",
+      "spec_file": "spec.json",
+      "remote_video_key": "autoreel/2026-11-06-horizontal-vs-vertical-scaling/reel.mp4",
+      "cover": "reel-cover.jpg",
+      "remote_cover_key": "autoreel/2026-11-06-horizontal-vs-vertical-scaling/cover.jpg",
+      "duration_s": 57.057407999999995,
+      "connectors": {
+        "instagram": "pending"
+      },
+      "attempts": 0,
+      "dry_run": false
+    }
+  ]
 }

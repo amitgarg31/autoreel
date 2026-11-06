@@ -1,0 +1,805 @@
+{
+  "spec_version": 1,
+  "topic_id": "horizontal-vs-vertical-scaling",
+  "title": "Scale up or scale out",
+  "target_duration_s": 50,
+  "slides": [
+    {
+      "id": "hook",
+      "narration": "[excited] Front page traffic. Ten thousand users, one server. [curious] Bigger machine, or more?",
+      "steps": [
+        {
+          "cue": null,
+          "elements": [
+            {
+              "type": "heading",
+              "text": "Traffic spike!",
+              "level": 1
+            }
+          ]
+        },
+        {
+          "cue": "Ten thousand users",
+          "elements": []
+        },
+        {
+          "cue": "one server",
+          "elements": []
+        },
+        {
+          "cue": "Bigger machine",
+          "elements": [
+            {
+              "type": "text",
+              "text": "Scale up, or scale out?",
+              "tone": "accent",
+              "size": "body"
+            }
+          ]
+        }
+      ],
+      "scene": {
+        "actors": [
+          {
+            "id": "kitchen",
+            "icon": "kitchen",
+            "label": "Kitchen",
+            "size": "large"
+          },
+          {
+            "id": "crowd",
+            "icon": "crowd",
+            "label": "Hungry crowd",
+            "size": "medium"
+          }
+        ],
+        "beats": [
+          {
+            "place": [
+              {
+                "actor": "kitchen",
+                "col": 4,
+                "row": 2
+              }
+            ],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [],
+            "tag": []
+          },
+          {
+            "place": [
+              {
+                "actor": "crowd",
+                "col": 1,
+                "row": 2
+              }
+            ],
+            "leave": [],
+            "say": [
+              {
+                "actor": "crowd",
+                "text": "Let us in!"
+              }
+            ],
+            "carry": [],
+            "mark": [],
+            "tag": [
+              {
+                "actor": "crowd",
+                "text": "= users"
+              }
+            ]
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "kitchen",
+                "kind": "alert"
+              }
+            ],
+            "tag": [
+              {
+                "actor": "kitchen",
+                "text": "= 1 server"
+              }
+            ]
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "kitchen",
+                "kind": "question"
+              }
+            ],
+            "tag": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "scale-up",
+      "narration": "Scale up: same server, more muscle. More CPU, more RAM, usually no code changes.",
+      "steps": [
+        {
+          "cue": null,
+          "elements": [
+            {
+              "type": "heading",
+              "text": "Scale up (vertical)",
+              "level": 2
+            }
+          ]
+        },
+        {
+          "cue": "more muscle",
+          "elements": []
+        },
+        {
+          "cue": "More CPU",
+          "elements": []
+        },
+        {
+          "cue": "no code changes",
+          "elements": []
+        }
+      ],
+      "scene": {
+        "actors": [
+          {
+            "id": "crowd",
+            "icon": "crowd",
+            "label": "Hungry crowd",
+            "size": "medium"
+          },
+          {
+            "id": "smallk",
+            "icon": "kitchen",
+            "label": "Kitchen",
+            "size": "small"
+          },
+          {
+            "id": "bigk",
+            "icon": "kitchen",
+            "label": "Bigger kitchen",
+            "size": "large"
+          }
+        ],
+        "beats": [
+          {
+            "place": [
+              {
+                "actor": "crowd",
+                "col": 1,
+                "row": 2
+              },
+              {
+                "actor": "smallk",
+                "col": 3,
+                "row": 2
+              }
+            ],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [],
+            "tag": [
+              {
+                "actor": "smallk",
+                "text": "= same server"
+              }
+            ]
+          },
+          {
+            "place": [
+              {
+                "actor": "bigk",
+                "col": 4,
+                "row": 2
+              }
+            ],
+            "leave": [
+              "smallk"
+            ],
+            "say": [],
+            "carry": [],
+            "mark": [],
+            "tag": [
+              {
+                "actor": "bigk",
+                "text": "= more CPU/RAM"
+              }
+            ]
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "bigk",
+                "kind": "good"
+              }
+            ],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [
+              {
+                "actor": "crowd",
+                "text": "Fed at last!"
+              }
+            ],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "crowd",
+                "kind": "good"
+              }
+            ],
+            "tag": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "ceiling",
+      "narration": "[serious] But there's a ceiling. Big machines cost a fortune, and it's one box. It dies, you're down.",
+      "steps": [
+        {
+          "cue": null,
+          "elements": [
+            {
+              "type": "heading",
+              "text": "Where up stops",
+              "level": 2
+            }
+          ]
+        },
+        {
+          "cue": "cost a fortune",
+          "elements": []
+        },
+        {
+          "cue": "one box",
+          "elements": []
+        },
+        {
+          "cue": "It dies",
+          "elements": []
+        },
+        {
+          "cue": "you're down",
+          "elements": []
+        }
+      ],
+      "scene": {
+        "actors": [
+          {
+            "id": "crowd",
+            "icon": "crowd",
+            "label": "Hungry crowd",
+            "size": "medium"
+          },
+          {
+            "id": "bigk",
+            "icon": "kitchen",
+            "label": "Big kitchen",
+            "size": "large"
+          },
+          {
+            "id": "fire",
+            "icon": "fire",
+            "label": "Crash",
+            "size": "medium"
+          }
+        ],
+        "beats": [
+          {
+            "place": [
+              {
+                "actor": "crowd",
+                "col": 1,
+                "row": 2
+              },
+              {
+                "actor": "bigk",
+                "col": 3,
+                "row": 2
+              }
+            ],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [],
+            "carry": [
+              {
+                "actor": "bigk",
+                "icon": "money-bag"
+              }
+            ],
+            "mark": [],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "bigk",
+                "kind": "alert"
+              }
+            ],
+            "tag": []
+          },
+          {
+            "place": [
+              {
+                "actor": "fire",
+                "col": 5,
+                "row": 2
+              }
+            ],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [],
+            "tag": [
+              {
+                "actor": "fire",
+                "text": "= server dies"
+              }
+            ]
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [
+              {
+                "actor": "crowd",
+                "text": "We're starving!"
+              }
+            ],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "crowd",
+                "kind": "bad"
+              }
+            ],
+            "tag": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "scale-out",
+      "narration": "Scale out: many small servers, and a load balancer splitting traffic.",
+      "steps": [
+        {
+          "cue": null,
+          "elements": [
+            {
+              "type": "heading",
+              "text": "Scale out (horizontal)",
+              "level": 2
+            }
+          ]
+        },
+        {
+          "cue": "servers",
+          "elements": []
+        },
+        {
+          "cue": "load balancer",
+          "elements": []
+        },
+        {
+          "cue": "splitting traffic",
+          "elements": [
+            {
+              "type": "text",
+              "text": "More traffic? Add a server.",
+              "tone": "good",
+              "size": "small"
+            }
+          ]
+        }
+      ],
+      "scene": {
+        "actors": [
+          {
+            "id": "waiter",
+            "icon": "waiter",
+            "label": "Waiter",
+            "size": "medium"
+          },
+          {
+            "id": "k1",
+            "icon": "kitchen",
+            "label": "Kitchen 1",
+            "size": "small"
+          },
+          {
+            "id": "k2",
+            "icon": "kitchen",
+            "label": "Kitchen 2",
+            "size": "small"
+          }
+        ],
+        "beats": [
+          {
+            "place": [
+              {
+                "actor": "k1",
+                "col": 3,
+                "row": 1
+              }
+            ],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [],
+            "tag": []
+          },
+          {
+            "place": [
+              {
+                "actor": "k2",
+                "col": 5,
+                "row": 1
+              }
+            ],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [],
+            "tag": [
+              {
+                "actor": "k1",
+                "text": "= server"
+              },
+              {
+                "actor": "k2",
+                "text": "= server"
+              }
+            ]
+          },
+          {
+            "place": [
+              {
+                "actor": "waiter",
+                "col": 1,
+                "row": 1
+              }
+            ],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [],
+            "tag": [
+              {
+                "actor": "waiter",
+                "text": "= load balancer"
+              }
+            ]
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [
+              {
+                "actor": "waiter",
+                "text": "You left, you right!"
+              }
+            ],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "k1",
+                "kind": "good"
+              },
+              {
+                "actor": "k2",
+                "kind": "good"
+              }
+            ],
+            "tag": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "catch",
+      "narration": "Pause and think. Login hits server one, then two. [curious] What breaks? [pause] Server two never saw you.",
+      "steps": [
+        {
+          "cue": null,
+          "elements": [
+            {
+              "type": "text",
+              "text": "Login hits server 1. Next request hits server 2. What breaks?",
+              "tone": "accent",
+              "size": "body"
+            }
+          ]
+        },
+        {
+          "cue": "then two",
+          "elements": [
+            {
+              "type": "text",
+              "text": "Session saved in server 1's memory.",
+              "tone": "muted",
+              "size": "small"
+            }
+          ]
+        },
+        {
+          "cue": "What breaks",
+          "elements": [
+            {
+              "type": "text",
+              "text": "Take a guess...",
+              "tone": "muted",
+              "size": "small"
+            }
+          ]
+        },
+        {
+          "cue": "never saw you",
+          "elements": [
+            {
+              "type": "callout",
+              "tone": "bad",
+              "title": "Logged out",
+              "text": "Server 2 has no session for you."
+            }
+          ]
+        }
+      ],
+      "scene": null
+    },
+    {
+      "id": "fix",
+      "narration": "The fix: stateless servers. Sessions live in Redis or a database.",
+      "steps": [
+        {
+          "cue": null,
+          "elements": []
+        },
+        {
+          "cue": "Sessions live",
+          "elements": []
+        },
+        {
+          "cue": "Redis",
+          "elements": []
+        },
+        {
+          "cue": "database",
+          "elements": []
+        }
+      ],
+      "scene": {
+        "actors": [
+          {
+            "id": "waiter",
+            "icon": "waiter",
+            "label": "Waiter",
+            "size": "medium"
+          },
+          {
+            "id": "k1",
+            "icon": "kitchen",
+            "label": "Kitchen 1",
+            "size": "small"
+          },
+          {
+            "id": "k2",
+            "icon": "kitchen",
+            "label": "Kitchen 2",
+            "size": "small"
+          },
+          {
+            "id": "redis",
+            "icon": "file-cabinet",
+            "label": "Redis",
+            "size": "medium"
+          }
+        ],
+        "beats": [
+          {
+            "place": [
+              {
+                "actor": "k1",
+                "col": 1,
+                "row": 1
+              },
+              {
+                "actor": "k2",
+                "col": 5,
+                "row": 1
+              },
+              {
+                "actor": "waiter",
+                "col": 3,
+                "row": 2
+              }
+            ],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [],
+            "tag": [
+              {
+                "actor": "k1",
+                "text": "= stateless"
+              },
+              {
+                "actor": "k2",
+                "text": "= stateless"
+              }
+            ]
+          },
+          {
+            "place": [
+              {
+                "actor": "redis",
+                "col": 3,
+                "row": 1
+              }
+            ],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [],
+            "carry": [
+              {
+                "actor": "k1",
+                "icon": "memo"
+              },
+              {
+                "actor": "k2",
+                "icon": "memo"
+              }
+            ],
+            "mark": [],
+            "tag": [
+              {
+                "actor": "redis",
+                "text": "= shared memory"
+              }
+            ]
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "k1",
+                "kind": "good"
+              },
+              {
+                "actor": "k2",
+                "kind": "good"
+              }
+            ],
+            "tag": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "takeaway",
+      "narration": "[confident] Up hits a ceiling. Out keeps growing, if servers are stateless.",
+      "steps": [
+        {
+          "cue": null,
+          "elements": [
+            {
+              "type": "callout",
+              "tone": "accent",
+              "title": "Scale up",
+              "text": "Simple, but one ceiling and one point of failure."
+            }
+          ]
+        },
+        {
+          "cue": "keeps growing",
+          "elements": [
+            {
+              "type": "callout",
+              "tone": "good",
+              "title": "Scale out",
+              "text": "Grows further and tolerates a server failing."
+            }
+          ]
+        }
+      ],
+      "scene": null
+    },
+    {
+      "id": "ask",
+      "narration": "Up or out, which first? Tell me in the comments.",
+      "steps": [
+        {
+          "cue": null,
+          "elements": [
+            {
+              "type": "heading",
+              "text": "Up or out?",
+              "level": 1
+            }
+          ]
+        },
+        {
+          "cue": "Tell me",
+          "elements": [
+            {
+              "type": "callout",
+              "tone": "accent",
+              "title": "Which first?",
+              "text": "Scale up or scale out? Drop it in the comments."
+            }
+          ]
+        },
+        {
+          "cue": "comments",
+          "elements": [
+            {
+              "type": "text",
+              "text": "Follow for more backend, explained.",
+              "tone": "muted",
+              "size": "small"
+            }
+          ]
+        }
+      ],
+      "scene": null
+    }
+  ],
+  "caption": {
+    "text": "Ten thousand users hit one server. Do you buy a bigger machine or add more?\n\nScaling up is simple, but it has one ceiling and one point of failure. Scaling out grows further and tolerates a server failing, as long as your servers are stateless, with sessions kept in Redis or a database.\n\nScale up or scale out: which would you do first? Tell us in the comments.",
+    "hashtags": [
+      "#backend",
+      "#systemdesign",
+      "#scalability",
+      "#softwareengineering",
+      "#codinginterview"
+    ]
+  },
+  "cover": {
+    "headline": "Buy bigger or add more?",
+    "highlight": "add more",
+    "kicker": "PERFORMANCE · SCALING"
+  }
+}
