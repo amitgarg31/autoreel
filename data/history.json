@@ -427,7 +427,7 @@
     {
       "reel_id": "2026-11-06-design-url-shortener",
       "topic_id": "design-url-shortener",
-      "status": "queued",
+      "status": "published",
       "generated_at": "2026-11-06T22:29:52.976851Z",
       "model": "claude-sonnet-5-5",
       "fact_check": {
@@ -440,7 +440,13 @@
         "rounds": 2
       },
       "skip_reason": null,
-      "publications": {},
+      "publications": {
+        "instagram": {
+          "media_id": "18129135827481205",
+          "permalink": "https://www.instagram.com/reel/DfczXiPj6Uq/",
+          "published_at": "2026-11-07T18:16:31.117752Z"
+        }
+      },
       "errors": [],
       "dry_run": false
     },

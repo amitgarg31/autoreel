@@ -2,24 +2,6 @@
   "version": 1,
   "items": [
     {
-      "reel_id": "2026-11-06-design-url-shortener",
-      "topic_id": "design-url-shortener",
-      "scheduled_for": "2026-11-07T13:30:00Z",
-      "dir": "data/queue/2026-11-06-design-url-shortener",
-      "video": "reel.mp4",
-      "caption_file": "caption.txt",
-      "spec_file": "spec.json",
-      "remote_video_key": "autoreel/2026-11-06-design-url-shortener/reel.mp4",
-      "cover": "reel-cover.jpg",
-      "remote_cover_key": "autoreel/2026-11-06-design-url-shortener/cover.jpg",
-      "duration_s": 54.813877999999995,
-      "connectors": {
-        "instagram": "pending"
-      },
-      "attempts": 0,
-      "dry_run": false
-    },
-    {
       "reel_id": "2026-11-06-what-is-a-queue",
       "topic_id": "what-is-a-queue",
       "scheduled_for": "2026-11-08T13:30:00Z",
