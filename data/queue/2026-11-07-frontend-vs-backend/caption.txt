@@ -1,0 +1,7 @@
+You order a pizza and it just shows up. Who actually cooked it?
+
+The dining room is the frontend: what you see and touch. The kitchen is the backend: where the work happens.
+
+Dining room or kitchen, which would you build? Tell us in the comments.
+
+#softwareengineering #backend #frontend #webdevelopment #programmingbasics

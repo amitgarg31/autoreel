@@ -1,0 +1,907 @@
+{
+  "spec_version": 1,
+  "topic_id": "frontend-vs-backend",
+  "title": "Frontend vs backend: the restaurant",
+  "target_duration_s": 50,
+  "slides": [
+    {
+      "id": "hook",
+      "narration": "[excited] You order a pizza and it just shows up. Who actually cooked it?",
+      "steps": [
+        {
+          "cue": null,
+          "elements": [
+            {
+              "type": "heading",
+              "text": "Who cooked it?",
+              "level": 1
+            }
+          ]
+        },
+        {
+          "cue": "just shows up",
+          "elements": []
+        },
+        {
+          "cue": "actually cooked",
+          "elements": [
+            {
+              "type": "text",
+              "text": "You only ever see the dining room.",
+              "tone": "muted",
+              "size": "small"
+            }
+          ]
+        }
+      ],
+      "scene": {
+        "actors": [
+          {
+            "id": "you",
+            "icon": "customer",
+            "label": "You",
+            "size": "medium"
+          },
+          {
+            "id": "pizza",
+            "icon": "pizza",
+            "label": "Pizza",
+            "size": "medium"
+          }
+        ],
+        "beats": [
+          {
+            "place": [
+              {
+                "actor": "you",
+                "col": 2,
+                "row": 2
+              }
+            ],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [],
+            "tag": []
+          },
+          {
+            "place": [
+              {
+                "actor": "pizza",
+                "col": 4,
+                "row": 2
+              }
+            ],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "you",
+                "kind": "good"
+              }
+            ],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [
+              {
+                "actor": "you",
+                "text": "Who made this?"
+              }
+            ],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "you",
+                "kind": "question"
+              }
+            ],
+            "tag": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "frontend",
+      "narration": "Meet the dining room. You see the menu, the table, the waiter. That's the frontend.",
+      "steps": [
+        {
+          "cue": null,
+          "elements": [
+            {
+              "type": "heading",
+              "text": "The dining room",
+              "level": 2
+            }
+          ]
+        },
+        {
+          "cue": "the menu, the table",
+          "elements": []
+        },
+        {
+          "cue": "the waiter",
+          "elements": []
+        },
+        {
+          "cue": "the frontend",
+          "elements": [
+            {
+              "type": "text",
+              "text": "Frontend = what you see and touch",
+              "tone": "accent",
+              "size": "body"
+            }
+          ]
+        }
+      ],
+      "scene": {
+        "actors": [
+          {
+            "id": "you",
+            "icon": "customer",
+            "label": "You",
+            "size": "medium"
+          },
+          {
+            "id": "menu",
+            "icon": "memo",
+            "label": "Menu",
+            "size": "small"
+          },
+          {
+            "id": "waiter",
+            "icon": "waiter",
+            "label": "Waiter",
+            "size": "medium"
+          },
+          {
+            "id": "room",
+            "icon": "table",
+            "label": "Dining room",
+            "size": "medium"
+          }
+        ],
+        "beats": [
+          {
+            "place": [
+              {
+                "actor": "you",
+                "col": 1,
+                "row": 2
+              },
+              {
+                "actor": "room",
+                "col": 5,
+                "row": 2
+              }
+            ],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [],
+            "tag": []
+          },
+          {
+            "place": [
+              {
+                "actor": "menu",
+                "col": 3,
+                "row": 2
+              }
+            ],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [],
+            "tag": []
+          },
+          {
+            "place": [
+              {
+                "actor": "waiter",
+                "col": 3,
+                "row": 2
+              }
+            ],
+            "leave": [
+              "menu"
+            ],
+            "say": [
+              {
+                "actor": "waiter",
+                "text": "Welcome in!"
+              }
+            ],
+            "carry": [],
+            "mark": [],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "you",
+                "kind": "good"
+              }
+            ],
+            "tag": [
+              {
+                "actor": "room",
+                "text": "= Frontend"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "backend",
+      "narration": "Behind the door is the kitchen. [pause] You never see it, but it does the real work. That's the backend.",
+      "steps": [
+        {
+          "cue": null,
+          "elements": [
+            {
+              "type": "heading",
+              "text": "The kitchen",
+              "level": 2
+            }
+          ]
+        },
+        {
+          "cue": "never see it",
+          "elements": []
+        },
+        {
+          "cue": "real work",
+          "elements": []
+        },
+        {
+          "cue": "the backend",
+          "elements": [
+            {
+              "type": "text",
+              "text": "Backend = where the work happens",
+              "tone": "accent",
+              "size": "body"
+            }
+          ]
+        }
+      ],
+      "scene": {
+        "actors": [
+          {
+            "id": "waiter",
+            "icon": "waiter",
+            "label": "Waiter",
+            "size": "medium"
+          },
+          {
+            "id": "kitchen",
+            "icon": "kitchen",
+            "label": "Kitchen",
+            "size": "medium"
+          },
+          {
+            "id": "chef",
+            "icon": "chef",
+            "label": "Chef",
+            "size": "medium"
+          }
+        ],
+        "beats": [
+          {
+            "place": [
+              {
+                "actor": "waiter",
+                "col": 1,
+                "row": 2
+              },
+              {
+                "actor": "kitchen",
+                "col": 3,
+                "row": 2
+              }
+            ],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [
+              {
+                "actor": "waiter",
+                "text": "Staff only!"
+              }
+            ],
+            "carry": [],
+            "mark": [],
+            "tag": []
+          },
+          {
+            "place": [
+              {
+                "actor": "chef",
+                "col": 5,
+                "row": 2
+              }
+            ],
+            "leave": [],
+            "say": [
+              {
+                "actor": "chef",
+                "text": "Cooking!"
+              }
+            ],
+            "carry": [],
+            "mark": [],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "chef",
+                "kind": "good"
+              }
+            ],
+            "tag": [
+              {
+                "actor": "kitchen",
+                "text": "= Backend"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "think",
+      "narration": "[curious] The dough ran out. Who knows, the waiter or the kitchen? Pause and think. Take your best guess. [pause] It's the kitchen. The dining room just shows it.",
+      "steps": [
+        {
+          "cue": null,
+          "elements": [
+            {
+              "type": "heading",
+              "text": "Dough ran out. Who knows?",
+              "level": 2
+            }
+          ]
+        },
+        {
+          "cue": "the waiter",
+          "elements": []
+        },
+        {
+          "cue": "Pause and think",
+          "elements": []
+        },
+        {
+          "cue": "It's the kitchen",
+          "elements": [
+            {
+              "type": "text",
+              "text": "The backend holds the stock.",
+              "tone": "good",
+              "size": "body"
+            }
+          ]
+        },
+        {
+          "cue": "just shows it",
+          "elements": []
+        }
+      ],
+      "scene": {
+        "actors": [
+          {
+            "id": "waiter",
+            "icon": "waiter",
+            "label": "Waiter",
+            "size": "medium"
+          },
+          {
+            "id": "chef",
+            "icon": "chef",
+            "label": "Chef",
+            "size": "medium"
+          }
+        ],
+        "beats": [
+          {
+            "place": [
+              {
+                "actor": "waiter",
+                "col": 2,
+                "row": 2
+              },
+              {
+                "actor": "chef",
+                "col": 4,
+                "row": 2
+              }
+            ],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "waiter",
+                "kind": "question"
+              }
+            ],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "chef",
+                "kind": "question"
+              }
+            ],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [
+              {
+                "actor": "chef",
+                "text": "No dough left!"
+              }
+            ],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "chef",
+                "kind": "good"
+              }
+            ],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [
+              {
+                "actor": "waiter",
+                "text": "Sorry, no pizza."
+              }
+            ],
+            "carry": [],
+            "mark": [],
+            "tag": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "loop",
+      "narration": "Here's the loop. You order. The waiter carries the ticket in. The chef cooks, and the pizza comes back.",
+      "steps": [
+        {
+          "cue": null,
+          "elements": [
+            {
+              "type": "heading",
+              "text": "The loop",
+              "level": 2
+            }
+          ]
+        },
+        {
+          "cue": "carries the ticket",
+          "elements": []
+        },
+        {
+          "cue": "chef cooks",
+          "elements": []
+        },
+        {
+          "cue": "pizza comes back",
+          "elements": [
+            {
+              "type": "flow",
+              "direction": "horizontal",
+              "nodes": [
+                {
+                  "id": "a",
+                  "label": "Order",
+                  "tone": "default"
+                },
+                {
+                  "id": "b",
+                  "label": "Cook",
+                  "tone": "accent"
+                },
+                {
+                  "id": "c",
+                  "label": "Serve",
+                  "tone": "good"
+                }
+              ],
+              "edges": [
+                {
+                  "from": "a",
+                  "to": "b",
+                  "label": null
+                },
+                {
+                  "from": "b",
+                  "to": "c",
+                  "label": null
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "scene": {
+        "actors": [
+          {
+            "id": "you",
+            "icon": "customer",
+            "label": "You",
+            "size": "medium"
+          },
+          {
+            "id": "waiter",
+            "icon": "waiter",
+            "label": "Waiter",
+            "size": "medium"
+          },
+          {
+            "id": "chef",
+            "icon": "chef",
+            "label": "Chef",
+            "size": "medium"
+          }
+        ],
+        "beats": [
+          {
+            "place": [
+              {
+                "actor": "you",
+                "col": 1,
+                "row": 2
+              },
+              {
+                "actor": "waiter",
+                "col": 3,
+                "row": 2
+              },
+              {
+                "actor": "chef",
+                "col": 5,
+                "row": 2
+              }
+            ],
+            "leave": [],
+            "say": [
+              {
+                "actor": "you",
+                "text": "One pizza, please!"
+              }
+            ],
+            "carry": [],
+            "mark": [],
+            "tag": []
+          },
+          {
+            "place": [
+              {
+                "actor": "waiter",
+                "col": 4,
+                "row": 2
+              }
+            ],
+            "leave": [],
+            "say": [],
+            "carry": [
+              {
+                "actor": "waiter",
+                "icon": "receipt"
+              }
+            ],
+            "mark": [],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [
+              {
+                "actor": "chef",
+                "text": "On it!"
+              }
+            ],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "chef",
+                "kind": "idea"
+              }
+            ],
+            "tag": []
+          },
+          {
+            "place": [
+              {
+                "actor": "waiter",
+                "col": 2,
+                "row": 2
+              }
+            ],
+            "leave": [],
+            "say": [],
+            "carry": [
+              {
+                "actor": "waiter",
+                "icon": "pizza"
+              }
+            ],
+            "mark": [
+              {
+                "actor": "you",
+                "kind": "good"
+              }
+            ],
+            "tag": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "takeaway",
+      "narration": "So here's the whole idea. Frontend is what you see. Backend does the work.",
+      "steps": [
+        {
+          "cue": null,
+          "elements": [
+            {
+              "type": "heading",
+              "text": "The whole idea",
+              "level": 2
+            }
+          ]
+        },
+        {
+          "cue": "Frontend is",
+          "elements": [
+            {
+              "type": "text",
+              "text": "Frontend: what you see",
+              "tone": "accent",
+              "size": "body"
+            }
+          ]
+        },
+        {
+          "cue": "Backend does",
+          "elements": [
+            {
+              "type": "text",
+              "text": "Backend: does the work",
+              "tone": "good",
+              "size": "body"
+            }
+          ]
+        }
+      ],
+      "scene": {
+        "actors": [
+          {
+            "id": "waiter",
+            "icon": "waiter",
+            "label": "Waiter",
+            "size": "medium"
+          },
+          {
+            "id": "chef",
+            "icon": "chef",
+            "label": "Chef",
+            "size": "medium"
+          }
+        ],
+        "beats": [
+          {
+            "place": [
+              {
+                "actor": "waiter",
+                "col": 2,
+                "row": 2
+              }
+            ],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "waiter",
+                "kind": "good"
+              }
+            ],
+            "tag": [
+              {
+                "actor": "waiter",
+                "text": "= Frontend"
+              }
+            ]
+          },
+          {
+            "place": [
+              {
+                "actor": "chef",
+                "col": 4,
+                "row": 2
+              }
+            ],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "chef",
+                "kind": "good"
+              }
+            ],
+            "tag": [
+              {
+                "actor": "chef",
+                "text": "= Backend"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "cta",
+      "narration": "[confident] Dining room or kitchen, which would you build? Follow for more backend, explained.",
+      "steps": [
+        {
+          "cue": null,
+          "elements": [
+            {
+              "type": "heading",
+              "text": "Dining room or kitchen? Which would you build?",
+              "level": 2
+            }
+          ]
+        },
+        {
+          "cue": "which would you",
+          "elements": [
+            {
+              "type": "callout",
+              "tone": "accent",
+              "title": null,
+              "text": "One restaurant. Two jobs."
+            }
+          ]
+        },
+        {
+          "cue": "Follow for more",
+          "elements": []
+        }
+      ],
+      "scene": {
+        "actors": [
+          {
+            "id": "waiter",
+            "icon": "waiter",
+            "label": "Waiter",
+            "size": "medium"
+          },
+          {
+            "id": "chef",
+            "icon": "chef",
+            "label": "Chef",
+            "size": "medium"
+          }
+        ],
+        "beats": [
+          {
+            "place": [
+              {
+                "actor": "waiter",
+                "col": 2,
+                "row": 2
+              },
+              {
+                "actor": "chef",
+                "col": 4,
+                "row": 2
+              }
+            ],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "waiter",
+                "kind": "question"
+              },
+              {
+                "actor": "chef",
+                "kind": "question"
+              }
+            ],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [
+              {
+                "actor": "waiter",
+                "text": "Follow for more!"
+              }
+            ],
+            "carry": [],
+            "mark": [],
+            "tag": []
+          }
+        ]
+      }
+    }
+  ],
+  "caption": {
+    "text": "You order a pizza and it just shows up. Who actually cooked it?\n\nThe dining room is the frontend: what you see and touch. The kitchen is the backend: where the work happens.\n\nDining room or kitchen, which would you build? Tell us in the comments.",
+    "hashtags": [
+      "#softwareengineering",
+      "#backend",
+      "#frontend",
+      "#webdevelopment",
+      "#programmingbasics"
+    ]
+  },
+  "cover": {
+    "headline": "Who cooked it?",
+    "highlight": "cooked",
+    "kicker": "BASICS · WEB APPS"
+  }
+}
