@@ -453,7 +453,7 @@
     {
       "reel_id": "2026-11-06-what-is-a-queue",
       "topic_id": "what-is-a-queue",
-      "status": "queued",
+      "status": "published",
       "generated_at": "2026-11-06T22:29:52.976851Z",
       "model": "claude-sonnet-5-5",
       "fact_check": {
@@ -466,7 +466,13 @@
         "rounds": 2
       },
       "skip_reason": null,
-      "publications": {},
+      "publications": {
+        "instagram": {
+          "media_id": "18084257921400965",
+          "permalink": "https://www.instagram.com/reel/DffZsPVlKri/",
+          "published_at": "2026-11-08T18:29:55.014227Z"
+        }
+      },
       "errors": [],
       "dry_run": false
     },
