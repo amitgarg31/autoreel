@@ -498,7 +498,7 @@
     {
       "reel_id": "2026-11-06-rest-simply",
       "topic_id": "rest-simply",
-      "status": "queued",
+      "status": "published",
       "generated_at": "2026-11-06T22:29:52.976851Z",
       "model": "claude-sonnet-5-5",
       "fact_check": {
@@ -511,7 +511,13 @@
         "rounds": 2
       },
       "skip_reason": null,
-      "publications": {},
+      "publications": {
+        "instagram": {
+          "media_id": "18038813960849813",
+          "permalink": "https://www.instagram.com/reel/DfiefnpmVbx/",
+          "published_at": "2026-11-09T23:09:36.423968Z"
+        }
+      },
       "errors": [],
       "dry_run": false
     },
