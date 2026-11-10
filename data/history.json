@@ -524,7 +524,7 @@
     {
       "reel_id": "2026-11-06-consistent-hashing",
       "topic_id": "consistent-hashing",
-      "status": "queued",
+      "status": "published",
       "generated_at": "2026-11-06T22:29:52.976851Z",
       "model": "claude-sonnet-5-5",
       "fact_check": {
@@ -537,7 +537,13 @@
         "rounds": 2
       },
       "skip_reason": null,
-      "publications": {},
+      "publications": {
+        "instagram": {
+          "media_id": "18378104860212327",
+          "permalink": "https://www.instagram.com/reel/DfkxxAFn8yV/",
+          "published_at": "2026-11-10T20:36:29.360250Z"
+        }
+      },
       "errors": [],
       "dry_run": false
     },
