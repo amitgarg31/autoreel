@@ -550,7 +550,7 @@
     {
       "reel_id": "2026-11-06-what-is-an-index",
       "topic_id": "what-is-an-index",
-      "status": "queued",
+      "status": "published",
       "generated_at": "2026-11-06T22:29:52.976851Z",
       "model": "claude-sonnet-5-5",
       "fact_check": {
@@ -563,7 +563,13 @@
         "rounds": 2
       },
       "skip_reason": null,
-      "publications": {},
+      "publications": {
+        "instagram": {
+          "media_id": "18166758775494389",
+          "permalink": "https://www.instagram.com/reel/DfnhdNMlaWX/",
+          "published_at": "2026-11-11T22:11:45.083733Z"
+        }
+      },
       "errors": [],
       "dry_run": false
     },
