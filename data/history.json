@@ -576,7 +576,7 @@
     {
       "reel_id": "2026-11-06-horizontal-vs-vertical-scaling",
       "topic_id": "horizontal-vs-vertical-scaling",
-      "status": "queued",
+      "status": "published",
       "generated_at": "2026-11-06T22:29:52.976851Z",
       "model": "claude-sonnet-5-5",
       "fact_check": {
@@ -589,7 +589,13 @@
         "rounds": 2
       },
       "skip_reason": null,
-      "publications": {},
+      "publications": {
+        "instagram": {
+          "media_id": "18075506831771651",
+          "permalink": "https://www.instagram.com/reel/Dfp-hVxDfxm/",
+          "published_at": "2026-11-12T21:04:09.288943Z"
+        }
+      },
       "errors": [],
       "dry_run": false
     },
