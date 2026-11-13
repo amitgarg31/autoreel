@@ -1,0 +1,922 @@
+{
+  "spec_version": 1,
+  "topic_id": "what-is-an-api",
+  "title": "What is an API?",
+  "target_duration_s": 45,
+  "slides": [
+    {
+      "id": "hook",
+      "narration": "[excited] You're starving, and the kitchen's right there. So why can't you walk in?",
+      "steps": [
+        {
+          "cue": null,
+          "elements": []
+        },
+        {
+          "cue": "right there",
+          "elements": []
+        },
+        {
+          "cue": "walk in",
+          "elements": [
+            {
+              "type": "text",
+              "text": "Kitchen: staff only",
+              "tone": "bad",
+              "size": "body"
+            }
+          ]
+        }
+      ],
+      "scene": {
+        "actors": [
+          {
+            "id": "customer",
+            "icon": "customer",
+            "label": "You",
+            "size": "medium"
+          },
+          {
+            "id": "kitchen",
+            "icon": "kitchen",
+            "label": "Kitchen",
+            "size": "medium"
+          }
+        ],
+        "beats": [
+          {
+            "place": [
+              {
+                "actor": "customer",
+                "col": 1,
+                "row": 2
+              }
+            ],
+            "leave": [],
+            "say": [
+              {
+                "actor": "customer",
+                "text": "I'm so hungry!"
+              }
+            ],
+            "carry": [],
+            "mark": [],
+            "tag": []
+          },
+          {
+            "place": [
+              {
+                "actor": "kitchen",
+                "col": 5,
+                "row": 2
+              }
+            ],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [],
+            "tag": []
+          },
+          {
+            "place": [
+              {
+                "actor": "customer",
+                "col": 4,
+                "row": 2
+              }
+            ],
+            "leave": [],
+            "say": [
+              {
+                "actor": "kitchen",
+                "text": "Staff only!"
+              }
+            ],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "customer",
+                "kind": "bad"
+              }
+            ],
+            "tag": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "waiter",
+      "narration": "[pause] So the restaurant sends a waiter. He's the go-between for you and the kitchen.",
+      "steps": [
+        {
+          "cue": null,
+          "elements": []
+        },
+        {
+          "cue": "a waiter",
+          "elements": [
+            {
+              "type": "heading",
+              "text": "Meet the waiter",
+              "level": 2
+            }
+          ]
+        },
+        {
+          "cue": "go-between",
+          "elements": [
+            {
+              "type": "text",
+              "text": "The go-between",
+              "tone": "accent",
+              "size": "body"
+            }
+          ]
+        }
+      ],
+      "scene": {
+        "actors": [
+          {
+            "id": "customer",
+            "icon": "customer",
+            "label": "You",
+            "size": "medium"
+          },
+          {
+            "id": "waiter",
+            "icon": "waiter",
+            "label": "Waiter",
+            "size": "medium"
+          },
+          {
+            "id": "kitchen",
+            "icon": "kitchen",
+            "label": "Kitchen",
+            "size": "medium"
+          }
+        ],
+        "beats": [
+          {
+            "place": [
+              {
+                "actor": "customer",
+                "col": 1,
+                "row": 2
+              },
+              {
+                "actor": "kitchen",
+                "col": 5,
+                "row": 2
+              }
+            ],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [],
+            "tag": []
+          },
+          {
+            "place": [
+              {
+                "actor": "waiter",
+                "col": 3,
+                "row": 2
+              }
+            ],
+            "leave": [],
+            "say": [
+              {
+                "actor": "waiter",
+                "text": "Hi, I'm your waiter."
+              }
+            ],
+            "carry": [],
+            "mark": [],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "waiter",
+                "kind": "good"
+              }
+            ],
+            "tag": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "order",
+      "narration": "You don't shout at the chef. You pick from the menu. The waiter carries it in.",
+      "steps": [
+        {
+          "cue": null,
+          "elements": []
+        },
+        {
+          "cue": "the menu",
+          "elements": [
+            {
+              "type": "text",
+              "text": "1. Pick from the menu",
+              "tone": "default",
+              "size": "body"
+            }
+          ]
+        },
+        {
+          "cue": "carries it in",
+          "elements": [
+            {
+              "type": "text",
+              "text": "2. Waiter carries it in",
+              "tone": "default",
+              "size": "body"
+            }
+          ]
+        }
+      ],
+      "scene": {
+        "actors": [
+          {
+            "id": "customer",
+            "icon": "customer",
+            "label": "You",
+            "size": "medium"
+          },
+          {
+            "id": "waiter",
+            "icon": "waiter",
+            "label": "Waiter",
+            "size": "medium"
+          },
+          {
+            "id": "kitchen",
+            "icon": "kitchen",
+            "label": "Kitchen",
+            "size": "medium"
+          }
+        ],
+        "beats": [
+          {
+            "place": [
+              {
+                "actor": "customer",
+                "col": 1,
+                "row": 2
+              },
+              {
+                "actor": "waiter",
+                "col": 3,
+                "row": 2
+              },
+              {
+                "actor": "kitchen",
+                "col": 5,
+                "row": 2
+              }
+            ],
+            "leave": [],
+            "say": [
+              {
+                "actor": "customer",
+                "text": "Hey chef, pizza!"
+              }
+            ],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "customer",
+                "kind": "bad"
+              }
+            ],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [
+              {
+                "actor": "customer",
+                "text": "One pizza, please."
+              }
+            ],
+            "carry": [
+              {
+                "actor": "customer",
+                "icon": "open-book"
+              }
+            ],
+            "mark": [],
+            "tag": []
+          },
+          {
+            "place": [
+              {
+                "actor": "waiter",
+                "col": 4,
+                "row": 2
+              }
+            ],
+            "leave": [],
+            "say": [],
+            "carry": [
+              {
+                "actor": "waiter",
+                "icon": "memo"
+              }
+            ],
+            "mark": [
+              {
+                "actor": "kitchen",
+                "kind": "idea"
+              }
+            ],
+            "tag": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "name",
+      "narration": "[curious] What's the waiter called in software? Pause and think. Take a guess. [pause] It's an API. You're the app. The kitchen's the server.",
+      "steps": [
+        {
+          "cue": null,
+          "elements": [
+            {
+              "type": "heading",
+              "text": "What's the waiter called in software?",
+              "level": 2
+            }
+          ]
+        },
+        {
+          "cue": "Pause and think",
+          "elements": []
+        },
+        {
+          "cue": "an API",
+          "elements": [
+            {
+              "type": "heading",
+              "text": "API",
+              "level": 1
+            }
+          ]
+        },
+        {
+          "cue": "the app",
+          "elements": []
+        },
+        {
+          "cue": "the server",
+          "elements": []
+        }
+      ],
+      "scene": {
+        "actors": [
+          {
+            "id": "customer",
+            "icon": "customer",
+            "label": "You",
+            "size": "medium"
+          },
+          {
+            "id": "waiter",
+            "icon": "waiter",
+            "label": "Waiter",
+            "size": "medium"
+          },
+          {
+            "id": "kitchen",
+            "icon": "kitchen",
+            "label": "Kitchen",
+            "size": "medium"
+          }
+        ],
+        "beats": [
+          {
+            "place": [
+              {
+                "actor": "customer",
+                "col": 1,
+                "row": 2
+              },
+              {
+                "actor": "waiter",
+                "col": 3,
+                "row": 2
+              },
+              {
+                "actor": "kitchen",
+                "col": 5,
+                "row": 2
+              }
+            ],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "waiter",
+                "kind": "question"
+              }
+            ],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "customer",
+                "kind": "wait"
+              }
+            ],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "waiter",
+                "kind": "idea"
+              }
+            ],
+            "tag": [
+              {
+                "actor": "waiter",
+                "text": "= API"
+              }
+            ]
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [],
+            "tag": [
+              {
+                "actor": "customer",
+                "text": "= App"
+              }
+            ]
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [],
+            "tag": [
+              {
+                "actor": "kitchen",
+                "text": "= Server"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "menu",
+      "narration": "The menu lists what you can order. [curious] Sushi? The waiter says no. Pizza? It comes back.",
+      "steps": [
+        {
+          "cue": null,
+          "elements": [
+            {
+              "type": "heading",
+              "text": "The menu = what's allowed",
+              "level": 2
+            }
+          ]
+        },
+        {
+          "cue": "Sushi",
+          "elements": []
+        },
+        {
+          "cue": "says no",
+          "elements": [
+            {
+              "type": "text",
+              "text": "Not on the menu: refused",
+              "tone": "bad",
+              "size": "body"
+            }
+          ]
+        },
+        {
+          "cue": "Pizza",
+          "elements": []
+        },
+        {
+          "cue": "comes back",
+          "elements": []
+        }
+      ],
+      "scene": {
+        "actors": [
+          {
+            "id": "customer",
+            "icon": "customer",
+            "label": "You",
+            "size": "medium"
+          },
+          {
+            "id": "waiter",
+            "icon": "waiter",
+            "label": "Waiter",
+            "size": "medium"
+          },
+          {
+            "id": "sushi",
+            "icon": "bento",
+            "label": "Sushi",
+            "size": "small"
+          },
+          {
+            "id": "pizza",
+            "icon": "pizza",
+            "label": "Pizza",
+            "size": "small"
+          }
+        ],
+        "beats": [
+          {
+            "place": [
+              {
+                "actor": "customer",
+                "col": 1,
+                "row": 2
+              },
+              {
+                "actor": "waiter",
+                "col": 3,
+                "row": 2
+              }
+            ],
+            "leave": [],
+            "say": [],
+            "carry": [
+              {
+                "actor": "customer",
+                "icon": "open-book"
+              }
+            ],
+            "mark": [],
+            "tag": []
+          },
+          {
+            "place": [
+              {
+                "actor": "sushi",
+                "col": 5,
+                "row": 2
+              }
+            ],
+            "leave": [],
+            "say": [
+              {
+                "actor": "customer",
+                "text": "Sushi, please!"
+              }
+            ],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "sushi",
+                "kind": "bad"
+              }
+            ],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [
+              {
+                "actor": "waiter",
+                "text": "Not on the menu."
+              }
+            ],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "waiter",
+                "kind": "bad"
+              }
+            ],
+            "tag": []
+          },
+          {
+            "place": [
+              {
+                "actor": "pizza",
+                "col": 5,
+                "row": 2
+              }
+            ],
+            "leave": [
+              "sushi"
+            ],
+            "say": [
+              {
+                "actor": "customer",
+                "text": "Pizza, please!"
+              }
+            ],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "pizza",
+                "kind": "good"
+              }
+            ],
+            "tag": []
+          },
+          {
+            "place": [
+              {
+                "actor": "waiter",
+                "col": 2,
+                "row": 2
+              }
+            ],
+            "leave": [
+              "pizza"
+            ],
+            "say": [],
+            "carry": [
+              {
+                "actor": "waiter",
+                "icon": "pizza"
+              }
+            ],
+            "mark": [
+              {
+                "actor": "customer",
+                "kind": "good"
+              }
+            ],
+            "tag": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "takeaway",
+      "narration": "[confident] Remember: an API is the waiter between your app and the server.",
+      "steps": [
+        {
+          "cue": null,
+          "elements": [
+            {
+              "type": "heading",
+              "text": "An API is the go-between",
+              "level": 2
+            }
+          ]
+        },
+        {
+          "cue": "your app",
+          "elements": []
+        },
+        {
+          "cue": "the server",
+          "elements": []
+        }
+      ],
+      "scene": {
+        "actors": [
+          {
+            "id": "customer",
+            "icon": "customer",
+            "label": "App",
+            "size": "medium"
+          },
+          {
+            "id": "waiter",
+            "icon": "waiter",
+            "label": "API",
+            "size": "medium"
+          },
+          {
+            "id": "kitchen",
+            "icon": "kitchen",
+            "label": "Server",
+            "size": "medium"
+          }
+        ],
+        "beats": [
+          {
+            "place": [
+              {
+                "actor": "customer",
+                "col": 1,
+                "row": 2
+              },
+              {
+                "actor": "waiter",
+                "col": 3,
+                "row": 2
+              },
+              {
+                "actor": "kitchen",
+                "col": 5,
+                "row": 2
+              }
+            ],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [],
+            "tag": []
+          },
+          {
+            "place": [
+              {
+                "actor": "waiter",
+                "col": 4,
+                "row": 2
+              }
+            ],
+            "leave": [],
+            "say": [],
+            "carry": [
+              {
+                "actor": "waiter",
+                "icon": "memo"
+              }
+            ],
+            "mark": [],
+            "tag": []
+          },
+          {
+            "place": [
+              {
+                "actor": "waiter",
+                "col": 2,
+                "row": 2
+              }
+            ],
+            "leave": [],
+            "say": [],
+            "carry": [
+              {
+                "actor": "waiter",
+                "icon": "pizza"
+              }
+            ],
+            "mark": [
+              {
+                "actor": "customer",
+                "kind": "good"
+              }
+            ],
+            "tag": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "comment",
+      "narration": "[pause] Which API did you use first? Follow for more backend, explained.",
+      "steps": [
+        {
+          "cue": null,
+          "elements": []
+        },
+        {
+          "cue": "use first",
+          "elements": [
+            {
+              "type": "callout",
+              "tone": "accent",
+              "title": null,
+              "text": "Which API did you use first?"
+            }
+          ]
+        },
+        {
+          "cue": "Follow for",
+          "elements": [
+            {
+              "type": "text",
+              "text": "Follow for more backend, explained.",
+              "tone": "muted",
+              "size": "body"
+            }
+          ]
+        }
+      ],
+      "scene": {
+        "actors": [
+          {
+            "id": "customer",
+            "icon": "customer",
+            "label": "App",
+            "size": "medium"
+          },
+          {
+            "id": "waiter",
+            "icon": "waiter",
+            "label": "API",
+            "size": "medium"
+          },
+          {
+            "id": "kitchen",
+            "icon": "kitchen",
+            "label": "Server",
+            "size": "medium"
+          }
+        ],
+        "beats": [
+          {
+            "place": [
+              {
+                "actor": "customer",
+                "col": 1,
+                "row": 2
+              },
+              {
+                "actor": "waiter",
+                "col": 3,
+                "row": 2
+              },
+              {
+                "actor": "kitchen",
+                "col": 5,
+                "row": 2
+              }
+            ],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "waiter",
+                "kind": "question"
+              }
+            ],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [
+              {
+                "actor": "customer",
+                "text": "Follow for more!"
+              }
+            ],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "waiter",
+                "kind": "good"
+              }
+            ],
+            "tag": []
+          }
+        ]
+      }
+    }
+  ],
+  "caption": {
+    "text": "You're hungry and the kitchen is right there, so why can't you just walk in?\n\nIn software, an API works like the waiter: it sits between your app and the server. You pick from the menu of allowed requests, and the waiter carries the answer back. Ask for something that is not on the menu, and it is refused.\n\nWhich API did you use first?",
+    "hashtags": [
+      "#api",
+      "#backend",
+      "#programming",
+      "#softwareengineering",
+      "#learntocode"
+    ]
+  },
+  "cover": {
+    "headline": "Why can't you walk in?",
+    "highlight": "walk in",
+    "kicker": "BASICS · APIS"
+  }
+}

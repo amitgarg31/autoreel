@@ -1,0 +1,7 @@
+You're hungry and the kitchen is right there, so why can't you just walk in?
+
+In software, an API works like the waiter: it sits between your app and the server. You pick from the menu of allowed requests, and the waiter carries the answer back. Ask for something that is not on the menu, and it is refused.
+
+Which API did you use first?
+
+#api #backend #programming #softwareengineering #learntocode

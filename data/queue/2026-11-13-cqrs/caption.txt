@@ -1,0 +1,7 @@
+Ever waited in line behind someone who only wanted to check an order?
+
+CQRS splits your system in two: commands change state, queries only read. Each side gets its own model. Writes emit an event and a projector updates the read side, so reads may lag a little.
+
+It pays off when reads and writes need very different models. Otherwise, keep one model. Would you start with CQRS or one model? Tell us in the comments.
+
+#cqrs #backend #softwarearchitecture #systemdesign #programming

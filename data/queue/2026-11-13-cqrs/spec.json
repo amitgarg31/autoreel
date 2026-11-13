@@ -1,0 +1,640 @@
+{
+  "spec_version": 1,
+  "topic_id": "cqrs",
+  "title": "CQRS: separate reads from writes",
+  "target_duration_s": 45,
+  "slides": [
+    {
+      "id": "hook",
+      "narration": "[excited] Ever waited behind someone who just wanted to check an order? Buyer, Clerk, Checker. All stuck at one counter.",
+      "steps": [
+        {
+          "cue": null,
+          "elements": [
+            {
+              "type": "heading",
+              "text": "One counter, two jobs",
+              "level": 2
+            }
+          ]
+        },
+        {
+          "cue": "check an order",
+          "elements": []
+        },
+        {
+          "cue": "Buyer",
+          "elements": []
+        },
+        {
+          "cue": "Clerk",
+          "elements": []
+        },
+        {
+          "cue": "All stuck",
+          "elements": []
+        }
+      ],
+      "scene": {
+        "actors": [
+          {
+            "id": "clerk",
+            "icon": "office-worker",
+            "label": "Clerk",
+            "size": "large"
+          },
+          {
+            "id": "buyer",
+            "icon": "customer",
+            "label": "Buyer",
+            "size": "medium"
+          },
+          {
+            "id": "checker",
+            "icon": "woman",
+            "label": "Checker",
+            "size": "medium"
+          }
+        ],
+        "beats": [
+          {
+            "place": [
+              {
+                "actor": "clerk",
+                "col": 3,
+                "row": 2
+              }
+            ],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [],
+            "tag": []
+          },
+          {
+            "place": [
+              {
+                "actor": "checker",
+                "col": 5,
+                "row": 2
+              }
+            ],
+            "leave": [],
+            "say": [
+              {
+                "actor": "checker",
+                "text": "Is my order ready?"
+              }
+            ],
+            "carry": [],
+            "mark": [],
+            "tag": []
+          },
+          {
+            "place": [
+              {
+                "actor": "buyer",
+                "col": 1,
+                "row": 2
+              }
+            ],
+            "leave": [],
+            "say": [
+              {
+                "actor": "buyer",
+                "text": "One pizza, please"
+              }
+            ],
+            "carry": [],
+            "mark": [],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [
+              {
+                "actor": "clerk",
+                "text": "Next!"
+              }
+            ],
+            "carry": [],
+            "mark": [],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "clerk",
+                "kind": "wait"
+              },
+              {
+                "actor": "buyer",
+                "kind": "wait"
+              },
+              {
+                "actor": "checker",
+                "kind": "wait"
+              }
+            ],
+            "tag": [
+              {
+                "actor": "clerk",
+                "text": "= one model"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "problem",
+      "narration": "Reads want fast, flat data. Writes want strict rules. One model? It compromises on both.",
+      "steps": [
+        {
+          "cue": null,
+          "elements": [
+            {
+              "type": "text",
+              "text": "Reads: fast, flat, pre-joined",
+              "tone": "good",
+              "size": "body"
+            }
+          ]
+        },
+        {
+          "cue": "Writes want",
+          "elements": [
+            {
+              "type": "text",
+              "text": "Writes: validated, transactional",
+              "tone": "accent",
+              "size": "body"
+            }
+          ]
+        },
+        {
+          "cue": "compromises on both",
+          "elements": [
+            {
+              "type": "callout",
+              "tone": "bad",
+              "title": "The compromise",
+              "text": "One model, tuned for neither job."
+            }
+          ]
+        }
+      ],
+      "scene": {
+        "actors": [
+          {
+            "id": "checker",
+            "icon": "woman",
+            "label": "Checker",
+            "size": "medium"
+          },
+          {
+            "id": "clerk",
+            "icon": "office-worker",
+            "label": "Clerk",
+            "size": "medium"
+          }
+        ],
+        "beats": [
+          {
+            "place": [
+              {
+                "actor": "checker",
+                "col": 2,
+                "row": 2
+              }
+            ],
+            "leave": [],
+            "say": [],
+            "carry": [
+              {
+                "actor": "checker",
+                "icon": "lightning"
+              }
+            ],
+            "mark": [],
+            "tag": [
+              {
+                "actor": "checker",
+                "text": "= reads"
+              }
+            ]
+          },
+          {
+            "place": [
+              {
+                "actor": "clerk",
+                "col": 4,
+                "row": 2
+              }
+            ],
+            "leave": [],
+            "say": [],
+            "carry": [
+              {
+                "actor": "checker",
+                "icon": "lightning"
+              },
+              {
+                "actor": "clerk",
+                "icon": "clipboard"
+              }
+            ],
+            "mark": [],
+            "tag": [
+              {
+                "actor": "clerk",
+                "text": "= writes"
+              }
+            ]
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [],
+            "carry": [
+              {
+                "actor": "checker",
+                "icon": "lightning"
+              },
+              {
+                "actor": "clerk",
+                "icon": "clipboard"
+              }
+            ],
+            "mark": [
+              {
+                "actor": "checker",
+                "kind": "bad"
+              },
+              {
+                "actor": "clerk",
+                "kind": "bad"
+              }
+            ],
+            "tag": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "fix",
+      "narration": "Now split the counter in two. [pause] That's CQRS. Commands change state. Queries only read. Two models, one job each.",
+      "steps": [
+        {
+          "cue": null,
+          "elements": []
+        },
+        {
+          "cue": "in two",
+          "elements": []
+        },
+        {
+          "cue": "That's CQRS",
+          "elements": [
+            {
+              "type": "heading",
+              "text": "CQRS",
+              "level": 1
+            },
+            {
+              "type": "text",
+              "text": "Command Query Responsibility Segregation",
+              "tone": "muted",
+              "size": "small"
+            }
+          ]
+        },
+        {
+          "cue": "change state",
+          "elements": []
+        },
+        {
+          "cue": "only read",
+          "elements": []
+        }
+      ],
+      "scene": {
+        "actors": [
+          {
+            "id": "clerk",
+            "icon": "office-worker",
+            "label": "Clerk",
+            "size": "large"
+          },
+          {
+            "id": "writer",
+            "icon": "office-worker",
+            "label": "Write counter",
+            "size": "medium"
+          },
+          {
+            "id": "reader",
+            "icon": "woman",
+            "label": "Read counter",
+            "size": "medium"
+          }
+        ],
+        "beats": [
+          {
+            "place": [
+              {
+                "actor": "clerk",
+                "col": 3,
+                "row": 2
+              }
+            ],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [],
+            "tag": []
+          },
+          {
+            "place": [
+              {
+                "actor": "writer",
+                "col": 2,
+                "row": 2
+              },
+              {
+                "actor": "reader",
+                "col": 4,
+                "row": 2
+              }
+            ],
+            "leave": [
+              "clerk"
+            ],
+            "say": [],
+            "carry": [],
+            "mark": [],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "writer",
+                "kind": "good"
+              },
+              {
+                "actor": "reader",
+                "kind": "good"
+              }
+            ],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [
+              {
+                "actor": "writer",
+                "text": "Place order"
+              }
+            ],
+            "carry": [],
+            "mark": [],
+            "tag": [
+              {
+                "actor": "writer",
+                "text": "= Command"
+              }
+            ]
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [
+              {
+                "actor": "reader",
+                "text": "Where's my order?"
+              }
+            ],
+            "carry": [],
+            "mark": [],
+            "tag": [
+              {
+                "actor": "reader",
+                "text": "= Query"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "sync",
+      "narration": "Writes emit an event. A projector updates the read side. So reads may lag.",
+      "steps": [
+        {
+          "cue": null,
+          "elements": [
+            {
+              "type": "heading",
+              "text": "Keeping them in sync",
+              "level": 2
+            },
+            {
+              "type": "flow",
+              "direction": "vertical",
+              "nodes": [
+                {
+                  "id": "a",
+                  "label": "Write DB saves the order",
+                  "tone": "good"
+                },
+                {
+                  "id": "b",
+                  "label": "Event: OrderPlaced",
+                  "tone": "accent"
+                }
+              ],
+              "edges": [
+                {
+                  "from": "a",
+                  "to": "b",
+                  "label": null
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "cue": "projector",
+          "elements": [
+            {
+              "type": "text",
+              "text": "Projector updates the read table",
+              "tone": "good",
+              "size": "body"
+            }
+          ]
+        },
+        {
+          "cue": "may lag",
+          "elements": [
+            {
+              "type": "callout",
+              "tone": "bad",
+              "title": "Eventually consistent",
+              "text": "A fresh write may not show up in reads yet."
+            }
+          ]
+        }
+      ],
+      "scene": null
+    },
+    {
+      "id": "think",
+      "narration": "[thoughtful] Pause and think. Simple admin app. CQRS? [pause] Nope. Overkill.",
+      "steps": [
+        {
+          "cue": null,
+          "elements": [
+            {
+              "type": "heading",
+              "text": "Pause and think",
+              "level": 2
+            },
+            {
+              "type": "text",
+              "text": "Admin CRUD app. Use CQRS?",
+              "tone": "accent",
+              "size": "body"
+            }
+          ]
+        },
+        {
+          "cue": "Overkill",
+          "elements": [
+            {
+              "type": "callout",
+              "tone": "bad",
+              "title": "Overkill",
+              "text": "Two models, events and lag, for nothing."
+            }
+          ]
+        }
+      ],
+      "scene": null
+    },
+    {
+      "id": "when",
+      "narration": "Worth it when reads and writes need very different models. Otherwise, keep one model.",
+      "steps": [
+        {
+          "cue": null,
+          "elements": [
+            {
+              "type": "heading",
+              "text": "When it pays off",
+              "level": 2
+            }
+          ]
+        },
+        {
+          "cue": "very different",
+          "elements": [
+            {
+              "type": "text",
+              "text": "Reads and writes need different models or scale",
+              "tone": "good",
+              "size": "body"
+            }
+          ]
+        },
+        {
+          "cue": "keep one model",
+          "elements": [
+            {
+              "type": "callout",
+              "tone": "muted",
+              "title": null,
+              "text": "Otherwise: one model, plain CRUD."
+            }
+          ]
+        }
+      ],
+      "scene": null
+    },
+    {
+      "id": "takeaway",
+      "narration": "[confident] Split only when one model hurts. [curious] Would you start with CQRS or one model? Follow for more.",
+      "steps": [
+        {
+          "cue": null,
+          "elements": [
+            {
+              "type": "heading",
+              "text": "Split when it hurts",
+              "level": 1
+            }
+          ]
+        },
+        {
+          "cue": "model hurts",
+          "elements": [
+            {
+              "type": "callout",
+              "tone": "accent",
+              "title": "Takeaway",
+              "text": "CQRS trades simplicity for scale. Pay only when you need it."
+            }
+          ]
+        },
+        {
+          "cue": "start with",
+          "elements": [
+            {
+              "type": "text",
+              "text": "CQRS or one model?",
+              "tone": "accent",
+              "size": "body"
+            }
+          ]
+        },
+        {
+          "cue": "Follow for more",
+          "elements": [
+            {
+              "type": "text",
+              "text": "Follow for more",
+              "tone": "muted",
+              "size": "small"
+            }
+          ]
+        }
+      ],
+      "scene": null
+    }
+  ],
+  "caption": {
+    "text": "Ever waited in line behind someone who only wanted to check an order?\n\nCQRS splits your system in two: commands change state, queries only read. Each side gets its own model. Writes emit an event and a projector updates the read side, so reads may lag a little.\n\nIt pays off when reads and writes need very different models. Otherwise, keep one model. Would you start with CQRS or one model? Tell us in the comments.",
+    "hashtags": [
+      "#cqrs",
+      "#backend",
+      "#softwarearchitecture",
+      "#systemdesign",
+      "#programming"
+    ]
+  },
+  "cover": {
+    "headline": "One model, two jobs?",
+    "highlight": "two jobs",
+    "kicker": "ARCHITECTURE · CQRS"
+  }
+}

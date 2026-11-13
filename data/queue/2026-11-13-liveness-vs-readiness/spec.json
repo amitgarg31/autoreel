@@ -1,0 +1,647 @@
+{
+  "spec_version": 1,
+  "topic_id": "liveness-vs-readiness",
+  "title": "Liveness vs readiness: the two health checks",
+  "target_duration_s": 50,
+  "slides": [
+    {
+      "id": "hook",
+      "narration": "[excited] Your app is running. Users still get errors. Why? Alive isn't the same as ready.",
+      "steps": [
+        {
+          "cue": null,
+          "elements": []
+        },
+        {
+          "cue": "still get errors",
+          "elements": []
+        },
+        {
+          "cue": "Why",
+          "elements": []
+        },
+        {
+          "cue": "isn't the same",
+          "elements": [
+            {
+              "type": "heading",
+              "text": "Alive is not ready",
+              "level": 2
+            }
+          ]
+        }
+      ],
+      "scene": {
+        "actors": [
+          {
+            "id": "user",
+            "icon": "customer",
+            "label": "User",
+            "size": "medium"
+          },
+          {
+            "id": "app",
+            "icon": "chef",
+            "label": "Your app",
+            "size": "medium"
+          }
+        ],
+        "beats": [
+          {
+            "place": [
+              {
+                "actor": "user",
+                "col": 1,
+                "row": 2
+              },
+              {
+                "actor": "app",
+                "col": 4,
+                "row": 2
+              }
+            ],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [
+              {
+                "actor": "user",
+                "text": "One pizza, please!"
+              }
+            ],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "app",
+                "kind": "wait"
+              }
+            ],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "user",
+                "kind": "bad"
+              }
+            ],
+            "tag": [
+              {
+                "actor": "app",
+                "text": "alive, not ready"
+              }
+            ]
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "user",
+                "kind": "bad"
+              }
+            ],
+            "tag": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "problem",
+      "narration": "A new pod needs ten seconds to warm up. The load balancer sends traffic anyway. Requests fail.",
+      "steps": [
+        {
+          "cue": null,
+          "elements": [
+            {
+              "type": "heading",
+              "text": "New pod, cold start",
+              "level": 2
+            }
+          ]
+        },
+        {
+          "cue": "warm up",
+          "elements": []
+        },
+        {
+          "cue": "load balancer",
+          "elements": []
+        },
+        {
+          "cue": "sends traffic",
+          "elements": []
+        },
+        {
+          "cue": "Requests",
+          "elements": []
+        },
+        {
+          "cue": "fail",
+          "elements": [
+            {
+              "type": "text",
+              "text": "About 10 seconds of failed requests",
+              "tone": "bad",
+              "size": "small"
+            }
+          ]
+        }
+      ],
+      "scene": {
+        "actors": [
+          {
+            "id": "user",
+            "icon": "customer",
+            "label": "Customer",
+            "size": "medium"
+          },
+          {
+            "id": "waiter",
+            "icon": "waiter",
+            "label": "Waiter",
+            "size": "medium"
+          },
+          {
+            "id": "chef",
+            "icon": "chef",
+            "label": "New hire",
+            "size": "medium"
+          }
+        ],
+        "beats": [
+          {
+            "place": [
+              {
+                "actor": "chef",
+                "col": 5,
+                "row": 2
+              }
+            ],
+            "leave": [],
+            "say": [
+              {
+                "actor": "chef",
+                "text": "Still warming up..."
+              }
+            ],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "chef",
+                "kind": "wait"
+              }
+            ],
+            "tag": []
+          },
+          {
+            "place": [
+              {
+                "actor": "user",
+                "col": 1,
+                "row": 2
+              }
+            ],
+            "leave": [],
+            "say": [
+              {
+                "actor": "user",
+                "text": "One pizza, please!"
+              }
+            ],
+            "carry": [],
+            "mark": [],
+            "tag": []
+          },
+          {
+            "place": [
+              {
+                "actor": "waiter",
+                "col": 3,
+                "row": 2
+              }
+            ],
+            "leave": [],
+            "say": [
+              {
+                "actor": "waiter",
+                "text": "On it!"
+              }
+            ],
+            "carry": [],
+            "mark": [],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [
+              {
+                "actor": "waiter",
+                "text": "Order's up!"
+              }
+            ],
+            "carry": [
+              {
+                "actor": "waiter",
+                "icon": "pizza"
+              }
+            ],
+            "mark": [],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [
+              {
+                "actor": "chef",
+                "text": "Oops, dropped it!"
+              }
+            ],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "chef",
+                "kind": "bad"
+              }
+            ],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "chef",
+                "kind": "bad"
+              }
+            ],
+            "tag": [
+              {
+                "actor": "waiter",
+                "text": "= Load balancer"
+              },
+              {
+                "actor": "chef",
+                "text": "= pod"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "two-checks",
+      "narration": "So we ask two questions. Liveness asks: restart you? Readiness asks: send traffic?",
+      "steps": [
+        {
+          "cue": null,
+          "elements": [
+            {
+              "type": "heading",
+              "text": "Two health checks",
+              "level": 3
+            }
+          ]
+        },
+        {
+          "cue": "Liveness asks",
+          "elements": []
+        },
+        {
+          "cue": "restart you",
+          "elements": []
+        },
+        {
+          "cue": "Readiness asks",
+          "elements": []
+        },
+        {
+          "cue": "send traffic",
+          "elements": []
+        }
+      ],
+      "scene": {
+        "actors": [
+          {
+            "id": "q",
+            "icon": "question",
+            "label": "Two questions",
+            "size": "medium"
+          },
+          {
+            "id": "live",
+            "icon": "heart",
+            "label": "Liveness",
+            "size": "medium"
+          },
+          {
+            "id": "ready",
+            "icon": "traffic-light",
+            "label": "Readiness",
+            "size": "medium"
+          }
+        ],
+        "beats": [
+          {
+            "place": [
+              {
+                "actor": "q",
+                "col": 3,
+                "row": 2
+              }
+            ],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [],
+            "tag": []
+          },
+          {
+            "place": [
+              {
+                "actor": "live",
+                "col": 1,
+                "row": 2
+              }
+            ],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "live",
+                "kind": "alert"
+              }
+            ],
+            "tag": [
+              {
+                "actor": "live",
+                "text": "= restart"
+              }
+            ]
+          },
+          {
+            "place": [
+              {
+                "actor": "ready",
+                "col": 5,
+                "row": 2
+              }
+            ],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "ready",
+                "kind": "good"
+              }
+            ],
+            "tag": [
+              {
+                "actor": "ready",
+                "text": "= send traffic"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "think",
+      "narration": "[curious] Your database goes down. Should liveness fail? Pause and think. Take a guess. [pause] No. Restarting can't fix a database. Fail readiness instead.",
+      "steps": [
+        {
+          "cue": null,
+          "elements": [
+            {
+              "type": "heading",
+              "text": "Interview question",
+              "level": 3
+            },
+            {
+              "type": "callout",
+              "tone": "accent",
+              "title": null,
+              "text": "The database is down. Should liveness fail?"
+            }
+          ]
+        },
+        {
+          "cue": "Pause and think",
+          "elements": [
+            {
+              "type": "text",
+              "text": "Guess before the answer.",
+              "tone": "muted",
+              "size": "small"
+            }
+          ]
+        },
+        {
+          "cue": "Restarting can't fix",
+          "elements": [
+            {
+              "type": "callout",
+              "tone": "good",
+              "title": null,
+              "text": "No. Restarting a pod can't fix a database."
+            }
+          ]
+        },
+        {
+          "cue": "Fail readiness",
+          "elements": [
+            {
+              "type": "text",
+              "text": "Fail readiness. Keep the pod running.",
+              "tone": "good",
+              "size": "body"
+            }
+          ]
+        }
+      ],
+      "scene": null
+    },
+    {
+      "id": "code",
+      "narration": "In Kubernetes, that's two probes. Liveness hits a cheap endpoint. Readiness checks dependencies.",
+      "steps": [
+        {
+          "cue": null,
+          "elements": [
+            {
+              "type": "heading",
+              "text": "Two probes, two endpoints",
+              "level": 2
+            }
+          ]
+        },
+        {
+          "cue": "cheap endpoint",
+          "elements": [
+            {
+              "type": "code",
+              "language": "yaml",
+              "code": "livenessProbe:\n  httpGet: { path: /live, port: 8080 }",
+              "highlight_lines": [
+                2
+              ]
+            },
+            {
+              "type": "text",
+              "text": "cheap",
+              "tone": "good",
+              "size": "small"
+            }
+          ]
+        },
+        {
+          "cue": "checks dependencies",
+          "elements": [
+            {
+              "type": "code",
+              "language": "yaml",
+              "code": "readinessProbe:\n  httpGet: { path: /ready, port: 8080 }",
+              "highlight_lines": [
+                2
+              ]
+            },
+            {
+              "type": "text",
+              "text": "critical deps",
+              "tone": "accent",
+              "size": "small"
+            }
+          ]
+        }
+      ],
+      "scene": null
+    },
+    {
+      "id": "takeaway",
+      "narration": "Liveness decides if you restart. Readiness decides if you get traffic.",
+      "steps": [
+        {
+          "cue": null,
+          "elements": [
+            {
+              "type": "callout",
+              "tone": "good",
+              "title": "Liveness",
+              "text": "Alive? If not, restart it."
+            }
+          ]
+        },
+        {
+          "cue": "Readiness decides",
+          "elements": [
+            {
+              "type": "callout",
+              "tone": "accent",
+              "title": "Readiness",
+              "text": "Ready? If not, hold traffic."
+            }
+          ]
+        }
+      ],
+      "scene": null
+    },
+    {
+      "id": "comment",
+      "narration": "[pause] Quick one. [curious] Where do you check your database: liveness or readiness? Follow for more backend, explained.",
+      "steps": [
+        {
+          "cue": null,
+          "elements": [
+            {
+              "type": "heading",
+              "text": "Quick one",
+              "level": 3
+            }
+          ]
+        },
+        {
+          "cue": "your database",
+          "elements": [
+            {
+              "type": "text",
+              "text": "Where do you check your DB?",
+              "tone": "muted",
+              "size": "small"
+            }
+          ]
+        },
+        {
+          "cue": "liveness or readiness",
+          "elements": [
+            {
+              "type": "heading",
+              "text": "Liveness or readiness?",
+              "level": 1
+            }
+          ]
+        },
+        {
+          "cue": "Follow for more",
+          "elements": [
+            {
+              "type": "text",
+              "text": "Follow for more backend, explained.",
+              "tone": "accent",
+              "size": "small"
+            }
+          ]
+        }
+      ],
+      "scene": null
+    }
+  ],
+  "caption": {
+    "text": "Your app is running, but users still get errors. Why?\n\nAlive is not the same as ready. Liveness decides if a pod gets restarted. Readiness decides if it gets traffic. A new pod that needs about 10 seconds to warm up can fail requests if traffic arrives too early. If the database is down, restarting cannot fix it, so fail readiness and keep the pod running.\n\nWhere do you check your database: liveness or readiness? Tell us in the comments. @techengglabs",
+    "hashtags": [
+      "#backend",
+      "#kubernetes",
+      "#devops",
+      "#softwareengineering",
+      "#systemdesign"
+    ]
+  },
+  "cover": {
+    "headline": "Alive, but broken?",
+    "highlight": "broken",
+    "kicker": "RELIABILITY · HEALTH CHECKS"
+  }
+}

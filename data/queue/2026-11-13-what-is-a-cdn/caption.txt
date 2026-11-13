@@ -1,0 +1,7 @@
+You tapped Buy and nothing happened. Why is it so slow?
+
+A CDN keeps copies of your files, like images and videos, in places close to users, so they do not have to travel from one far-away server. Less distance means faster pages.
+
+What's the slowest site you've ever waited on? Tell us in the comments.
+
+#backend #cdn #webdevelopment #systemdesign #programming

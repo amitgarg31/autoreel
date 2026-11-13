@@ -1,0 +1,883 @@
+{
+  "spec_version": 1,
+  "topic_id": "what-is-a-cdn",
+  "title": "What is a CDN? Factory vs local warehouses",
+  "target_duration_s": 50,
+  "slides": [
+    {
+      "id": "hook",
+      "narration": "[excited] You tapped Buy. Then... nothing. The factory is ten thousand kilometers away.",
+      "steps": [
+        {
+          "cue": null,
+          "elements": [
+            {
+              "type": "heading",
+              "text": "Why so slow?",
+              "level": 1
+            }
+          ]
+        },
+        {
+          "cue": "nothing",
+          "elements": [
+            {
+              "type": "text",
+              "text": "Nothing happens.",
+              "tone": "bad",
+              "size": "body"
+            }
+          ]
+        },
+        {
+          "cue": "ten thousand kilometers",
+          "elements": [
+            {
+              "type": "text",
+              "text": "Factory: 10,000 km away",
+              "tone": "muted",
+              "size": "body"
+            }
+          ]
+        }
+      ],
+      "scene": {
+        "actors": [
+          {
+            "id": "you",
+            "icon": "customer",
+            "label": "You",
+            "size": "medium"
+          },
+          {
+            "id": "truck",
+            "icon": "truck",
+            "label": "Truck",
+            "size": "medium"
+          },
+          {
+            "id": "factory",
+            "icon": "factory",
+            "label": "Factory",
+            "size": "medium"
+          }
+        ],
+        "beats": [
+          {
+            "place": [
+              {
+                "actor": "you",
+                "col": 1,
+                "row": 2
+              }
+            ],
+            "leave": [],
+            "say": [
+              {
+                "actor": "you",
+                "text": "I tapped Buy!"
+              }
+            ],
+            "carry": [],
+            "mark": [],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "you",
+                "kind": "wait"
+              }
+            ],
+            "tag": []
+          },
+          {
+            "place": [
+              {
+                "actor": "factory",
+                "col": 5,
+                "row": 2
+              },
+              {
+                "actor": "truck",
+                "col": 3,
+                "row": 2
+              }
+            ],
+            "leave": [],
+            "say": [],
+            "carry": [
+              {
+                "actor": "truck",
+                "icon": "package"
+              }
+            ],
+            "mark": [],
+            "tag": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "problem",
+      "narration": "Now a million people order. Every order comes from one factory. [serious] Trucks jam up.",
+      "steps": [
+        {
+          "cue": null,
+          "elements": [
+            {
+              "type": "heading",
+              "text": "A million orders",
+              "level": 2
+            }
+          ]
+        },
+        {
+          "cue": "Every order",
+          "elements": [
+            {
+              "type": "text",
+              "text": "One factory. One road.",
+              "tone": "muted",
+              "size": "body"
+            }
+          ]
+        },
+        {
+          "cue": "Trucks jam up",
+          "elements": [
+            {
+              "type": "text",
+              "text": "Slower for everybody",
+              "tone": "bad",
+              "size": "body"
+            }
+          ]
+        }
+      ],
+      "scene": {
+        "actors": [
+          {
+            "id": "crowd",
+            "icon": "crowd",
+            "label": "Customers",
+            "size": "medium"
+          },
+          {
+            "id": "truck",
+            "icon": "truck",
+            "label": "Truck",
+            "size": "medium"
+          },
+          {
+            "id": "factory",
+            "icon": "factory",
+            "label": "Factory",
+            "size": "medium"
+          }
+        ],
+        "beats": [
+          {
+            "place": [
+              {
+                "actor": "crowd",
+                "col": 1,
+                "row": 2
+              },
+              {
+                "actor": "truck",
+                "col": 3,
+                "row": 2
+              },
+              {
+                "actor": "factory",
+                "col": 5,
+                "row": 2
+              }
+            ],
+            "leave": [],
+            "say": [
+              {
+                "actor": "crowd",
+                "text": "Me too!"
+              }
+            ],
+            "carry": [],
+            "mark": [],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [],
+            "carry": [
+              {
+                "actor": "factory",
+                "icon": "package"
+              }
+            ],
+            "mark": [],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "truck",
+                "kind": "alert"
+              },
+              {
+                "actor": "crowd",
+                "kind": "wait"
+              }
+            ],
+            "tag": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "think",
+      "narration": "[curious] Pause and think. How can everyone get sneakers fast? Take a second and guess. [pause] Copies in local warehouses, near you.",
+      "steps": [
+        {
+          "cue": null,
+          "elements": [
+            {
+              "type": "text",
+              "text": "How can everyone get it fast?",
+              "tone": "accent",
+              "size": "body"
+            }
+          ]
+        },
+        {
+          "cue": "Take a second",
+          "elements": []
+        },
+        {
+          "cue": "local warehouses",
+          "elements": [
+            {
+              "type": "text",
+              "text": "Copies close to users",
+              "tone": "good",
+              "size": "body"
+            }
+          ]
+        },
+        {
+          "cue": "near you",
+          "elements": []
+        }
+      ],
+      "scene": {
+        "actors": [
+          {
+            "id": "you",
+            "icon": "customer",
+            "label": "You",
+            "size": "medium"
+          },
+          {
+            "id": "warehouse",
+            "icon": "warehouse",
+            "label": "Warehouse",
+            "size": "medium"
+          },
+          {
+            "id": "factory",
+            "icon": "factory",
+            "label": "Factory",
+            "size": "medium"
+          }
+        ],
+        "beats": [
+          {
+            "place": [
+              {
+                "actor": "you",
+                "col": 1,
+                "row": 2
+              },
+              {
+                "actor": "factory",
+                "col": 5,
+                "row": 2
+              }
+            ],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [
+              {
+                "actor": "you",
+                "text": "Hmm, how?"
+              }
+            ],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "you",
+                "kind": "question"
+              }
+            ],
+            "tag": []
+          },
+          {
+            "place": [
+              {
+                "actor": "warehouse",
+                "col": 3,
+                "row": 2
+              }
+            ],
+            "leave": [],
+            "say": [],
+            "carry": [
+              {
+                "actor": "factory",
+                "icon": "package"
+              }
+            ],
+            "mark": [],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "you",
+                "kind": "idea"
+              }
+            ],
+            "tag": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "fix",
+      "narration": "Now your order comes from the warehouse down the street. [pause] Same shoes, shorter trip.",
+      "steps": [
+        {
+          "cue": null,
+          "elements": [
+            {
+              "type": "heading",
+              "text": "The warehouse is close",
+              "level": 2
+            }
+          ]
+        },
+        {
+          "cue": "down the street",
+          "elements": []
+        },
+        {
+          "cue": "shorter trip",
+          "elements": [
+            {
+              "type": "text",
+              "text": "Short trip = fast delivery",
+              "tone": "good",
+              "size": "body"
+            }
+          ]
+        }
+      ],
+      "scene": {
+        "actors": [
+          {
+            "id": "you",
+            "icon": "customer",
+            "label": "You",
+            "size": "medium"
+          },
+          {
+            "id": "warehouse",
+            "icon": "warehouse",
+            "label": "Warehouse",
+            "size": "medium"
+          },
+          {
+            "id": "factory",
+            "icon": "factory",
+            "label": "Factory",
+            "size": "medium"
+          }
+        ],
+        "beats": [
+          {
+            "place": [
+              {
+                "actor": "you",
+                "col": 1,
+                "row": 2
+              },
+              {
+                "actor": "warehouse",
+                "col": 3,
+                "row": 2
+              },
+              {
+                "actor": "factory",
+                "col": 5,
+                "row": 2
+              }
+            ],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [],
+            "tag": []
+          },
+          {
+            "place": [
+              {
+                "actor": "warehouse",
+                "col": 2,
+                "row": 2
+              }
+            ],
+            "leave": [],
+            "say": [],
+            "carry": [
+              {
+                "actor": "warehouse",
+                "icon": "package"
+              }
+            ],
+            "mark": [],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [
+              {
+                "actor": "you",
+                "text": "Already here!"
+              }
+            ],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "you",
+                "kind": "good"
+              }
+            ],
+            "tag": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "names",
+      "narration": "Tech names. The factory is the origin server. [pause] The warehouses are the CDN.",
+      "steps": [
+        {
+          "cue": null,
+          "elements": [
+            {
+              "type": "heading",
+              "text": "Tech names",
+              "level": 2
+            }
+          ]
+        },
+        {
+          "cue": "origin server",
+          "elements": []
+        },
+        {
+          "cue": "warehouses",
+          "elements": []
+        },
+        {
+          "cue": "the CDN",
+          "elements": [
+            {
+              "type": "text",
+              "text": "CDN = Content Delivery Network",
+              "tone": "accent",
+              "size": "small"
+            },
+            {
+              "type": "text",
+              "text": "Serves images, videos, files",
+              "tone": "good",
+              "size": "body"
+            }
+          ]
+        }
+      ],
+      "scene": {
+        "actors": [
+          {
+            "id": "you",
+            "icon": "customer",
+            "label": "You",
+            "size": "medium"
+          },
+          {
+            "id": "warehouse",
+            "icon": "warehouse",
+            "label": "Warehouse",
+            "size": "medium"
+          },
+          {
+            "id": "factory",
+            "icon": "factory",
+            "label": "Factory",
+            "size": "medium"
+          }
+        ],
+        "beats": [
+          {
+            "place": [
+              {
+                "actor": "you",
+                "col": 1,
+                "row": 2
+              },
+              {
+                "actor": "warehouse",
+                "col": 3,
+                "row": 2
+              },
+              {
+                "actor": "factory",
+                "col": 5,
+                "row": 2
+              }
+            ],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [],
+            "tag": [
+              {
+                "actor": "factory",
+                "text": "= Origin server"
+              }
+            ]
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [],
+            "tag": [
+              {
+                "actor": "warehouse",
+                "text": "= CDN"
+              }
+            ]
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [],
+            "carry": [
+              {
+                "actor": "warehouse",
+                "icon": "package"
+              }
+            ],
+            "mark": [],
+            "tag": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "how",
+      "narration": "First time, the warehouse grabs one copy. Nearby people get it fast.",
+      "steps": [
+        {
+          "cue": null,
+          "elements": [
+            {
+              "type": "heading",
+              "text": "First visit, then saved",
+              "level": 2
+            }
+          ]
+        },
+        {
+          "cue": "grabs one copy",
+          "elements": [
+            {
+              "type": "callout",
+              "tone": "good",
+              "title": null,
+              "text": "Saved copy = cached"
+            }
+          ]
+        },
+        {
+          "cue": "Nearby people",
+          "elements": []
+        },
+        {
+          "cue": "get it fast",
+          "elements": []
+        }
+      ],
+      "scene": {
+        "actors": [
+          {
+            "id": "you",
+            "icon": "customer",
+            "label": "You",
+            "size": "medium"
+          },
+          {
+            "id": "warehouse",
+            "icon": "warehouse",
+            "label": "Warehouse",
+            "size": "medium"
+          },
+          {
+            "id": "factory",
+            "icon": "factory",
+            "label": "Factory",
+            "size": "medium"
+          }
+        ],
+        "beats": [
+          {
+            "place": [
+              {
+                "actor": "you",
+                "col": 1,
+                "row": 2
+              },
+              {
+                "actor": "warehouse",
+                "col": 3,
+                "row": 2
+              },
+              {
+                "actor": "factory",
+                "col": 5,
+                "row": 2
+              }
+            ],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [
+              {
+                "actor": "warehouse",
+                "text": "One pair, please"
+              }
+            ],
+            "carry": [
+              {
+                "actor": "factory",
+                "icon": "package"
+              }
+            ],
+            "mark": [],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "warehouse",
+                "kind": "good"
+              }
+            ],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [],
+            "carry": [
+              {
+                "actor": "you",
+                "icon": "package"
+              }
+            ],
+            "mark": [
+              {
+                "actor": "you",
+                "kind": "good"
+              }
+            ],
+            "tag": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "takeaway",
+      "narration": "[confident] A CDN keeps copies close to users. Less distance, faster pages.",
+      "steps": [
+        {
+          "cue": null,
+          "elements": [
+            {
+              "type": "heading",
+              "text": "Copies, close by",
+              "level": 2
+            }
+          ]
+        },
+        {
+          "cue": "close to users",
+          "elements": [
+            {
+              "type": "flow",
+              "direction": "vertical",
+              "nodes": [
+                {
+                  "id": "far",
+                  "label": "One far-away factory",
+                  "tone": "bad"
+                },
+                {
+                  "id": "near",
+                  "label": "Copies near users",
+                  "tone": "good"
+                },
+                {
+                  "id": "fast",
+                  "label": "Faster pages",
+                  "tone": "good"
+                }
+              ],
+              "edges": [
+                {
+                  "from": "far",
+                  "to": "near",
+                  "label": null
+                },
+                {
+                  "from": "near",
+                  "to": "fast",
+                  "label": null
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "cue": "Less distance",
+          "elements": [
+            {
+              "type": "text",
+              "text": "Less distance, faster pages.",
+              "tone": "good",
+              "size": "small"
+            }
+          ]
+        }
+      ],
+      "scene": null
+    },
+    {
+      "id": "closer",
+      "narration": "[curious] What's the slowest site you've ever waited on? Tell me in the comments. Follow for more backend, explained.",
+      "steps": [
+        {
+          "cue": null,
+          "elements": [
+            {
+              "type": "heading",
+              "text": "Your turn",
+              "level": 1
+            }
+          ]
+        },
+        {
+          "cue": "ever waited on",
+          "elements": [
+            {
+              "type": "text",
+              "text": "What's the slowest site you've ever waited on?",
+              "tone": "accent",
+              "size": "body"
+            }
+          ]
+        },
+        {
+          "cue": "Tell me",
+          "elements": [
+            {
+              "type": "text",
+              "text": "Tell me in the comments.",
+              "tone": "muted",
+              "size": "small"
+            }
+          ]
+        },
+        {
+          "cue": "Follow for more",
+          "elements": [
+            {
+              "type": "text",
+              "text": "Follow for more backend, explained.",
+              "tone": "good",
+              "size": "body"
+            }
+          ]
+        }
+      ],
+      "scene": null
+    }
+  ],
+  "caption": {
+    "text": "You tapped Buy and nothing happened. Why is it so slow?\n\nA CDN keeps copies of your files, like images and videos, in places close to users, so they do not have to travel from one far-away server. Less distance means faster pages.\n\nWhat's the slowest site you've ever waited on? Tell us in the comments.",
+    "hashtags": [
+      "#backend",
+      "#cdn",
+      "#webdevelopment",
+      "#systemdesign",
+      "#programming"
+    ]
+  },
+  "cover": {
+    "headline": "Blame distance.",
+    "highlight": "distance",
+    "kicker": "BASICS · CDN"
+  }
+}

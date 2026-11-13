@@ -1,0 +1,7 @@
+Your app is running, but users still get errors. Why?
+
+Alive is not the same as ready. Liveness decides if a pod gets restarted. Readiness decides if it gets traffic. A new pod that needs about 10 seconds to warm up can fail requests if traffic arrives too early. If the database is down, restarting cannot fix it, so fail readiness and keep the pod running.
+
+Where do you check your database: liveness or readiness? Tell us in the comments. @techengglabs
+
+#backend #kubernetes #devops #softwareengineering #systemdesign

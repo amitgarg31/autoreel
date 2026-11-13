@@ -1,0 +1,699 @@
+{
+  "spec_version": 1,
+  "topic_id": "what-is-a-database",
+  "title": "What is a database? The filing cabinet story",
+  "target_duration_s": 50,
+  "slides": [
+    {
+      "id": "hook",
+      "narration": "[excited] A million users just signed up. Where do you keep their details? A pile of paper?",
+      "steps": [
+        {
+          "cue": null,
+          "elements": []
+        },
+        {
+          "cue": "signed up",
+          "elements": [
+            {
+              "type": "heading",
+              "text": "1,000,000 users",
+              "level": 1
+            }
+          ]
+        },
+        {
+          "cue": "their details",
+          "elements": []
+        },
+        {
+          "cue": "pile of paper",
+          "elements": [
+            {
+              "type": "text",
+              "text": "A pile of paper means chaos.",
+              "tone": "bad",
+              "size": "body"
+            }
+          ]
+        }
+      ],
+      "scene": {
+        "actors": [
+          {
+            "id": "owner",
+            "icon": "technologist",
+            "label": "App owner",
+            "size": "medium"
+          },
+          {
+            "id": "pile",
+            "icon": "memo",
+            "label": "Paper pile",
+            "size": "medium"
+          }
+        ],
+        "beats": [
+          {
+            "place": [
+              {
+                "actor": "owner",
+                "col": 2,
+                "row": 2
+              },
+              {
+                "actor": "pile",
+                "col": 4,
+                "row": 2
+              }
+            ],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "owner",
+                "kind": "alert"
+              }
+            ],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [
+              {
+                "actor": "owner",
+                "text": "Where is Sam's file?"
+              }
+            ],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "owner",
+                "kind": "question"
+              }
+            ],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "pile",
+                "kind": "bad"
+              }
+            ],
+            "tag": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "problem",
+      "narration": "Find one customer's file? The clerk digs through everything. Slow, and papers get lost.",
+      "steps": [
+        {
+          "cue": null,
+          "elements": [
+            {
+              "type": "heading",
+              "text": "Without a system",
+              "level": 2
+            }
+          ]
+        },
+        {
+          "cue": "digs through",
+          "elements": []
+        },
+        {
+          "cue": "papers get lost",
+          "elements": [
+            {
+              "type": "text",
+              "text": "Slow. Papers go missing.",
+              "tone": "bad",
+              "size": "body"
+            }
+          ]
+        }
+      ],
+      "scene": {
+        "actors": [
+          {
+            "id": "customer",
+            "icon": "customer",
+            "label": "Customer",
+            "size": "medium"
+          },
+          {
+            "id": "clerk",
+            "icon": "office-worker",
+            "label": "Clerk",
+            "size": "medium"
+          },
+          {
+            "id": "pile",
+            "icon": "memo",
+            "label": "Paper pile",
+            "size": "medium"
+          }
+        ],
+        "beats": [
+          {
+            "place": [
+              {
+                "actor": "customer",
+                "col": 1,
+                "row": 2
+              },
+              {
+                "actor": "clerk",
+                "col": 3,
+                "row": 2
+              },
+              {
+                "actor": "pile",
+                "col": 5,
+                "row": 2
+              }
+            ],
+            "leave": [],
+            "say": [
+              {
+                "actor": "customer",
+                "text": "Sam's file, please!"
+              }
+            ],
+            "carry": [],
+            "mark": [],
+            "tag": []
+          },
+          {
+            "place": [
+              {
+                "actor": "clerk",
+                "col": 4,
+                "row": 2
+              }
+            ],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "clerk",
+                "kind": "wait"
+              }
+            ],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "pile",
+                "kind": "alert"
+              }
+            ],
+            "tag": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "cabinet",
+      "narration": "[thoughtful] So you buy a filing cabinet. One folder per customer, sorted by name. That's a database.",
+      "steps": [
+        {
+          "cue": null,
+          "elements": [
+            {
+              "type": "heading",
+              "text": "A filing cabinet",
+              "level": 2
+            }
+          ]
+        },
+        {
+          "cue": "One folder",
+          "elements": []
+        },
+        {
+          "cue": "a database",
+          "elements": [
+            {
+              "type": "text",
+              "text": "Sorted. Findable.",
+              "tone": "good",
+              "size": "body"
+            }
+          ]
+        }
+      ],
+      "scene": {
+        "actors": [
+          {
+            "id": "clerk",
+            "icon": "office-worker",
+            "label": "Clerk",
+            "size": "medium"
+          },
+          {
+            "id": "cabinet",
+            "icon": "file-cabinet",
+            "label": "Cabinet",
+            "size": "large"
+          }
+        ],
+        "beats": [
+          {
+            "place": [
+              {
+                "actor": "clerk",
+                "col": 2,
+                "row": 2
+              },
+              {
+                "actor": "cabinet",
+                "col": 4,
+                "row": 2
+              }
+            ],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [
+              {
+                "actor": "clerk",
+                "text": "One folder each"
+              }
+            ],
+            "carry": [
+              {
+                "actor": "clerk",
+                "icon": "folder"
+              }
+            ],
+            "mark": [],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "cabinet",
+                "kind": "good"
+              }
+            ],
+            "tag": [
+              {
+                "actor": "cabinet",
+                "text": "= Database"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "lookup",
+      "narration": "Sam's address? The clerk walks to S, pulls the folder. [pause] That's the database software.",
+      "steps": [
+        {
+          "cue": null,
+          "elements": [
+            {
+              "type": "heading",
+              "text": "Find Sam. Instantly.",
+              "level": 2
+            }
+          ]
+        },
+        {
+          "cue": "walks to",
+          "elements": []
+        },
+        {
+          "cue": "pulls the folder",
+          "elements": []
+        },
+        {
+          "cue": "database software",
+          "elements": []
+        }
+      ],
+      "scene": {
+        "actors": [
+          {
+            "id": "customer",
+            "icon": "customer",
+            "label": "Customer",
+            "size": "medium"
+          },
+          {
+            "id": "clerk",
+            "icon": "office-worker",
+            "label": "Clerk",
+            "size": "medium"
+          },
+          {
+            "id": "cabinet",
+            "icon": "file-cabinet",
+            "label": "Cabinet",
+            "size": "large"
+          }
+        ],
+        "beats": [
+          {
+            "place": [
+              {
+                "actor": "customer",
+                "col": 1,
+                "row": 2
+              },
+              {
+                "actor": "clerk",
+                "col": 3,
+                "row": 2
+              },
+              {
+                "actor": "cabinet",
+                "col": 5,
+                "row": 2
+              }
+            ],
+            "leave": [],
+            "say": [
+              {
+                "actor": "customer",
+                "text": "Sam's address, please?"
+              }
+            ],
+            "carry": [],
+            "mark": [],
+            "tag": []
+          },
+          {
+            "place": [
+              {
+                "actor": "clerk",
+                "col": 4,
+                "row": 2
+              }
+            ],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [],
+            "carry": [
+              {
+                "actor": "clerk",
+                "icon": "folder"
+              }
+            ],
+            "mark": [
+              {
+                "actor": "clerk",
+                "kind": "good"
+              }
+            ],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [],
+            "tag": [
+              {
+                "actor": "clerk",
+                "text": "= DB software"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "think",
+      "narration": "[curious] Two people edit Sam's folder. What stops overwriting? Pause and think. Take a guess. [pause] The clerk locks the folder. One at a time.",
+      "steps": [
+        {
+          "cue": null,
+          "elements": [
+            {
+              "type": "text",
+              "text": "What stops overwriting?",
+              "tone": "accent",
+              "size": "body"
+            }
+          ]
+        },
+        {
+          "cue": "Pause and think",
+          "elements": []
+        },
+        {
+          "cue": "locks the folder",
+          "elements": []
+        },
+        {
+          "cue": "at a time",
+          "elements": []
+        }
+      ],
+      "scene": {
+        "actors": [
+          {
+            "id": "ann",
+            "icon": "woman",
+            "label": "Ann",
+            "size": "medium"
+          },
+          {
+            "id": "clerk",
+            "icon": "office-worker",
+            "label": "Clerk",
+            "size": "medium"
+          },
+          {
+            "id": "folder",
+            "icon": "folder",
+            "label": "Sam's folder",
+            "size": "medium"
+          },
+          {
+            "id": "bob",
+            "icon": "man",
+            "label": "Bob",
+            "size": "medium"
+          }
+        ],
+        "beats": [
+          {
+            "place": [
+              {
+                "actor": "ann",
+                "col": 1,
+                "row": 2
+              },
+              {
+                "actor": "folder",
+                "col": 3,
+                "row": 2
+              },
+              {
+                "actor": "bob",
+                "col": 5,
+                "row": 2
+              },
+              {
+                "actor": "clerk",
+                "col": 3,
+                "row": 1
+              }
+            ],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "clerk",
+                "kind": "question"
+              }
+            ],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [
+              {
+                "actor": "ann",
+                "text": "My edit!"
+              },
+              {
+                "actor": "bob",
+                "text": "No, mine!"
+              }
+            ],
+            "carry": [],
+            "mark": [],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [],
+            "carry": [
+              {
+                "actor": "clerk",
+                "icon": "lock"
+              }
+            ],
+            "mark": [
+              {
+                "actor": "clerk",
+                "kind": "good"
+              }
+            ],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [],
+            "carry": [
+              {
+                "actor": "clerk",
+                "icon": "lock"
+              }
+            ],
+            "mark": [
+              {
+                "actor": "bob",
+                "kind": "wait"
+              }
+            ],
+            "tag": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "takeaway",
+      "narration": "[confident] In short, a database stores data, finds it fast, shares it safely. What's the worst thing you've lost in a messy folder? Tell me below. Follow for more backend, explained.",
+      "steps": [
+        {
+          "cue": null,
+          "elements": [
+            {
+              "type": "heading",
+              "text": "A database is a smart cabinet",
+              "level": 3
+            }
+          ]
+        },
+        {
+          "cue": "stores data",
+          "elements": [
+            {
+              "type": "heading",
+              "text": "Stores data",
+              "level": 1
+            }
+          ]
+        },
+        {
+          "cue": "finds it fast",
+          "elements": [
+            {
+              "type": "heading",
+              "text": "Finds it fast",
+              "level": 1
+            }
+          ]
+        },
+        {
+          "cue": "shares it safely",
+          "elements": [
+            {
+              "type": "heading",
+              "text": "Shares it safely",
+              "level": 1
+            }
+          ]
+        },
+        {
+          "cue": "you've lost",
+          "elements": [
+            {
+              "type": "heading",
+              "text": "What's the worst thing you've lost in a messy folder?",
+              "level": 2
+            }
+          ]
+        },
+        {
+          "cue": "Follow for more",
+          "elements": [
+            {
+              "type": "text",
+              "text": "Follow for more backend, explained.",
+              "tone": "accent",
+              "size": "body"
+            }
+          ]
+        }
+      ],
+      "scene": null
+    }
+  ],
+  "caption": {
+    "text": "A million users just signed up. Where do you keep their details?\nA database is like a filing cabinet with a clerk: it stores data, finds it fast, and shares it safely by locking a folder so people cannot overwrite each other.\nWhat's the worst thing you've lost in a messy folder? Tell us below. Learn more backend basics with @techengglabs.",
+    "hashtags": [
+      "#backend",
+      "#programming",
+      "#database",
+      "#systemdesign",
+      "#sql"
+    ]
+  },
+  "cover": {
+    "headline": "Where's Sam's file?",
+    "highlight": "Sam's file",
+    "kicker": "BASICS · DATABASES"
+  }
+}

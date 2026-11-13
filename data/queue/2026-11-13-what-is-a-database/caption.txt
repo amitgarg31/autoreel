@@ -1,0 +1,5 @@
+A million users just signed up. Where do you keep their details?
+A database is like a filing cabinet with a clerk: it stores data, finds it fast, and shares it safely by locking a folder so people cannot overwrite each other.
+What's the worst thing you've lost in a messy folder? Tell us below. Learn more backend basics with @techengglabs.
+
+#backend #programming #database #systemdesign #sql
