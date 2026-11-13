@@ -602,7 +602,7 @@
     {
       "reel_id": "2026-11-07-frontend-vs-backend",
       "topic_id": "frontend-vs-backend",
-      "status": "queued",
+      "status": "published",
       "generated_at": "2026-11-07T01:46:22.597936Z",
       "model": "claude-sonnet-5-5",
       "fact_check": {
@@ -615,7 +615,13 @@
         "rounds": 2
       },
       "skip_reason": null,
-      "publications": {},
+      "publications": {
+        "instagram": {
+          "media_id": "18183221770431715",
+          "permalink": "https://www.instagram.com/reel/DfsglX7mcxP/",
+          "published_at": "2026-11-13T20:40:55.839815Z"
+        }
+      },
       "errors": [],
       "dry_run": false
     }

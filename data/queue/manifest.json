@@ -1,23 +1,4 @@
 {
   "version": 1,
-  "items": [
-    {
-      "reel_id": "2026-11-07-frontend-vs-backend",
-      "topic_id": "frontend-vs-backend",
-      "scheduled_for": "2026-11-13T13:30:00Z",
-      "dir": "data/queue/2026-11-07-frontend-vs-backend",
-      "video": "reel.mp4",
-      "caption_file": "caption.txt",
-      "spec_file": "spec.json",
-      "remote_video_key": "autoreel/2026-11-07-frontend-vs-backend/reel.mp4",
-      "cover": "reel-cover.jpg",
-      "remote_cover_key": "autoreel/2026-11-07-frontend-vs-backend/cover.jpg",
-      "duration_s": 48.003469,
-      "connectors": {
-        "instagram": "pending"
-      },
-      "attempts": 0,
-      "dry_run": false
-    }
-  ]
+  "items": []
 }
