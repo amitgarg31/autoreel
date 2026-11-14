@@ -1,0 +1,786 @@
+{
+  "spec_version": 1,
+  "topic_id": "client-and-server",
+  "title": "Client and server: the shop counter",
+  "target_duration_s": 45,
+  "slides": [
+    {
+      "id": "hook",
+      "narration": "[excited] You want milk, but it's in the back room. You can't walk in. Now what?",
+      "steps": [
+        {
+          "cue": null,
+          "elements": [
+            {
+              "type": "heading",
+              "text": "Milk's in the back",
+              "level": 1
+            }
+          ]
+        },
+        {
+          "cue": "it's in",
+          "elements": []
+        },
+        {
+          "cue": "You can't",
+          "elements": []
+        },
+        {
+          "cue": "Now what",
+          "elements": []
+        }
+      ],
+      "scene": {
+        "actors": [
+          {
+            "id": "customer",
+            "icon": "customer",
+            "label": "Customer",
+            "size": "medium"
+          },
+          {
+            "id": "shopkeeper",
+            "icon": "man",
+            "label": "Shopkeeper",
+            "size": "medium"
+          },
+          {
+            "id": "backroom",
+            "icon": "warehouse",
+            "label": "Back room",
+            "size": "medium"
+          }
+        ],
+        "beats": [
+          {
+            "place": [
+              {
+                "actor": "customer",
+                "col": 1,
+                "row": 2
+              }
+            ],
+            "leave": [],
+            "say": [
+              {
+                "actor": "customer",
+                "text": "I want milk!"
+              }
+            ],
+            "carry": [],
+            "mark": [],
+            "tag": []
+          },
+          {
+            "place": [
+              {
+                "actor": "backroom",
+                "col": 5,
+                "row": 2
+              }
+            ],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "customer",
+                "kind": "bad"
+              }
+            ],
+            "tag": [
+              {
+                "actor": "backroom",
+                "text": "Staff only"
+              }
+            ]
+          },
+          {
+            "place": [
+              {
+                "actor": "shopkeeper",
+                "col": 3,
+                "row": 2
+              }
+            ],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "customer",
+                "kind": "question"
+              }
+            ],
+            "tag": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "request",
+      "narration": "So you ask the shopkeeper at the counter. You're the client, sending a request.",
+      "steps": [
+        {
+          "cue": null,
+          "elements": []
+        },
+        {
+          "cue": "the counter",
+          "elements": []
+        },
+        {
+          "cue": "the client",
+          "elements": []
+        },
+        {
+          "cue": "sending",
+          "elements": []
+        },
+        {
+          "cue": "a request",
+          "elements": [
+            {
+              "type": "text",
+              "text": "Request: asking for something",
+              "tone": "accent",
+              "size": "body"
+            }
+          ]
+        }
+      ],
+      "scene": {
+        "actors": [
+          {
+            "id": "customer",
+            "icon": "customer",
+            "label": "Customer",
+            "size": "medium"
+          },
+          {
+            "id": "shopkeeper",
+            "icon": "man",
+            "label": "Shopkeeper",
+            "size": "medium"
+          },
+          {
+            "id": "msg",
+            "icon": "envelope",
+            "label": "Request",
+            "size": "small"
+          }
+        ],
+        "beats": [
+          {
+            "place": [
+              {
+                "actor": "customer",
+                "col": 1,
+                "row": 2
+              },
+              {
+                "actor": "shopkeeper",
+                "col": 5,
+                "row": 2
+              }
+            ],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [
+              {
+                "actor": "customer",
+                "text": "Milk, please!"
+              }
+            ],
+            "carry": [],
+            "mark": [],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [],
+            "tag": [
+              {
+                "actor": "customer",
+                "text": "= Client"
+              }
+            ]
+          },
+          {
+            "place": [
+              {
+                "actor": "msg",
+                "col": 2,
+                "row": 1
+              }
+            ],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [],
+            "tag": []
+          },
+          {
+            "place": [
+              {
+                "actor": "msg",
+                "col": 4,
+                "row": 1
+              }
+            ],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [],
+            "tag": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "fetch",
+      "narration": "The shopkeeper heads to the back, finds the milk, brings it over. That's the server.",
+      "steps": [
+        {
+          "cue": null,
+          "elements": []
+        },
+        {
+          "cue": "the back",
+          "elements": []
+        },
+        {
+          "cue": "finds the milk",
+          "elements": []
+        },
+        {
+          "cue": "brings it over",
+          "elements": []
+        },
+        {
+          "cue": "That's the",
+          "elements": [
+            {
+              "type": "text",
+              "text": "Server: does the work behind the counter",
+              "tone": "accent",
+              "size": "body"
+            }
+          ]
+        }
+      ],
+      "scene": {
+        "actors": [
+          {
+            "id": "customer",
+            "icon": "customer",
+            "label": "Customer",
+            "size": "medium"
+          },
+          {
+            "id": "shopkeeper",
+            "icon": "man",
+            "label": "Shopkeeper",
+            "size": "medium"
+          },
+          {
+            "id": "backroom",
+            "icon": "warehouse",
+            "label": "Back room",
+            "size": "medium"
+          }
+        ],
+        "beats": [
+          {
+            "place": [
+              {
+                "actor": "customer",
+                "col": 1,
+                "row": 2
+              },
+              {
+                "actor": "shopkeeper",
+                "col": 3,
+                "row": 2
+              },
+              {
+                "actor": "backroom",
+                "col": 5,
+                "row": 2
+              }
+            ],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [],
+            "tag": [
+              {
+                "actor": "customer",
+                "text": "= Client"
+              }
+            ]
+          },
+          {
+            "place": [
+              {
+                "actor": "shopkeeper",
+                "col": 4,
+                "row": 2
+              }
+            ],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [],
+            "carry": [
+              {
+                "actor": "backroom",
+                "icon": "milk"
+              }
+            ],
+            "mark": [],
+            "tag": []
+          },
+          {
+            "place": [
+              {
+                "actor": "shopkeeper",
+                "col": 3,
+                "row": 2
+              }
+            ],
+            "leave": [],
+            "say": [],
+            "carry": [
+              {
+                "actor": "shopkeeper",
+                "icon": "milk"
+              }
+            ],
+            "mark": [],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [],
+            "tag": [
+              {
+                "actor": "shopkeeper",
+                "text": "= Server"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "response",
+      "narration": "The milk you get is the response. [pause] Or maybe a sorry, we're out. Still a response.",
+      "steps": [
+        {
+          "cue": null,
+          "elements": []
+        },
+        {
+          "cue": "the response",
+          "elements": [
+            {
+              "type": "text",
+              "text": "Response: what comes back to you",
+              "tone": "good",
+              "size": "body"
+            }
+          ]
+        },
+        {
+          "cue": "a sorry",
+          "elements": []
+        },
+        {
+          "cue": "Still a response",
+          "elements": [
+            {
+              "type": "callout",
+              "tone": "muted",
+              "title": null,
+              "text": "Even a no is an answer."
+            }
+          ]
+        }
+      ],
+      "scene": {
+        "actors": [
+          {
+            "id": "customer",
+            "icon": "customer",
+            "label": "Customer",
+            "size": "medium"
+          },
+          {
+            "id": "shopkeeper",
+            "icon": "man",
+            "label": "Shopkeeper",
+            "size": "medium"
+          }
+        ],
+        "beats": [
+          {
+            "place": [
+              {
+                "actor": "customer",
+                "col": 1,
+                "row": 2
+              },
+              {
+                "actor": "shopkeeper",
+                "col": 3,
+                "row": 2
+              }
+            ],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [],
+            "tag": [
+              {
+                "actor": "customer",
+                "text": "= Client"
+              },
+              {
+                "actor": "shopkeeper",
+                "text": "= Server"
+              }
+            ]
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [],
+            "carry": [
+              {
+                "actor": "shopkeeper",
+                "icon": "milk"
+              }
+            ],
+            "mark": [
+              {
+                "actor": "customer",
+                "kind": "good"
+              }
+            ],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [
+              {
+                "actor": "shopkeeper",
+                "text": "Sorry, out"
+              }
+            ],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "customer",
+                "kind": "bad"
+              }
+            ],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [],
+            "tag": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "quiz",
+      "narration": "[curious] So you open Instagram. Who's the client? Who's the server? Pause and think. [pause] Your phone is the client. Instagram's computer is the server.",
+      "steps": [
+        {
+          "cue": null,
+          "elements": [
+            {
+              "type": "text",
+              "text": "Opening Instagram: who's the client? Who's the server?",
+              "tone": "accent",
+              "size": "body"
+            }
+          ]
+        },
+        {
+          "cue": "Who's the client",
+          "elements": []
+        },
+        {
+          "cue": "Who's the server",
+          "elements": []
+        },
+        {
+          "cue": "Pause and think",
+          "elements": []
+        },
+        {
+          "cue": "Your phone",
+          "elements": [
+            {
+              "type": "text",
+              "text": "Your phone = client",
+              "tone": "good",
+              "size": "body"
+            }
+          ]
+        },
+        {
+          "cue": "Instagram's computer",
+          "elements": [
+            {
+              "type": "text",
+              "text": "Instagram's computer = server",
+              "tone": "good",
+              "size": "body"
+            }
+          ]
+        }
+      ],
+      "scene": {
+        "actors": [
+          {
+            "id": "customer",
+            "icon": "customer",
+            "label": "Customer",
+            "size": "medium"
+          },
+          {
+            "id": "shopkeeper",
+            "icon": "man",
+            "label": "Shopkeeper",
+            "size": "medium"
+          }
+        ],
+        "beats": [
+          {
+            "place": [
+              {
+                "actor": "customer",
+                "col": 1,
+                "row": 2
+              },
+              {
+                "actor": "shopkeeper",
+                "col": 3,
+                "row": 2
+              }
+            ],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "customer",
+                "kind": "question"
+              }
+            ],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "shopkeeper",
+                "kind": "question"
+              }
+            ],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "customer",
+                "kind": "wait"
+              }
+            ],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "customer",
+                "kind": "good"
+              }
+            ],
+            "tag": [
+              {
+                "actor": "customer",
+                "text": "= Your phone"
+              }
+            ]
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "shopkeeper",
+                "kind": "good"
+              }
+            ],
+            "tag": [
+              {
+                "actor": "shopkeeper",
+                "text": "= Server"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "takeaway",
+      "narration": "[confident] The client asks, the server answers. Which app do you open most? Follow for more backend, explained.",
+      "steps": [
+        {
+          "cue": null,
+          "elements": [
+            {
+              "type": "heading",
+              "text": "Client asks, server answers",
+              "level": 2
+            }
+          ]
+        },
+        {
+          "cue": "answers",
+          "elements": [
+            {
+              "type": "flow",
+              "direction": "horizontal",
+              "nodes": [
+                {
+                  "id": "c1",
+                  "label": "Client asks",
+                  "tone": "default"
+                },
+                {
+                  "id": "s",
+                  "label": "Server fetches",
+                  "tone": "accent"
+                },
+                {
+                  "id": "c2",
+                  "label": "Response",
+                  "tone": "good"
+                }
+              ],
+              "edges": [
+                {
+                  "from": "c1",
+                  "to": "s",
+                  "label": null
+                },
+                {
+                  "from": "s",
+                  "to": "c2",
+                  "label": null
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "cue": "Which app",
+          "elements": [
+            {
+              "type": "text",
+              "text": "Which app do you open most?",
+              "tone": "accent",
+              "size": "body"
+            }
+          ]
+        },
+        {
+          "cue": "Follow for more",
+          "elements": [
+            {
+              "type": "text",
+              "text": "Follow for more",
+              "tone": "muted",
+              "size": "small"
+            }
+          ]
+        }
+      ],
+      "scene": null
+    }
+  ],
+  "caption": {
+    "text": "You want milk, but it's in a back room you can't enter. How do you get it?\n\nYou ask the shopkeeper. You are the client, and your request goes to the server, which does the work behind the counter. What comes back is the response, even if it is \"sorry, we're out.\"\n\nWhich app do you open most?",
+    "hashtags": [
+      "#softwareengineering",
+      "#backend",
+      "#clientserver",
+      "#webdevelopment",
+      "#programming"
+    ]
+  },
+  "cover": {
+    "headline": "You're a client right now",
+    "highlight": "client",
+    "kicker": "BASICS · CLIENT & SERVER"
+  }
+}

@@ -1,0 +1,7 @@
+You want milk, but it's in a back room you can't enter. How do you get it?
+
+You ask the shopkeeper. You are the client, and your request goes to the server, which does the work behind the counter. What comes back is the response, even if it is "sorry, we're out."
+
+Which app do you open most?
+
+#softwareengineering #backend #clientserver #webdevelopment #programming
