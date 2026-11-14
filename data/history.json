@@ -706,7 +706,7 @@
     {
       "reel_id": "2026-11-13-liveness-vs-readiness",
       "topic_id": "liveness-vs-readiness",
-      "status": "queued",
+      "status": "skipped",
       "generated_at": "2026-11-13T22:59:24.589296Z",
       "model": "claude-sonnet-5-5",
       "fact_check": {
@@ -718,7 +718,7 @@
         "average": 7.6,
         "rounds": 2
       },
-      "skip_reason": null,
+      "skip_reason": "replaced in the queue by a relatable topic",
       "publications": {},
       "errors": [],
       "dry_run": false
@@ -746,7 +746,7 @@
     {
       "reel_id": "2026-11-13-cqrs",
       "topic_id": "cqrs",
-      "status": "queued",
+      "status": "skipped",
       "generated_at": "2026-11-13T22:59:24.589296Z",
       "model": "claude-sonnet-5-5",
       "fact_check": {
@@ -758,7 +758,7 @@
         "average": 7.0,
         "rounds": 2
       },
-      "skip_reason": null,
+      "skip_reason": "replaced in the queue by a relatable topic",
       "publications": {},
       "errors": [],
       "dry_run": false

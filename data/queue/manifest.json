@@ -38,24 +38,6 @@
       "dry_run": false
     },
     {
-      "reel_id": "2026-11-13-liveness-vs-readiness",
-      "topic_id": "liveness-vs-readiness",
-      "scheduled_for": "2026-11-16T13:30:00Z",
-      "dir": "data/queue/2026-11-13-liveness-vs-readiness",
-      "video": "reel.mp4",
-      "caption_file": "caption.txt",
-      "spec_file": "spec.json",
-      "remote_video_key": "autoreel/2026-11-13-liveness-vs-readiness/reel.mp4",
-      "cover": "reel-cover.jpg",
-      "remote_cover_key": "autoreel/2026-11-13-liveness-vs-readiness/cover.jpg",
-      "duration_s": 56.55,
-      "connectors": {
-        "instagram": "pending"
-      },
-      "attempts": 0,
-      "dry_run": false
-    },
-    {
       "reel_id": "2026-11-13-what-is-a-cdn",
       "topic_id": "what-is-a-cdn",
       "scheduled_for": "2026-11-17T13:30:00Z",
@@ -67,24 +49,6 @@
       "cover": "reel-cover.jpg",
       "remote_cover_key": "autoreel/2026-11-13-what-is-a-cdn/cover.jpg",
       "duration_s": 55.3,
-      "connectors": {
-        "instagram": "pending"
-      },
-      "attempts": 0,
-      "dry_run": false
-    },
-    {
-      "reel_id": "2026-11-13-cqrs",
-      "topic_id": "cqrs",
-      "scheduled_for": "2026-11-18T13:30:00Z",
-      "dir": "data/queue/2026-11-13-cqrs",
-      "video": "reel.mp4",
-      "caption_file": "caption.txt",
-      "spec_file": "spec.json",
-      "remote_video_key": "autoreel/2026-11-13-cqrs/reel.mp4",
-      "cover": "reel-cover.jpg",
-      "remote_cover_key": "autoreel/2026-11-13-cqrs/cover.jpg",
-      "duration_s": 54.94,
       "connectors": {
         "instagram": "pending"
       },
