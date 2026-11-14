@@ -1,0 +1,7 @@
+You tap Book in the rain and a cab is found in 3 seconds. Who picked that driver?
+
+The app does not check every driver in the city. It searches your geohash square and its neighbours, then ranks drivers mainly by pickup time, not distance.
+
+A cab in 3 minutes, or a closer one at 9 minutes? Comment your pick.
+
+#backend #systemdesign #geohash #softwareengineering #programming

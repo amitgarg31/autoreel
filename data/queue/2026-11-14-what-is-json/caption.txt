@@ -1,0 +1,7 @@
+Ever shouted an order across a loud kitchen and hoped it came out right?
+
+Apps have the same problem when they swap data. JSON fixes it: it is a filled-in form where every answer has a label, so any app can read it without guessing.
+
+Where did you first meet JSON? Tell us in the comments.
+
+#json #backend #programming #webdev #api

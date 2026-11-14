@@ -1,0 +1,7 @@
+What happens when 200 people rush a door and the floor fits only 50?
+
+Without a bouncer, everyone pushes in and the night crashes. Rate limiting is that bouncer for your app: only so many requests per minute get in, and the next one is told to come back in a minute (HTTP 429).
+
+Per person, or everyone together? Which would you pick? Tell us in the comments.
+
+#backend #softwareengineering #systemdesign #ratelimiting #api

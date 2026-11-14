@@ -1,0 +1,7 @@
+How does a search box finish your sentence after just two words?
+
+It does not scan ten million searches on every key. Searches are filed by their first letters (the prefix), so each letter shrinks the pile. Typing "how to" takes six hops, one per character, and zero scans. That tree of letters is a trie.
+
+What's the spookiest thing your search box ever guessed? Tell me below.
+
+#backend #softwareengineering #datastructures #autocomplete #trie

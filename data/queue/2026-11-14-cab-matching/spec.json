@@ -1,0 +1,830 @@
+{
+  "spec_version": 1,
+  "topic_id": "cab-matching",
+  "title": "How a cab finds you",
+  "target_duration_s": 48,
+  "slides": [
+    {
+      "id": "hook",
+      "narration": "[excited] It's pouring. You tap Book. Three seconds, cab found. Who picked that driver?",
+      "steps": [
+        {
+          "cue": null,
+          "elements": [
+            {
+              "type": "heading",
+              "text": "Booking in the rain",
+              "level": 1
+            }
+          ]
+        },
+        {
+          "cue": "Three seconds",
+          "elements": []
+        },
+        {
+          "cue": "Who picked",
+          "elements": [
+            {
+              "type": "text",
+              "text": "One driver. Thousands nearby.",
+              "tone": "accent",
+              "size": "body"
+            }
+          ]
+        }
+      ],
+      "scene": {
+        "actors": [
+          {
+            "id": "rider",
+            "icon": "person",
+            "label": "You",
+            "size": "medium"
+          },
+          {
+            "id": "app",
+            "icon": "phone",
+            "label": "App",
+            "size": "medium"
+          },
+          {
+            "id": "cab",
+            "icon": "car",
+            "label": "Cab",
+            "size": "medium"
+          }
+        ],
+        "beats": [
+          {
+            "place": [
+              {
+                "actor": "rider",
+                "col": 1,
+                "row": 2
+              },
+              {
+                "actor": "app",
+                "col": 3,
+                "row": 2
+              }
+            ],
+            "leave": [],
+            "say": [
+              {
+                "actor": "rider",
+                "text": "Ugh, pouring! Book!"
+              }
+            ],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "app",
+                "kind": "wait"
+              }
+            ],
+            "tag": []
+          },
+          {
+            "place": [
+              {
+                "actor": "cab",
+                "col": 5,
+                "row": 2
+              }
+            ],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "cab",
+                "kind": "good"
+              }
+            ],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "app",
+                "kind": "question"
+              }
+            ],
+            "tag": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "problem",
+      "narration": "Check every driver in town? Fifty thousand checks, per booking. [serious] Wasteful at scale.",
+      "steps": [
+        {
+          "cue": null,
+          "elements": [
+            {
+              "type": "heading",
+              "text": "The lazy way",
+              "level": 2
+            }
+          ]
+        },
+        {
+          "cue": "in town",
+          "elements": []
+        },
+        {
+          "cue": "Fifty thousand",
+          "elements": [
+            {
+              "type": "text",
+              "text": "50,000 distance checks per booking",
+              "tone": "bad",
+              "size": "body"
+            }
+          ]
+        },
+        {
+          "cue": "Wasteful at scale",
+          "elements": []
+        }
+      ],
+      "scene": {
+        "actors": [
+          {
+            "id": "rider",
+            "icon": "person",
+            "label": "You",
+            "size": "medium"
+          },
+          {
+            "id": "app",
+            "icon": "phone",
+            "label": "App",
+            "size": "medium"
+          },
+          {
+            "id": "crowd",
+            "icon": "crowd",
+            "label": "All drivers",
+            "size": "medium"
+          }
+        ],
+        "beats": [
+          {
+            "place": [
+              {
+                "actor": "rider",
+                "col": 1,
+                "row": 2
+              },
+              {
+                "actor": "app",
+                "col": 3,
+                "row": 2
+              }
+            ],
+            "leave": [],
+            "say": [
+              {
+                "actor": "rider",
+                "text": "Where's my cab?"
+              }
+            ],
+            "carry": [],
+            "mark": [],
+            "tag": []
+          },
+          {
+            "place": [
+              {
+                "actor": "crowd",
+                "col": 5,
+                "row": 2
+              }
+            ],
+            "leave": [],
+            "say": [
+              {
+                "actor": "app",
+                "text": "Checking everyone..."
+              }
+            ],
+            "carry": [],
+            "mark": [],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "app",
+                "kind": "wait"
+              }
+            ],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [
+              {
+                "actor": "rider",
+                "text": "Hurry!"
+              }
+            ],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "app",
+                "kind": "alert"
+              }
+            ],
+            "tag": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "grid",
+      "narration": "[excited] Chop the city into squares, called geohashes. Drivers report their square. Search yours and neighbours.",
+      "steps": [
+        {
+          "cue": null,
+          "elements": [
+            {
+              "type": "heading",
+              "text": "City = grid of squares",
+              "level": 2
+            }
+          ]
+        },
+        {
+          "cue": "called geohashes",
+          "elements": [
+            {
+              "type": "text",
+              "text": "Geohash = a square on the map: search yours + neighbours",
+              "tone": "good",
+              "size": "body"
+            }
+          ]
+        },
+        {
+          "cue": "report their square",
+          "elements": []
+        },
+        {
+          "cue": "Search yours",
+          "elements": []
+        }
+      ],
+      "scene": {
+        "actors": [
+          {
+            "id": "rider",
+            "icon": "person",
+            "label": "You",
+            "size": "medium"
+          },
+          {
+            "id": "a",
+            "icon": "car",
+            "label": "Driver A",
+            "size": "medium"
+          },
+          {
+            "id": "b",
+            "icon": "car",
+            "label": "Driver B",
+            "size": "medium"
+          },
+          {
+            "id": "c",
+            "icon": "car",
+            "label": "Driver C",
+            "size": "medium"
+          }
+        ],
+        "beats": [
+          {
+            "place": [
+              {
+                "actor": "rider",
+                "col": 2,
+                "row": 2
+              }
+            ],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "rider",
+                "kind": "idea"
+              }
+            ],
+            "tag": []
+          },
+          {
+            "place": [
+              {
+                "actor": "a",
+                "col": 1,
+                "row": 2
+              },
+              {
+                "actor": "b",
+                "col": 3,
+                "row": 2
+              },
+              {
+                "actor": "c",
+                "col": 5,
+                "row": 2
+              }
+            ],
+            "leave": [
+              "rider"
+            ],
+            "say": [
+              {
+                "actor": "a",
+                "text": "I'm in B2"
+              },
+              {
+                "actor": "c",
+                "text": "I'm in F7"
+              }
+            ],
+            "carry": [],
+            "mark": [],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "a",
+                "kind": "good"
+              },
+              {
+                "actor": "b",
+                "kind": "good"
+              },
+              {
+                "actor": "c",
+                "kind": "bad"
+              }
+            ],
+            "tag": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "rank",
+      "narration": "[curious] Who gets the ping? Pause and think. [pause] Closest driver? Not always. Fastest by road wins.",
+      "steps": [
+        {
+          "cue": null,
+          "elements": [
+            {
+              "type": "heading",
+              "text": "Who gets the ping?",
+              "level": 2
+            }
+          ]
+        },
+        {
+          "cue": "Closest driver",
+          "elements": []
+        },
+        {
+          "cue": "Fastest by road",
+          "elements": [
+            {
+              "type": "callout",
+              "tone": "good",
+              "title": null,
+              "text": "Rank mainly by pickup time, not distance."
+            }
+          ]
+        }
+      ],
+      "scene": {
+        "actors": [
+          {
+            "id": "a",
+            "icon": "car",
+            "label": "Driver A",
+            "size": "medium"
+          },
+          {
+            "id": "b",
+            "icon": "car",
+            "label": "Driver B",
+            "size": "medium"
+          },
+          {
+            "id": "c",
+            "icon": "car",
+            "label": "Driver C",
+            "size": "medium"
+          }
+        ],
+        "beats": [
+          {
+            "place": [
+              {
+                "actor": "a",
+                "col": 1,
+                "row": 2
+              },
+              {
+                "actor": "b",
+                "col": 3,
+                "row": 2
+              },
+              {
+                "actor": "c",
+                "col": 5,
+                "row": 2
+              }
+            ],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [],
+            "tag": [
+              {
+                "actor": "a",
+                "text": "300 m"
+              },
+              {
+                "actor": "b",
+                "text": "600 m"
+              },
+              {
+                "actor": "c",
+                "text": "900 m"
+              }
+            ]
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "a",
+                "kind": "question"
+              }
+            ],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "b",
+                "kind": "good"
+              },
+              {
+                "actor": "a",
+                "kind": "bad"
+              }
+            ],
+            "tag": [
+              {
+                "actor": "a",
+                "text": "9 min drive"
+              },
+              {
+                "actor": "b",
+                "text": "3 min drive"
+              },
+              {
+                "actor": "c",
+                "text": "5 min drive"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "reject",
+      "narration": "Driver B gets the ping first. He rejects it, or ignores it. Next, Driver C says yes.",
+      "steps": [
+        {
+          "cue": null,
+          "elements": [
+            {
+              "type": "heading",
+              "text": "Often one driver at a time",
+              "level": 2
+            }
+          ]
+        },
+        {
+          "cue": "He rejects",
+          "elements": []
+        },
+        {
+          "cue": "or ignores it",
+          "elements": [
+            {
+              "type": "text",
+              "text": "Reject or ignore: next on the list",
+              "tone": "muted",
+              "size": "body"
+            }
+          ]
+        },
+        {
+          "cue": "Next",
+          "elements": []
+        },
+        {
+          "cue": "says yes",
+          "elements": []
+        }
+      ],
+      "scene": {
+        "actors": [
+          {
+            "id": "rider",
+            "icon": "person",
+            "label": "You",
+            "size": "medium"
+          },
+          {
+            "id": "b",
+            "icon": "car",
+            "label": "Driver B",
+            "size": "medium"
+          },
+          {
+            "id": "c",
+            "icon": "car",
+            "label": "Driver C",
+            "size": "medium"
+          }
+        ],
+        "beats": [
+          {
+            "place": [
+              {
+                "actor": "rider",
+                "col": 1,
+                "row": 2
+              },
+              {
+                "actor": "b",
+                "col": 3,
+                "row": 2
+              },
+              {
+                "actor": "c",
+                "col": 5,
+                "row": 2
+              }
+            ],
+            "leave": [],
+            "say": [],
+            "carry": [
+              {
+                "actor": "b",
+                "icon": "incoming-envelope"
+              }
+            ],
+            "mark": [],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [
+              {
+                "actor": "b",
+                "text": "Sorry, can't take it"
+              }
+            ],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "b",
+                "kind": "bad"
+              }
+            ],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "b",
+                "kind": "wait"
+              }
+            ],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [
+              "b"
+            ],
+            "say": [],
+            "carry": [
+              {
+                "actor": "c",
+                "icon": "incoming-envelope"
+              }
+            ],
+            "mark": [
+              {
+                "actor": "c",
+                "kind": "wait"
+              }
+            ],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [
+              {
+                "actor": "c",
+                "text": "Accepted!"
+              }
+            ],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "c",
+                "kind": "good"
+              }
+            ],
+            "tag": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "loop",
+      "narration": "In code: offer, wait ten seconds, move on. Nobody says yes? Search wider.",
+      "steps": [
+        {
+          "cue": null,
+          "elements": [
+            {
+              "type": "heading",
+              "text": "The matching loop",
+              "level": 2
+            }
+          ]
+        },
+        {
+          "cue": "wait ten seconds",
+          "elements": [
+            {
+              "type": "code",
+              "language": "python",
+              "code": "for d in ranked_drivers:\n    if offer(d, timeout_s=10):\n        assign(ride, d)\n        break\nelse:\n    widen_search(ride)",
+              "highlight_lines": [
+                2
+              ]
+            }
+          ]
+        },
+        {
+          "cue": "move on",
+          "elements": [
+            {
+              "type": "text",
+              "text": "No answer? Next driver.",
+              "tone": "muted",
+              "size": "small"
+            }
+          ]
+        },
+        {
+          "cue": "Search wider",
+          "elements": [
+            {
+              "type": "callout",
+              "tone": "accent",
+              "title": null,
+              "text": "Nobody says yes? Widen the search."
+            }
+          ]
+        }
+      ],
+      "scene": null
+    },
+    {
+      "id": "takeaway",
+      "narration": "[confident] Squares narrow the search. Time ranks drivers. Cab in 3 minutes, or a closer one in 9? Comment your pick. Follow for more backend, explained.",
+      "steps": [
+        {
+          "cue": null,
+          "elements": [
+            {
+              "type": "text",
+              "text": "1. Grid squares narrow the search",
+              "tone": "default",
+              "size": "body"
+            }
+          ]
+        },
+        {
+          "cue": "Time ranks",
+          "elements": [
+            {
+              "type": "text",
+              "text": "2. Travel time ranks drivers",
+              "tone": "accent",
+              "size": "body"
+            }
+          ]
+        },
+        {
+          "cue": "3 minutes",
+          "elements": [
+            {
+              "type": "callout",
+              "tone": "accent",
+              "title": null,
+              "text": "Cab in 3 min, or a closer one at 9 min?"
+            }
+          ]
+        },
+        {
+          "cue": "Comment your pick",
+          "elements": [
+            {
+              "type": "text",
+              "text": "Your pick? Comment below.",
+              "tone": "default",
+              "size": "small"
+            }
+          ]
+        },
+        {
+          "cue": "Follow for more",
+          "elements": [
+            {
+              "type": "text",
+              "text": "Follow: Backend, explained",
+              "tone": "muted",
+              "size": "small"
+            }
+          ]
+        }
+      ],
+      "scene": null
+    }
+  ],
+  "caption": {
+    "text": "You tap Book in the rain and a cab is found in 3 seconds. Who picked that driver?\n\nThe app does not check every driver in the city. It searches your geohash square and its neighbours, then ranks drivers mainly by pickup time, not distance.\n\nA cab in 3 minutes, or a closer one at 9 minutes? Comment your pick.",
+    "hashtags": [
+      "#backend",
+      "#systemdesign",
+      "#geohash",
+      "#softwareengineering",
+      "#programming"
+    ]
+  },
+  "cover": {
+    "headline": "50K drivers. Who gets YOU?",
+    "highlight": "Who gets YOU?",
+    "kicker": "CABS · MATCHING"
+  }
+}

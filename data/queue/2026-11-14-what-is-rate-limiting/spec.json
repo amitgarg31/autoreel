@@ -1,0 +1,804 @@
+{
+  "spec_version": 1,
+  "topic_id": "what-is-rate-limiting",
+  "title": "What is rate limiting? The club bouncer explained",
+  "target_duration_s": 50,
+  "slides": [
+    {
+      "id": "hook",
+      "narration": "[excited] Friday night. Two hundred people rush one club door. The floor fits fifty.",
+      "steps": [
+        {
+          "cue": null,
+          "elements": [
+            {
+              "type": "heading",
+              "text": "200 people, 1 door",
+              "level": 1
+            }
+          ]
+        },
+        {
+          "cue": "rush",
+          "elements": []
+        },
+        {
+          "cue": "fits fifty",
+          "elements": [
+            {
+              "type": "text",
+              "text": "Dance floor fits 50",
+              "tone": "bad",
+              "size": "body"
+            }
+          ]
+        }
+      ],
+      "scene": {
+        "actors": [
+          {
+            "id": "crowd",
+            "icon": "crowd",
+            "label": "Crowd",
+            "size": "medium"
+          },
+          {
+            "id": "club",
+            "icon": "mirror-ball",
+            "label": "Club",
+            "size": "medium"
+          }
+        ],
+        "beats": [
+          {
+            "place": [
+              {
+                "actor": "crowd",
+                "col": 1,
+                "row": 2
+              },
+              {
+                "actor": "club",
+                "col": 5,
+                "row": 2
+              }
+            ],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [],
+            "tag": [
+              {
+                "actor": "crowd",
+                "text": "200"
+              }
+            ]
+          },
+          {
+            "place": [
+              {
+                "actor": "crowd",
+                "col": 4,
+                "row": 2
+              }
+            ],
+            "leave": [],
+            "say": [
+              {
+                "actor": "crowd",
+                "text": "Let us in!"
+              }
+            ],
+            "carry": [],
+            "mark": [],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "club",
+                "kind": "alert"
+              }
+            ],
+            "tag": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "problem",
+      "narration": "No bouncer at the door? Everyone pushes in. The club gets packed, and the night crashes.",
+      "steps": [
+        {
+          "cue": null,
+          "elements": [
+            {
+              "type": "heading",
+              "text": "No bouncer",
+              "level": 2
+            }
+          ]
+        },
+        {
+          "cue": "pushes in",
+          "elements": []
+        },
+        {
+          "cue": "packed",
+          "elements": []
+        },
+        {
+          "cue": "night crashes",
+          "elements": [
+            {
+              "type": "callout",
+              "tone": "bad",
+              "title": "Overloaded",
+              "text": "Too many at once, so nobody has a good night."
+            }
+          ]
+        }
+      ],
+      "scene": {
+        "actors": [
+          {
+            "id": "crowd",
+            "icon": "crowd",
+            "label": "Crowd",
+            "size": "medium"
+          },
+          {
+            "id": "club",
+            "icon": "mirror-ball",
+            "label": "Club",
+            "size": "medium"
+          }
+        ],
+        "beats": [
+          {
+            "place": [
+              {
+                "actor": "crowd",
+                "col": 3,
+                "row": 2
+              },
+              {
+                "actor": "club",
+                "col": 5,
+                "row": 2
+              }
+            ],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [],
+            "tag": []
+          },
+          {
+            "place": [
+              {
+                "actor": "crowd",
+                "col": 4,
+                "row": 2
+              }
+            ],
+            "leave": [],
+            "say": [
+              {
+                "actor": "crowd",
+                "text": "Push!"
+              }
+            ],
+            "carry": [],
+            "mark": [],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "club",
+                "kind": "alert"
+              }
+            ],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "club",
+                "kind": "bad"
+              }
+            ],
+            "tag": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "fix",
+      "narration": "[excited] So what's the fix? The club hires a bouncer. [pause] Ten people a minute. Everyone else waits.",
+      "steps": [
+        {
+          "cue": null,
+          "elements": [
+            {
+              "type": "heading",
+              "text": "The fix",
+              "level": 2
+            }
+          ]
+        },
+        {
+          "cue": "hires a bouncer",
+          "elements": []
+        },
+        {
+          "cue": "Ten people",
+          "elements": [
+            {
+              "type": "text",
+              "text": "Rule: 10 people per minute",
+              "tone": "accent",
+              "size": "body"
+            }
+          ]
+        },
+        {
+          "cue": "waits",
+          "elements": []
+        }
+      ],
+      "scene": {
+        "actors": [
+          {
+            "id": "crowd",
+            "icon": "crowd",
+            "label": "Crowd",
+            "size": "medium"
+          },
+          {
+            "id": "guard",
+            "icon": "guard",
+            "label": "Bouncer",
+            "size": "medium"
+          },
+          {
+            "id": "club",
+            "icon": "mirror-ball",
+            "label": "Club",
+            "size": "medium"
+          }
+        ],
+        "beats": [
+          {
+            "place": [
+              {
+                "actor": "crowd",
+                "col": 1,
+                "row": 2
+              },
+              {
+                "actor": "club",
+                "col": 5,
+                "row": 2
+              }
+            ],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [],
+            "tag": []
+          },
+          {
+            "place": [
+              {
+                "actor": "guard",
+                "col": 3,
+                "row": 2
+              }
+            ],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [
+              {
+                "actor": "guard",
+                "text": "Ten a minute."
+              }
+            ],
+            "carry": [],
+            "mark": [],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [
+              {
+                "actor": "guard",
+                "text": "Please wait."
+              }
+            ],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "crowd",
+                "kind": "wait"
+              }
+            ],
+            "tag": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "names",
+      "narration": "Now the names. The club is your app. The crowd is requests. The bouncer is rate limiting.",
+      "steps": [
+        {
+          "cue": null,
+          "elements": [
+            {
+              "type": "heading",
+              "text": "Who is who?",
+              "level": 2
+            }
+          ]
+        },
+        {
+          "cue": "your app",
+          "elements": []
+        },
+        {
+          "cue": "requests",
+          "elements": []
+        },
+        {
+          "cue": "rate limiting",
+          "elements": [
+            {
+              "type": "callout",
+              "tone": "accent",
+              "title": null,
+              "text": "Rate limiting: only so many requests per minute."
+            }
+          ]
+        }
+      ],
+      "scene": {
+        "actors": [
+          {
+            "id": "crowd",
+            "icon": "crowd",
+            "label": "Crowd",
+            "size": "medium"
+          },
+          {
+            "id": "guard",
+            "icon": "guard",
+            "label": "Bouncer",
+            "size": "medium"
+          },
+          {
+            "id": "club",
+            "icon": "mirror-ball",
+            "label": "Club",
+            "size": "medium"
+          }
+        ],
+        "beats": [
+          {
+            "place": [
+              {
+                "actor": "crowd",
+                "col": 1,
+                "row": 2
+              },
+              {
+                "actor": "guard",
+                "col": 3,
+                "row": 2
+              },
+              {
+                "actor": "club",
+                "col": 5,
+                "row": 2
+              }
+            ],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [],
+            "tag": [
+              {
+                "actor": "club",
+                "text": "= your app"
+              }
+            ]
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [],
+            "tag": [
+              {
+                "actor": "crowd",
+                "text": "= requests"
+              }
+            ]
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "guard",
+                "kind": "idea"
+              }
+            ],
+            "tag": [
+              {
+                "actor": "guard",
+                "text": "= rate limiting"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "think",
+      "narration": "Person eleven shows up. [curious] What should the bouncer say? Pause and think. [pause] He says come back in a minute. That's a 429.",
+      "steps": [
+        {
+          "cue": null,
+          "elements": [
+            {
+              "type": "text",
+              "text": "What should he say to person 11?",
+              "tone": "accent",
+              "size": "small"
+            }
+          ]
+        },
+        {
+          "cue": "Pause and think",
+          "elements": []
+        },
+        {
+          "cue": "in a minute",
+          "elements": [
+            {
+              "type": "text",
+              "text": "Come back in a minute.",
+              "tone": "good",
+              "size": "small"
+            }
+          ]
+        },
+        {
+          "cue": "429",
+          "elements": []
+        }
+      ],
+      "scene": {
+        "actors": [
+          {
+            "id": "you",
+            "icon": "customer",
+            "label": "Person 11",
+            "size": "medium"
+          },
+          {
+            "id": "guard",
+            "icon": "guard",
+            "label": "Bouncer",
+            "size": "medium"
+          },
+          {
+            "id": "club",
+            "icon": "mirror-ball",
+            "label": "Club",
+            "size": "medium"
+          }
+        ],
+        "beats": [
+          {
+            "place": [
+              {
+                "actor": "you",
+                "col": 1,
+                "row": 2
+              },
+              {
+                "actor": "guard",
+                "col": 3,
+                "row": 2
+              },
+              {
+                "actor": "club",
+                "col": 5,
+                "row": 2
+              }
+            ],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "you",
+                "kind": "question"
+              }
+            ],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [
+              {
+                "actor": "you",
+                "text": "Can I come in?"
+              }
+            ],
+            "carry": [],
+            "mark": [],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [
+              {
+                "actor": "guard",
+                "text": "Come back in a minute."
+              }
+            ],
+            "carry": [],
+            "mark": [],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "you",
+                "kind": "wait"
+              }
+            ],
+            "tag": [
+              {
+                "actor": "guard",
+                "text": "= HTTP 429"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "takeaway",
+      "narration": "[confident] Rate limiting keeps the door fair, so one noisy bot can't ruin the night.",
+      "steps": [
+        {
+          "cue": null,
+          "elements": [
+            {
+              "type": "heading",
+              "text": "One bot, one night",
+              "level": 2
+            }
+          ]
+        },
+        {
+          "cue": "door fair",
+          "elements": []
+        },
+        {
+          "cue": "noisy bot",
+          "elements": []
+        },
+        {
+          "cue": "ruin the night",
+          "elements": [
+            {
+              "type": "text",
+              "text": "Keeps the door fair for everyone.",
+              "tone": "good",
+              "size": "body"
+            }
+          ]
+        }
+      ],
+      "scene": {
+        "actors": [
+          {
+            "id": "bot",
+            "icon": "robot",
+            "label": "Noisy bot",
+            "size": "medium"
+          },
+          {
+            "id": "guard",
+            "icon": "guard",
+            "label": "Bouncer",
+            "size": "medium"
+          },
+          {
+            "id": "you",
+            "icon": "customer",
+            "label": "You",
+            "size": "medium"
+          }
+        ],
+        "beats": [
+          {
+            "place": [
+              {
+                "actor": "bot",
+                "col": 1,
+                "row": 2
+              },
+              {
+                "actor": "guard",
+                "col": 3,
+                "row": 2
+              },
+              {
+                "actor": "you",
+                "col": 5,
+                "row": 2
+              }
+            ],
+            "leave": [],
+            "say": [
+              {
+                "actor": "bot",
+                "text": "Let me in! Let me in!"
+              }
+            ],
+            "carry": [],
+            "mark": [],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [
+              {
+                "actor": "guard",
+                "text": "Not so fast."
+              }
+            ],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "bot",
+                "kind": "bad"
+              },
+              {
+                "actor": "you",
+                "kind": "good"
+              }
+            ],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "bot",
+                "kind": "wait"
+              }
+            ],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "guard",
+                "kind": "good"
+              }
+            ],
+            "tag": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "question",
+      "narration": "Per person, or everyone together? Which would you pick? Follow for more backend, explained.",
+      "steps": [
+        {
+          "cue": null,
+          "elements": [
+            {
+              "type": "callout",
+              "tone": "accent",
+              "title": "Your pick",
+              "text": "Per person, or everyone together?"
+            }
+          ]
+        },
+        {
+          "cue": "Which would",
+          "elements": [
+            {
+              "type": "text",
+              "text": "Tell us in the comments.",
+              "tone": "muted",
+              "size": "body"
+            }
+          ]
+        },
+        {
+          "cue": "Follow for more",
+          "elements": [
+            {
+              "type": "text",
+              "text": "Follow for more backend, explained.",
+              "tone": "accent",
+              "size": "body"
+            }
+          ]
+        }
+      ],
+      "scene": null
+    }
+  ],
+  "caption": {
+    "text": "What happens when 200 people rush a door and the floor fits only 50?\n\nWithout a bouncer, everyone pushes in and the night crashes. Rate limiting is that bouncer for your app: only so many requests per minute get in, and the next one is told to come back in a minute (HTTP 429).\n\nPer person, or everyone together? Which would you pick? Tell us in the comments.",
+    "hashtags": [
+      "#backend",
+      "#softwareengineering",
+      "#systemdesign",
+      "#ratelimiting",
+      "#api"
+    ]
+  },
+  "cover": {
+    "headline": "200 people, 1 door",
+    "highlight": "200",
+    "kicker": "BASICS · RATE LIMITING"
+  }
+}

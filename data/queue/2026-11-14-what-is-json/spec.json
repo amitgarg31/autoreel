@@ -1,0 +1,747 @@
+{
+  "spec_version": 1,
+  "topic_id": "what-is-json",
+  "title": "What is JSON?",
+  "target_duration_s": 50,
+  "slides": [
+    {
+      "id": "hook",
+      "narration": "[excited] You yell your order across a loud kitchen. Large pizza, no onions, two. Will it be right?",
+      "steps": [
+        {
+          "cue": null,
+          "elements": [
+            {
+              "type": "heading",
+              "text": "Ordering by shouting",
+              "level": 2
+            }
+          ]
+        },
+        {
+          "cue": "Large pizza",
+          "elements": []
+        },
+        {
+          "cue": "be right",
+          "elements": [
+            {
+              "type": "text",
+              "text": "Will it arrive correctly?",
+              "tone": "muted",
+              "size": "body"
+            }
+          ]
+        }
+      ],
+      "scene": {
+        "actors": [
+          {
+            "id": "you",
+            "icon": "customer",
+            "label": "You",
+            "size": "medium"
+          },
+          {
+            "id": "chef",
+            "icon": "chef",
+            "label": "Chef",
+            "size": "medium"
+          }
+        ],
+        "beats": [
+          {
+            "place": [
+              {
+                "actor": "you",
+                "col": 1,
+                "row": 2
+              },
+              {
+                "actor": "chef",
+                "col": 5,
+                "row": 2
+              }
+            ],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [
+              {
+                "actor": "you",
+                "text": "Large pizza, no onions, two"
+              }
+            ],
+            "carry": [],
+            "mark": [],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "chef",
+                "kind": "question"
+              }
+            ],
+            "tag": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "problem",
+      "narration": "The chef hears something else. [serious] Two onions, no pizza.",
+      "steps": [
+        {
+          "cue": null,
+          "elements": [
+            {
+              "type": "heading",
+              "text": "Wrong order",
+              "level": 2
+            }
+          ]
+        },
+        {
+          "cue": "Two onions",
+          "elements": []
+        },
+        {
+          "cue": "no pizza",
+          "elements": [
+            {
+              "type": "text",
+              "text": "Loose words get mixed up.",
+              "tone": "bad",
+              "size": "body"
+            }
+          ]
+        }
+      ],
+      "scene": {
+        "actors": [
+          {
+            "id": "you",
+            "icon": "customer",
+            "label": "You",
+            "size": "medium"
+          },
+          {
+            "id": "chef",
+            "icon": "chef",
+            "label": "Chef",
+            "size": "medium"
+          }
+        ],
+        "beats": [
+          {
+            "place": [
+              {
+                "actor": "you",
+                "col": 1,
+                "row": 2
+              },
+              {
+                "actor": "chef",
+                "col": 5,
+                "row": 2
+              }
+            ],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "chef",
+                "kind": "alert"
+              }
+            ],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [
+              {
+                "actor": "chef",
+                "text": "Two onions, no pizza?"
+              }
+            ],
+            "carry": [],
+            "mark": [],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "chef",
+                "kind": "bad"
+              },
+              {
+                "actor": "you",
+                "kind": "question"
+              }
+            ],
+            "tag": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "form",
+      "narration": "So hand over a form. Every box has a label, with your answer beside it.",
+      "steps": [
+        {
+          "cue": "Every box",
+          "elements": [
+            {
+              "type": "heading",
+              "text": "A form instead",
+              "level": 2
+            }
+          ]
+        },
+        {
+          "cue": "label",
+          "elements": []
+        },
+        {
+          "cue": "your answer",
+          "elements": []
+        }
+      ],
+      "scene": {
+        "actors": [
+          {
+            "id": "you",
+            "icon": "customer",
+            "label": "You",
+            "size": "medium"
+          },
+          {
+            "id": "form",
+            "icon": "clipboard",
+            "label": "Order form",
+            "size": "medium"
+          },
+          {
+            "id": "chef",
+            "icon": "chef",
+            "label": "Chef",
+            "size": "medium"
+          }
+        ],
+        "beats": [
+          {
+            "place": [
+              {
+                "actor": "you",
+                "col": 1,
+                "row": 2
+              },
+              {
+                "actor": "form",
+                "col": 3,
+                "row": 2
+              },
+              {
+                "actor": "chef",
+                "col": 5,
+                "row": 2
+              }
+            ],
+            "leave": [],
+            "say": [
+              {
+                "actor": "you",
+                "text": "I'll write it down."
+              }
+            ],
+            "carry": [],
+            "mark": [],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "form",
+                "kind": "idea"
+              }
+            ],
+            "tag": []
+          },
+          {
+            "place": [
+              {
+                "actor": "you",
+                "col": 2,
+                "row": 2
+              }
+            ],
+            "leave": [],
+            "say": [
+              {
+                "actor": "you",
+                "text": "Size: large"
+              }
+            ],
+            "carry": [],
+            "mark": [],
+            "tag": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "json",
+      "narration": "That filled-in form has a name. [pause] JSON. Labels left, answers right.",
+      "steps": [
+        {
+          "cue": null,
+          "elements": []
+        },
+        {
+          "cue": "JSON",
+          "elements": [
+            {
+              "type": "code",
+              "language": "json",
+              "code": "{ \"size\": \"large\", \"count\": 2 }",
+              "highlight_lines": [
+                1
+              ]
+            }
+          ]
+        },
+        {
+          "cue": "answers",
+          "elements": [
+            {
+              "type": "text",
+              "text": "Left: label. Right: answer.",
+              "tone": "accent",
+              "size": "small"
+            }
+          ]
+        }
+      ],
+      "scene": {
+        "actors": [
+          {
+            "id": "you",
+            "icon": "customer",
+            "label": "You",
+            "size": "small"
+          },
+          {
+            "id": "form",
+            "icon": "clipboard",
+            "label": "Order form",
+            "size": "medium"
+          },
+          {
+            "id": "chef",
+            "icon": "chef",
+            "label": "Chef",
+            "size": "small"
+          }
+        ],
+        "beats": [
+          {
+            "place": [
+              {
+                "actor": "you",
+                "col": 1,
+                "row": 2
+              },
+              {
+                "actor": "form",
+                "col": 3,
+                "row": 2
+              },
+              {
+                "actor": "chef",
+                "col": 5,
+                "row": 2
+              }
+            ],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [],
+            "tag": [
+              {
+                "actor": "form",
+                "text": "= JSON"
+              }
+            ]
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "form",
+                "kind": "good"
+              }
+            ],
+            "tag": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "reads",
+      "narration": "The chef doesn't guess. He finds the label, reads the answer.",
+      "steps": [
+        {
+          "cue": null,
+          "elements": [
+            {
+              "type": "heading",
+              "text": "No more guessing",
+              "level": 2
+            }
+          ]
+        },
+        {
+          "cue": "finds the label",
+          "elements": []
+        },
+        {
+          "cue": "reads the answer",
+          "elements": [
+            {
+              "type": "text",
+              "text": "Same form works everywhere.",
+              "tone": "good",
+              "size": "body"
+            }
+          ]
+        }
+      ],
+      "scene": {
+        "actors": [
+          {
+            "id": "you",
+            "icon": "customer",
+            "label": "You",
+            "size": "medium"
+          },
+          {
+            "id": "form",
+            "icon": "clipboard",
+            "label": "Order form",
+            "size": "medium"
+          },
+          {
+            "id": "chef",
+            "icon": "chef",
+            "label": "Chef",
+            "size": "medium"
+          }
+        ],
+        "beats": [
+          {
+            "place": [
+              {
+                "actor": "you",
+                "col": 1,
+                "row": 2
+              },
+              {
+                "actor": "form",
+                "col": 3,
+                "row": 2
+              },
+              {
+                "actor": "chef",
+                "col": 5,
+                "row": 2
+              }
+            ],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [
+              {
+                "actor": "chef",
+                "text": "Size? Large."
+              }
+            ],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "chef",
+                "kind": "good"
+              }
+            ],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [],
+            "tag": [
+              {
+                "actor": "you",
+                "text": "= app"
+              },
+              {
+                "actor": "chef",
+                "text": "= server"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "think",
+      "narration": "[curious] Pause and think. Why label every answer? Is 2 the pizzas, or the size? [pause] Labels end the guessing.",
+      "steps": [
+        {
+          "cue": null,
+          "elements": []
+        },
+        {
+          "cue": "every answer",
+          "elements": []
+        },
+        {
+          "cue": "Is 2",
+          "elements": [
+            {
+              "type": "text",
+              "text": "2  ?",
+              "tone": "accent",
+              "size": "small"
+            }
+          ]
+        },
+        {
+          "cue": "the size",
+          "elements": [
+            {
+              "type": "text",
+              "text": "large  ?",
+              "tone": "accent",
+              "size": "small"
+            }
+          ]
+        },
+        {
+          "cue": "Labels end",
+          "elements": [
+            {
+              "type": "text",
+              "text": "Labels end the guessing.",
+              "tone": "good",
+              "size": "small"
+            }
+          ]
+        }
+      ],
+      "scene": {
+        "actors": [
+          {
+            "id": "chef",
+            "icon": "chef",
+            "label": "Chef",
+            "size": "medium"
+          }
+        ],
+        "beats": [
+          {
+            "place": [
+              {
+                "actor": "chef",
+                "col": 3,
+                "row": 2
+              }
+            ],
+            "leave": [],
+            "say": [
+              {
+                "actor": "chef",
+                "text": "Why label every answer?"
+              }
+            ],
+            "carry": [],
+            "mark": [],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "chef",
+                "kind": "question"
+              }
+            ],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [
+              {
+                "actor": "chef",
+                "text": "2 pizzas?"
+              }
+            ],
+            "carry": [],
+            "mark": [],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [
+              {
+                "actor": "chef",
+                "text": "Or size 2?"
+              }
+            ],
+            "carry": [],
+            "mark": [],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "chef",
+                "kind": "idea"
+              }
+            ],
+            "tag": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "takeaway",
+      "narration": "[confident] JSON is a filled-in form any app can read. Where did you first meet JSON? Tell me below. Follow for more backend, explained.",
+      "steps": [
+        {
+          "cue": null,
+          "elements": [
+            {
+              "type": "heading",
+              "text": "JSON = a filled-in form",
+              "level": 1
+            }
+          ]
+        },
+        {
+          "cue": "any app",
+          "elements": [
+            {
+              "type": "flow",
+              "direction": "horizontal",
+              "nodes": [
+                {
+                  "id": "l",
+                  "label": "Label",
+                  "tone": "accent"
+                },
+                {
+                  "id": "a",
+                  "label": "Answer",
+                  "tone": "good"
+                },
+                {
+                  "id": "r",
+                  "label": "Any app reads it",
+                  "tone": "default"
+                }
+              ],
+              "edges": [
+                {
+                  "from": "l",
+                  "to": "a",
+                  "label": null
+                },
+                {
+                  "from": "a",
+                  "to": "r",
+                  "label": null
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "cue": "first meet",
+          "elements": [
+            {
+              "type": "callout",
+              "tone": "accent",
+              "title": "Tell me below",
+              "text": "Where did you first meet JSON?"
+            }
+          ]
+        }
+      ],
+      "scene": null
+    }
+  ],
+  "caption": {
+    "text": "Ever shouted an order across a loud kitchen and hoped it came out right?\n\nApps have the same problem when they swap data. JSON fixes it: it is a filled-in form where every answer has a label, so any app can read it without guessing.\n\nWhere did you first meet JSON? Tell us in the comments.",
+    "hashtags": [
+      "#json",
+      "#backend",
+      "#programming",
+      "#webdev",
+      "#api"
+    ]
+  },
+  "cover": {
+    "headline": "Two onions, no pizza?",
+    "highlight": "no pizza",
+    "kicker": "BASICS · JSON"
+  }
+}

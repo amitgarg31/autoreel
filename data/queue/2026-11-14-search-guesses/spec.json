@@ -1,0 +1,572 @@
+{
+  "spec_version": 1,
+  "topic_id": "search-guesses",
+  "title": "How the search box guesses your words",
+  "target_duration_s": 48,
+  "slides": [
+    {
+      "id": "hook",
+      "narration": "[excited] You typed two words, and it finished your sentence. Spooky? Nope. Someone sorted first.",
+      "steps": [
+        {
+          "cue": null,
+          "elements": []
+        },
+        {
+          "cue": "your sentence",
+          "elements": []
+        },
+        {
+          "cue": "sorted first",
+          "elements": []
+        }
+      ],
+      "scene": {
+        "actors": [
+          {
+            "id": "you",
+            "icon": "customer",
+            "label": "You",
+            "size": "medium"
+          },
+          {
+            "id": "box",
+            "icon": "magnifier",
+            "label": "Search box",
+            "size": "medium"
+          },
+          {
+            "id": "drawer",
+            "icon": "card-file-box",
+            "label": "Drawer",
+            "size": "medium"
+          }
+        ],
+        "beats": [
+          {
+            "place": [
+              {
+                "actor": "you",
+                "col": 1,
+                "row": 2
+              },
+              {
+                "actor": "box",
+                "col": 3,
+                "row": 2
+              }
+            ],
+            "leave": [],
+            "say": [
+              {
+                "actor": "box",
+                "text": "how to"
+              }
+            ],
+            "carry": [],
+            "mark": [],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [
+              {
+                "actor": "box",
+                "text": "how to tie a tie"
+              }
+            ],
+            "carry": [],
+            "mark": [],
+            "tag": []
+          },
+          {
+            "place": [
+              {
+                "actor": "drawer",
+                "col": 5,
+                "row": 2
+              }
+            ],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "drawer",
+                "kind": "idea"
+              }
+            ],
+            "tag": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "problem",
+      "narration": "Picture ten million searches in one messy drawer. Checking them all on every key? Way too slow.",
+      "steps": [
+        {
+          "cue": null,
+          "elements": []
+        },
+        {
+          "cue": "messy drawer",
+          "elements": []
+        },
+        {
+          "cue": "Way too slow",
+          "elements": [
+            {
+              "type": "text",
+              "text": "Scan everything, on every key press",
+              "tone": "bad",
+              "size": "body"
+            }
+          ]
+        }
+      ],
+      "scene": {
+        "actors": [
+          {
+            "id": "you",
+            "icon": "customer",
+            "label": "You",
+            "size": "medium"
+          },
+          {
+            "id": "box",
+            "icon": "magnifier",
+            "label": "Search box",
+            "size": "medium"
+          },
+          {
+            "id": "drawer",
+            "icon": "card-file-box",
+            "label": "Drawer",
+            "size": "medium"
+          }
+        ],
+        "beats": [
+          {
+            "place": [
+              {
+                "actor": "you",
+                "col": 1,
+                "row": 2
+              },
+              {
+                "actor": "box",
+                "col": 3,
+                "row": 2
+              }
+            ],
+            "leave": [],
+            "say": [
+              {
+                "actor": "you",
+                "text": "h"
+              }
+            ],
+            "carry": [],
+            "mark": [],
+            "tag": []
+          },
+          {
+            "place": [
+              {
+                "actor": "drawer",
+                "col": 5,
+                "row": 2
+              }
+            ],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "drawer",
+                "kind": "alert"
+              }
+            ],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [
+              {
+                "actor": "you",
+                "text": "Still loading..."
+              }
+            ],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "box",
+                "kind": "wait"
+              }
+            ],
+            "tag": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "fix",
+      "narration": "[pause] Here's the trick. File searches by their first letters, the prefix. Each letter shrinks the pile.",
+      "steps": [
+        {
+          "cue": null,
+          "elements": []
+        },
+        {
+          "cue": "first letters",
+          "elements": []
+        },
+        {
+          "cue": "the prefix",
+          "elements": []
+        },
+        {
+          "cue": "Each letter",
+          "elements": [
+            {
+              "type": "flow",
+              "direction": "horizontal",
+              "nodes": [
+                {
+                  "id": "a",
+                  "label": "h: huge",
+                  "tone": "muted"
+                },
+                {
+                  "id": "b",
+                  "label": "ho: less",
+                  "tone": "default"
+                },
+                {
+                  "id": "c",
+                  "label": "how: few",
+                  "tone": "good"
+                }
+              ],
+              "edges": [
+                {
+                  "from": "a",
+                  "to": "b",
+                  "label": null
+                },
+                {
+                  "from": "b",
+                  "to": "c",
+                  "label": null
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "cue": "shrinks the pile",
+          "elements": []
+        }
+      ],
+      "scene": {
+        "actors": [
+          {
+            "id": "you",
+            "icon": "customer",
+            "label": "You",
+            "size": "medium"
+          },
+          {
+            "id": "box",
+            "icon": "magnifier",
+            "label": "Search box",
+            "size": "medium"
+          },
+          {
+            "id": "drawer",
+            "icon": "card-file-box",
+            "label": "Drawer",
+            "size": "medium"
+          }
+        ],
+        "beats": [
+          {
+            "place": [
+              {
+                "actor": "you",
+                "col": 1,
+                "row": 2
+              },
+              {
+                "actor": "box",
+                "col": 3,
+                "row": 2
+              },
+              {
+                "actor": "drawer",
+                "col": 5,
+                "row": 2
+              }
+            ],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [
+              {
+                "actor": "you",
+                "text": "h"
+              }
+            ],
+            "carry": [],
+            "mark": [],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [],
+            "tag": [
+              {
+                "actor": "drawer",
+                "text": "= by prefix"
+              }
+            ]
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [
+              {
+                "actor": "you",
+                "text": "how"
+              }
+            ],
+            "carry": [],
+            "mark": [],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [
+              {
+                "actor": "box",
+                "text": "how to tie a tie"
+              }
+            ],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "drawer",
+                "kind": "good"
+              }
+            ],
+            "tag": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "think",
+      "narration": "[curious] You typed how to. How many searches did we scan?",
+      "steps": [
+        {
+          "cue": null,
+          "elements": [
+            {
+              "type": "heading",
+              "text": "How many searches did we scan?",
+              "level": 2
+            },
+            {
+              "type": "text",
+              "text": "You typed: how to",
+              "tone": "muted",
+              "size": "body"
+            }
+          ]
+        },
+        {
+          "cue": "did we scan",
+          "elements": [
+            {
+              "type": "text",
+              "text": "Zero? Six? Ten million?",
+              "tone": "accent",
+              "size": "body"
+            }
+          ]
+        }
+      ],
+      "scene": null
+    },
+    {
+      "id": "reveal",
+      "narration": "[pause] Zero. Six hops, one per character.",
+      "steps": [
+        {
+          "cue": null,
+          "elements": [
+            {
+              "type": "heading",
+              "text": "Zero scans. Six hops.",
+              "level": 1
+            }
+          ]
+        },
+        {
+          "cue": "per",
+          "elements": [
+            {
+              "type": "text",
+              "text": "h · o · w",
+              "tone": "accent",
+              "size": "body"
+            }
+          ]
+        },
+        {
+          "cue": "character",
+          "elements": [
+            {
+              "type": "text",
+              "text": "space · t · o",
+              "tone": "accent",
+              "size": "body"
+            }
+          ]
+        }
+      ],
+      "scene": null
+    },
+    {
+      "id": "code",
+      "narration": "Each hop is one lookup. No match? Return nothing. Otherwise, read the waiting list. That tree is a trie.",
+      "steps": [
+        {
+          "cue": null,
+          "elements": [
+            {
+              "type": "code",
+              "language": "python",
+              "code": "def suggest(root, typed):\n    node = root\n    for ch in typed:\n        node = node.kids.get(ch)\n        if node is None:\n            return []\n    return node.top",
+              "highlight_lines": [
+                4
+              ]
+            }
+          ]
+        },
+        {
+          "cue": "No match",
+          "elements": [
+            {
+              "type": "text",
+              "text": "Missing letter: return nothing",
+              "tone": "bad",
+              "size": "small"
+            }
+          ]
+        },
+        {
+          "cue": "waiting list",
+          "elements": [
+            {
+              "type": "text",
+              "text": "node.top: popular searches, ready",
+              "tone": "good",
+              "size": "small"
+            }
+          ]
+        },
+        {
+          "cue": "a trie",
+          "elements": [
+            {
+              "type": "text",
+              "text": "A tree of letters is a trie",
+              "tone": "accent",
+              "size": "small"
+            }
+          ]
+        }
+      ],
+      "scene": null
+    },
+    {
+      "id": "takeaway",
+      "narration": "[confident] Sort by first letters, and every key shrinks the guess list. What's the spookiest thing your search box ever guessed? Tell me below. Follow for more backend, explained.",
+      "steps": [
+        {
+          "cue": null,
+          "elements": [
+            {
+              "type": "heading",
+              "text": "Sort first.",
+              "level": 1
+            }
+          ]
+        },
+        {
+          "cue": "every key",
+          "elements": [
+            {
+              "type": "text",
+              "text": "Each key press: one hop down the tree.",
+              "tone": "good",
+              "size": "body"
+            }
+          ]
+        },
+        {
+          "cue": "spookiest thing",
+          "elements": [
+            {
+              "type": "callout",
+              "tone": "accent",
+              "title": "Tell me in the comments",
+              "text": "What's the spookiest thing your search box ever guessed? Tell me below."
+            }
+          ]
+        },
+        {
+          "cue": "Follow for more",
+          "elements": [
+            {
+              "type": "text",
+              "text": "Follow for more backend, explained.",
+              "tone": "muted",
+              "size": "small"
+            }
+          ]
+        }
+      ],
+      "scene": null
+    }
+  ],
+  "caption": {
+    "text": "How does a search box finish your sentence after just two words?\n\nIt does not scan ten million searches on every key. Searches are filed by their first letters (the prefix), so each letter shrinks the pile. Typing \"how to\" takes six hops, one per character, and zero scans. That tree of letters is a trie.\n\nWhat's the spookiest thing your search box ever guessed? Tell me below.",
+    "hashtags": [
+      "#backend",
+      "#softwareengineering",
+      "#datastructures",
+      "#autocomplete",
+      "#trie"
+    ]
+  },
+  "cover": {
+    "headline": "Mind-reading box?",
+    "highlight": "Mind-reading",
+    "kicker": "BACKEND · SEARCH"
+  }
+}
