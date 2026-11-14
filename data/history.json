@@ -647,7 +647,7 @@
     {
       "reel_id": "2026-11-13-what-is-an-api",
       "topic_id": "what-is-an-api",
-      "status": "queued",
+      "status": "published",
       "generated_at": "2026-11-13T22:59:24.589296Z",
       "model": "claude-sonnet-5-5",
       "fact_check": {
@@ -660,7 +660,13 @@
         "rounds": 2
       },
       "skip_reason": null,
-      "publications": {},
+      "publications": {
+        "instagram": {
+          "media_id": "18360452065171984",
+          "permalink": "https://www.instagram.com/reel/Dfu5CRfEnTA/",
+          "published_at": "2026-11-14T18:52:30.766207Z"
+        }
+      },
       "errors": [],
       "dry_run": false
     },
