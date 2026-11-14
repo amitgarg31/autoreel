@@ -782,6 +782,25 @@
       "publications": {},
       "errors": [],
       "dry_run": false
+    },
+    {
+      "reel_id": null,
+      "topic_id": "monolith-vs-microservices",
+      "status": "failed",
+      "generated_at": "2026-11-14T13:10:56.841667Z",
+      "model": null,
+      "fact_check": null,
+      "review": null,
+      "skip_reason": null,
+      "publications": {},
+      "errors": [
+        {
+          "at": "2026-11-14T13:10:56.841667Z",
+          "stage": "script",
+          "message": "no valid ReelSpec after 4 attempts: slide 'takeaway' shows nothing new for 5.4 s; add a cued build step or shorten its narration so something lands at least every 4.5 s"
+        }
+      ],
+      "dry_run": false
     }
   ]
 }
