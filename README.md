@@ -85,9 +85,15 @@ flowchart LR
   one reel. The picker spreads reels across branches and never repeats a topic. To run a
   themed week, set `generate.focus` to topic or branch ids and `generate.focus_until` to a
   date: those topics are picked first until then.
-- **Two tracks:** *Backend basics* for freshers, where every idea is acted out as a real-life
-  story with 3D icons (an API is a waiter, a cache is your fridge) before its tech name; and
-  *Software engineering*, the deeper backend topics with code and diagrams.
+- **Three tracks:**
+  - *How your apps really work*: relatable moments such as Tatkal booking at 10 AM, one item
+    left with 100 buyers, or a UPI payment stuck on pending, acted out and then explained;
+  - *Backend basics* for freshers, where every idea is acted out as a real-life story with 3D
+    icons (an API is a waiter, a cache is your fridge) before its tech name;
+  - *Software engineering*, the deeper backend topics with code and diagrams.
+
+  `generate.focus` is set to the first two, so the deeper topics only fill gaps. With a
+  focus set, weekly research tops up and adds to the focused branches only.
 - **Weekly research:** when fewer than three weeks of fresh topics remain, the weekly run
   first has Claude search the web for what backend engineers are learning and being asked
   right now: recent postmortems, interview questions, new releases. It then adds about ten new

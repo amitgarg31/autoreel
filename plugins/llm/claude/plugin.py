@@ -164,6 +164,8 @@ def _text(response: Any) -> str:
 def _schema_instruction(schema: dict[str, Any]) -> str:
     return (
         "\n\nReply with one JSON object and nothing else: no code fences, no commentary. "
+        "Inside string values, write quotations with single quotes ('like this') so no double "
+        "quote is left unescaped. "
         f"It must match this JSON Schema:\n{json.dumps(schema, separators=(',', ':'))}"
     )
 

@@ -127,3 +127,19 @@ def test_a_healthy_backlog_skips_research(research_root: Path) -> None:
     original = (research_root / "config/topics.json").read_text()
     generate(load_settings(research_root, dry_run=False), now=NOW)
     assert (research_root / "config/topics.json").read_text() == original
+
+
+def test_a_focus_counts_and_grows_only_its_own_branches(llm_context: PluginContext) -> None:
+    tree = load_topic_tree(FIXTURES / "topics_small.json")
+    assert fresh_leaf_count(tree, History(), focus=["frontend"]) == 2
+    llm = ScriptedLLM(
+        llm_context,
+        [
+            "- Notes: hydration bugs on sale day (source: example.com)",
+            {"topics": [_topic("apis", "etags")]},
+            {"topics": [_topic("frontend", "islands")]},
+        ],
+    )
+    added = research(llm, tree, count=1, max_attempts=2, focus=["frontend"])
+    assert [t.branch_id for t in added] == ["frontend"]
+    assert "unknown branch_id values ['apis']" in llm.requests[2].messages[-1].content

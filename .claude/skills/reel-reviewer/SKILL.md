@@ -21,6 +21,9 @@ You receive:
    - Good: 2–5 huge words, a curiosity gap or a shocking number, one accented punch word.
    - Bad: a dry topic name, small text, or too many words.
 2. **hook.** Do the first slide and its first sentence create tension in under 2 seconds?
+   The strongest hooks are moments the viewer has lived (Tatkal at 10 AM, one item left and
+   100 buyers, a payment stuck on pending). An abstract engineering term as the hook scores
+   5 or less.
    - Good: a pain point, a surprising claim or a direct question.
    - Bad: a definition, or "In this video…".
 3. **visual_pacing.** Does something new land on screen at least every 3 seconds? Use the

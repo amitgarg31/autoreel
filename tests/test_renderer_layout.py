@@ -145,3 +145,17 @@ def test_cover_highlight_must_come_from_the_headline() -> None:
 
     with pytest.raises(ValueError, match="must be words from the headline"):
         Cover(headline="Charged twice?", highlight="refund")
+
+
+@pytest.mark.parametrize(
+    ("headline", "highlight"),
+    [("1,000 requests, one miss", "1,000"), ("Read-heavy? Cache it", "heavy")],
+)
+def test_cover_highlights_words_inside_punctuated_tokens(headline: str, highlight: str) -> None:
+    from autoreel.schemas.reel_spec import Cover
+    from plugins.renderer.slides.cover import draw_cover
+
+    image = draw_cover(
+        Cover(headline=headline, highlight=highlight), load_theme("default"), "T", "@me"
+    )
+    assert image.size == (1080, 1920)

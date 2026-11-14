@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import json
 import logging
+from collections.abc import Collection, Iterator
 from pathlib import Path
 from typing import Any
 
@@ -18,25 +19,28 @@ from pydantic import BaseModel, ConfigDict, Field
 from autoreel.schemas.history import History
 from autoreel.schemas.topics import SLUG_PATTERN, TopicNode, TopicTree
 from autoreel.scripting import ask_json
-from autoreel.topics import iter_leaves
+from autoreel.topics import is_under, iter_leaves
 from plugins.base import LLMPlugin, LLMRequest, Message
 
 log = logging.getLogger(__name__)
 
-RESEARCH_SYSTEM = """You research topics for a short-video series that teaches backend
-engineering to developers worldwide, from students to engineers with about three years of
-experience. Search the web for what this audience is learning, struggling with, and being asked
-in interviews right now. Look at recent engineering-blog posts and incident postmortems,
-frequently asked system-design and backend interview questions, and notable releases of
-databases, queues and frameworks. Write concise notes: one bullet per idea, each with why it
-matters now and its source. Prefer ideas that explain one concrete mechanism over news."""
+RESEARCH_SYSTEM = """You research topics for a short-video series that explains how the apps
+people use every day work behind the scenes, for students, freshers and developers worldwide,
+with many viewers in India. The reels that do best start from a moment the viewer has lived:
+Tatkal booking at 10 AM, the last item in a sale with 100 buyers, a UPI payment stuck on
+pending, the delivery rider's dot moving on the map. Search the web for such moments: viral app
+outages and rush events, festival sales, ticket drops, payment glitches, and the questions
+people ask about why an app behaved the way it did. Write concise notes: one bullet per idea,
+naming the everyday moment, the system mechanism behind it, and a source. Prefer relatable
+moments over niche infrastructure, and one concrete mechanism over news."""
 
-PROPOSE_SYSTEM = """You plan a series of 40-55 second explainer reels on backend engineering.
-Turn research notes into new reel topics. Each topic is one specific, teachable idea (a
-mechanism, a bug pattern, an interview question), never a broad area or a news item. Place
-each under the existing branch where it fits best, spread them across branches, and never
-repeat or lightly reword an existing topic. Ids are lowercase slugs like "cursor-pagination".
-Descriptions say what the reel shows in one or two sentences."""
+PROPOSE_SYSTEM = """You plan a series of 40-55 second explainer reels about how everyday apps
+work behind the scenes. Turn research notes into new reel topics. Each topic opens on one
+relatable moment (booking, buying, paying, ordering food, chatting, streaming) and explains
+the one mechanism behind it, never a broad area or a news item. Favour the branches about
+real-world apps and basics; use the deeper engineering branches only for ideas a fresher could
+still follow. Never repeat or lightly reword an existing topic. Ids are lowercase slugs like
+"tatkal-booking-rush". Descriptions say what the reel shows in one or two sentences."""
 
 
 class ResearchedLeaf(BaseModel):
@@ -55,9 +59,14 @@ class ResearchResult(BaseModel):
     topics: list[ResearchedLeaf] = Field(min_length=1, max_length=20)
 
 
-def fresh_leaf_count(tree: TopicTree, history: History) -> int:
+def fresh_leaf_count(tree: TopicTree, history: History, focus: Collection[str] = ()) -> int:
+    """Leaves not yet made; with a focus, only those under it count."""
     settled = history.settled_topic_ids()
-    return sum(1 for leaf in iter_leaves(tree) if leaf.id not in settled)
+    return sum(
+        1
+        for leaf in iter_leaves(tree)
+        if leaf.id not in settled and (not focus or is_under(leaf, focus))
+    )
 
 
 def leaf_branches(tree: TopicTree) -> list[tuple[TopicNode, int]]:
@@ -72,9 +81,17 @@ def leaf_branches(tree: TopicTree) -> list[tuple[TopicNode, int]]:
 
 
 def research(
-    llm: LLMPlugin, tree: TopicTree, count: int, max_attempts: int
+    llm: LLMPlugin,
+    tree: TopicTree,
+    count: int,
+    max_attempts: int,
+    focus: Collection[str] = (),
 ) -> list[ResearchedLeaf]:
+    """With a focus, new topics go under the focused branches (all of them if none qualify)."""
     branches = leaf_branches(tree)
+    if focus:
+        focused = {node.id for root in tree.topics for node in _subtrees(root, focus)}
+        branches = [(node, size) for node, size in branches if node.id in focused] or branches
     if not branches:
         raise ValueError("the topic tree has no branch of leaves to add topics to")
     existing = {node.id for root in tree.topics for node in root.walk()}
@@ -103,7 +120,7 @@ def research(
     prompt = (
         f"Research notes:\n{notes}\n\nBranches you can add to:\n{branch_list}\n\n"
         f"Topics that already exist (do not repeat them):\n{titles}\n\n"
-        f"Propose {count} new topics, favouring branches with fewer topics."
+        f"Propose {count} new topics, mostly relatable everyday-app moments."
     )
     branch_ids = {node.id for node, _ in branches}
 
@@ -120,6 +137,14 @@ def research(
 
     result, _ = ask_json(llm, PROPOSE_SYSTEM, prompt, ResearchResult, valid, max_attempts)
     return result.topics[:count]
+
+
+def _subtrees(node: TopicNode, focus: Collection[str]) -> Iterator[TopicNode]:
+    if node.id in focus:
+        yield from node.walk()
+        return
+    for child in node.children or []:
+        yield from _subtrees(child, focus)
 
 
 def add_to_tree(topics_file: Path, leaves: list[ResearchedLeaf]) -> None:

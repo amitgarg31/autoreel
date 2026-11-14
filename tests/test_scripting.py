@@ -257,3 +257,45 @@ def test_review_rounds_zero_turns_the_review_off(
         reviewer=never,
     )
     assert _write(writer).review is None
+
+
+def test_a_long_reel_is_sent_back_then_accepted_when_retries_run_out(
+    context: PluginContext, idempotency_spec_data: dict
+) -> None:
+    config = GenerateConfig(max_duration_s=10)
+    llm = ScriptedLLM(
+        context, [idempotency_spec_data] * config.max_spec_retries + [APPROVE, CAPTION]
+    )
+    writer = ScriptWriter(
+        llm, FakeRenderer(context), Skills("W", "C", "CAP"), config, BrandConfig()
+    )
+    script = _write(writer)
+    assert "the reel runs about" in llm.requests[1].messages[-1].content
+    assert script.spec.title == idempotency_spec_data["title"]
+
+
+def test_layout_problems_are_never_waved_through(
+    context: PluginContext, idempotency_spec_data: dict
+) -> None:
+    attempts = GenerateConfig().max_spec_retries
+    FakeRenderer.layout_issues = [[LayoutIssue("fix", 2, "content is 1200px tall")]] * attempts
+    writer, _ = _writer(context, [idempotency_spec_data] * attempts)
+    with pytest.raises(ScriptError, match="content is 1200px tall"):
+        _write(writer)
+
+
+def test_a_failed_revision_keeps_the_checked_script(
+    context: PluginContext, idempotency_spec_data: dict
+) -> None:
+    attempts = GenerateConfig().max_spec_retries
+    replies = [idempotency_spec_data, APPROVE, *["not json"] * attempts, CAPTION]
+    writer = ScriptWriter(
+        ScriptedLLM(context, replies),
+        FakeRenderer(context),
+        Skills("W", "C", "CAP"),
+        GenerateConfig(),
+        BrandConfig(),
+        reviewer=lambda spec: _review("revise", ["punchier"], score=5),
+    )
+    script = _write(writer)
+    assert script.spec.title == idempotency_spec_data["title"]

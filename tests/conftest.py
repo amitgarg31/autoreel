@@ -5,6 +5,7 @@ import shutil
 from pathlib import Path
 
 import pytest
+import yaml
 
 from autoreel.schemas.reel_spec import ReelSpec
 
@@ -53,6 +54,11 @@ def project_root(tmp_path: Path) -> Path:
     shutil.copytree(REPO_ROOT / "config", tmp_path / "config")
     (tmp_path / "data" / "queue").mkdir(parents=True)
     shutil.copy(FIXTURES / "topics_small.json", tmp_path / "config" / "topics.json")
+    # The repo's editorial focus names branches the small fixture tree doesn't have.
+    settings_file = tmp_path / "config" / "settings.yaml"
+    document = yaml.safe_load(settings_file.read_text())
+    document["generate"]["focus"] = []
+    settings_file.write_text(yaml.safe_dump(document))
     return tmp_path
 
 

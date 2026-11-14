@@ -102,9 +102,12 @@ def _highlight_runs(line: list[_Token]) -> list[tuple[int, int]]:
 def _tokens(cover: Cover) -> list[_Token]:
     target = words(cover.highlight)
     raw = cover.headline.split()
-    normalised = [(words(token) or [""])[0] for token in raw]
-    start = next(i for i in range(len(raw)) if normalised[i : i + len(target)] == target)
-    lit = set(range(start, start + len(target)))
+    # A token like "1,000" or "read-heavy" holds several words; light every token that owns
+    # one of the highlighted words. The schema guarantees the highlight is in the headline.
+    owners = [index for index, token in enumerate(raw) for _ in words(token)]
+    flat = words(cover.headline)
+    start = next(i for i in range(len(flat)) if flat[i : i + len(target)] == target)
+    lit = {owners[i] for i in range(start, start + len(target))}
     return [_Token(token, index in lit) for index, token in enumerate(raw)]
 
 

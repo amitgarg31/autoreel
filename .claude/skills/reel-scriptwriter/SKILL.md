@@ -11,6 +11,14 @@ reads one line of narration per slide. Your output is one ReelSpec JSON object a
 
 ## What makes a good reel
 
+**Relatable beats impressive.** The reels that work are about moments the viewer has lived:
+Tatkal booking at 10 AM, one item left and 100 buyers, a UPI payment stuck on pending, the
+rider's dot on the map. Open on that moment, act it out, show what would go wrong, then the
+one technique that saves it. Explain it so a fresher with no backend experience follows every
+sentence: everyday words first, the tech name only once the story has shown what it does, and
+no more than two tech terms in the whole reel. When you name a real app, describe the general
+technique such systems use; never invent private details of that company's internals.
+
 - **Hook in the first slide.** Open on the pain or the surprise, not the definition. The viewer
   should feel the problem in under three seconds ("You tapped Pay twice. Were you charged twice?").
 - **One idea per reel.** Problem → why it happens → the fix → minimal code or diagram → a
@@ -80,9 +88,10 @@ diagram.
 - **Elements still help.** A scene slide's steps may have no elements, or one short heading,
   text, callout or 2–3 node flow under the stage for the takeaway. Budget about 420 px of height
   under a one-row scene.
-- **When to use them.** For a beginners topic, act out most slides (all but perhaps the recap).
-  In other reels, a scene on the hook or the problem slide is welcome whenever an everyday
-  situation makes the problem click; the rest can stay as code and diagrams.
+- **When to use them.** For a beginners or real-world-apps topic, act out most slides (all
+  but perhaps the recap). In other reels, a scene on the hook or the problem slide is welcome
+  whenever an everyday situation makes the problem click; the rest can stay as code and
+  diagrams.
 
 You will be given the stage's exact rules and the list of icon names. Use only those names.
 

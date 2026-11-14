@@ -7,6 +7,198 @@
   },
   "topics": [
     {
+      "id": "real-world",
+      "title": "How your apps really work",
+      "description": "Relatable systems from apps the viewer uses every day: train and movie booking, sales, payments, food delivery, cabs, chat. Open on a moment the viewer has lived (Tatkal at 10 AM, the last item in a sale), act it out as a scene, show what would go wrong, then the technique that saves it. Explain the general technique such systems use; never claim private details of a named company's internals unless they are public.",
+      "angle": "a moment you've lived → what would break → how the system handles it → comment question",
+      "children": [
+        {
+          "id": "booking-and-buying",
+          "title": "Booking and buying",
+          "description": "Many people want the same few seats or items at the same moment.",
+          "children": [
+            {
+              "id": "tatkal-booking-rush",
+              "title": "How Tatkal survives 10 AM",
+              "description": "At 10 AM lakhs of people hit Book for a few hundred Tatkal seats. Show the rush, why the site would collapse or double-book, and how a queue, rate limits and locking each seat keep it fair.",
+              "angle": "Tatkal at 10 AM: the rush, the crash, the fix"
+            },
+            {
+              "id": "last-item-100-buyers",
+              "title": "1 item left, 100 buyers",
+              "description": "One phone left in stock and 100 people tap Buy together. Show how two of them could both 'win', and how an atomic stock decrement or a row lock lets exactly one succeed.",
+              "angle": "the last item in a sale"
+            },
+            {
+              "id": "seat-held-10-minutes",
+              "title": "Why your seat is held for 10 minutes",
+              "description": "When you pick a movie or bus seat it is reserved for you for a few minutes. Show the temporary hold with an expiry, and what happens when the timer runs out.",
+              "angle": "picking a movie seat"
+            },
+            {
+              "id": "waiting-list-moves-up",
+              "title": "How a waiting list moves up",
+              "description": "Your train ticket says WL 12, then RAC, then confirmed. Show the waiting list as a queue that promotes people when someone cancels.",
+              "angle": "watching your WL number drop"
+            },
+            {
+              "id": "flash-sale-rush",
+              "title": "How big sales survive the rush",
+              "description": "Sale day: millions open the app at midnight. Show the virtual waiting room, caching the product page, and adding servers ahead of time.",
+              "angle": "midnight sale day"
+            },
+            {
+              "id": "coupon-works-once",
+              "title": "Why a coupon works only once",
+              "description": "Two phones apply the same one-time coupon at the same second. Show how a unique redemption record makes only one of them succeed.",
+              "angle": "sharing a coupon code with a friend"
+            },
+            {
+              "id": "why-captcha-on-booking",
+              "title": "Why booking sites show a CAPTCHA",
+              "description": "Bots grab Tatkal tickets in milliseconds. Show bots vs humans and how CAPTCHAs and rate limits keep the counter fair.",
+              "angle": "bots vs you at 10 AM"
+            },
+            {
+              "id": "price-changed-at-checkout",
+              "title": "Why the price changed at checkout",
+              "description": "The list showed one price, checkout shows another. Show the cached price on the list vs the live price checked when you pay.",
+              "angle": "a surprise at checkout"
+            }
+          ]
+        },
+        {
+          "id": "payments",
+          "title": "Payments",
+          "description": "What happens to your money between tapping Pay and seeing Success.",
+          "children": [
+            {
+              "id": "upi-in-2-seconds",
+              "title": "A UPI payment in 2 seconds",
+              "description": "Show the journey of one UPI payment: your app, your bank, the UPI switch, the receiver's bank, and back, as a relay of messengers.",
+              "angle": "paying for chai with UPI"
+            },
+            {
+              "id": "debited-but-failed",
+              "title": "Money debited but payment failed?",
+              "description": "Your bank says debited, the app says failed. Show the timeout in the middle, the pending state, and how reconciliation refunds or completes it.",
+              "angle": "the scariest payment screen"
+            },
+            {
+              "id": "atm-never-pays-twice",
+              "title": "Why the ATM never pays twice",
+              "description": "Show how a withdrawal records the debit and the cash dispense together, and reverses the debit if the cash never comes out.",
+              "angle": "the ATM that went silent"
+            },
+            {
+              "id": "double-tap-pay",
+              "title": "Tapping Pay twice",
+              "description": "Show why tapping Pay twice on a slow network does not charge twice: the request carries a unique key the server remembers.",
+              "angle": "the impatient double tap"
+            }
+          ]
+        },
+        {
+          "id": "on-the-move",
+          "title": "Food, cabs and maps",
+          "description": "Apps that move people and parcels around the city.",
+          "children": [
+            {
+              "id": "delivery-partner-assignment",
+              "title": "How a delivery partner is chosen",
+              "description": "Your food order needs a rider. Show finding riders near the restaurant, offering the order, and retrying with the next rider if one declines.",
+              "angle": "who picks up your biryani"
+            },
+            {
+              "id": "live-rider-tracking",
+              "title": "How the rider's dot moves live",
+              "description": "Show the rider's phone sending its location every few seconds and your app receiving updates over a live connection.",
+              "angle": "watching the rider's dot"
+            },
+            {
+              "id": "cab-matching",
+              "title": "How a cab finds you",
+              "description": "Show the app searching nearby drivers on a grid of the city, picking the best one, and handling a driver who rejects.",
+              "angle": "booking a cab in the rain"
+            },
+            {
+              "id": "surge-pricing",
+              "title": "Why cabs cost 2x when it rains",
+              "description": "Show demand rising while drivers stay the same, and how a price multiplier balances them.",
+              "angle": "rain, office time, 2x fare"
+            },
+            {
+              "id": "maps-traffic",
+              "title": "How Maps knows there's traffic",
+              "description": "Show many phones on one road reporting their speed, and the map turning that road red.",
+              "angle": "the red road on your map"
+            },
+            {
+              "id": "delivery-date-estimate",
+              "title": "How the app knows it arrives Thursday",
+              "description": "Show the nearest warehouse with stock, the cutoff time for today's truck, and the travel time adding up to a delivery date.",
+              "angle": "Arrives Thursday"
+            }
+          ]
+        },
+        {
+          "id": "everyday-apps",
+          "title": "Everyday apps",
+          "description": "Chat, video, login and notifications.",
+          "children": [
+            {
+              "id": "otp-login",
+              "title": "How OTP login works",
+              "description": "Show the server making a 6-digit code, saving it with an expiry, sending it by SMS, and checking it, plus why it stops you after a few wrong tries.",
+              "angle": "waiting for the OTP"
+            },
+            {
+              "id": "whatsapp-ticks",
+              "title": "What the ticks really mean",
+              "description": "One grey tick, two grey ticks, two blue ticks: show each acknowledgement travelling back from the server and the other phone.",
+              "angle": "the blue ticks"
+            },
+            {
+              "id": "messages-while-offline",
+              "title": "Messages sent while your phone was off",
+              "description": "Show the server holding your messages in a queue and delivering them the moment your phone reconnects.",
+              "angle": "turning on your phone after a flight"
+            },
+            {
+              "id": "cricket-stream-crores",
+              "title": "How crores watch one match live",
+              "description": "Show one video feed copied to servers near every city, and the stream switching quality when your network drops.",
+              "angle": "the final over, everyone watching"
+            },
+            {
+              "id": "like-count-jumps",
+              "title": "Why like counts jump around",
+              "description": "Show many servers counting likes separately and adding them up later, so the number you see can lag.",
+              "angle": "refreshing your post's likes"
+            },
+            {
+              "id": "search-guesses",
+              "title": "How the search box guesses your words",
+              "description": "Show popular searches stored by their first letters, so each letter you type narrows the suggestions instantly.",
+              "angle": "typing 'how to'"
+            },
+            {
+              "id": "one-notification-to-millions",
+              "title": "One notification to millions of phones",
+              "description": "Show a sale alert going into a queue, split into batches, and sent by many workers at once.",
+              "angle": "everyone's phone buzzing at once"
+            },
+            {
+              "id": "reset-link-expires",
+              "title": "Why reset links expire",
+              "description": "Show the reset link carrying a secret token that the server accepts only once and only for a few minutes.",
+              "angle": "the forgot-password email"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "basics",
       "title": "Backend basics",
       "description": "For freshers and complete beginners. Every idea is first acted out as an everyday real-life story with scenes (icons on a stage), then each character is mapped to its tech name. No jargon before the analogy, no code unless a single tiny line truly helps.",

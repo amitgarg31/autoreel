@@ -23,7 +23,8 @@ ModelT = TypeVar("ModelT", bound=BaseModel)
 log = logging.getLogger(__name__)
 
 # Enough for a full ReelSpec inside a fact-check reply, with room for adaptive thinking.
-MAX_TOKENS = 16000
+# Above about 21,000 the SDK refuses a non-streaming request as likely to time out.
+MAX_TOKENS = 20000
 MAX_LISTED_ERRORS = 20
 
 
@@ -157,7 +158,13 @@ class ScriptWriter:
                 log.info("  fix: %s", fix)
             if result.verdict == "pass" or number == rounds:
                 break
-            revised = self._revise(leaf, spec, result.fixes)
+            try:
+                revised = self._revise(leaf, spec, result.fixes)
+            except ScriptError as error:
+                log.warning(
+                    "%s: the revision failed (%s); keeping the last checked script", leaf.id, error
+                )
+                break
             verdict = self._fact_check(revised)
             if verdict.verdict == "reject":
                 log.warning(
@@ -178,7 +185,7 @@ class ScriptWriter:
             "below, keep the technical content exactly as correct as it is, and return the full "
             f"ReelSpec.\n\nFixes:\n{listed}\n\n{spec.model_dump_json(indent=2)}"
         )
-        return self._ask(self._writer_system, prompt, ReelSpec, self._spec_checker(leaf))
+        return self._ask_spec(leaf, prompt)
 
     # ── calls ────────────────────────────────────────────────────────────────
 
@@ -190,10 +197,11 @@ class ScriptWriter:
                 "\n\nA fact-checker rejected the previous script for these reasons:\n"
                 f"{listed}\nWrite a new script that is correct on every point."
             )
-        return self._ask(self._writer_system, prompt, ReelSpec, self._spec_checker(leaf))
+        return self._ask_spec(leaf, prompt)
 
     def _repair_layout(self, leaf: LeafTopic, spec: ReelSpec) -> ReelSpec:
-        problems = self._spec_checker(leaf)(spec)
+        layout = self._layout_problems(leaf)(spec)
+        problems = layout + self._pacing_problems(spec)
         if not problems:
             return spec
         listed = "\n".join(f"- {problem}" for problem in problems)
@@ -202,7 +210,13 @@ class ScriptWriter:
             "Fix only these problems, keep everything else, and return the full ReelSpec.\n\n"
             f"{spec.model_dump_json(indent=2)}"
         )
-        return self._ask(self._writer_system, prompt, ReelSpec, self._spec_checker(leaf))
+        try:
+            return self._ask_spec(leaf, prompt)
+        except ScriptError:
+            if layout:
+                raise
+            log.warning("%s: pacing repair failed; keeping the checked script", leaf.id)
+            return spec
 
     def _fact_check(self, spec: ReelSpec) -> FactCheckResult:
         prompt = f"Review this ReelSpec.\n\n{spec.model_dump_json(indent=2)}"
@@ -225,20 +239,35 @@ class ScriptWriter:
         prompt: str,
         model: type[ModelT],
         check: Callable[[ModelT], list[str]],
+        soft_check: Callable[[ModelT], list[str]] | None = None,
     ) -> ModelT:
         parsed, self._model = ask_json(
-            self.llm, system, prompt, model, check, self.generate.max_spec_retries
+            self.llm,
+            system,
+            prompt,
+            model,
+            check,
+            self.generate.max_spec_retries,
+            soft_check=soft_check,
         )
         return parsed
 
-    def _spec_checker(self, leaf: LeafTopic) -> Callable[[ReelSpec], list[str]]:
+    def _ask_spec(self, leaf: LeafTopic, prompt: str) -> ReelSpec:
+        return self._ask(
+            self._writer_system,
+            prompt,
+            ReelSpec,
+            self._layout_problems(leaf),
+            soft_check=self._pacing_problems,
+        )
+
+    def _layout_problems(self, leaf: LeafTopic) -> Callable[[ReelSpec], list[str]]:
         def check(spec: ReelSpec) -> list[str]:
             problems = [] if spec.topic_id == leaf.id else [f"topic_id must be {leaf.id!r}"]
-            problems += [
+            return problems + [
                 f"slide {issue.slide_id!r}, step {issue.step_index}: {issue.message}"
                 for issue in self.renderer.check_layout(spec)
             ]
-            return problems + self._pacing_problems(spec)
 
         return check
 
@@ -277,14 +306,18 @@ def ask_json(
     max_attempts: int,
     max_tokens: int = MAX_TOKENS,
     images: tuple[Path, ...] = (),
+    soft_check: Callable[[ModelT], list[str]] | None = None,
 ) -> tuple[ModelT, str]:
     """Ask for JSON matching `model`; on bad JSON or failed checks, retry with the errors.
 
+    `soft_check` problems are sent back like any other, but when no attempt clears them the
+    last reply that failed only those is accepted: a slightly long reel beats no reel.
     Returns the parsed reply and the name of the model that wrote it.
     """
     messages = [Message("user", prompt, images)]
     schema = model.model_json_schema()
     problems: list[str] = []
+    near_miss: tuple[ModelT, str, list[str]] | None = None
     for attempt in range(1, max_attempts + 1):
         response = llm.complete(
             LLMRequest(
@@ -297,6 +330,10 @@ def ask_json(
             problems = _describe(error)
         else:
             problems = check(parsed)
+            if not problems and soft_check is not None:
+                problems = soft_check(parsed)
+                if problems:
+                    near_miss = (parsed, response.model, problems)
             if not problems:
                 return parsed, response.model
         log.info("%s attempt %d failed: %s", model.__name__, attempt, "; ".join(problems[:3]))
@@ -309,6 +346,10 @@ def ask_json(
                 "Return the complete corrected JSON object only.",
             ),
         ]
+    if near_miss is not None:
+        parsed, written_by, misses = near_miss
+        log.warning("%s accepted despite: %s", model.__name__, "; ".join(misses))
+        return parsed, written_by
     raise ScriptError(
         f"no valid {model.__name__} after {max_attempts} attempts: " + "; ".join(problems[:5])
     )

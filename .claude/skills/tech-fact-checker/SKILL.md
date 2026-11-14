@@ -25,6 +25,9 @@ been burned by confident tutorials.
 6. **Analogies.** A real-life story told with a `scene` must not teach something false: the
    characters' tech tags must match their roles, and the story must not imply a behaviour the
    real system doesn't have. A simplification is fine; a wrong mental model is not.
+7. **Named apps.** When a reel names a real company or app (IRCTC, UPI, a food or cab app), it
+   may describe the general technique such systems use, but must not state private details of
+   that company's internals as fact. Rephrase such claims as "systems like this usually...".
 
 Do not review style, tone, pacing or layout; that is not your job. Do not nitpick wording that
 is technically fine.

@@ -109,13 +109,13 @@ def pick_topics(
     rng = rng or random.Random()
     settled = history.settled_topic_ids()
     candidates = [leaf for leaf in iter_leaves(tree) if leaf.id not in settled]
-    focused = [leaf for leaf in candidates if _under(leaf, focus)]
+    focused = [leaf for leaf in candidates if is_under(leaf, focus)]
     picked = _spread(tree, history, focused, count, rng)
-    others = [leaf for leaf in candidates if not _under(leaf, focus)]
+    others = [leaf for leaf in candidates if not is_under(leaf, focus)]
     return picked + _spread(tree, history, others, count - len(picked), rng)
 
 
-def _under(leaf: LeafTopic, focus: Collection[str]) -> bool:
+def is_under(leaf: LeafTopic, focus: Collection[str]) -> bool:
     return leaf.id in focus or any(ancestor.id in focus for ancestor in leaf.ancestors)
 
 

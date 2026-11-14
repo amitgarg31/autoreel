@@ -97,7 +97,7 @@ def generate(
     now = now or datetime.now(UTC)
 
     if topic_id is None:
-        tree = _top_up_topics(settings, tree, history)
+        tree = _top_up_topics(settings, tree, history, now)
     if topic_id is not None:
         leaves = [find_leaf(tree, topic_id)]
     else:
@@ -138,10 +138,16 @@ def _empty_slots(settings: Settings, manifest: QueueManifest, now: datetime) -> 
     return min(empty, config.count)
 
 
-def _top_up_topics(settings: Settings, tree: TopicTree, history: History) -> TopicTree:
-    """Research and add topics when the backlog runs low. Never in a dry run: it edits config."""
+def _top_up_topics(
+    settings: Settings, tree: TopicTree, history: History, now: datetime
+) -> TopicTree:
+    """Research and add topics when the backlog runs low. Never in a dry run: it edits config.
+
+    With a focus, only focused topics count as backlog, and research adds to those branches.
+    """
     config = settings.app.generate
-    fresh = fresh_leaf_count(tree, history)
+    focus = config.focus_on(now.date())
+    fresh = fresh_leaf_count(tree, history, focus)
     if not config.research_topics or settings.dry_run or fresh >= config.min_fresh_topics:
         return tree
     log.info("only %d fresh topics left; researching %d more", fresh, config.research_count)
@@ -149,7 +155,7 @@ def _top_up_topics(settings: Settings, tree: TopicTree, history: History) -> Top
     llm = load_plugin("llm", settings.app.plugins.llm, context)
     assert isinstance(llm, LLMPlugin)
     try:
-        added = research(llm, tree, config.research_count, config.max_spec_retries)
+        added = research(llm, tree, config.research_count, config.max_spec_retries, focus)
     except (LLMError, ScriptError) as error:
         # Making this week's reels matters more than growing the backlog; carry on without.
         log.warning("topic research failed, continuing with the existing topics: %s", error)
