@@ -692,7 +692,7 @@
     {
       "reel_id": "2026-11-13-what-is-a-database",
       "topic_id": "what-is-a-database",
-      "status": "queued",
+      "status": "published",
       "generated_at": "2026-11-13T22:59:24.589296Z",
       "model": "claude-sonnet-5-5",
       "fact_check": {
@@ -705,7 +705,13 @@
         "rounds": 2
       },
       "skip_reason": null,
-      "publications": {},
+      "publications": {
+        "instagram": {
+          "media_id": "17910767244668222",
+          "permalink": "https://www.instagram.com/reel/Dfxh-3cAEyf/",
+          "published_at": "2026-11-15T19:28:41.842775Z"
+        }
+      },
       "errors": [],
       "dry_run": false
     },

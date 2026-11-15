@@ -2,24 +2,6 @@
   "version": 1,
   "items": [
     {
-      "reel_id": "2026-11-13-what-is-a-database",
-      "topic_id": "what-is-a-database",
-      "scheduled_for": "2026-11-15T13:30:00Z",
-      "dir": "data/queue/2026-11-13-what-is-a-database",
-      "video": "reel.mp4",
-      "caption_file": "caption.txt",
-      "spec_file": "spec.json",
-      "remote_video_key": "autoreel/2026-11-13-what-is-a-database/reel.mp4",
-      "cover": "reel-cover.jpg",
-      "remote_cover_key": "autoreel/2026-11-13-what-is-a-database/cover.jpg",
-      "duration_s": 48.93,
-      "connectors": {
-        "instagram": "pending"
-      },
-      "attempts": 0,
-      "dry_run": false
-    },
-    {
       "reel_id": "2026-11-13-what-is-a-cdn",
       "topic_id": "what-is-a-cdn",
       "scheduled_for": "2026-11-17T13:30:00Z",
