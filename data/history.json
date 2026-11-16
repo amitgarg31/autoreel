@@ -817,7 +817,7 @@
     {
       "reel_id": "2026-11-14-search-guesses",
       "topic_id": "search-guesses",
-      "status": "queued",
+      "status": "published",
       "generated_at": "2026-11-14T16:23:00.781640Z",
       "model": "claude-sonnet-5-5",
       "fact_check": {
@@ -830,7 +830,13 @@
         "rounds": 2
       },
       "skip_reason": null,
-      "publications": {},
+      "publications": {
+        "instagram": {
+          "media_id": "17878543701637142",
+          "permalink": "https://www.instagram.com/reel/Df0fNheDt1s/",
+          "published_at": "2026-11-16T23:02:35.003622Z"
+        }
+      },
       "errors": [],
       "dry_run": false
     },
