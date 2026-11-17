@@ -738,7 +738,7 @@
     {
       "reel_id": "2026-11-13-what-is-a-cdn",
       "topic_id": "what-is-a-cdn",
-      "status": "queued",
+      "status": "published",
       "generated_at": "2026-11-13T22:59:24.589296Z",
       "model": "claude-sonnet-5-5",
       "fact_check": {
@@ -751,7 +751,13 @@
         "rounds": 2
       },
       "skip_reason": null,
-      "publications": {},
+      "publications": {
+        "instagram": {
+          "media_id": "18655612168015452",
+          "permalink": "https://www.instagram.com/reel/Df28Xh3gCLt/",
+          "published_at": "2026-11-17T21:55:27.631664Z"
+        }
+      },
       "errors": [],
       "dry_run": false
     },
