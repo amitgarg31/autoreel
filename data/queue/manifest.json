@@ -20,24 +20,6 @@
       "dry_run": false
     },
     {
-      "reel_id": "2026-11-14-what-is-json",
-      "topic_id": "what-is-json",
-      "scheduled_for": "2026-11-18T13:30:00Z",
-      "dir": "data/queue/2026-11-14-what-is-json",
-      "video": "reel.mp4",
-      "caption_file": "caption.txt",
-      "spec_file": "spec.json",
-      "remote_video_key": "autoreel/2026-11-14-what-is-json/reel.mp4",
-      "cover": "reel-cover.jpg",
-      "remote_cover_key": "autoreel/2026-11-14-what-is-json/cover.jpg",
-      "duration_s": 47.01,
-      "connectors": {
-        "instagram": "pending"
-      },
-      "attempts": 0,
-      "dry_run": false
-    },
-    {
       "reel_id": "2026-11-14-cab-matching",
       "topic_id": "cab-matching",
       "scheduled_for": "2026-11-20T13:30:00Z",

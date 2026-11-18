@@ -849,7 +849,7 @@
     {
       "reel_id": "2026-11-14-what-is-json",
       "topic_id": "what-is-json",
-      "status": "queued",
+      "status": "published",
       "generated_at": "2026-11-14T16:23:00.781640Z",
       "model": "claude-sonnet-5-5",
       "fact_check": {
@@ -862,7 +862,13 @@
         "rounds": 2
       },
       "skip_reason": null,
-      "publications": {},
+      "publications": {
+        "instagram": {
+          "media_id": "17887225392626503",
+          "permalink": "https://www.instagram.com/reel/Df5ezV5jhPZ/",
+          "published_at": "2026-11-18T21:34:48.360781Z"
+        }
+      },
       "errors": [],
       "dry_run": false
     },
