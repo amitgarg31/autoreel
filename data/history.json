@@ -784,7 +784,7 @@
     {
       "reel_id": "2026-11-14-client-and-server",
       "topic_id": "client-and-server",
-      "status": "queued",
+      "status": "published",
       "generated_at": "2026-11-14T02:11:46.205665Z",
       "model": "claude-sonnet-5-5",
       "fact_check": {
@@ -797,7 +797,13 @@
         "rounds": 2
       },
       "skip_reason": null,
-      "publications": {},
+      "publications": {
+        "instagram": {
+          "media_id": "18108601040205330",
+          "permalink": "https://www.instagram.com/reel/Df8FClfj-6J/",
+          "published_at": "2026-11-19T21:47:28.909858Z"
+        }
+      },
       "errors": [],
       "dry_run": false
     },
