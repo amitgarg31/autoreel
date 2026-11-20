@@ -1,0 +1,347 @@
+{
+  "topic_id": "upi-pin-to-receive",
+  "format": "scam-alert",
+  "title": "You never need a PIN to receive money",
+  "target_duration_s": 50,
+  "slides": [
+    {
+      "id": "hook",
+      "narration": "[serious] Your phone buzzes. A stranger says you've won a refund of five thousand rupees. Just approve the request.",
+      "scene": {
+        "actors": [
+          {
+            "id": "you",
+            "icon": "person",
+            "label": "You"
+          },
+          {
+            "id": "stranger",
+            "icon": "detective",
+            "label": "Stranger"
+          }
+        ],
+        "beats": [
+          {
+            "place": [
+              {
+                "actor": "you",
+                "col": 1,
+                "row": 2
+              }
+            ],
+            "carry": [
+              {
+                "actor": "you",
+                "icon": "phone"
+              }
+            ]
+          },
+          {
+            "place": [
+              {
+                "actor": "stranger",
+                "col": 5,
+                "row": 2
+              }
+            ],
+            "say": [
+              {
+                "actor": "stranger",
+                "text": "Refund for you!"
+              }
+            ]
+          },
+          {
+            "mark": [
+              {
+                "actor": "you",
+                "kind": "question"
+              }
+            ]
+          }
+        ]
+      },
+      "steps": [
+        {
+          "elements": []
+        },
+        {
+          "cue": "A stranger says",
+          "elements": []
+        },
+        {
+          "cue": "Just approve the request",
+          "elements": [
+            {
+              "type": "heading",
+              "level": 2,
+              "text": "A free ₹5,000?"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "trick",
+      "narration": "[curious] Your app shows the request and asks for your UPI PIN. To receive money, right? It looks official.",
+      "steps": [
+        {
+          "elements": [
+            {
+              "type": "heading",
+              "level": 3,
+              "text": "ON YOUR SCREEN"
+            }
+          ]
+        },
+        {
+          "cue": "asks for your UPI PIN",
+          "elements": [
+            {
+              "type": "callout",
+              "tone": "bad",
+              "title": "Request: ₹5,000",
+              "text": "Enter UPI PIN to approve"
+            }
+          ]
+        },
+        {
+          "cue": "It looks official",
+          "elements": [
+            {
+              "type": "text",
+              "tone": "muted",
+              "text": "That's the trap."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "truth",
+      "narration": "Here's the one rule to remember. [pause] Your UPI PIN only ever sends money out. Never in.",
+      "steps": [
+        {
+          "elements": [
+            {
+              "type": "heading",
+              "level": 2,
+              "text": "Receiving money?"
+            }
+          ]
+        },
+        {
+          "cue": "only ever sends money out",
+          "elements": [
+            {
+              "type": "verdict",
+              "text": "SCAM",
+              "tone": "bad"
+            }
+          ]
+        },
+        {
+          "cue": "Never in",
+          "elements": [
+            {
+              "type": "text",
+              "tone": "good",
+              "text": "You never need a PIN to receive."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "how",
+      "narration": "If you type it, the money leaves your account and lands with the stranger. In seconds.",
+      "scene": {
+        "actors": [
+          {
+            "id": "you",
+            "icon": "person",
+            "label": "You"
+          },
+          {
+            "id": "stranger",
+            "icon": "detective",
+            "label": "Stranger"
+          }
+        ],
+        "beats": [
+          {
+            "place": [
+              {
+                "actor": "you",
+                "col": 1,
+                "row": 2
+              },
+              {
+                "actor": "stranger",
+                "col": 5,
+                "row": 2
+              }
+            ],
+            "carry": [
+              {
+                "actor": "you",
+                "icon": "money-bag"
+              }
+            ]
+          },
+          {
+            "carry": [
+              {
+                "actor": "stranger",
+                "icon": "money-bag"
+              }
+            ],
+            "mark": [
+              {
+                "actor": "you",
+                "kind": "bad"
+              }
+            ]
+          },
+          {
+            "mark": [
+              {
+                "actor": "you",
+                "kind": "bad"
+              }
+            ]
+          }
+        ]
+      },
+      "steps": [
+        {
+          "elements": []
+        },
+        {
+          "cue": "leaves your account",
+          "elements": []
+        },
+        {
+          "cue": "In seconds",
+          "elements": [
+            {
+              "type": "callout",
+              "tone": "bad",
+              "text": "PIN typed = money sent"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "red-flags",
+      "narration": "Watch for three signs. A stranger. A rush to act now. And a PIN request when you're getting money.",
+      "steps": [
+        {
+          "elements": [
+            {
+              "type": "heading",
+              "level": 2,
+              "text": "Red flags"
+            }
+          ]
+        },
+        {
+          "cue": "A stranger",
+          "elements": [
+            {
+              "type": "text",
+              "tone": "bad",
+              "text": "A stranger offers money"
+            }
+          ]
+        },
+        {
+          "cue": "A rush to act now",
+          "elements": [
+            {
+              "type": "text",
+              "tone": "bad",
+              "text": "You're told to hurry"
+            }
+          ]
+        },
+        {
+          "cue": "And a PIN request",
+          "elements": [
+            {
+              "type": "text",
+              "tone": "bad",
+              "text": "A PIN to receive"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "do-this",
+      "narration": "[confident] Decline the request and block the number. Already lost money? In India, call 1930 right away.",
+      "steps": [
+        {
+          "elements": [
+            {
+              "type": "callout",
+              "tone": "good",
+              "title": "Do this",
+              "text": "Decline. Block. Never type the PIN."
+            }
+          ]
+        },
+        {
+          "cue": "Already lost money",
+          "elements": [
+            {
+              "type": "stat",
+              "value": "1930",
+              "label": "India's cyber fraud helpline",
+              "tone": "accent"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "close",
+      "narration": "Would you have fallen for it? Send this to someone who needs it, and follow so you don't get fooled.",
+      "steps": [
+        {
+          "elements": [
+            {
+              "type": "heading",
+              "level": 1,
+              "text": "PIN = paying"
+            }
+          ]
+        },
+        {
+          "cue": "Send this to someone",
+          "elements": [
+            {
+              "type": "text",
+              "tone": "accent",
+              "text": "Send this to your family group."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "caption": {
+    "text": "You never need a UPI PIN to receive money. Send this to someone who needs it.",
+    "hashtags": [
+      "#upi",
+      "#onlinescam",
+      "#cybersafety"
+    ]
+  },
+  "cover": {
+    "headline": "PIN to receive money?",
+    "highlight": "PIN",
+    "kicker": "UPI PAYMENTS"
+  }
+}

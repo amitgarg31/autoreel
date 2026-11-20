@@ -1,0 +1,41 @@
+# Quiz: indigo background, lime accent.
+# Only the colors differ from default.yaml, so a spec lays out the same in every theme.
+name: quiz
+texture: dots
+
+colors:
+  background: [18, 20, 58]
+  card: [30, 34, 84]
+  line: [64, 70, 130]
+  ink: [248, 249, 255]
+  muted: [166, 172, 214]
+  accent: [204, 255, 64]
+  good: [61, 220, 151]
+  bad: [255, 92, 92]
+  code_background: [12, 14, 44]
+  code_highlight: [44, 52, 30]
+  code_keyword: [199, 146, 234]
+  code_string: [195, 232, 141]
+  code_comment: [110, 120, 136]
+  code_number: [247, 140, 108]
+  code_function: [130, 170, 255]
+
+# Font files live next to this theme in fonts/ (or give an absolute path). Sizes are in px
+# at 1080×1920 and shrink together when a slide would overflow.
+fonts:
+  heading_1: { file: InterDisplay-ExtraBold.otf, size: 84 }
+  heading_2: { file: InterDisplay-Bold.otf, size: 64 }
+  heading_3: { file: Inter-SemiBold.otf, size: 40 }
+  body: { file: Inter-Medium.otf, size: 38 }
+  small: { file: Inter-Medium.otf, size: 30 }
+  label: { file: Inter-SemiBold.otf, size: 34 }
+  tag: { file: Inter-Bold.otf, size: 26 }
+  code: { file: JetBrainsMono-Medium.ttf, size: 32 }
+  caption: { file: Inter-Bold.otf, size: 54 }
+
+# Instagram overlays its UI on the top ~270 px, bottom ~670 px and sides ~65 px.
+# These bounds keep a little more room than that.
+safe_area: { left: 80, top: 290, right: 1000, bottom: 1240 }
+
+# Height kept free at the bottom of the safe area for burned-in captions (render.captions).
+caption_band: 150

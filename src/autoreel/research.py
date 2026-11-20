@@ -1,4 +1,4 @@
-"""Weekly topic research: find what backend engineers care about now, and grow the topic tree.
+"""Weekly topic research: find what everyday viewers care about now, and grow the topic tree.
 
 Two calls. The first lets the model search the web and write notes with sources. The second
 turns the notes into new leaves, validated against the tree, under existing branches. New
@@ -24,23 +24,27 @@ from plugins.base import LLMPlugin, LLMRequest, Message
 
 log = logging.getLogger(__name__)
 
-RESEARCH_SYSTEM = """You research topics for a short-video series that explains how the apps
-people use every day work behind the scenes, for students, freshers and developers worldwide,
-with many viewers in India. The reels that do best start from a moment the viewer has lived:
-Tatkal booking at 10 AM, the last item in a sale with 100 buyers, a UPI payment stuck on
-pending, the delivery rider's dot moving on the map. Search the web for such moments: viral app
-outages and rush events, festival sales, ticket drops, payment glitches, and the questions
-people ask about why an app behaved the way it did. Write concise notes: one bullet per idea,
-naming the everyday moment, the system mechanism behind it, and a source. Prefer relatable
-moments over niche infrastructure, and one concrete mechanism over news."""
+RESEARCH_SYSTEM = """You research topics for a short-video series about the tech in everyday
+life, for ordinary smartphone users worldwide, with many viewers in India: parents, students
+and office workers with no tech background. The reels that do best start from a moment the
+viewer has lived: a UPI payment stuck on pending, an OTP call from "the bank", a parcel SMS,
+full bars and nothing loading, Tatkal at 10 AM. Search the web for such moments: scams that
+are spreading now and official advisories about them, tech myths people repeat, questions
+people ask about why their phone or an app behaved the way it did, viral app outages and rush
+events. Write concise notes: one bullet per idea, naming the everyday moment, the tech fact or
+mechanism behind it, and a source. Prefer what a non-technical person would share with family
+over niche infrastructure, and one concrete fact over news."""
 
-PROPOSE_SYSTEM = """You plan a series of 40-55 second explainer reels about how everyday apps
-work behind the scenes. Turn research notes into new reel topics. Each topic opens on one
-relatable moment (booking, buying, paying, ordering food, chatting, streaming) and explains
-the one mechanism behind it, never a broad area or a news item. Favour the branches about
-real-world apps and basics; use the deeper engineering branches only for ideas a fresher could
-still follow. Never repeat or lightly reword an existing topic. Ids are lowercase slugs like
-"tatkal-booking-rush". Descriptions say what the reel shows in one or two sentences."""
+PROPOSE_SYSTEM = """You plan a series of 40-55 second reels about the tech in everyday life.
+Turn research notes into new reel topics. Each branch has a format and every topic must fit
+its branch's format: a scam-alert topic is one specific scam and the fact that exposes it; a
+myth-buster topic is one belief people really hold; a what-happens topic is one everyday tap
+followed through the system; a quiz topic is one question with three options and a single
+clear answer; an explainer topic is one relatable app moment and the mechanism behind it.
+Never a broad area or a news item. Favour the branches for everyday viewers; use the deeper
+engineering branches only for ideas a fresher could still follow. Never repeat or lightly
+reword an existing topic. Ids are lowercase slugs like "upi-pin-to-receive". Descriptions say
+what the reel shows in one or two sentences."""
 
 
 class ResearchedLeaf(BaseModel):
@@ -96,8 +100,10 @@ def research(
         raise ValueError("the topic tree has no branch of leaves to add topics to")
     existing = {node.id for root in tree.topics for node in root.walk()}
     titles = "\n".join(f"- {leaf.node.title}" for leaf in iter_leaves(tree, include_disabled=True))
+    formats = {leaf.parent_id: leaf.format for leaf in iter_leaves(tree, include_disabled=True)}
     branch_list = "\n".join(
-        f"- branch_id: {node.id} ({node.title}: {node.description}) has {size} topics"
+        f"- branch_id: {node.id}, format {formats.get(node.id, 'explainer')} "
+        f"({node.title}: {node.description}) has {size} topics"
         for node, size in branches
     )
 
@@ -120,7 +126,7 @@ def research(
     prompt = (
         f"Research notes:\n{notes}\n\nBranches you can add to:\n{branch_list}\n\n"
         f"Topics that already exist (do not repeat them):\n{titles}\n\n"
-        f"Propose {count} new topics, mostly relatable everyday-app moments."
+        f"Propose {count} new topics that everyday viewers would watch and share."
     )
     branch_ids = {node.id for node, _ in branches}
 

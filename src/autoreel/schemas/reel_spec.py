@@ -11,7 +11,7 @@ from typing import Annotated, Literal
 
 from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
 
-from autoreel.schemas.topics import SLUG_PATTERN
+from autoreel.schemas.topics import SLUG_PATTERN, ReelFormat
 
 Tone = Literal["default", "muted", "accent", "good", "bad"]
 
@@ -133,7 +133,36 @@ class Callout(_Strict):
     text: str = Field(min_length=1, max_length=200)
 
 
-Element = Annotated[Heading | Text | Code | Flow | Callout, Field(discriminator="type")]
+class Stat(_Strict):
+    """One huge number that carries the slide: "2 sec", "1 in 3", "6 digits"."""
+
+    type: Literal["stat"] = "stat"
+    value: str = Field(min_length=1, max_length=12)
+    label: str = Field(min_length=1, max_length=60, description="What the number means.")
+    tone: Tone = "accent"
+
+
+class Verdict(_Strict):
+    """A rubber stamp slammed onto the slide: MYTH, FACT, SCAM, SAFE, HALF TRUE, IT'S B."""
+
+    type: Literal["verdict"] = "verdict"
+    text: str = Field(min_length=1, max_length=14)
+    tone: Tone = "bad"
+
+
+class Choices(_Strict):
+    """Quiz options, lettered A, B, C, D. The answer is revealed by a later step."""
+
+    type: Literal["choices"] = "choices"
+    options: list[Annotated[str, Field(min_length=1, max_length=40)]] = Field(
+        min_length=2, max_length=4
+    )
+
+
+Element = Annotated[
+    Heading | Text | Code | Flow | Callout | Stat | Verdict | Choices,
+    Field(discriminator="type"),
+]
 
 
 class BuildStep(_Strict):
@@ -351,6 +380,7 @@ class Cover(_Strict):
 class ReelSpec(_Strict):
     spec_version: Literal[1] = 1
     topic_id: str = Field(pattern=SLUG_PATTERN)
+    format: ReelFormat = "explainer"
     title: str = Field(min_length=1, max_length=80)
     target_duration_s: int = Field(ge=15, le=90)
     slides: list[Slide] = Field(min_length=3, max_length=10)

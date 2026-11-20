@@ -226,7 +226,14 @@ def render(
     out_path = out or settings.paths.root / "out" / f"{spec_file.stem}.mp4"
     audio_dir = out_path.with_name(f"{out_path.stem}-audio")
     rendered = render_reel(
-        spec, voice, renderer, settings.app.render, audio_dir, out_path, settings.paths.root
+        spec,
+        voice,
+        renderer,
+        settings.app.render,
+        audio_dir,
+        out_path,
+        settings.paths.root,
+        settings.app.style_for(spec.format).tracks,
     )
     typer.echo(
         f"Rendered {rendered.video_path} ({rendered.duration_s:.1f}s, "

@@ -15,7 +15,13 @@ from PIL import Image, ImageDraw
 from autoreel.schemas.reel_spec import ReelSpec
 from autoreel.timing import Timeline
 from plugins.renderer.slides.captions import CaptionState, caption_states, draw_state
-from plugins.renderer.slides.elements import CalloutBlock, FlowBlock
+from plugins.renderer.slides.elements import (
+    CalloutBlock,
+    ChoicesBlock,
+    FlowBlock,
+    StampBlock,
+    StatBlock,
+)
 from plugins.renderer.slides.layout import SlideLayout, draw_chrome
 from plugins.renderer.slides.stage import StageClock, beat_at, draw_stage
 from plugins.renderer.slides.theme import Theme
@@ -26,6 +32,8 @@ SWIPE_S = 0.32
 RISE_PX = 36
 # Callouts and diagrams "pop" from this scale; text only rises, which reads calmer.
 POP_FROM = 0.92
+# A verdict stamp slams down from this scale, without rising.
+SLAM_FROM = 1.5
 # Slow push-in over each slide. Small enough to stay inside Instagram's side margins.
 ZOOM_PER_SLIDE = 0.025
 # Elements are drawn with this much room around them, so outlines are never clipped.
@@ -38,12 +46,21 @@ class _Layer:
     x: int
     y: int
     appear_s: float
-    pops: bool
+    # The scale the layer grows or shrinks from as it enters; None means it only rises.
+    scale_from: float | None
     animated: bool
 
 
 def _step_starts(step_durations: tuple[float, ...], start: float) -> tuple[float, ...]:
     return tuple(start + sum(step_durations[:i]) for i in range(len(step_durations)))
+
+
+def _entrance_scale(drawable: object) -> float | None:
+    if isinstance(drawable, StampBlock):
+        return SLAM_FROM
+    if isinstance(drawable, CalloutBlock | FlowBlock | StatBlock | ChoicesBlock):
+        return POP_FROM
+    return None
 
 
 def _ease_out(progress: float) -> float:
@@ -145,7 +162,7 @@ class Scene:
                     x=left - PAD,
                     y=item.y - PAD,
                     appear_s=step_starts[item.step_index],
-                    pops=isinstance(drawable, CalloutBlock | FlowBlock),
+                    scale_from=_entrance_scale(drawable),
                     animated=animated,
                 )
             )
@@ -189,10 +206,15 @@ class Scene:
 
     @staticmethod
     def _paste_layer(canvas: Image.Image, layer: _Layer, amount: float) -> None:
-        image, x, y = layer.image, layer.x, layer.y + round(RISE_PX * (1 - amount))
+        rises = layer.scale_from is None or layer.scale_from < 1
+        image, x, y = (
+            layer.image,
+            layer.x,
+            layer.y + (round(RISE_PX * (1 - amount)) if rises else 0),
+        )
         if amount < 1.0:
-            if layer.pops:
-                scale = POP_FROM + (1 - POP_FROM) * amount
+            if layer.scale_from is not None:
+                scale = layer.scale_from + (1 - layer.scale_from) * amount
                 width, height = round(image.width * scale), round(image.height * scale)
                 x += (image.width - width) // 2
                 y += (image.height - height) // 2
@@ -200,6 +222,10 @@ class Scene:
             alpha = image.getchannel("A").point(lambda value: round(value * amount))
             image = image.copy()
             image.putalpha(alpha)
+        # A slamming layer starts bigger than the frame; alpha_composite needs a dest inside it.
+        if x < 0 or y < 0:
+            image = image.crop((max(-x, 0), max(-y, 0), image.width, image.height))
+            x, y = max(x, 0), max(y, 0)
         canvas.alpha_composite(image, (x, y))
 
     def _zoom_at(self, index: int, t: float) -> float:

@@ -9,7 +9,7 @@ from datetime import UTC, datetime
 from pathlib import Path
 
 from autoreel.schemas.history import History
-from autoreel.schemas.topics import TopicDefaults, TopicNode, TopicTree
+from autoreel.schemas.topics import ReelFormat, TopicDefaults, TopicNode, TopicTree
 
 _NEVER = datetime.min.replace(tzinfo=UTC)
 
@@ -31,6 +31,14 @@ class LeafTopic:
     def parent_id(self) -> str | None:
         return self.ancestors[-1].id if self.ancestors else None
 
+    @property
+    def format(self) -> ReelFormat:
+        """The nearest format set on the leaf or its ancestors; explainer when none is."""
+        for node in (self.node, *reversed(self.ancestors)):
+            if node.format is not None:
+                return node.format
+        return "explainer"
+
     def prompt_context(self, defaults: TopicDefaults) -> str:
         """The leaf, its whole ancestor path and the tree defaults, as the LLM will read them."""
         lines = ["Series defaults:"]
@@ -43,6 +51,7 @@ class LeafTopic:
             f"This reel: {self.node.title} (topic_id: {self.node.id})",
             self.node.description,
         ]
+        lines.append(f"Format: {self.format}")
         if self.node.angle:
             lines.append(f"Angle: {self.node.angle}")
         if self.node.tags:

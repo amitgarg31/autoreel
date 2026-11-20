@@ -9,6 +9,10 @@ from pydantic import BaseModel, ConfigDict, Field, field_validator, model_valida
 
 SLUG_PATTERN = r"^[a-z0-9]+(-[a-z0-9]+)*$"
 
+# The genre of a reel: its story arc, its look, its series tag and its music. A topic picks one
+# and every node under it inherits it; specs written before formats existed are explainers.
+ReelFormat = Literal["explainer", "myth-buster", "scam-alert", "what-happens", "quiz"]
+
 
 class TopicNode(BaseModel):
     model_config = ConfigDict(extra="forbid")
@@ -20,6 +24,8 @@ class TopicNode(BaseModel):
     weight: float = Field(default=1.0, gt=0)
     tags: list[str] = Field(default_factory=list)
     enabled: bool = True
+    # The reel format for this node and everything under it, unless a descendant sets its own.
+    format: ReelFormat | None = None
     # "auto" marks a topic added by the weekly research rather than by a person.
     source: Literal["auto"] | None = None
     children: list[TopicNode] | None = None

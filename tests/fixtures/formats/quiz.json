@@ -1,0 +1,217 @@
+{
+  "topic_id": "quiz-why-otp-6-digits",
+  "format": "quiz",
+  "title": "Why are OTPs 6 digits?",
+  "target_duration_s": 46,
+  "slides": [
+    {
+      "id": "question",
+      "narration": "[curious] Quick quiz. Why are OTPs usually six digits long? Is it A, B, or C?",
+      "steps": [
+        {
+          "elements": [
+            {
+              "type": "heading",
+              "level": 2,
+              "text": "Why 6-digit OTPs?"
+            }
+          ]
+        },
+        {
+          "cue": "six digits long",
+          "elements": [
+            {
+              "type": "choices",
+              "options": [
+                "Phones can't show more",
+                "A guess is 1 in a million",
+                "No reason, it's random"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "think",
+      "narration": "Comment your letter. Pause and think. Got it? Here comes the answer.",
+      "steps": [
+        {
+          "elements": [
+            {
+              "type": "heading",
+              "level": 2,
+              "text": "A, B or C?"
+            }
+          ]
+        },
+        {
+          "cue": "Pause and think",
+          "elements": [
+            {
+              "type": "callout",
+              "tone": "accent",
+              "text": "Lock in your answer"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "answer",
+      "narration": "[pause] It's B. There are a million possible six digit codes, so one guess has a one in a million chance.",
+      "steps": [
+        {
+          "elements": [
+            {
+              "type": "heading",
+              "level": 2,
+              "text": "The answer"
+            }
+          ]
+        },
+        {
+          "cue": "It's B",
+          "elements": [
+            {
+              "type": "verdict",
+              "text": "IT'S B",
+              "tone": "good"
+            }
+          ]
+        },
+        {
+          "cue": "one in a million chance",
+          "elements": [
+            {
+              "type": "stat",
+              "value": "1 in 1M",
+              "label": "chance of guessing in one try"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "narration": "And you only get a few tries before it locks. Plus the code expires in minutes. Guessing is hopeless.",
+      "steps": [
+        {
+          "elements": [
+            {
+              "type": "heading",
+              "level": 2,
+              "text": "Three locks"
+            }
+          ]
+        },
+        {
+          "cue": "only get a few tries",
+          "elements": [
+            {
+              "type": "flow",
+              "direction": "vertical",
+              "nodes": [
+                {
+                  "id": "odds",
+                  "label": "1 in a million per guess"
+                },
+                {
+                  "id": "tries",
+                  "label": "Only a few tries"
+                },
+                {
+                  "id": "expiry",
+                  "label": "Expires in minutes",
+                  "tone": "good"
+                }
+              ],
+              "edges": [
+                {
+                  "from": "odds",
+                  "to": "tries"
+                },
+                {
+                  "from": "tries",
+                  "to": "expiry"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "wrong-ones",
+      "narration": "Phones show much longer codes just fine. And it's not random. Six digits is safe enough, and still quick to type.",
+      "steps": [
+        {
+          "elements": [
+            {
+              "type": "heading",
+              "level": 2,
+              "text": "Why not A or C?"
+            }
+          ]
+        },
+        {
+          "cue": "much longer codes",
+          "elements": [
+            {
+              "type": "text",
+              "tone": "bad",
+              "text": "A: phones show long codes fine"
+            }
+          ]
+        },
+        {
+          "cue": "it's not random",
+          "elements": [
+            {
+              "type": "text",
+              "tone": "bad",
+              "text": "C: it's safety vs easy typing"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "close",
+      "narration": "How many got it right? Tell me your letter. Follow for tomorrow's quiz.",
+      "steps": [
+        {
+          "elements": [
+            {
+              "type": "heading",
+              "level": 1,
+              "text": "Did you get B?"
+            }
+          ]
+        },
+        {
+          "cue": "Tell me your letter",
+          "elements": [
+            {
+              "type": "text",
+              "tone": "accent",
+              "text": "Drop your letter below."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "caption": {
+    "text": "Why are OTPs six digits? Comment your letter before you check.",
+    "hashtags": [
+      "#techquiz",
+      "#otp"
+    ]
+  },
+  "cover": {
+    "headline": "Why 6-digit OTPs?",
+    "highlight": "6-digit",
+    "kicker": "SECURITY"
+  }
+}

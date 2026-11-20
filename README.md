@@ -85,15 +85,23 @@ flowchart LR
   one reel. The picker spreads reels across branches and never repeats a topic. To run a
   themed week, set `generate.focus` to topic or branch ids and `generate.focus_until` to a
   date: those topics are picked first until then.
-- **Three tracks:**
-  - *How your apps really work*: relatable moments such as Tatkal booking at 10 AM, one item
-    left with 100 buyers, or a UPI payment stuck on pending, acted out and then explained;
-  - *Backend basics* for freshers, where every idea is acted out as a real-life story with 3D
-    icons (an API is a waiter, a cache is your fridge) before its tech name;
-  - *Software engineering*, the deeper backend topics with code and diagrams.
+- **Formats:** every reel has one, set on a topic branch and inherited by its leaves. Each
+  format has its own story arc (a playbook in
+  [`.claude/skills/reel-scriptwriter/formats/`](.claude/skills/reel-scriptwriter/formats)), its
+  own theme, cover pattern and series tag, and its own music (`formats:` in
+  `config/settings.yaml`), so the feed never looks like one template on repeat:
 
-  `generate.focus` is set to the first two, so the deeper topics only fill gaps. With a
-  focus set, weekly research tops up and adds to the focused branches only.
+  | Format | Branch | Arc | Look |
+  | --- | --- | --- | --- |
+  | `scam-alert` | Stay safe online | the scam acted out → the fact that exposes it → SCAM stamp → what to do → share | hazard yellow, striped cover |
+  | `myth-buster` | Tech myths | the belief → true or false? → MYTH / FACT / HALF TRUE stamp → how it really works | plum and pink |
+  | `what-happens` | What happens when you… | one tap followed stop by stop → recap flow | teal blueprint grid |
+  | `quiz` | Quick quiz | question with A, B, C → pause → IT'S B stamp → why the others are wrong | indigo and lime |
+  | `explainer` | How your apps work, basics, software engineering | lived moment → what breaks → the fix | the original dark and amber |
+
+  `generate.focus` is set to the four everyday-viewer branches plus *How your apps really
+  work*; branches take turns, so a week of reels rotates through the formats. The basics and
+  developer branches only fill gaps.
 - **Weekly research:** when fewer than three weeks of fresh topics remain, the weekly run
   first has Claude search the web for what backend engineers are learning and being asked
   right now: recent postmortems, interview questions, new releases. It then adds about ten new

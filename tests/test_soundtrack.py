@@ -64,6 +64,15 @@ def test_track_choice_is_stable_per_topic_and_spreads(audio_root: Path) -> None:
     assert pick_track(audio_root, "n-plus-one") == pick_track(audio_root, "n-plus-one")
 
 
+def test_a_format_prefers_its_own_tracks_and_falls_back(audio_root: Path) -> None:
+    folder = audio_root / "assets" / "audio"
+    for name in ("lofi-focus", "quiz-show"):
+        (folder / f"{name}.mp3").write_bytes(b"x")
+    picks = {pick_track(audio_root, f"topic-{n}", ["quiz-show"]) for n in range(10)}
+    assert picks == {folder / "quiz-show.mp3"}
+    assert pick_track(audio_root, "topic", ["tense-alert"]) is not None
+
+
 def test_no_generated_files_means_no_music(audio_root: Path) -> None:
     assert pick_track(audio_root, "x") is None and effect(audio_root, "whoosh") is None
 
@@ -80,6 +89,8 @@ def test_generate_makes_only_missing_files_and_levels_effects(audio_root: Path) 
     assert {p.name for p in made} == {
         "upbeat-tech.mp3",
         "minimal-pulse.mp3",
+        "tense-alert.mp3",
+        "quiz-show.mp3",
         "whoosh.mp3",
         "pop.mp3",
     }

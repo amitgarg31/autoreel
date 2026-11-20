@@ -87,10 +87,16 @@ the cover as `cover_url`.
 | `callout` | Card with a tone-colored bar on the left and an optional tone-colored title |
 | `code` | Dark card with a language tag; `highlight_lines` get a band and an accent marker |
 | `flow` | Vertical or horizontal boxes, outline colored by `tone`, arrows for each edge |
+| `stat` | One huge number in the tone's color (shrunk to fit), its label centred below; pops in |
+| `verdict` | A tilted rubber stamp (MYTH, SCAM, IT'S B) in the tone's color; slams down from 1.5× |
+| `choices` | Quiz option cards with A, B, C, D badges in the accent color; pops in |
 
 ## Themes
 
-A theme is a yaml file in [`themes/`](themes/) holding colors, fonts and the safe area. Choose it
+A theme is a yaml file in [`themes/`](themes/) holding colors, fonts, the safe area and the
+cover `texture` (`dots`, `grid` or `hazard`). Each reel format can pick its own theme under
+`formats:` in `config/settings.yaml`; `myth`, `alert`, `journey` and `quiz` differ from
+`default` only in colors and texture, so a spec lays out the same in all of them. Choose it
 with `render.theme` in `config/settings.yaml`, by name (`default`) or by path (`my/theme.yaml`).
 Font paths are relative to the theme's `fonts/` folder or absolute. The series tag at the top
 of each slide comes from `brand.series_tag`.

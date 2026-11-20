@@ -1,0 +1,340 @@
+{
+  "topic_id": "what-happens-hit-send",
+  "format": "what-happens",
+  "title": "What happens when you hit Send",
+  "target_duration_s": 52,
+  "slides": [
+    {
+      "id": "hook",
+      "narration": "[excited] You type Reached and tap Send. A moment later, it's on Mom's phone. Here's the whole trip.",
+      "steps": [
+        {
+          "elements": [
+            {
+              "type": "heading",
+              "level": 2,
+              "text": "You tap Send."
+            }
+          ]
+        },
+        {
+          "cue": "it's on Mom's phone",
+          "elements": [
+            {
+              "type": "stat",
+              "value": "< 1 sec",
+              "label": "from your thumb to her phone, usually"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "stop-1",
+      "narration": "Stop one, your phone. The app locks the message so only Mom's phone can open it.",
+      "scene": {
+        "actors": [
+          {
+            "id": "you",
+            "icon": "person",
+            "label": "You"
+          }
+        ],
+        "beats": [
+          {
+            "place": [
+              {
+                "actor": "you",
+                "col": 3,
+                "row": 2
+              }
+            ],
+            "carry": [
+              {
+                "actor": "you",
+                "icon": "envelope"
+              }
+            ]
+          },
+          {
+            "carry": [
+              {
+                "actor": "you",
+                "icon": "locked-with-key"
+              }
+            ]
+          }
+        ]
+      },
+      "steps": [
+        {
+          "elements": [
+            {
+              "type": "heading",
+              "level": 3,
+              "text": "STOP 1 · YOUR PHONE"
+            }
+          ]
+        },
+        {
+          "cue": "locks the message",
+          "elements": [
+            {
+              "type": "text",
+              "text": "Locked before it leaves."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "stop-2",
+      "narration": "Stop two, the chat server. It can't read it, it just passes it on. That's your first grey tick.",
+      "scene": {
+        "actors": [
+          {
+            "id": "you",
+            "icon": "person",
+            "label": "You"
+          },
+          {
+            "id": "server",
+            "icon": "desktop",
+            "label": "Server"
+          }
+        ],
+        "beats": [
+          {
+            "place": [
+              {
+                "actor": "you",
+                "col": 1,
+                "row": 2
+              },
+              {
+                "actor": "server",
+                "col": 4,
+                "row": 2
+              }
+            ],
+            "carry": [
+              {
+                "actor": "server",
+                "icon": "locked-with-key"
+              }
+            ]
+          },
+          {
+            "mark": [
+              {
+                "actor": "server",
+                "kind": "good"
+              }
+            ]
+          }
+        ]
+      },
+      "steps": [
+        {
+          "elements": [
+            {
+              "type": "heading",
+              "level": 3,
+              "text": "STOP 2 · THE SERVER"
+            }
+          ]
+        },
+        {
+          "cue": "your first grey tick",
+          "elements": [
+            {
+              "type": "callout",
+              "tone": "accent",
+              "text": "One grey tick: it reached the server."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "think",
+      "narration": "[curious] But what if Mom's phone is off? Pause and think. [pause] The server holds it and waits.",
+      "steps": [
+        {
+          "elements": [
+            {
+              "type": "heading",
+              "level": 2,
+              "text": "Mom's phone is off?"
+            }
+          ]
+        },
+        {
+          "cue": "The server holds it",
+          "elements": [
+            {
+              "type": "callout",
+              "tone": "good",
+              "text": "It waits, then delivers when she's back online."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "stop-3",
+      "narration": "Stop three, Mom's phone. It unlocks the message and sends back a receipt. Two grey ticks.",
+      "scene": {
+        "actors": [
+          {
+            "id": "server",
+            "icon": "desktop",
+            "label": "Server"
+          },
+          {
+            "id": "mom",
+            "icon": "woman",
+            "label": "Mom"
+          }
+        ],
+        "beats": [
+          {
+            "place": [
+              {
+                "actor": "server",
+                "col": 1,
+                "row": 2
+              },
+              {
+                "actor": "mom",
+                "col": 4,
+                "row": 2
+              }
+            ],
+            "carry": [
+              {
+                "actor": "mom",
+                "icon": "envelope"
+              }
+            ]
+          },
+          {
+            "say": [
+              {
+                "actor": "mom",
+                "text": "Got it!"
+              }
+            ]
+          }
+        ]
+      },
+      "steps": [
+        {
+          "elements": [
+            {
+              "type": "heading",
+              "level": 3,
+              "text": "STOP 3 · MOM'S PHONE"
+            }
+          ]
+        },
+        {
+          "cue": "Two grey ticks",
+          "elements": [
+            {
+              "type": "callout",
+              "tone": "accent",
+              "text": "Two grey ticks: delivered."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "stop-4",
+      "narration": "She opens the chat. One more receipt flies back, and your ticks turn blue.",
+      "steps": [
+        {
+          "elements": [
+            {
+              "type": "heading",
+              "level": 3,
+              "text": "STOP 4 · SHE READS IT"
+            }
+          ]
+        },
+        {
+          "cue": "your ticks turn blue",
+          "elements": [
+            {
+              "type": "callout",
+              "tone": "good",
+              "text": "Blue ticks: read."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "recap",
+      "narration": "Your phone, the server, her phone, and receipts back. Which stop surprised you? Follow for more what happens when.",
+      "steps": [
+        {
+          "elements": [
+            {
+              "type": "flow",
+              "direction": "vertical",
+              "nodes": [
+                {
+                  "id": "phone",
+                  "label": "Your phone locks it"
+                },
+                {
+                  "id": "server",
+                  "label": "Server passes it on"
+                },
+                {
+                  "id": "mom",
+                  "label": "Her phone opens it",
+                  "tone": "good"
+                }
+              ],
+              "edges": [
+                {
+                  "from": "phone",
+                  "to": "server"
+                },
+                {
+                  "from": "server",
+                  "to": "mom"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "cue": "Which stop surprised you",
+          "elements": [
+            {
+              "type": "text",
+              "tone": "accent",
+              "text": "Which stop surprised you?"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "caption": {
+    "text": "From your thumb to Mom's phone in a blink. Which stop surprised you?",
+    "hashtags": [
+      "#howitworks",
+      "#techfacts"
+    ]
+  },
+  "cover": {
+    "headline": "You tap Send. Then?",
+    "highlight": "Then?",
+    "kicker": "CHAT"
+  }
+}

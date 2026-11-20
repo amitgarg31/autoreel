@@ -5,7 +5,7 @@ from __future__ import annotations
 import math
 from collections.abc import Iterator
 from dataclasses import dataclass
-from functools import cached_property
+from functools import lru_cache
 from pathlib import Path
 
 from PIL import Image, ImageDraw
@@ -23,6 +23,11 @@ from plugins.renderer.slides.theme import Theme, load_theme
 WIDTH, HEIGHT = 1080, 1920
 
 
+@lru_cache(maxsize=8)
+def _cached_theme(name: str) -> Theme:
+    return load_theme(name)
+
+
 @dataclass(frozen=True)
 class Keyframe:
     """One build step, fully built and at rest: for checks, reviews and contact sheets."""
@@ -35,15 +40,23 @@ class Keyframe:
 class SlidesRenderer(RendererPlugin):
     name = "slides"
 
-    @cached_property
+    @property
     def theme(self) -> Theme:
-        return load_theme(self.context.app.render.theme)
+        return _cached_theme(self.context.app.render.theme)
+
+    def theme_for(self, spec: ReelSpec) -> Theme:
+        style = self.context.app.style_for(spec.format)
+        return _cached_theme(style.theme or self.context.app.render.theme)
+
+    def series_tag_for(self, spec: ReelSpec) -> str:
+        return self.context.app.style_for(spec.format).series_tag or ""
 
     def check_layout(self, spec: ReelSpec) -> list[LayoutIssue]:
+        theme = self.theme_for(spec)
         return [
             LayoutIssue(slide.id, step_index, problem)
             for slide in spec.slides
-            for step_index, problem in fit_slide(slide, self.theme, self._reserved()).problems
+            for step_index, problem in fit_slide(slide, theme, self._reserved(theme)).problems
         ]
 
     def prompt_notes(self) -> str:
@@ -85,13 +98,14 @@ class SlidesRenderer(RendererPlugin):
         return paths
 
     def scene(self, spec: ReelSpec, timeline: Timeline) -> Scene:
-        layouts = [fit_slide(slide, self.theme, self._reserved()) for slide in spec.slides]
+        theme = self.theme_for(spec)
+        layouts = [fit_slide(slide, theme, self._reserved(theme)) for slide in spec.slides]
         return Scene(
             spec,
             timeline,
             layouts,
-            self.theme,
-            self.context.app.brand.series_tag,
+            theme,
+            self.series_tag_for(spec),
             captions=self.context.app.render.captions,
         )
 
@@ -102,36 +116,40 @@ class SlidesRenderer(RendererPlugin):
 
     def _cover_image(self, spec: ReelSpec, scene: Scene) -> Image.Image:
         if spec.cover is not None:
-            brand = self.context.app.brand
-            return draw_cover(spec.cover, self.theme, brand.series_tag, brand.handle)
+            return draw_cover(
+                spec.cover,
+                self.theme_for(spec),
+                self.series_tag_for(spec),
+                self.context.app.brand.handle,
+            )
         # Older specs have no cover section; the fully built hook slide is the next best thing.
         return scene.still(0)
 
-    def _reserved(self) -> int:
+    def _reserved(self, theme: Theme) -> int:
         # Reserved whenever captions are on, voiced or not, so a spec lays out the same way in
         # a dry run as in the live render.
-        return self.theme.caption_band if self.context.app.render.captions else 0
+        return theme.caption_band if self.context.app.render.captions else 0
 
     def draw_frames(self, spec: ReelSpec, timeline: Timeline, out_dir: Path) -> list[Keyframe]:
         """One still per build step, each showing that step and every step before it."""
         if len(timeline.slides) != len(spec.slides):
             raise ValueError("timeline and spec have a different number of slides")
-        series_tag = self.context.app.brand.series_tag
+        theme, series_tag = self.theme_for(spec), self.series_tag_for(spec)
         frames: list[Keyframe] = []
         total = len(spec.slides)
         for slide_number, (slide, timing) in enumerate(
             zip(spec.slides, timeline.slides, strict=True), start=1
         ):
-            layout = fit_slide(slide, self.theme, self._reserved())
+            layout = fit_slide(slide, theme, self._reserved(theme))
             for step_index, duration in enumerate(timing.step_durations_s):
-                image = Image.new("RGB", (WIDTH, HEIGHT), self.theme.colors.background)
+                image = Image.new("RGB", (WIDTH, HEIGHT), theme.colors.background)
                 draw = ImageDraw.Draw(image)
-                draw_chrome(draw, self.theme, series_tag, slide_number, total)
+                draw_chrome(draw, theme, series_tag, slide_number, total)
                 for item in layout.visible_at(step_index):
-                    item.drawable.draw(draw, self.theme.safe_area.left, item.y)
+                    item.drawable.draw(draw, theme.safe_area.left, item.y)
                 if layout.stage is not None:
                     overlay = Image.new("RGBA", image.size, (0, 0, 0, 0))
-                    left = self.theme.safe_area.left
+                    left = theme.safe_area.left
                     draw_stage(overlay, layout.stage, left, layout.stage_y, step_index)
                     image.paste(overlay, (0, 0), overlay)
                 path = out_dir / f"s{slide_number:02d}_{step_index:02d}.png"

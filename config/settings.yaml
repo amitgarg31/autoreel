@@ -26,7 +26,9 @@ generate:
   research_topics: true          # web-research new topics when the backlog runs low
   min_fresh_topics: 21           # three weeks of daily reels
   research_count: 10             # topics added per research run
-  focus: [real-world, basics]    # pick these topic ids (or branches) first; others only fill gaps
+  # Pick these topic ids (or branches) first; others only fill gaps. These are the branches
+  # made for everyday viewers; branches take turns, so the formats rotate through the week.
+  focus: [stay-safe, myths, what-happens, quiz, real-world]
   focus_until:                   # optional end date (UTC); empty means no end
 
 # Posts per week = number of publish days. `generate` assigns each new reel the next free slot.
@@ -52,3 +54,26 @@ render:
 brand:
   series_tag: "BACKEND, EXPLAINED"
   handle: "@techengglabs"
+
+# Each reel format (a topic branch sets it in config/topics.json) gets its own look, series tag
+# and music, so a viewer can tell a quiz from a scam alert at a glance. Unset fields fall back
+# to brand.series_tag, render.theme and any track. Themes live in plugins/renderer/slides/themes.
+formats:
+  explainer:
+    tracks: [lofi-focus, upbeat-tech, minimal-pulse]
+  myth-buster:
+    series_tag: "MYTH OR FACT?"
+    theme: myth
+    tracks: [upbeat-tech, quiz-show]
+  scam-alert:
+    series_tag: "SCAM ALERT"
+    theme: alert
+    tracks: [tense-alert]
+  what-happens:
+    series_tag: "WHAT HAPPENS WHEN"
+    theme: journey
+    tracks: [minimal-pulse, upbeat-tech]
+  quiz:
+    series_tag: "QUICK QUIZ"
+    theme: quiz
+    tracks: [quiz-show]

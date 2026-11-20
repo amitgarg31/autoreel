@@ -11,7 +11,17 @@ from typing import Protocol
 
 from PIL import Image, ImageDraw, ImageFont
 
-from autoreel.schemas.reel_spec import Callout, Code, Element, Flow, Heading, Text
+from autoreel.schemas.reel_spec import (
+    Callout,
+    Choices,
+    Code,
+    Element,
+    Flow,
+    Heading,
+    Stat,
+    Text,
+    Verdict,
+)
 from plugins.renderer.slides.codehl import Run, highlight
 from plugins.renderer.slides.theme import RGB, FontRole, Theme
 
@@ -19,6 +29,14 @@ Draw = ImageDraw.ImageDraw
 Font = ImageFont.FreeTypeFont
 
 HEADING_FONTS: dict[int, FontRole] = {1: "heading_1", 2: "heading_2", 3: "heading_3"}
+# A stat's number is drawn this much bigger than a hero heading, and shrinks to fit the width.
+STAT_SCALE = 1.9
+STAT_MIN_SCALE = 1.1
+# Stamps are slightly tilted, like a real rubber stamp.
+STAMP_SCALE = 1.35
+STAMP_TILT_DEGREES = 7
+STAMP_BORDER = 10
+OPTION_LETTERS = "ABCD"
 
 # Probe surface for text measurement; Pillow needs a draw context to measure with.
 _MEASURE = ImageDraw.Draw(Image.new("RGB", (1, 1)))
@@ -272,6 +290,117 @@ class FlowBlock:
         return [(x + index * step, y) for index in range(len(self.flow.nodes))]
 
 
+@dataclass
+class StatBlock:
+    value: str
+    value_font: Font
+    label: TextBlock
+    color: RGB
+    gap: int
+    width: int
+    problems: list[str] = field(default_factory=list)
+
+    @property
+    def value_height(self) -> int:
+        return int(self.value_font.size * 1.05)
+
+    @property
+    def height(self) -> int:
+        return self.value_height + self.gap + self.label.height
+
+    def draw(self, d: Draw, x: int, y: int) -> None:
+        d.text(
+            (x + self.width // 2, y), self.value, font=self.value_font, fill=self.color, anchor="ma"
+        )
+        self.label.draw(d, x, y + self.value_height + self.gap)
+
+
+@dataclass
+class StampBlock:
+    """Drawn once as a tilted matte, then painted in the tone's color wherever it lands."""
+
+    matte: Image.Image
+    color: RGB
+    width: int
+    problems: list[str] = field(default_factory=list)
+
+    @property
+    def height(self) -> int:
+        return self.matte.height
+
+    def draw(self, d: Draw, x: int, y: int) -> None:
+        d.bitmap((x + (self.width - self.matte.width) // 2, y), self.matte, fill=self.color)
+
+
+@dataclass
+class ChoicesBlock:
+    options: list[TextBlock]
+    letter_font: Font
+    theme: Theme
+    badge: int
+    padding: int
+    gap: int
+    width: int
+    problems: list[str] = field(default_factory=list)
+
+    def card_height(self, option: TextBlock) -> int:
+        return max(option.height, self.badge) + self.padding * 2
+
+    @property
+    def height(self) -> int:
+        cards = sum(self.card_height(option) for option in self.options)
+        return cards + self.gap * (len(self.options) - 1)
+
+    def draw(self, d: Draw, x: int, y: int) -> None:
+        colors = self.theme.colors
+        for letter, option in zip(OPTION_LETTERS, self.options, strict=False):
+            card = self.card_height(option)
+            box(d, x, y, x + self.width, y + card, outline=colors.line, fill=colors.card)
+            badge_x, middle = x + self.padding, y + card // 2
+            d.ellipse(
+                (badge_x, middle - self.badge // 2, badge_x + self.badge, middle + self.badge // 2),
+                fill=colors.accent,
+            )
+            d.text(
+                (badge_x + self.badge // 2, middle),
+                letter,
+                font=self.letter_font,
+                fill=colors.background,
+                anchor="mm",
+            )
+            option.draw(d, badge_x + self.badge + self.padding, middle - option.height // 2)
+            y += card + self.gap
+
+
+def _fit_font(
+    theme: Theme, role: FontRole, text: str, width: int, largest: float, smallest: float
+) -> Font:
+    """The largest size between the two scales at which `text` fits on one line."""
+    scale = largest
+    while True:
+        font = theme.font(role, scale)
+        if _MEASURE.textlength(text, font=font) <= width or scale <= smallest:
+            return font
+        scale -= 0.05
+
+
+def _stamp_matte(text: str, font: Font, border: int) -> Image.Image:
+    left, top, right, bottom = (round(edge) for edge in _MEASURE.textbbox((0, 0), text, font=font))
+    pad_x, pad_y = int(font.size * 0.32), int(font.size * 0.2)
+    width = right - left + 2 * (pad_x + border)
+    height = bottom - top + 2 * (pad_y + border)
+    matte = Image.new("L", (width, height), 0)
+    draw = ImageDraw.Draw(matte)
+    draw.rounded_rectangle(
+        (border // 2, border // 2, width - border // 2 - 1, height - border // 2 - 1),
+        radius=int(font.size * 0.18),
+        outline=255,
+        width=border,
+    )
+    draw.text((width // 2, height // 2), text, font=font, fill=255, anchor="mm")
+    return matte.rotate(STAMP_TILT_DEGREES, resample=Image.Resampling.BICUBIC, expand=True)
+
+
 def prepare(element: Element, theme: Theme, width: int, scale: float) -> Drawable:
     colors = theme.colors
 
@@ -343,5 +472,45 @@ def prepare(element: Element, theme: Theme, width: int, scale: float) -> Drawabl
         flow = FlowBlock(element, labels, theme.font("tag", scale), theme, node_padding, gap, width)
         flow.problems = [problem for label in labels for problem in label.problems]
         return flow
+
+    if isinstance(element, Stat):
+        value_font = _fit_font(
+            theme, "heading_1", element.value, width, STAT_SCALE * scale, STAT_MIN_SCALE * scale
+        )
+        label = text_block(
+            element.label, theme.font("body", scale), colors.muted, width, gap=1.2, align="center"
+        )
+        stat = StatBlock(
+            element.value, value_font, label, colors.for_tone(element.tone), px(8), width
+        )
+        stat.problems = list(label.problems)
+        if _MEASURE.textlength(element.value, font=value_font) > width:
+            stat.problems.append(f"stat value {element.value!r} is too wide; shorten it")
+        return stat
+
+    if isinstance(element, Verdict):
+        text = element.text.upper()
+        border = px(STAMP_BORDER)
+        # The tilt adds width, so fit the text into a little less than the full width.
+        font = _fit_font(
+            theme, "heading_1", text, int(width * 0.72), STAMP_SCALE * scale, 0.6 * scale
+        )
+        stamp = StampBlock(_stamp_matte(text, font, border), colors.for_tone(element.tone), width)
+        if stamp.matte.width > width:
+            stamp.problems.append(f"verdict {element.text!r} is too wide; use 1-2 short words")
+        return stamp
+
+    if isinstance(element, Choices):
+        padding, badge = px(26), px(64)
+        inner = width - padding * 3 - badge
+        options = [
+            text_block(option, theme.font("body", scale), colors.ink, inner, gap=1.2)
+            for option in element.options
+        ]
+        choices = ChoicesBlock(
+            options, theme.font("label", scale), theme, badge, padding, px(20), width
+        )
+        choices.problems = [problem for option in options for problem in option.problems]
+        return choices
 
     raise TypeError(f"no renderer for element type {type(element).__name__}")

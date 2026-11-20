@@ -3,17 +3,17 @@
 from __future__ import annotations
 
 import logging
-from collections.abc import Callable
-from dataclasses import dataclass
+from collections.abc import Callable, Mapping
+from dataclasses import dataclass, field
 from pathlib import Path
-from typing import Literal, TypeVar
+from typing import Literal, TypeVar, get_args
 
 from pydantic import BaseModel, ConfigDict, Field, ValidationError, model_validator
 
 from autoreel.review import ReviewResult, estimate_timeline, pacing
 from autoreel.schemas.history import FactCheckSummary, ReviewSummary
 from autoreel.schemas.reel_spec import Caption, ReelSpec
-from autoreel.schemas.topics import TopicDefaults
+from autoreel.schemas.topics import ReelFormat, TopicDefaults
 from autoreel.settings import BrandConfig, GenerateConfig, RenderConfig
 from autoreel.skills import CAPTION_WRITER, FACT_CHECKER, SCRIPTWRITER
 from autoreel.topics import LeafTopic
@@ -76,6 +76,8 @@ class Skills:
     scriptwriter: str
     fact_checker: str
     caption_writer: str
+    # Format → the scriptwriter's playbook for it; a format without one gets only the skill.
+    playbooks: Mapping[str, str] = field(default_factory=dict)
 
 
 class ScriptWriter:
@@ -222,9 +224,14 @@ class ScriptWriter:
         prompt = f"Review this ReelSpec.\n\n{spec.model_dump_json(indent=2)}"
 
         def same_topic(result: FactCheckResult) -> list[str]:
-            if result.spec is not None and result.spec.topic_id != spec.topic_id:
-                return [f"the corrected spec must keep topic_id {spec.topic_id!r}"]
-            return []
+            if result.spec is None:
+                return []
+            problems = []
+            if result.spec.topic_id != spec.topic_id:
+                problems.append(f"the corrected spec must keep topic_id {spec.topic_id!r}")
+            if result.spec.format != spec.format:
+                problems.append(f"the corrected spec must keep format {spec.format!r}")
+            return problems
 
         return self._ask(self.skills.fact_checker, prompt, FactCheckResult, same_topic)
 
@@ -264,6 +271,8 @@ class ScriptWriter:
     def _layout_problems(self, leaf: LeafTopic) -> Callable[[ReelSpec], list[str]]:
         def check(spec: ReelSpec) -> list[str]:
             problems = [] if spec.topic_id == leaf.id else [f"topic_id must be {leaf.id!r}"]
+            if spec.format != leaf.format:
+                problems.append(f"format must be {leaf.format!r}")
             return problems + [
                 f"slide {issue.slide_id!r}, step {issue.step_index}: {issue.message}"
                 for issue in self.renderer.check_layout(spec)
@@ -289,10 +298,12 @@ class ScriptWriter:
         return problems
 
     def _brief(self, leaf: LeafTopic, defaults: TopicDefaults) -> str:
+        playbook = self.skills.playbooks.get(leaf.format)
+        format_notes = f"## Format: {leaf.format}\n\n{playbook}\n\n" if playbook else ""
         return (
-            f"{leaf.prompt_context(defaults)}\n\n"
-            f'The renderer already draws the series tag "{self.brand.series_tag}" and a slide '
-            "counter at the top of every slide; never repeat them as elements.\n"
+            f"{leaf.prompt_context(defaults)}\n\n{format_notes}"
+            f'Set "format" to "{leaf.format}". The renderer already draws the series tag and a '
+            "slide counter at the top of every slide; never repeat them as elements.\n"
             "Write the ReelSpec for this reel. Return only the JSON object."
         )
 
@@ -371,5 +382,6 @@ def _describe(error: ValidationError) -> list[str]:
     return described
 
 
-def skills_from(load: Callable[[str], str]) -> Skills:
-    return Skills(load(SCRIPTWRITER), load(FACT_CHECKER), load(CAPTION_WRITER))
+def skills_from(load: Callable[[str], str], load_playbook: Callable[[str], str]) -> Skills:
+    playbooks = {reel_format: load_playbook(reel_format) for reel_format in get_args(ReelFormat)}
+    return Skills(load(SCRIPTWRITER), load(FACT_CHECKER), load(CAPTION_WRITER), playbooks)

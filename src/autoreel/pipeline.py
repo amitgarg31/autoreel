@@ -6,6 +6,7 @@ import json
 import logging
 import random
 import tempfile
+from collections.abc import Collection
 from dataclasses import dataclass, field
 from datetime import UTC, datetime
 from pathlib import Path
@@ -30,7 +31,7 @@ from autoreel.scripting import (
     skills_from,
 )
 from autoreel.settings import RenderConfig, Settings
-from autoreel.skills import REVIEWER, load_skill
+from autoreel.skills import REVIEWER, load_format_playbook, load_skill
 from autoreel.store import read_model, write_model
 from autoreel.timing import Timeline, build_timeline
 from autoreel.topics import LeafTopic, find_leaf, load_topic_tree, pick_topics
@@ -111,7 +112,10 @@ def generate(
     writer = ScriptWriter(
         plugins.llm,
         plugins.renderer,
-        skills_from(lambda name: load_skill(paths.skills_dir, name)),
+        skills_from(
+            lambda name: load_skill(paths.skills_dir, name),
+            lambda reel_format: load_format_playbook(paths.skills_dir, reel_format),
+        ),
         settings.app.generate,
         settings.app.brand,
         reviewer=make_reviewer(settings, plugins.llm, plugins.renderer),
@@ -246,6 +250,7 @@ def _produce(
         reel_dir / "audio",
         reel_dir / "reel.mp4",
         settings.paths.root,
+        settings.app.style_for(spec.format).tracks,
     )
 
     remote_key = _upload(plugins.storage, reel_dir / "reel.mp4", f"{reel_id}/reel.mp4", "video/mp4")
@@ -296,7 +301,11 @@ def make_reviewer(settings: Settings, llm: LLMPlugin, renderer: RendererPlugin) 
             result, _ = ask_json(
                 llm,
                 skill,
-                review_prompt(spec, pacing(spec, timeline)),
+                review_prompt(
+                    spec,
+                    pacing(spec, timeline),
+                    load_format_playbook(settings.paths.skills_dir, spec.format),
+                ),
                 ReviewResult,
                 lambda _: [],
                 settings.app.generate.max_spec_retries,
@@ -315,6 +324,7 @@ def render_reel(
     audio_dir: Path,
     out_path: Path,
     root: Path,
+    track_ids: Collection[str] = (),
 ) -> RenderResult:
     """Voice every slide, time the build steps to the voice, mix the soundtrack, render."""
     narrations = [slide.narration for slide in spec.slides]
@@ -330,7 +340,7 @@ def render_reel(
     timeline = build_timeline(spec, clips, render_config)
     _save_timeline(spec, timeline, audio_dir / "timeline.json")
     narration = build_narration(clips, timeline, audio_dir / "narration.wav")
-    track = pick_track(root, spec.topic_id) if render_config.music else None
+    track = pick_track(root, spec.topic_id, track_ids) if render_config.music else None
     cues = _sound_cues(timeline, root) if render_config.sound_effects else []
     soundtrack = build_soundtrack(
         narration,

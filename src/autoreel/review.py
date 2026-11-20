@@ -78,12 +78,18 @@ def pacing(spec: ReelSpec, timeline: Timeline) -> Pacing:
     return Pacing(timeline.duration_s, total_words / minutes, longest, where)
 
 
-def review_prompt(spec: ReelSpec, numbers: Pacing) -> str:
+def review_prompt(spec: ReelSpec, numbers: Pacing, playbook: str = "") -> str:
     script = "\n".join(f"- [{slide.id}] {slide.narration}" for slide in spec.slides)
     cover = spec.cover.model_dump_json() if spec.cover else "none (the hook slide is used)"
+    format_notes = (
+        f"The scriptwriter's playbook for this format, to judge it against:\n{playbook}\n\n"
+        if playbook
+        else ""
+    )
     return (
         "Review this reel. The first image is the cover; the rest are the slides in order, "
         "each fully built.\n\n"
+        f"Format: {spec.format}\n\n{format_notes}"
         f"Title: {spec.title}\nCover: {cover}\n\nScript (one line per slide):\n{script}\n\n"
         "Pacing numbers:\n"
         f"- estimated length: {numbers.duration_s:.0f} s\n"

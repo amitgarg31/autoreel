@@ -146,12 +146,36 @@ def _series_badge(draw: ImageDraw.ImageDraw, theme: Theme, text: str, y: int) ->
 
 
 def _texture(image: Image.Image, theme: Theme) -> None:
-    """A faint dot grid, so the background reads as 'technical' rather than empty."""
+    """A pattern that tells the formats apart on the grid before a single word is read."""
     draw = ImageDraw.Draw(image)
     step = 54
+    if theme.texture == "grid":
+        for x in range(step // 2, WIDTH, step):
+            draw.line((x, 0, x, HEIGHT), fill=theme.colors.line, width=1)
+        for y in range(step // 2, HEIGHT, step):
+            draw.line((0, y, WIDTH, y), fill=theme.colors.line, width=1)
+        return
+    if theme.texture == "hazard":
+        # Inside the 4:5 grid crop (y 285-1635), so the tile shows them too.
+        _hazard_band(draw, theme, 300)
+        _hazard_band(draw, theme, 1560)
     for y in range(step // 2, HEIGHT, step):
         for x in range(step // 2, WIDTH, step):
             draw.ellipse((x - 2, y - 2, x + 2, y + 2), fill=theme.colors.line)
+
+
+def _hazard_band(draw: ImageDraw.ImageDraw, theme: Theme, top: int) -> None:
+    height, stripe = 60, 56
+    for x in range(-height, WIDTH + stripe, stripe * 2):
+        draw.polygon(
+            [
+                (x, top + height),
+                (x + stripe, top + height),
+                (x + stripe + height, top),
+                (x + height, top),
+            ],
+            fill=theme.colors.accent,
+        )
 
 
 def _glow(image: Image.Image, theme: Theme) -> None:

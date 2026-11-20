@@ -2,10 +2,250 @@
   "version": 1,
   "defaults": {
     "language": "en",
-    "audience": "developers worldwide, students to 3 years experience",
+    "audience": "everyday smartphone users, India first but worldwide: curious people with no tech background, plus students and freshers; developer topics say so in their branch",
     "tone": "clear, punchy, no fluff"
   },
   "topics": [
+    {
+      "id": "stay-safe",
+      "format": "scam-alert",
+      "title": "Stay safe online",
+      "description": "Scams hitting ordinary people right now, mostly in India: UPI, OTP, fake calls and links. Act the scam out, expose it with the one tech fact behind it, then say exactly what to do. Written for parents and grandparents as much as for students.",
+      "angle": "the scam acted out → the tech fact that exposes it → what to do → send it to family",
+      "children": [
+        {
+          "id": "upi-pin-to-receive",
+          "title": "You never need a PIN to receive money",
+          "description": "A stranger sends a UPI collect request saying you've won a refund. Show that typing your UPI PIN always sends money out of your account, never in.",
+          "angle": "the 'refund' that takes your money"
+        },
+        {
+          "id": "otp-is-your-signature",
+          "title": "Why no bank ever asks for your OTP",
+          "description": "A caller says he's from the bank and needs the OTP to 'stop a block'. Show that the OTP approves a payment or a login as you, so whoever has it acts as you.",
+          "angle": "the polite caller from 'the bank'"
+        },
+        {
+          "id": "qr-code-to-receive",
+          "title": "Scanning a QR to receive money? Scam",
+          "description": "A buyer on a resale site sends a QR code 'to pay you'. Show that scanning a QR and entering your PIN is how you pay, so the money goes to them.",
+          "angle": "selling your old sofa online"
+        },
+        {
+          "id": "parcel-on-hold-sms",
+          "title": "The 'parcel on hold' SMS",
+          "description": "An SMS says your parcel is stuck and asks you to update your address at a link. Show the look-alike link, the fake page, and how to read a link's real website name.",
+          "angle": "a parcel you never ordered"
+        },
+        {
+          "id": "screen-sharing-support-scam",
+          "title": "The support agent who wants your screen",
+          "description": "Fake customer care asks you to install a screen-sharing app to 'fix' a refund. Show that they can then see every OTP and message on your screen.",
+          "angle": "searching for a customer care number"
+        },
+        {
+          "id": "digital-arrest-scam",
+          "title": "'Digital arrest' is not a thing",
+          "description": "A video call from someone in a police uniform says you're under 'digital arrest' and must transfer money. Show the script, and that police never arrest or collect money over a video call.",
+          "angle": "the scary video call"
+        },
+        {
+          "id": "sim-swap-fraud",
+          "title": "No signal, then an empty account",
+          "description": "Your phone suddenly loses signal for hours. Show how a SIM swap moves your number, and your OTPs, to a scammer's SIM, and what to do the moment it happens.",
+          "angle": "your phone says No Service"
+        },
+        {
+          "id": "fake-job-task-scam",
+          "title": "Paid to like videos? Then asked to pay",
+          "description": "A WhatsApp 'job' pays small amounts for liking videos, then asks for a deposit to unlock bigger tasks. Show the trust-building trick and why the money never comes back.",
+          "angle": "the easy part-time job"
+        },
+        {
+          "id": "first-hour-after-fraud",
+          "title": "Lost money to a scam? The first hour matters",
+          "description": "Show what to do right away: call 1930 or report on cybercrime.gov.in, and call your bank to block the account, because money moved fast can sometimes be frozen in time.",
+          "angle": "the panic after the money's gone"
+        }
+      ]
+    },
+    {
+      "id": "myths",
+      "format": "myth-buster",
+      "title": "Tech myths",
+      "description": "Things most people believe about their phone, Wi-Fi and the internet. Judge each one MYTH, FACT or HALF TRUE, then show how the tech really works and what actually helps.",
+      "angle": "the belief → true or false? → the stamp → how it really works → what to do instead",
+      "children": [
+        {
+          "id": "incognito-hides-you",
+          "title": "Incognito mode hides you?",
+          "description": "Incognito only stops your own browser from saving history and cookies on your device. Your Wi-Fi owner, your internet provider and the websites you log in to still see you.",
+          "angle": "browsing 'privately'"
+        },
+        {
+          "id": "full-bars-fast-internet",
+          "title": "Full bars means fast internet?",
+          "description": "Bars show signal strength to the tower, not how busy it is. Show a full-bars phone at a packed stadium crawling because thousands share the same tower.",
+          "angle": "full bars, nothing loads"
+        },
+        {
+          "id": "padlock-means-safe",
+          "title": "The padlock means the site is safe?",
+          "description": "The padlock means the connection is encrypted, not that the site is honest. Show a fake bank page with a padlock, and what to check instead.",
+          "angle": "the lock icon in the address bar"
+        },
+        {
+          "id": "closing-apps-saves-battery",
+          "title": "Swiping away apps saves battery?",
+          "description": "Modern phones pause background apps on their own, and force-closing them makes the next launch work harder. Show what really drains the battery: screen, signal and apps that are actually running.",
+          "angle": "clearing all your recent apps"
+        },
+        {
+          "id": "deleted-means-gone",
+          "title": "Deleted means gone forever?",
+          "description": "Show the recycle bin, the cloud backup, the copy on the other person's phone and the company's servers: deleting on your phone removes only one copy.",
+          "angle": "deleting a photo you regret"
+        },
+        {
+          "id": "vpn-makes-you-anonymous",
+          "title": "A VPN makes you anonymous?",
+          "description": "A VPN hides your traffic from the Wi-Fi and your internet provider and shows websites a different address, but the VPN company sees your traffic and your logins still identify you.",
+          "angle": "the VPN ad on YouTube"
+        },
+        {
+          "id": "clear-cache-speeds-up",
+          "title": "Clearing cache makes your phone faster?",
+          "description": "The cache is saved copies that make apps load faster, so clearing it usually makes the next opens slower. Show when clearing it does help: a broken app or a full phone.",
+          "angle": "the 'clear cache' button"
+        },
+        {
+          "id": "charging-overnight-ruins-battery",
+          "title": "Charging overnight ruins your battery?",
+          "description": "Phones stop charging at full and many wait near 80% until you wake. Show that heat and long stretches at 100% age a battery, and what the phone already does about it.",
+          "angle": "plugging in before bed"
+        },
+        {
+          "id": "iphones-cant-be-hacked",
+          "title": "iPhones can't be hacked?",
+          "description": "Show that the most common attacks trick the person, not the phone: a fake login page or a shared OTP works on any phone.",
+          "angle": "'I have an iPhone, I'm safe'"
+        }
+      ]
+    },
+    {
+      "id": "what-happens",
+      "format": "what-happens",
+      "title": "What happens when you…",
+      "description": "One everyday tap, followed stop by stop through the machines behind it: the phone, the network, the servers and back. One traveller the whole way, and why each stop matters to the viewer.",
+      "angle": "the tap → stop by stop → a pause to guess → the whole journey in one picture",
+      "children": [
+        {
+          "id": "what-happens-type-a-website",
+          "title": "What happens when you type a website",
+          "description": "From typing a name to seeing the page: finding the address (DNS), connecting securely, the server building the page, and your browser drawing it.",
+          "angle": "typing a website and pressing Go"
+        },
+        {
+          "id": "what-happens-hit-send",
+          "title": "What happens when you hit Send",
+          "description": "Your message is locked on your phone, travels to the chat server, waits if the other phone is off, and is delivered, with each tick coming back as a receipt.",
+          "angle": "sending 'Reached?' to your mom"
+        },
+        {
+          "id": "what-happens-scan-shop-qr",
+          "title": "What happens when you scan a shop's QR",
+          "description": "The QR holds the shop's payment address, your app reads it, you approve with your PIN, and the money moves bank to bank before the shopkeeper's speaker announces it.",
+          "angle": "paying the chaiwala"
+        },
+        {
+          "id": "what-happens-tap-card",
+          "title": "What happens when you tap your card",
+          "description": "The card and the machine talk by radio over a few centimetres, the card makes a one-time code, and your bank approves or declines in about a second.",
+          "angle": "tap to pay at the supermarket"
+        },
+        {
+          "id": "what-happens-face-unlock",
+          "title": "What happens when you look to unlock",
+          "description": "The phone checks your face against a stored mathematical map of it, kept on the phone itself, not a photo in the cloud.",
+          "angle": "unlocking your phone with your face"
+        },
+        {
+          "id": "what-happens-post-a-photo",
+          "title": "What happens when you post a photo",
+          "description": "Your photo is shrunk, uploaded, saved in several sizes, copied to servers near your followers, and pushed into their feeds.",
+          "angle": "posting a selfie"
+        },
+        {
+          "id": "what-happens-delete-for-everyone",
+          "title": "What happens when you 'Delete for everyone'",
+          "description": "The app sends a second message telling every phone to remove the first, which is why it can fail if they already saw it or a notification showed it.",
+          "angle": "the message you regret"
+        },
+        {
+          "id": "what-happens-press-search",
+          "title": "What happens when you press Search",
+          "description": "Your words are matched against a huge prepared index, results are ranked, and the page comes back in a fraction of a second, without searching the whole web live.",
+          "angle": "searching 'biryani near me'"
+        }
+      ]
+    },
+    {
+      "id": "quiz",
+      "format": "quiz",
+      "title": "Quick quiz",
+      "description": "One question about everyday tech with three options, a pause to guess, then the answer and how it really works. The wrong options are things people genuinely believe.",
+      "angle": "question with A, B, C → pause → the answer → why → why the others are wrong",
+      "children": [
+        {
+          "id": "quiz-why-otp-6-digits",
+          "title": "Why are OTPs 6 digits?",
+          "description": "A one-in-a-million guess, a short expiry and a few allowed tries make 6 digits safe enough while staying easy to type. Wrong options: phones can't show more; it's random.",
+          "angle": "typing an OTP"
+        },
+        {
+          "id": "quiz-where-photos-live",
+          "title": "Where do your cloud photos really live?",
+          "description": "Options: in satellites, on other people's phones, in giant buildings full of computers. Answer: data centres, with copies in more than one place.",
+          "angle": "backing up your photos"
+        },
+        {
+          "id": "quiz-what-is-404",
+          "title": "What does 'Error 404' mean?",
+          "description": "Options: the site was hacked, the page wasn't found, your internet is down. Answer: the server is reachable but has no page at that address.",
+          "angle": "the broken link"
+        },
+        {
+          "id": "quiz-what-is-a-cookie",
+          "title": "What is a website cookie?",
+          "description": "Options: a virus, a small note the site saves in your browser, a pop-up ad. Answer: a small note that remembers things like your login or your cart.",
+          "angle": "the 'Accept cookies' pop-up"
+        },
+        {
+          "id": "quiz-captcha-traffic-lights",
+          "title": "Why do CAPTCHAs ask for traffic lights?",
+          "description": "Options: to annoy you, because picking out objects was easy for people and hard for bots, to test your eyesight. Answer: it was a task people did easily and bots did badly.",
+          "angle": "clicking every traffic light"
+        },
+        {
+          "id": "quiz-whats-inside-a-qr",
+          "title": "What's actually inside a QR code?",
+          "description": "Options: a tiny photo, a chip, text written in squares. Answer: text such as a link or a payment address, drawn as black and white squares with spare data so a smudged code still scans.",
+          "angle": "scanning a menu QR"
+        },
+        {
+          "id": "quiz-wifi-slow-at-night",
+          "title": "Why is home internet slow at 9 PM?",
+          "description": "Options: the router gets tired, everyone nearby is streaming at once, the Wi-Fi password expires. Answer: many homes share the same lines and equipment, so peak hours get crowded.",
+          "angle": "buffering during the evening"
+        },
+        {
+          "id": "quiz-what-https-means",
+          "title": "What does the S in HTTPS mean?",
+          "description": "Options: Speed, Secure, Server. Answer: Secure, meaning the connection is encrypted, which is not the same as the site being honest.",
+          "angle": "the address bar"
+        }
+      ]
+    },
     {
       "id": "real-world",
       "title": "How your apps really work",
@@ -357,7 +597,7 @@
     {
       "id": "software-engineering",
       "title": "Software Engineering",
-      "description": "Practical engineering concepts asked in interviews and used at work.",
+      "description": "For developers: practical engineering concepts asked in interviews and used at work.",
       "children": [
         {
           "id": "backend",

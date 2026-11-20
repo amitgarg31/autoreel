@@ -15,6 +15,16 @@
       "id": "minimal-pulse",
       "prompt": "Minimal ambient electronic pulse for an educational coding video: soft arpeggiated synth, subtle percussion, 100 BPM, clean and inquisitive, no vocals, gentle and even throughout.",
       "length_s": 75
+    },
+    {
+      "id": "tense-alert",
+      "prompt": "Tense, suspenseful instrumental underscore for a public safety warning video: low pulsing synth bass, ticking hi-hats, soft dark pads, 95 BPM, serious but not scary, no vocals, steady energy with no big drops so it loops cleanly.",
+      "length_s": 75
+    },
+    {
+      "id": "quiz-show",
+      "prompt": "Playful game-show style instrumental for a quick quiz video: bouncy pizzicato and marimba, light claps, a ticking-clock feel, 120 BPM, fun and curious, no vocals, steady energy with no big drops so it loops cleanly.",
+      "length_s": 75
     }
   ],
   "effects": [

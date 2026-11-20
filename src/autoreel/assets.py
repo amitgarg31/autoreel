@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import hashlib
 import logging
+from collections.abc import Collection
 from pathlib import Path
 
 from pydantic import BaseModel, ConfigDict, Field
@@ -47,13 +48,19 @@ def load_library(root: Path) -> AudioLibrary:
     return AudioLibrary.model_validate_json(path.read_text(encoding="utf-8"))
 
 
-def pick_track(root: Path, topic_id: str) -> Path | None:
-    """A generated track for this topic. Stable per topic, and spread across the library."""
+def pick_track(root: Path, topic_id: str, track_ids: Collection[str] = ()) -> Path | None:
+    """A generated track for this topic. Stable per topic, and spread across the library.
+
+    `track_ids` narrows the choice (a format's mood); when none of them has been generated
+    yet, any track will do.
+    """
     available = [
         path
         for entry in load_library(root).tracks
         if (path := library_dir(root) / f"{entry.id}.mp3").exists()
     ]
+    preferred = [path for path in available if path.stem in track_ids]
+    available = preferred or available
     if not available:
         return None
     index = int(hashlib.sha256(topic_id.encode()).hexdigest(), 16) % len(available)

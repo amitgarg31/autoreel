@@ -11,6 +11,8 @@ import yaml
 from pydantic import BaseModel, ConfigDict, Field, field_validator
 from pydantic_settings import BaseSettings, NoDecode, SettingsConfigDict
 
+from autoreel.schemas.topics import ReelFormat
+
 Weekday = Literal["mon", "tue", "wed", "thu", "fri", "sat", "sun"]
 LogLevel = Literal["DEBUG", "INFO", "WARNING", "ERROR"]
 
@@ -149,6 +151,15 @@ class BrandConfig(_Section):
     handle: str = ""
 
 
+class FormatStyle(_Section):
+    """How one reel format looks and sounds; unset fields fall back to `render` and `brand`."""
+
+    series_tag: str | None = None
+    theme: str | None = None
+    # Track ids from assets/audio/library.json; empty means any track.
+    tracks: list[str] = Field(default_factory=list)
+
+
 class AppConfig(_Section):
     plugins: PluginSelection = Field(default_factory=PluginSelection)
     connectors: list[str] = Field(default_factory=lambda: ["instagram"])
@@ -156,6 +167,15 @@ class AppConfig(_Section):
     schedule: ScheduleConfig = Field(default_factory=ScheduleConfig)
     render: RenderConfig = Field(default_factory=RenderConfig)
     brand: BrandConfig = Field(default_factory=BrandConfig)
+    formats: dict[ReelFormat, FormatStyle] = Field(default_factory=dict)
+
+    def style_for(self, reel_format: ReelFormat) -> FormatStyle:
+        style = self.formats.get(reel_format, FormatStyle())
+        return FormatStyle(
+            series_tag=style.series_tag or self.brand.series_tag,
+            theme=style.theme or self.render.theme,
+            tracks=style.tracks,
+        )
 
 
 @dataclass(frozen=True)

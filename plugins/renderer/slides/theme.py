@@ -72,6 +72,8 @@ class SafeArea(_Strict):
 
 class Theme(_Strict):
     name: str
+    # The cover's background pattern: a dot grid, blueprint lines, or hazard stripes.
+    texture: Literal["dots", "grid", "hazard"] = "dots"
     colors: Colors
     fonts: dict[FontRole, FontSpec]
     safe_area: SafeArea

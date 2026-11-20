@@ -1,0 +1,242 @@
+{
+  "topic_id": "incognito-hides-you",
+  "format": "myth-buster",
+  "title": "Incognito mode hides you?",
+  "target_duration_s": 48,
+  "slides": [
+    {
+      "id": "myth",
+      "narration": "[curious] You open Incognito, and now nobody can see what you browse. That's what most people think.",
+      "steps": [
+        {
+          "elements": [
+            {
+              "type": "heading",
+              "level": 3,
+              "text": "MOST PEOPLE THINK"
+            }
+          ]
+        },
+        {
+          "cue": "nobody can see what you browse",
+          "elements": [
+            {
+              "type": "heading",
+              "level": 1,
+              "text": "\"Incognito hides me.\""
+            }
+          ]
+        },
+        {
+          "cue": "most people think",
+          "elements": [
+            {
+              "type": "text",
+              "tone": "muted",
+              "text": "Do you?"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "guess",
+      "narration": "So, true or false? Pause and decide before the stamp lands. Got your answer?",
+      "steps": [
+        {
+          "elements": [
+            {
+              "type": "heading",
+              "level": 2,
+              "text": "True or false?"
+            }
+          ]
+        },
+        {
+          "cue": "Pause and decide",
+          "elements": [
+            {
+              "type": "callout",
+              "tone": "accent",
+              "text": "Lock in your answer"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "verdict",
+      "narration": "[pause] It's a myth. Incognito only forgets things on your own device. Nothing else changes.",
+      "steps": [
+        {
+          "elements": [
+            {
+              "type": "heading",
+              "level": 2,
+              "text": "Incognito hides you?"
+            }
+          ]
+        },
+        {
+          "cue": "It's a myth",
+          "elements": [
+            {
+              "type": "verdict",
+              "text": "MYTH",
+              "tone": "bad"
+            }
+          ]
+        },
+        {
+          "cue": "on your own device",
+          "elements": [
+            {
+              "type": "text",
+              "text": "It just skips saving your history and cookies."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "why",
+      "narration": "Your request still travels through the Wi-Fi, your internet provider, and the website. Each one can see where you went.",
+      "steps": [
+        {
+          "elements": [
+            {
+              "type": "heading",
+              "level": 2,
+              "text": "Who can still see"
+            }
+          ]
+        },
+        {
+          "cue": "through the Wi-Fi",
+          "elements": [
+            {
+              "type": "flow",
+              "direction": "vertical",
+              "nodes": [
+                {
+                  "id": "wifi",
+                  "label": "Wi-Fi owner",
+                  "tone": "bad"
+                },
+                {
+                  "id": "isp",
+                  "label": "Internet provider",
+                  "tone": "bad"
+                },
+                {
+                  "id": "site",
+                  "label": "The website",
+                  "tone": "bad"
+                }
+              ],
+              "edges": [
+                {
+                  "from": "wifi",
+                  "to": "isp"
+                },
+                {
+                  "from": "isp",
+                  "to": "site"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "proof",
+      "narration": "And log in to any site in Incognito? It knows exactly who you are, same as always.",
+      "steps": [
+        {
+          "elements": [
+            {
+              "type": "heading",
+              "level": 2,
+              "text": "Logged in?"
+            }
+          ]
+        },
+        {
+          "cue": "It knows exactly who you are",
+          "elements": [
+            {
+              "type": "callout",
+              "tone": "bad",
+              "text": "Logged in means identified."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "do-this",
+      "narration": "[confident] Use Incognito on a shared laptop, so the next person can't see your history. Not to hide.",
+      "steps": [
+        {
+          "elements": [
+            {
+              "type": "callout",
+              "tone": "good",
+              "title": "Good for",
+              "text": "A shared or borrowed device"
+            }
+          ]
+        },
+        {
+          "cue": "Not to hide",
+          "elements": [
+            {
+              "type": "callout",
+              "tone": "bad",
+              "title": "Not for",
+              "text": "Hiding from the internet"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "close",
+      "narration": "Did you believe this one? Yes or no in the comments. Follow for more myth or fact.",
+      "steps": [
+        {
+          "elements": [
+            {
+              "type": "heading",
+              "level": 1,
+              "text": "Did you believe it?"
+            }
+          ]
+        },
+        {
+          "cue": "Yes or no",
+          "elements": [
+            {
+              "type": "text",
+              "tone": "accent",
+              "text": "Yes or no in the comments."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "caption": {
+    "text": "Incognito doesn't hide you from your Wi-Fi, your provider or the website. Did you believe it?",
+    "hashtags": [
+      "#techmyths",
+      "#privacy"
+    ]
+  },
+  "cover": {
+    "headline": "Incognito hides you?",
+    "highlight": "hides",
+    "kicker": "PRIVACY"
+  }
+}
