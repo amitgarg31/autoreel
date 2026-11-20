@@ -881,7 +881,7 @@
     {
       "reel_id": "2026-11-14-cab-matching",
       "topic_id": "cab-matching",
-      "status": "queued",
+      "status": "published",
       "generated_at": "2026-11-14T16:23:00.781640Z",
       "model": "claude-sonnet-5-5",
       "fact_check": {
@@ -894,7 +894,13 @@
         "rounds": 2
       },
       "skip_reason": null,
-      "publications": {},
+      "publications": {
+        "instagram": {
+          "media_id": "17920496814541805",
+          "permalink": "https://www.instagram.com/reel/Df-oA_-DG-a/",
+          "published_at": "2026-11-20T21:31:17.484141Z"
+        }
+      },
       "errors": [],
       "dry_run": false
     },
