@@ -907,7 +907,7 @@
     {
       "reel_id": "2026-11-14-what-is-rate-limiting",
       "topic_id": "what-is-rate-limiting",
-      "status": "queued",
+      "status": "published",
       "generated_at": "2026-11-14T16:23:00.781640Z",
       "model": "claude-sonnet-5-5",
       "fact_check": {
@@ -920,7 +920,13 @@
         "rounds": 2
       },
       "skip_reason": null,
-      "publications": {},
+      "publications": {
+        "instagram": {
+          "media_id": "18104717624549014",
+          "permalink": "https://www.instagram.com/reel/DgBECSkkimM/",
+          "published_at": "2026-11-21T20:14:56.852641Z"
+        }
+      },
       "errors": [],
       "dry_run": false
     },

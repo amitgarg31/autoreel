@@ -2,24 +2,6 @@
   "version": 1,
   "items": [
     {
-      "reel_id": "2026-11-14-what-is-rate-limiting",
-      "topic_id": "what-is-rate-limiting",
-      "scheduled_for": "2026-11-21T13:30:00Z",
-      "dir": "data/queue/2026-11-14-what-is-rate-limiting",
-      "video": "reel.mp4",
-      "caption_file": "caption.txt",
-      "spec_file": "spec.json",
-      "remote_video_key": "autoreel/2026-11-14-what-is-rate-limiting/reel.mp4",
-      "cover": "reel-cover.jpg",
-      "remote_cover_key": "autoreel/2026-11-14-what-is-rate-limiting/cover.jpg",
-      "duration_s": 49.68,
-      "connectors": {
-        "instagram": "pending"
-      },
-      "attempts": 0,
-      "dry_run": false
-    },
-    {
       "reel_id": "2026-11-20-reset-link-expires",
       "topic_id": "reset-link-expires",
       "scheduled_for": "2026-11-22T13:30:00Z",
