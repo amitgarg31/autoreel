@@ -1043,6 +1043,26 @@
       "publications": {},
       "errors": [],
       "dry_run": false
+    },
+    {
+      "reel_id": "2026-11-21-otp-login",
+      "topic_id": "otp-login",
+      "status": "queued",
+      "generated_at": "2026-11-21T14:24:43.676428Z",
+      "model": "claude-sonnet-5-5",
+      "fact_check": {
+        "verdict": "fix",
+        "issues": 3
+      },
+      "review": {
+        "verdict": "revise",
+        "average": 7.7,
+        "rounds": 2
+      },
+      "skip_reason": null,
+      "publications": {},
+      "errors": [],
+      "dry_run": false
     }
   ]
 }

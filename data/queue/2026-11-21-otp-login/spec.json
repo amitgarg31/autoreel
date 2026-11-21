@@ -1,0 +1,647 @@
+{
+  "spec_version": 1,
+  "topic_id": "otp-login",
+  "title": "How OTP login really works",
+  "target_duration_s": 51,
+  "slides": [
+    {
+      "id": "hook",
+      "narration": "[excited] You tap Login, then stare at your phone. What's the app doing for those five seconds?",
+      "steps": [
+        {
+          "cue": null,
+          "elements": [
+            {
+              "type": "heading",
+              "text": "Waiting for the code…",
+              "level": 1
+            }
+          ]
+        },
+        {
+          "cue": "stare at",
+          "elements": []
+        },
+        {
+          "cue": "five seconds",
+          "elements": [
+            {
+              "type": "text",
+              "text": "What happens in those 5 seconds?",
+              "tone": "accent",
+              "size": "body"
+            }
+          ]
+        }
+      ],
+      "scene": {
+        "actors": [
+          {
+            "id": "you",
+            "icon": "person",
+            "label": "You",
+            "size": "medium"
+          },
+          {
+            "id": "phone",
+            "icon": "phone",
+            "label": "Your phone",
+            "size": "medium"
+          }
+        ],
+        "beats": [
+          {
+            "place": [
+              {
+                "actor": "you",
+                "col": 2,
+                "row": 2
+              },
+              {
+                "actor": "phone",
+                "col": 4,
+                "row": 2
+              }
+            ],
+            "leave": [],
+            "say": [
+              {
+                "actor": "you",
+                "text": "Login!"
+              }
+            ],
+            "carry": [],
+            "mark": [],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "you",
+                "kind": "wait"
+              }
+            ],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "phone",
+                "kind": "question"
+              }
+            ],
+            "tag": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "make",
+      "narration": "The server picks six random digits, saves them with a five minute timer, then texts you.",
+      "steps": [
+        {
+          "cue": null,
+          "elements": [
+            {
+              "type": "text",
+              "text": "1. Pick 6 random digits",
+              "tone": "default",
+              "size": "small"
+            }
+          ]
+        },
+        {
+          "cue": "saves them",
+          "elements": [
+            {
+              "type": "text",
+              "text": "2. Save it, expires in 5 minutes",
+              "tone": "default",
+              "size": "small"
+            }
+          ]
+        },
+        {
+          "cue": "texts you",
+          "elements": [
+            {
+              "type": "text",
+              "text": "3. Send it by SMS",
+              "tone": "good",
+              "size": "small"
+            }
+          ]
+        }
+      ],
+      "scene": {
+        "actors": [
+          {
+            "id": "guard",
+            "icon": "guard",
+            "label": "Guard",
+            "size": "medium"
+          },
+          {
+            "id": "ledger",
+            "icon": "ledger",
+            "label": "Ledger",
+            "size": "medium"
+          },
+          {
+            "id": "phone",
+            "icon": "phone",
+            "label": "Your phone",
+            "size": "medium"
+          }
+        ],
+        "beats": [
+          {
+            "place": [
+              {
+                "actor": "guard",
+                "col": 3,
+                "row": 2
+              }
+            ],
+            "leave": [],
+            "say": [
+              {
+                "actor": "guard",
+                "text": "Pick 6 digits"
+              }
+            ],
+            "carry": [],
+            "mark": [],
+            "tag": [
+              {
+                "actor": "guard",
+                "text": "= server"
+              }
+            ]
+          },
+          {
+            "place": [
+              {
+                "actor": "ledger",
+                "col": 5,
+                "row": 2
+              }
+            ],
+            "leave": [],
+            "say": [
+              {
+                "actor": "guard",
+                "text": "Save, 5 min timer"
+              }
+            ],
+            "carry": [
+              {
+                "actor": "guard",
+                "icon": "alarm-clock"
+              }
+            ],
+            "mark": [],
+            "tag": [
+              {
+                "actor": "ledger",
+                "text": "= database"
+              }
+            ]
+          },
+          {
+            "place": [
+              {
+                "actor": "phone",
+                "col": 1,
+                "row": 2
+              }
+            ],
+            "leave": [],
+            "say": [
+              {
+                "actor": "guard",
+                "text": "Text it"
+              }
+            ],
+            "carry": [
+              {
+                "actor": "guard",
+                "icon": "envelope"
+              }
+            ],
+            "mark": [],
+            "tag": [
+              {
+                "actor": "phone",
+                "text": "= SMS"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "code",
+      "narration": "In code, it's just three moves. Make the number. Save a scrambled copy. Send the real one.",
+      "steps": [
+        {
+          "cue": null,
+          "elements": [
+            {
+              "type": "code",
+              "language": "python",
+              "code": "code = f'{secrets.randbelow(10**6):06d}'",
+              "highlight_lines": [
+                1
+              ]
+            }
+          ]
+        },
+        {
+          "cue": "Save a scrambled",
+          "elements": [
+            {
+              "type": "code",
+              "language": "python",
+              "code": "db.save(phone, hmac_digest(code),\n        ttl=300, tries=0)",
+              "highlight_lines": [
+                1
+              ]
+            }
+          ]
+        },
+        {
+          "cue": "Send the real",
+          "elements": [
+            {
+              "type": "code",
+              "language": "python",
+              "code": "sms.send(phone, code)",
+              "highlight_lines": [
+                1
+              ]
+            },
+            {
+              "type": "callout",
+              "tone": "good",
+              "title": null,
+              "text": "Real code: SMS only. Database: scrambled copy."
+            }
+          ]
+        }
+      ],
+      "scene": null
+    },
+    {
+      "id": "check",
+      "narration": "You type the code. The server finds your number, checks the clock, compares. [pause] Match? You're in.",
+      "steps": [
+        {
+          "cue": null,
+          "elements": []
+        },
+        {
+          "cue": "finds your number",
+          "elements": [
+            {
+              "type": "text",
+              "text": "1. Find the saved code",
+              "tone": "default",
+              "size": "small"
+            }
+          ]
+        },
+        {
+          "cue": "checks the clock",
+          "elements": [
+            {
+              "type": "text",
+              "text": "2. Not expired yet?",
+              "tone": "default",
+              "size": "small"
+            }
+          ]
+        },
+        {
+          "cue": "You're in",
+          "elements": [
+            {
+              "type": "text",
+              "text": "3. Match = logged in",
+              "tone": "good",
+              "size": "small"
+            }
+          ]
+        }
+      ],
+      "scene": {
+        "actors": [
+          {
+            "id": "you",
+            "icon": "person",
+            "label": "You",
+            "size": "medium"
+          },
+          {
+            "id": "guard",
+            "icon": "guard",
+            "label": "Guard",
+            "size": "medium"
+          },
+          {
+            "id": "ledger",
+            "icon": "ledger",
+            "label": "Ledger",
+            "size": "medium"
+          }
+        ],
+        "beats": [
+          {
+            "place": [
+              {
+                "actor": "you",
+                "col": 1,
+                "row": 2
+              },
+              {
+                "actor": "guard",
+                "col": 3,
+                "row": 2
+              }
+            ],
+            "leave": [],
+            "say": [
+              {
+                "actor": "you",
+                "text": "482916"
+              }
+            ],
+            "carry": [],
+            "mark": [],
+            "tag": []
+          },
+          {
+            "place": [
+              {
+                "actor": "ledger",
+                "col": 5,
+                "row": 2
+              }
+            ],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [],
+            "tag": [
+              {
+                "actor": "ledger",
+                "text": "= database"
+              }
+            ]
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [],
+            "carry": [
+              {
+                "actor": "guard",
+                "icon": "alarm-clock"
+              }
+            ],
+            "mark": [],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [
+              {
+                "actor": "guard",
+                "text": "Welcome in!"
+              }
+            ],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "you",
+                "kind": "good"
+              }
+            ],
+            "tag": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "limit",
+      "narration": "[curious] How would you stop a thief guessing a million codes? Pause and think. [pause] Count every wrong try. After five, the code dies.",
+      "steps": [
+        {
+          "cue": null,
+          "elements": [
+            {
+              "type": "text",
+              "text": "Stop a thief guessing 1,000,000 codes?",
+              "tone": "accent",
+              "size": "small"
+            }
+          ]
+        },
+        {
+          "cue": "Pause and think",
+          "elements": [
+            {
+              "type": "callout",
+              "tone": "accent",
+              "title": null,
+              "text": "Pause and think"
+            }
+          ]
+        },
+        {
+          "cue": "After five",
+          "elements": []
+        },
+        {
+          "cue": "code dies",
+          "elements": []
+        }
+      ],
+      "scene": {
+        "actors": [
+          {
+            "id": "thief",
+            "icon": "detective",
+            "label": "Thief",
+            "size": "medium"
+          },
+          {
+            "id": "guard",
+            "icon": "guard",
+            "label": "Guard",
+            "size": "medium"
+          }
+        ],
+        "beats": [
+          {
+            "place": [
+              {
+                "actor": "thief",
+                "col": 2,
+                "row": 2
+              },
+              {
+                "actor": "guard",
+                "col": 4,
+                "row": 2
+              }
+            ],
+            "leave": [],
+            "say": [
+              {
+                "actor": "thief",
+                "text": "Is it 123456?"
+              }
+            ],
+            "carry": [],
+            "mark": [],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "thief",
+                "kind": "question"
+              }
+            ],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [
+              {
+                "actor": "guard",
+                "text": "Wrong again."
+              }
+            ],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "thief",
+                "kind": "bad"
+              }
+            ],
+            "tag": [
+              {
+                "actor": "thief",
+                "text": "5 tries"
+              }
+            ]
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [
+              {
+                "actor": "guard",
+                "text": "Locked. Ask for a new code."
+              }
+            ],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "thief",
+                "kind": "bad"
+              }
+            ],
+            "tag": [
+              {
+                "actor": "guard",
+                "text": "= rate limit"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "takeaway",
+      "narration": "[confident] Random code, timer, limit. How long should an OTP live: two minutes or ten? Comment below. Follow for more backend, explained.",
+      "steps": [
+        {
+          "cue": null,
+          "elements": [
+            {
+              "type": "heading",
+              "text": "Code. Timer. Limit.",
+              "level": 1
+            }
+          ]
+        },
+        {
+          "cue": "How long",
+          "elements": [
+            {
+              "type": "text",
+              "text": "How long should an OTP live?",
+              "tone": "accent",
+              "size": "body"
+            }
+          ]
+        },
+        {
+          "cue": "two minutes",
+          "elements": [
+            {
+              "type": "callout",
+              "tone": "accent",
+              "title": "Tell us in the comments",
+              "text": "2 minutes or 10?"
+            }
+          ]
+        },
+        {
+          "cue": "Follow for",
+          "elements": [
+            {
+              "type": "text",
+              "text": "Follow · Backend, explained",
+              "tone": "muted",
+              "size": "small"
+            }
+          ]
+        }
+      ],
+      "scene": null
+    }
+  ],
+  "caption": {
+    "text": "What is your app doing while you wait for that login code?\n\nThe server picks six random digits, saves a scrambled copy with a five minute timer, and texts you the real code. When you type it, the server checks the clock and compares. After five wrong tries, the code dies.\n\nHow long should an OTP live: two minutes or ten? Tell us in the comments.",
+    "hashtags": [
+      "#backend",
+      "#softwareengineering",
+      "#systemdesign",
+      "#authentication",
+      "#otp"
+    ]
+  },
+  "cover": {
+    "headline": "Where's my code?",
+    "highlight": "code",
+    "kicker": "BASICS · OTP LOGIN"
+  }
+}
