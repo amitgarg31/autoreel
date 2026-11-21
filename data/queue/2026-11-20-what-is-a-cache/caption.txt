@@ -1,0 +1,7 @@
+Why do you keep milk in the fridge instead of driving to the supermarket for every glass?
+
+That fridge is a cache: a small, close, fast place for things you use often. The supermarket is the database: big, far and slower. Old copies go stale, so you refresh them.
+
+What would you cache in real life? Tell us in the comments. More backend basics at @techengglabs.
+
+#backend #softwareengineering #caching #systemdesign #programming

@@ -1,0 +1,7 @@
+What happens when 100 people rush into a bank and only one counter is open?
+
+A load balancer is like a guard who points each customer to an open counter. It shares the load across servers, so no single server drowns. If one server goes down, it stops sending users there.
+
+More counters or a faster clerk, which would you pick? Tell us in the comments.
+
+#backend #systemdesign #loadbalancer #softwareengineering #programming

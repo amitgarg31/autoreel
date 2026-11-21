@@ -1,0 +1,774 @@
+{
+  "spec_version": 1,
+  "topic_id": "status-codes-simply",
+  "title": "Status codes, simply: parcel delivery outcomes",
+  "target_duration_s": 50,
+  "slides": [
+    {
+      "id": "hook",
+      "narration": "[excited] You order a parcel. Hours pass. The courier shows up with just a number. That number is a status code.",
+      "steps": [
+        {
+          "cue": null,
+          "elements": []
+        },
+        {
+          "cue": "Hours pass",
+          "elements": []
+        },
+        {
+          "cue": "shows up",
+          "elements": []
+        },
+        {
+          "cue": "just a number",
+          "elements": []
+        },
+        {
+          "cue": "That number",
+          "elements": [
+            {
+              "type": "heading",
+              "text": "Status code",
+              "level": 1
+            }
+          ]
+        }
+      ],
+      "scene": {
+        "actors": [
+          {
+            "id": "you",
+            "icon": "customer",
+            "label": "You",
+            "size": "medium"
+          },
+          {
+            "id": "courier",
+            "icon": "delivery-person",
+            "label": "Courier",
+            "size": "medium"
+          }
+        ],
+        "beats": [
+          {
+            "place": [
+              {
+                "actor": "you",
+                "col": 1,
+                "row": 2
+              },
+              {
+                "actor": "courier",
+                "col": 4,
+                "row": 2
+              }
+            ],
+            "leave": [],
+            "say": [
+              {
+                "actor": "courier",
+                "text": "404?"
+              }
+            ],
+            "carry": [],
+            "mark": [],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "you",
+                "kind": "wait"
+              }
+            ],
+            "tag": []
+          },
+          {
+            "place": [
+              {
+                "actor": "courier",
+                "col": 2,
+                "row": 2
+              }
+            ],
+            "leave": [],
+            "say": [
+              {
+                "actor": "courier",
+                "text": "404?"
+              }
+            ],
+            "carry": [],
+            "mark": [],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "you",
+                "kind": "question"
+              }
+            ],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [],
+            "tag": [
+              {
+                "actor": "courier",
+                "text": "= status code"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "delivered",
+      "narration": "Good news. The courier hands you the parcel. That's 200. Success.",
+      "steps": [
+        {
+          "cue": null,
+          "elements": []
+        },
+        {
+          "cue": "hands you",
+          "elements": []
+        },
+        {
+          "cue": "That's 200",
+          "elements": []
+        },
+        {
+          "cue": "Success",
+          "elements": [
+            {
+              "type": "text",
+              "text": "200 · Delivered",
+              "tone": "good",
+              "size": "body"
+            }
+          ]
+        }
+      ],
+      "scene": {
+        "actors": [
+          {
+            "id": "you",
+            "icon": "customer",
+            "label": "You",
+            "size": "medium"
+          },
+          {
+            "id": "courier",
+            "icon": "delivery-person",
+            "label": "Courier",
+            "size": "medium"
+          },
+          {
+            "id": "shop",
+            "icon": "shop",
+            "label": "Shop",
+            "size": "medium"
+          }
+        ],
+        "beats": [
+          {
+            "place": [
+              {
+                "actor": "you",
+                "col": 1,
+                "row": 2
+              },
+              {
+                "actor": "courier",
+                "col": 3,
+                "row": 2
+              },
+              {
+                "actor": "shop",
+                "col": 5,
+                "row": 2
+              }
+            ],
+            "leave": [],
+            "say": [],
+            "carry": [
+              {
+                "actor": "courier",
+                "icon": "package"
+              }
+            ],
+            "mark": [],
+            "tag": []
+          },
+          {
+            "place": [
+              {
+                "actor": "courier",
+                "col": 2,
+                "row": 2
+              }
+            ],
+            "leave": [],
+            "say": [
+              {
+                "actor": "courier",
+                "text": "Your parcel!"
+              }
+            ],
+            "carry": [
+              {
+                "actor": "courier",
+                "icon": "package"
+              }
+            ],
+            "mark": [],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "you",
+                "kind": "good"
+              }
+            ],
+            "tag": [
+              {
+                "actor": "courier",
+                "text": "= 200 OK"
+              }
+            ]
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "you",
+                "kind": "good"
+              }
+            ],
+            "tag": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "not-found",
+      "narration": "You typed a wrong address. The courier finds no such door. That's 404.",
+      "steps": [
+        {
+          "cue": null,
+          "elements": []
+        },
+        {
+          "cue": "The courier",
+          "elements": []
+        },
+        {
+          "cue": "no such door",
+          "elements": []
+        },
+        {
+          "cue": "That's 404",
+          "elements": [
+            {
+              "type": "text",
+              "text": "404 · Wrong address",
+              "tone": "bad",
+              "size": "body"
+            }
+          ]
+        }
+      ],
+      "scene": {
+        "actors": [
+          {
+            "id": "you",
+            "icon": "customer",
+            "label": "You",
+            "size": "medium"
+          },
+          {
+            "id": "courier",
+            "icon": "delivery-person",
+            "label": "Courier",
+            "size": "medium"
+          }
+        ],
+        "beats": [
+          {
+            "place": [
+              {
+                "actor": "you",
+                "col": 1,
+                "row": 2
+              },
+              {
+                "actor": "courier",
+                "col": 3,
+                "row": 2
+              }
+            ],
+            "leave": [],
+            "say": [
+              {
+                "actor": "you",
+                "text": "Deliver to 12 Rose St"
+              }
+            ],
+            "carry": [],
+            "mark": [],
+            "tag": []
+          },
+          {
+            "place": [
+              {
+                "actor": "courier",
+                "col": 4,
+                "row": 2
+              }
+            ],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [
+              {
+                "actor": "courier",
+                "text": "Nobody lives here"
+              }
+            ],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "courier",
+                "kind": "question"
+              }
+            ],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "you",
+                "kind": "bad"
+              }
+            ],
+            "tag": [
+              {
+                "actor": "courier",
+                "text": "= 404"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "forbidden",
+      "narration": "[curious] Real address, but a guard blocks the door. Pause and think. Which code? [pause] Not 404. The place really exists. It's 403.",
+      "steps": [
+        {
+          "cue": null,
+          "elements": []
+        },
+        {
+          "cue": "blocks the door",
+          "elements": []
+        },
+        {
+          "cue": "Which code",
+          "elements": [
+            {
+              "type": "text",
+              "text": "Which code?",
+              "tone": "accent",
+              "size": "body"
+            }
+          ]
+        },
+        {
+          "cue": "It's 403",
+          "elements": [
+            {
+              "type": "text",
+              "text": "403 · Not allowed in",
+              "tone": "bad",
+              "size": "body"
+            },
+            {
+              "type": "text",
+              "text": "Not 404, the place exists",
+              "tone": "muted",
+              "size": "small"
+            }
+          ]
+        }
+      ],
+      "scene": {
+        "actors": [
+          {
+            "id": "you",
+            "icon": "customer",
+            "label": "You",
+            "size": "medium"
+          },
+          {
+            "id": "courier",
+            "icon": "delivery-person",
+            "label": "Courier",
+            "size": "medium"
+          },
+          {
+            "id": "guard",
+            "icon": "guard",
+            "label": "Guard",
+            "size": "medium"
+          }
+        ],
+        "beats": [
+          {
+            "place": [
+              {
+                "actor": "you",
+                "col": 1,
+                "row": 2
+              },
+              {
+                "actor": "courier",
+                "col": 3,
+                "row": 2
+              },
+              {
+                "actor": "guard",
+                "col": 5,
+                "row": 2
+              }
+            ],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [
+              {
+                "actor": "guard",
+                "text": "Staff only!"
+              }
+            ],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "courier",
+                "kind": "bad"
+              }
+            ],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "courier",
+                "kind": "question"
+              }
+            ],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [
+              {
+                "actor": "courier",
+                "text": "Turned away"
+              }
+            ],
+            "carry": [],
+            "mark": [],
+            "tag": [
+              {
+                "actor": "guard",
+                "text": "= 403"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "broke-down",
+      "narration": "[serious] Last one. Your order was fine, but the shop broke down. That's 500. Try later.",
+      "steps": [
+        {
+          "cue": null,
+          "elements": [
+            {
+              "type": "text",
+              "text": "500 · Their fault",
+              "tone": "bad",
+              "size": "body"
+            }
+          ]
+        },
+        {
+          "cue": "was fine",
+          "elements": []
+        },
+        {
+          "cue": "shop broke down",
+          "elements": []
+        },
+        {
+          "cue": "That's 500",
+          "elements": []
+        },
+        {
+          "cue": "Try later",
+          "elements": [
+            {
+              "type": "text",
+              "text": "Retry later",
+              "tone": "muted",
+              "size": "small"
+            }
+          ]
+        }
+      ],
+      "scene": {
+        "actors": [
+          {
+            "id": "you",
+            "icon": "customer",
+            "label": "You",
+            "size": "medium"
+          },
+          {
+            "id": "courier",
+            "icon": "delivery-person",
+            "label": "Courier",
+            "size": "medium"
+          },
+          {
+            "id": "shop",
+            "icon": "shop",
+            "label": "Shop",
+            "size": "medium"
+          }
+        ],
+        "beats": [
+          {
+            "place": [
+              {
+                "actor": "you",
+                "col": 1,
+                "row": 2
+              },
+              {
+                "actor": "courier",
+                "col": 3,
+                "row": 2
+              },
+              {
+                "actor": "shop",
+                "col": 5,
+                "row": 2
+              }
+            ],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "you",
+                "kind": "wait"
+              }
+            ],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "shop",
+                "kind": "alert"
+              }
+            ],
+            "tag": [
+              {
+                "actor": "shop",
+                "text": "= Server"
+              }
+            ]
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [
+              {
+                "actor": "courier",
+                "text": "Shop is down!"
+              }
+            ],
+            "carry": [],
+            "mark": [],
+            "tag": [
+              {
+                "actor": "courier",
+                "text": "= 500"
+              }
+            ]
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [
+              {
+                "actor": "you",
+                "text": "I'll try again"
+              }
+            ],
+            "carry": [],
+            "mark": [],
+            "tag": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "takeaway",
+      "narration": "[confident] Read the first digit. Twos worked. Fours, your fault. Fives, theirs. 404 or 500, which do you see more? Follow for more backend, explained.",
+      "steps": [
+        {
+          "cue": null,
+          "elements": [
+            {
+              "type": "heading",
+              "text": "Read the first digit",
+              "level": 1
+            }
+          ]
+        },
+        {
+          "cue": "worked",
+          "elements": [
+            {
+              "type": "text",
+              "text": "2xx · It worked",
+              "tone": "good",
+              "size": "body"
+            }
+          ]
+        },
+        {
+          "cue": "your fault",
+          "elements": [
+            {
+              "type": "text",
+              "text": "4xx · Your fault (403, 404)",
+              "tone": "bad",
+              "size": "body"
+            }
+          ]
+        },
+        {
+          "cue": "theirs",
+          "elements": [
+            {
+              "type": "text",
+              "text": "5xx · Their fault (500)",
+              "tone": "accent",
+              "size": "body"
+            }
+          ]
+        },
+        {
+          "cue": "404 or 500",
+          "elements": [
+            {
+              "type": "callout",
+              "tone": "muted",
+              "title": null,
+              "text": "404 or 500: which do you see more?"
+            }
+          ]
+        },
+        {
+          "cue": "Follow for more",
+          "elements": [
+            {
+              "type": "text",
+              "text": "Follow: Backend, explained",
+              "tone": "accent",
+              "size": "small"
+            }
+          ]
+        }
+      ],
+      "scene": null
+    }
+  ],
+  "caption": {
+    "text": "What does a courier have in common with a server? Both can reply with just a number.\nThink of a parcel: 200 means delivered, 404 means the address does not exist, 403 means the place exists but a guard blocks the door, and 500 means the shop broke down. Read the first digit: 2xx worked, 4xx your fault, 5xx theirs.\n404 or 500: which do you see more? Tell us in the comments.",
+    "hashtags": [
+      "#backend",
+      "#programming",
+      "#http",
+      "#statuscodes",
+      "#webdev"
+    ]
+  },
+  "cover": {
+    "headline": "Seen 404? Here's why",
+    "highlight": "404",
+    "kicker": "BASICS · STATUS CODES"
+  }
+}

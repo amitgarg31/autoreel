@@ -1,0 +1,718 @@
+{
+  "spec_version": 1,
+  "topic_id": "atm-never-pays-twice",
+  "title": "When the ATM debits you but pays nothing",
+  "target_duration_s": 51,
+  "slides": [
+    {
+      "id": "hook",
+      "narration": "[excited] You typed 5,000. The ATM froze. No cash. Then your phone buzzed: debited.",
+      "steps": [
+        {
+          "cue": null,
+          "elements": [
+            {
+              "type": "heading",
+              "text": "The silent ATM",
+              "level": 2
+            }
+          ]
+        },
+        {
+          "cue": "froze",
+          "elements": []
+        },
+        {
+          "cue": "No cash",
+          "elements": []
+        },
+        {
+          "cue": "phone buzzed",
+          "elements": [
+            {
+              "type": "text",
+              "text": "Cash: 0. Debit: 5,000.",
+              "tone": "bad",
+              "size": "body"
+            }
+          ]
+        }
+      ],
+      "scene": {
+        "actors": [
+          {
+            "id": "you",
+            "icon": "customer",
+            "label": "You",
+            "size": "medium"
+          },
+          {
+            "id": "atm",
+            "icon": "desktop",
+            "label": "ATM",
+            "size": "medium"
+          },
+          {
+            "id": "bank",
+            "icon": "bank",
+            "label": "Bank",
+            "size": "medium"
+          }
+        ],
+        "beats": [
+          {
+            "place": [
+              {
+                "actor": "you",
+                "col": 1,
+                "row": 2
+              },
+              {
+                "actor": "atm",
+                "col": 3,
+                "row": 2
+              }
+            ],
+            "leave": [],
+            "say": [
+              {
+                "actor": "you",
+                "text": "Withdraw 5000"
+              }
+            ],
+            "carry": [],
+            "mark": [],
+            "tag": [
+              {
+                "actor": "atm",
+                "text": "₹0"
+              }
+            ]
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "atm",
+                "kind": "wait"
+              }
+            ],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "atm",
+                "kind": "alert"
+              }
+            ],
+            "tag": []
+          },
+          {
+            "place": [
+              {
+                "actor": "bank",
+                "col": 5,
+                "row": 2
+              }
+            ],
+            "leave": [],
+            "say": [
+              {
+                "actor": "bank",
+                "text": "Debited 5000"
+              }
+            ],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "you",
+                "kind": "alert"
+              }
+            ],
+            "tag": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "problem",
+      "narration": "The bank and ATM are far apart. The line can drop. Then they disagree.",
+      "steps": [
+        {
+          "cue": null,
+          "elements": [
+            {
+              "type": "heading",
+              "text": "Two places. One wire.",
+              "level": 2
+            }
+          ]
+        },
+        {
+          "cue": "far apart",
+          "elements": []
+        },
+        {
+          "cue": "line can drop",
+          "elements": []
+        },
+        {
+          "cue": "they disagree",
+          "elements": [
+            {
+              "type": "callout",
+              "tone": "bad",
+              "title": null,
+              "text": "One side paid. The other didn't."
+            }
+          ]
+        }
+      ],
+      "scene": {
+        "actors": [
+          {
+            "id": "you",
+            "icon": "customer",
+            "label": "You",
+            "size": "medium"
+          },
+          {
+            "id": "atm",
+            "icon": "desktop",
+            "label": "ATM",
+            "size": "medium"
+          },
+          {
+            "id": "bank",
+            "icon": "bank",
+            "label": "Bank",
+            "size": "medium"
+          },
+          {
+            "id": "bolt",
+            "icon": "lightning",
+            "label": "Line drops",
+            "size": "small"
+          }
+        ],
+        "beats": [
+          {
+            "place": [
+              {
+                "actor": "you",
+                "col": 1,
+                "row": 2
+              },
+              {
+                "actor": "atm",
+                "col": 3,
+                "row": 2
+              },
+              {
+                "actor": "bank",
+                "col": 5,
+                "row": 2
+              }
+            ],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [
+              {
+                "actor": "bank",
+                "text": "I debited it!"
+              }
+            ],
+            "carry": [],
+            "mark": [],
+            "tag": []
+          },
+          {
+            "place": [
+              {
+                "actor": "bolt",
+                "col": 4,
+                "row": 2
+              }
+            ],
+            "leave": [],
+            "say": [
+              {
+                "actor": "atm",
+                "text": "Hello? Bank?"
+              }
+            ],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "atm",
+                "kind": "wait"
+              }
+            ],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "bank",
+                "kind": "good"
+              },
+              {
+                "actor": "atm",
+                "kind": "question"
+              }
+            ],
+            "tag": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "plan",
+      "narration": "So the bank writes the debit first, with a reference number. Then it tells the ATM to dispense.",
+      "steps": [
+        {
+          "cue": null,
+          "elements": [
+            {
+              "type": "heading",
+              "text": "Write first, then pay",
+              "level": 2
+            }
+          ]
+        },
+        {
+          "cue": "debit first",
+          "elements": []
+        },
+        {
+          "cue": "reference number",
+          "elements": []
+        },
+        {
+          "cue": "to dispense",
+          "elements": [
+            {
+              "type": "flow",
+              "direction": "horizontal",
+              "nodes": [
+                {
+                  "id": "d",
+                  "label": "Debit + ref",
+                  "tone": "accent"
+                },
+                {
+                  "id": "p",
+                  "label": "Dispense",
+                  "tone": "default"
+                }
+              ],
+              "edges": [
+                {
+                  "from": "d",
+                  "to": "p",
+                  "label": null
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "scene": {
+        "actors": [
+          {
+            "id": "you",
+            "icon": "customer",
+            "label": "You",
+            "size": "medium"
+          },
+          {
+            "id": "atm",
+            "icon": "desktop",
+            "label": "ATM",
+            "size": "medium"
+          },
+          {
+            "id": "bank",
+            "icon": "bank",
+            "label": "Bank",
+            "size": "medium"
+          }
+        ],
+        "beats": [
+          {
+            "place": [
+              {
+                "actor": "you",
+                "col": 1,
+                "row": 2
+              },
+              {
+                "actor": "atm",
+                "col": 3,
+                "row": 2
+              },
+              {
+                "actor": "bank",
+                "col": 5,
+                "row": 2
+              }
+            ],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [
+              {
+                "actor": "bank",
+                "text": "Debit logged"
+              }
+            ],
+            "carry": [],
+            "mark": [],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [
+              {
+                "actor": "bank",
+                "text": "Ref 8841"
+              }
+            ],
+            "carry": [],
+            "mark": [],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [
+              {
+                "actor": "bank",
+                "text": "Dispense 5000"
+              }
+            ],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "atm",
+                "kind": "idea"
+              }
+            ],
+            "tag": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "think",
+      "narration": "Pause and think. The debit is saved, but cash jammed. What should the bank do? Take a guess. Here's the answer: [pause] it reverses the debit. Money's back.",
+      "steps": [
+        {
+          "cue": null,
+          "elements": [
+            {
+              "type": "text",
+              "text": "Debit saved. Cash jammed. Now what?",
+              "tone": "bad",
+              "size": "small"
+            }
+          ]
+        },
+        {
+          "cue": "cash jammed",
+          "elements": []
+        },
+        {
+          "cue": "Take a guess",
+          "elements": []
+        },
+        {
+          "cue": "reverses the debit",
+          "elements": [
+            {
+              "type": "callout",
+              "tone": "good",
+              "title": null,
+              "text": "The fix: reverse the debit."
+            }
+          ]
+        },
+        {
+          "cue": "Money's back",
+          "elements": []
+        }
+      ],
+      "scene": {
+        "actors": [
+          {
+            "id": "you",
+            "icon": "customer",
+            "label": "You",
+            "size": "medium"
+          },
+          {
+            "id": "atm",
+            "icon": "desktop",
+            "label": "ATM",
+            "size": "medium"
+          },
+          {
+            "id": "bank",
+            "icon": "bank",
+            "label": "Bank",
+            "size": "medium"
+          }
+        ],
+        "beats": [
+          {
+            "place": [
+              {
+                "actor": "you",
+                "col": 1,
+                "row": 2
+              },
+              {
+                "actor": "atm",
+                "col": 3,
+                "row": 2
+              },
+              {
+                "actor": "bank",
+                "col": 5,
+                "row": 2
+              }
+            ],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "you",
+                "kind": "question"
+              }
+            ],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "atm",
+                "kind": "bad"
+              }
+            ],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "bank",
+                "kind": "question"
+              }
+            ],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [
+              {
+                "actor": "bank",
+                "text": "Undo ref 8841"
+              }
+            ],
+            "carry": [],
+            "mark": [],
+            "tag": [
+              {
+                "actor": "bank",
+                "text": "= reversal"
+              }
+            ]
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [
+              {
+                "actor": "you",
+                "text": "Phew"
+              }
+            ],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "you",
+                "kind": "good"
+              }
+            ],
+            "tag": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "rule",
+      "narration": "Here's the rule. Debit, then dispense. Failed for sure? Reverse that same reference, once. Silent? Reconcile first.",
+      "steps": [
+        {
+          "cue": null,
+          "elements": [
+            {
+              "type": "heading",
+              "text": "Debit. Dispense. Reverse.",
+              "level": 2
+            }
+          ]
+        },
+        {
+          "cue": "then dispense",
+          "elements": [
+            {
+              "type": "code",
+              "language": "python",
+              "code": "debit(acct, 5000, ref)\nstatus = dispense(5000)\n# 'ok' | 'failed' | 'unknown'",
+              "highlight_lines": [
+                1
+              ]
+            }
+          ]
+        },
+        {
+          "cue": "Reverse that",
+          "elements": [
+            {
+              "type": "code",
+              "language": "python",
+              "code": "if status == 'failed':\n    reverse(acct, 5000, ref)\nelif status == 'unknown':\n    reconcile(ref)  # check ATM log",
+              "highlight_lines": [
+                2
+              ]
+            }
+          ]
+        },
+        {
+          "cue": "once",
+          "elements": [
+            {
+              "type": "text",
+              "text": "Make reverse() idempotent on the ref, so a retry can't refund twice.",
+              "tone": "accent",
+              "size": "small"
+            }
+          ]
+        }
+      ],
+      "scene": null
+    },
+    {
+      "id": "takeaway",
+      "narration": "[confident] Two outcomes. Cash out? Debit stays. No cash? Reversed. Ever had a failed debit come back? Follow for more backend, explained.",
+      "steps": [
+        {
+          "cue": null,
+          "elements": [
+            {
+              "type": "heading",
+              "text": "Debit and cash must agree",
+              "level": 2
+            }
+          ]
+        },
+        {
+          "cue": "Debit stays",
+          "elements": [
+            {
+              "type": "callout",
+              "tone": "good",
+              "title": "Cash came out",
+              "text": "The debit stays."
+            }
+          ]
+        },
+        {
+          "cue": "Reversed",
+          "elements": [
+            {
+              "type": "callout",
+              "tone": "bad",
+              "title": "No cash",
+              "text": "The debit is reversed."
+            }
+          ]
+        },
+        {
+          "cue": "Ever had",
+          "elements": [
+            {
+              "type": "text",
+              "text": "Ever had a failed debit come back?",
+              "tone": "accent",
+              "size": "body"
+            }
+          ]
+        },
+        {
+          "cue": "Follow for more",
+          "elements": [
+            {
+              "type": "text",
+              "text": "Follow · Backend, explained",
+              "tone": "muted",
+              "size": "small"
+            }
+          ]
+        }
+      ],
+      "scene": null
+    }
+  ],
+  "caption": {
+    "text": "Your ATM froze, gave no cash, and then your phone said \"debited\"?\n\nThe bank and the ATM are far apart, and the line between them can drop. So the bank logs the debit first with a reference number, then tells the ATM to dispense. If the cash definitely failed, it reverses that same reference once.\n\nEver had a failed debit come back?",
+    "hashtags": [
+      "#backend",
+      "#softwareengineering",
+      "#systemdesign",
+      "#payments",
+      "#atm"
+    ]
+  },
+  "cover": {
+    "headline": "ATM took ₹5,000. No cash.",
+    "highlight": "₹5,000",
+    "kicker": "PAYMENTS · REVERSALS"
+  }
+}
