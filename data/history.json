@@ -933,7 +933,7 @@
     {
       "reel_id": "2026-11-20-reset-link-expires",
       "topic_id": "reset-link-expires",
-      "status": "queued",
+      "status": "published",
       "generated_at": "2026-11-20T23:28:30.020434Z",
       "model": "claude-sonnet-5-5",
       "fact_check": {
@@ -946,7 +946,13 @@
         "rounds": 2
       },
       "skip_reason": null,
-      "publications": {},
+      "publications": {
+        "instagram": {
+          "media_id": "18113512091227891",
+          "permalink": "https://www.instagram.com/reel/DgDqexRj-jR/",
+          "published_at": "2026-11-22T20:29:17.684191Z"
+        }
+      },
       "errors": [],
       "dry_run": false
     },
