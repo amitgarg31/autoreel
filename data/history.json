@@ -959,7 +959,7 @@
     {
       "reel_id": "2026-11-20-what-is-a-cache",
       "topic_id": "what-is-a-cache",
-      "status": "queued",
+      "status": "published",
       "generated_at": "2026-11-20T23:28:30.020434Z",
       "model": "claude-sonnet-5-5",
       "fact_check": {
@@ -972,7 +972,13 @@
         "rounds": 2
       },
       "skip_reason": null,
-      "publications": {},
+      "publications": {
+        "instagram": {
+          "media_id": "18100398893663957",
+          "permalink": "https://www.instagram.com/reel/DgGvm4REb9d/",
+          "published_at": "2026-11-24T01:11:48.108968Z"
+        }
+      },
       "errors": [],
       "dry_run": false
     },
