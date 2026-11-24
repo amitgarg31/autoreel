@@ -2,24 +2,6 @@
   "version": 1,
   "items": [
     {
-      "reel_id": "2026-11-20-atm-never-pays-twice",
-      "topic_id": "atm-never-pays-twice",
-      "scheduled_for": "2026-11-24T13:30:00Z",
-      "dir": "data/queue/2026-11-20-atm-never-pays-twice",
-      "video": "reel.mp4",
-      "caption_file": "caption.txt",
-      "spec_file": "spec.json",
-      "remote_video_key": "autoreel/2026-11-20-atm-never-pays-twice/reel.mp4",
-      "cover": "reel-cover.jpg",
-      "remote_cover_key": "autoreel/2026-11-20-atm-never-pays-twice/cover.jpg",
-      "duration_s": 52.71,
-      "connectors": {
-        "instagram": "pending"
-      },
-      "attempts": 0,
-      "dry_run": false
-    },
-    {
       "reel_id": "2026-11-20-status-codes-simply",
       "topic_id": "status-codes-simply",
       "scheduled_for": "2026-11-25T13:30:00Z",

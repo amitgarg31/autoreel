@@ -985,7 +985,7 @@
     {
       "reel_id": "2026-11-20-atm-never-pays-twice",
       "topic_id": "atm-never-pays-twice",
-      "status": "queued",
+      "status": "published",
       "generated_at": "2026-11-20T23:28:30.020434Z",
       "model": "claude-sonnet-5-5",
       "fact_check": {
@@ -998,7 +998,13 @@
         "rounds": 2
       },
       "skip_reason": null,
-      "publications": {},
+      "publications": {
+        "instagram": {
+          "media_id": "18112715621096128",
+          "permalink": "https://www.instagram.com/reel/DgJHPoYExV4/",
+          "published_at": "2026-11-24T23:16:51.934335Z"
+        }
+      },
       "errors": [],
       "dry_run": false
     },
