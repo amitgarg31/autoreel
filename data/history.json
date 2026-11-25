@@ -1011,7 +1011,7 @@
     {
       "reel_id": "2026-11-20-status-codes-simply",
       "topic_id": "status-codes-simply",
-      "status": "queued",
+      "status": "published",
       "generated_at": "2026-11-20T23:28:30.020434Z",
       "model": "claude-sonnet-5-5",
       "fact_check": {
@@ -1024,7 +1024,13 @@
         "rounds": 2
       },
       "skip_reason": null,
-      "publications": {},
+      "publications": {
+        "instagram": {
+          "media_id": "18017934635988698",
+          "permalink": "https://www.instagram.com/reel/DgLoRBXP87U/",
+          "published_at": "2026-11-25T22:43:51.945647Z"
+        }
+      },
       "errors": [],
       "dry_run": false
     },
