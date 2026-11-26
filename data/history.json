@@ -1037,7 +1037,7 @@
     {
       "reel_id": "2026-11-20-waiting-list-moves-up",
       "topic_id": "waiting-list-moves-up",
-      "status": "queued",
+      "status": "published",
       "generated_at": "2026-11-20T23:28:30.020434Z",
       "model": "claude-sonnet-5-5",
       "fact_check": {
@@ -1050,7 +1050,13 @@
         "rounds": 2
       },
       "skip_reason": null,
-      "publications": {},
+      "publications": {
+        "instagram": {
+          "media_id": "18103129040445458",
+          "permalink": "https://www.instagram.com/reel/DgOL9r_pjnE/",
+          "published_at": "2026-11-26T22:34:15.244212Z"
+        }
+      },
       "errors": [],
       "dry_run": false
     },
