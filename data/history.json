@@ -1089,7 +1089,7 @@
     {
       "reel_id": "2026-11-21-otp-login",
       "topic_id": "otp-login",
-      "status": "queued",
+      "status": "published",
       "generated_at": "2026-11-21T14:24:43.676428Z",
       "model": "claude-sonnet-5-5",
       "fact_check": {
@@ -1102,7 +1102,13 @@
         "rounds": 2
       },
       "skip_reason": null,
-      "publications": {},
+      "publications": {
+        "instagram": {
+          "media_id": "18069811508716669",
+          "permalink": "https://www.instagram.com/reel/DgTMretBUrN/",
+          "published_at": "2026-11-28T21:16:43.313467Z"
+        }
+      },
       "errors": [],
       "dry_run": false
     },
