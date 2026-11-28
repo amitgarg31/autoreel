@@ -1225,6 +1225,26 @@
       "publications": {},
       "errors": [],
       "dry_run": false
+    },
+    {
+      "reel_id": "2026-11-28-upi-name-check-before-pay",
+      "topic_id": "upi-name-check-before-pay",
+      "status": "queued",
+      "generated_at": "2026-11-28T15:14:22.795825Z",
+      "model": "claude-sonnet-5-5",
+      "fact_check": {
+        "verdict": "fix",
+        "issues": 1
+      },
+      "review": {
+        "verdict": "revise",
+        "average": 7.1,
+        "rounds": 2
+      },
+      "skip_reason": null,
+      "publications": {},
+      "errors": [],
+      "dry_run": false
     }
   ]
 }
