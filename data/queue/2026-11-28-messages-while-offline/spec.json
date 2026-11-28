@@ -1,0 +1,789 @@
+{
+  "spec_version": 1,
+  "topic_id": "messages-while-offline",
+  "title": "Messages sent while your phone was off",
+  "target_duration_s": 52,
+  "slides": [
+    {
+      "id": "hook",
+      "narration": "[excited] You land, switch your phone on. Forty messages. Where were they waiting?",
+      "steps": [
+        {
+          "cue": null,
+          "elements": [
+            {
+              "type": "heading",
+              "text": "Flight mode: ON",
+              "level": 3
+            }
+          ]
+        },
+        {
+          "cue": "phone on",
+          "elements": []
+        },
+        {
+          "cue": "Forty messages",
+          "elements": [
+            {
+              "type": "heading",
+              "text": "40 new messages!",
+              "level": 1
+            }
+          ]
+        }
+      ],
+      "scene": {
+        "actors": [
+          {
+            "id": "you",
+            "icon": "person",
+            "label": "You",
+            "size": "medium"
+          },
+          {
+            "id": "phone",
+            "icon": "phone",
+            "label": "Phone",
+            "size": "medium"
+          }
+        ],
+        "beats": [
+          {
+            "place": [
+              {
+                "actor": "you",
+                "col": 2,
+                "row": 2
+              },
+              {
+                "actor": "phone",
+                "col": 4,
+                "row": 2
+              }
+            ],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "phone",
+                "kind": "wait"
+              }
+            ],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [
+              {
+                "actor": "you",
+                "text": "Landed!"
+              }
+            ],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "phone",
+                "kind": "good"
+              }
+            ],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [
+              {
+                "actor": "phone",
+                "text": "40 new!"
+              }
+            ],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "phone",
+                "kind": "alert"
+              }
+            ],
+            "tag": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "problem",
+      "narration": "Your friend taps send, but your phone's off. [curious] Does it just vanish?",
+      "steps": [
+        {
+          "cue": null,
+          "elements": []
+        },
+        {
+          "cue": "phone's off",
+          "elements": []
+        },
+        {
+          "cue": "just vanish",
+          "elements": [
+            {
+              "type": "text",
+              "text": "Lost forever?",
+              "tone": "bad",
+              "size": "body"
+            }
+          ]
+        }
+      ],
+      "scene": {
+        "actors": [
+          {
+            "id": "friend",
+            "icon": "woman",
+            "label": "Friend",
+            "size": "medium"
+          },
+          {
+            "id": "you",
+            "icon": "person",
+            "label": "You",
+            "size": "medium"
+          }
+        ],
+        "beats": [
+          {
+            "place": [
+              {
+                "actor": "friend",
+                "col": 1,
+                "row": 2
+              },
+              {
+                "actor": "you",
+                "col": 5,
+                "row": 2
+              }
+            ],
+            "leave": [],
+            "say": [
+              {
+                "actor": "friend",
+                "text": "Landed yet?"
+              }
+            ],
+            "carry": [],
+            "mark": [],
+            "tag": []
+          },
+          {
+            "place": [
+              {
+                "actor": "friend",
+                "col": 4,
+                "row": 2
+              }
+            ],
+            "leave": [],
+            "say": [],
+            "carry": [
+              {
+                "actor": "friend",
+                "icon": "envelope"
+              }
+            ],
+            "mark": [
+              {
+                "actor": "you",
+                "kind": "wait"
+              }
+            ],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "friend",
+                "kind": "question"
+              },
+              {
+                "actor": "you",
+                "kind": "bad"
+              }
+            ],
+            "tag": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "think",
+      "narration": "[curious] Pause and think. Where does the message wait? [pause] On the server, waiting in a line just for you.",
+      "steps": [
+        {
+          "cue": null,
+          "elements": [
+            {
+              "type": "heading",
+              "text": "Phone off. Where does the message wait?",
+              "level": 2
+            }
+          ]
+        },
+        {
+          "cue": "the message",
+          "elements": []
+        },
+        {
+          "cue": "line just for you",
+          "elements": [
+            {
+              "type": "callout",
+              "tone": "good",
+              "title": "The answer",
+              "text": "On the server, in your own line."
+            }
+          ]
+        }
+      ],
+      "scene": {
+        "actors": [
+          {
+            "id": "friend",
+            "icon": "woman",
+            "label": "Friend",
+            "size": "medium"
+          },
+          {
+            "id": "server",
+            "icon": "post-office",
+            "label": "Server",
+            "size": "medium"
+          },
+          {
+            "id": "you",
+            "icon": "person",
+            "label": "You",
+            "size": "medium"
+          }
+        ],
+        "beats": [
+          {
+            "place": [
+              {
+                "actor": "friend",
+                "col": 1,
+                "row": 2
+              },
+              {
+                "actor": "server",
+                "col": 3,
+                "row": 2
+              },
+              {
+                "actor": "you",
+                "col": 5,
+                "row": 2
+              }
+            ],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "you",
+                "kind": "question"
+              }
+            ],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [],
+            "carry": [
+              {
+                "actor": "friend",
+                "icon": "envelope"
+              }
+            ],
+            "mark": [
+              {
+                "actor": "friend",
+                "kind": "question"
+              }
+            ],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "server",
+                "kind": "good"
+              }
+            ],
+            "tag": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "queue",
+      "narration": "The server drops your message in a queue. Message two joins behind. Then three.",
+      "steps": [
+        {
+          "cue": null,
+          "elements": []
+        },
+        {
+          "cue": "in a queue",
+          "elements": [
+            {
+              "type": "text",
+              "text": "Msg 1",
+              "tone": "accent",
+              "size": "small"
+            }
+          ]
+        },
+        {
+          "cue": "Message two",
+          "elements": [
+            {
+              "type": "text",
+              "text": "Msg 2",
+              "tone": "accent",
+              "size": "small"
+            }
+          ]
+        },
+        {
+          "cue": "Then three",
+          "elements": [
+            {
+              "type": "text",
+              "text": "Msg 3",
+              "tone": "accent",
+              "size": "small"
+            }
+          ]
+        }
+      ],
+      "scene": {
+        "actors": [
+          {
+            "id": "friend",
+            "icon": "woman",
+            "label": "Friend",
+            "size": "medium"
+          },
+          {
+            "id": "server",
+            "icon": "post-office",
+            "label": "Server",
+            "size": "medium"
+          },
+          {
+            "id": "you",
+            "icon": "person",
+            "label": "You",
+            "size": "medium"
+          }
+        ],
+        "beats": [
+          {
+            "place": [
+              {
+                "actor": "friend",
+                "col": 1,
+                "row": 2
+              },
+              {
+                "actor": "server",
+                "col": 3,
+                "row": 2
+              },
+              {
+                "actor": "you",
+                "col": 5,
+                "row": 2
+              }
+            ],
+            "leave": [],
+            "say": [],
+            "carry": [
+              {
+                "actor": "friend",
+                "icon": "envelope"
+              }
+            ],
+            "mark": [
+              {
+                "actor": "you",
+                "kind": "wait"
+              }
+            ],
+            "tag": []
+          },
+          {
+            "place": [
+              {
+                "actor": "friend",
+                "col": 2,
+                "row": 2
+              }
+            ],
+            "leave": [],
+            "say": [
+              {
+                "actor": "server",
+                "text": "Saved for you"
+              }
+            ],
+            "carry": [],
+            "mark": [],
+            "tag": [
+              {
+                "actor": "server",
+                "text": "= queue"
+              }
+            ]
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "server",
+                "kind": "good"
+              }
+            ],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [
+              {
+                "actor": "friend",
+                "text": "Call me!"
+              }
+            ],
+            "carry": [],
+            "mark": [],
+            "tag": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "reconnect",
+      "narration": "Then you land. Phone connects. [pause] The server hands over everything, oldest first.",
+      "steps": [
+        {
+          "cue": null,
+          "elements": []
+        },
+        {
+          "cue": "connects",
+          "elements": []
+        },
+        {
+          "cue": "hands over",
+          "elements": [
+            {
+              "type": "text",
+              "text": "Oldest first, in order.",
+              "tone": "good",
+              "size": "body"
+            }
+          ]
+        }
+      ],
+      "scene": {
+        "actors": [
+          {
+            "id": "server",
+            "icon": "post-office",
+            "label": "Server",
+            "size": "medium"
+          },
+          {
+            "id": "you",
+            "icon": "person",
+            "label": "You",
+            "size": "medium"
+          }
+        ],
+        "beats": [
+          {
+            "place": [
+              {
+                "actor": "server",
+                "col": 3,
+                "row": 2
+              },
+              {
+                "actor": "you",
+                "col": 5,
+                "row": 2
+              }
+            ],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "you",
+                "kind": "wait"
+              }
+            ],
+            "tag": []
+          },
+          {
+            "place": [
+              {
+                "actor": "you",
+                "col": 4,
+                "row": 2
+              }
+            ],
+            "leave": [],
+            "say": [
+              {
+                "actor": "you",
+                "text": "I'm back!"
+              }
+            ],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "you",
+                "kind": "idea"
+              }
+            ],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [],
+            "carry": [
+              {
+                "actor": "server",
+                "icon": "envelope"
+              }
+            ],
+            "mark": [
+              {
+                "actor": "you",
+                "kind": "good"
+              }
+            ],
+            "tag": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "ack",
+      "narration": "Your phone replies with a tiny got it. That's an ack.",
+      "steps": [
+        {
+          "cue": null,
+          "elements": []
+        },
+        {
+          "cue": "got it",
+          "elements": []
+        },
+        {
+          "cue": "an ack",
+          "elements": [
+            {
+              "type": "text",
+              "text": "ack = a 'got it' from your phone",
+              "tone": "muted",
+              "size": "small"
+            }
+          ]
+        }
+      ],
+      "scene": {
+        "actors": [
+          {
+            "id": "you",
+            "icon": "person",
+            "label": "You",
+            "size": "medium"
+          },
+          {
+            "id": "server",
+            "icon": "post-office",
+            "label": "Server",
+            "size": "medium"
+          }
+        ],
+        "beats": [
+          {
+            "place": [
+              {
+                "actor": "you",
+                "col": 2,
+                "row": 2
+              },
+              {
+                "actor": "server",
+                "col": 4,
+                "row": 2
+              }
+            ],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [
+              {
+                "actor": "you",
+                "text": "Got it"
+              }
+            ],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "server",
+                "kind": "good"
+              }
+            ],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [],
+            "tag": [
+              {
+                "actor": "you",
+                "text": "= ack"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "ack-code",
+      "narration": "Here's the server loop. [pause] No ack? The message stays.",
+      "steps": [
+        {
+          "cue": null,
+          "elements": [
+            {
+              "type": "code",
+              "language": "python",
+              "code": "def on_connect(user):\n    q = queue[user.id]\n    while q:\n        user.send(q[0])\n        if not user.wait_ack(q[0].id):\n            break\n        q.pop(0)",
+              "highlight_lines": [
+                5,
+                7
+              ]
+            }
+          ]
+        },
+        {
+          "cue": "No ack",
+          "elements": [
+            {
+              "type": "text",
+              "text": "No ack = stays in queue",
+              "tone": "good",
+              "size": "body"
+            }
+          ]
+        }
+      ],
+      "scene": null
+    },
+    {
+      "id": "takeaway",
+      "narration": "[confident] Phone off isn't lost. The server holds it, delivers it, deletes after your ack. [curious] How long should it wait? Follow for more backend, explained.",
+      "steps": [
+        {
+          "cue": null,
+          "elements": [
+            {
+              "type": "heading",
+              "text": "Not lost. Just waiting.",
+              "level": 1
+            }
+          ]
+        },
+        {
+          "cue": "server holds",
+          "elements": [
+            {
+              "type": "callout",
+              "tone": "good",
+              "title": "Hold. Deliver. Confirm.",
+              "text": "Delete only after the ack."
+            }
+          ]
+        },
+        {
+          "cue": "How long",
+          "elements": [
+            {
+              "type": "text",
+              "text": "How long should it wait? Comment below",
+              "tone": "accent",
+              "size": "body"
+            }
+          ]
+        },
+        {
+          "cue": "Follow for",
+          "elements": [
+            {
+              "type": "text",
+              "text": "Follow for more backend, explained.",
+              "tone": "muted",
+              "size": "small"
+            }
+          ]
+        }
+      ],
+      "scene": null
+    }
+  ],
+  "caption": {
+    "text": "You land, switch your phone on, and 40 messages appear. Where were they waiting?\n\nThey were not lost. The server held them in a queue just for you, then delivered them oldest first when your phone reconnected. It deletes a message only after your phone replies with an ack, a small \"got it\".\n\nHow long should the server wait? Tell us in the comments.",
+    "hashtags": [
+      "#backend",
+      "#softwareengineering",
+      "#systemdesign",
+      "#messagequeue",
+      "#chatapps"
+    ]
+  },
+  "cover": {
+    "headline": "40 messages. Where?",
+    "highlight": "Where",
+    "kicker": "BASICS · CHAT"
+  }
+}

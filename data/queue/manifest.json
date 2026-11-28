@@ -18,6 +18,114 @@
       },
       "attempts": 0,
       "dry_run": false
+    },
+    {
+      "reel_id": "2026-11-28-http-request-and-response",
+      "topic_id": "http-request-and-response",
+      "scheduled_for": "2026-11-29T13:30:00Z",
+      "dir": "data/queue/2026-11-28-http-request-and-response",
+      "video": "reel.mp4",
+      "caption_file": "caption.txt",
+      "spec_file": "spec.json",
+      "remote_video_key": "autoreel/2026-11-28-http-request-and-response/reel.mp4",
+      "cover": "reel-cover.jpg",
+      "remote_cover_key": "autoreel/2026-11-28-http-request-and-response/cover.jpg",
+      "duration_s": 51.230000000000004,
+      "connectors": {
+        "instagram": "pending"
+      },
+      "attempts": 0,
+      "dry_run": false
+    },
+    {
+      "reel_id": "2026-11-28-delivery-partner-assignment",
+      "topic_id": "delivery-partner-assignment",
+      "scheduled_for": "2026-11-30T13:30:00Z",
+      "dir": "data/queue/2026-11-28-delivery-partner-assignment",
+      "video": "reel.mp4",
+      "caption_file": "caption.txt",
+      "spec_file": "spec.json",
+      "remote_video_key": "autoreel/2026-11-28-delivery-partner-assignment/reel.mp4",
+      "cover": "reel-cover.jpg",
+      "remote_cover_key": "autoreel/2026-11-28-delivery-partner-assignment/cover.jpg",
+      "duration_s": 56.57,
+      "connectors": {
+        "instagram": "pending"
+      },
+      "attempts": 0,
+      "dry_run": false
+    },
+    {
+      "reel_id": "2026-11-28-price-changed-at-checkout",
+      "topic_id": "price-changed-at-checkout",
+      "scheduled_for": "2026-12-01T13:30:00Z",
+      "dir": "data/queue/2026-11-28-price-changed-at-checkout",
+      "video": "reel.mp4",
+      "caption_file": "caption.txt",
+      "spec_file": "spec.json",
+      "remote_video_key": "autoreel/2026-11-28-price-changed-at-checkout/reel.mp4",
+      "cover": "reel-cover.jpg",
+      "remote_cover_key": "autoreel/2026-11-28-price-changed-at-checkout/cover.jpg",
+      "duration_s": 52.36,
+      "connectors": {
+        "instagram": "pending"
+      },
+      "attempts": 0,
+      "dry_run": false
+    },
+    {
+      "reel_id": "2026-11-28-messages-while-offline",
+      "topic_id": "messages-while-offline",
+      "scheduled_for": "2026-12-02T13:30:00Z",
+      "dir": "data/queue/2026-11-28-messages-while-offline",
+      "video": "reel.mp4",
+      "caption_file": "caption.txt",
+      "spec_file": "spec.json",
+      "remote_video_key": "autoreel/2026-11-28-messages-while-offline/reel.mp4",
+      "cover": "reel-cover.jpg",
+      "remote_cover_key": "autoreel/2026-11-28-messages-while-offline/cover.jpg",
+      "duration_s": 51.18,
+      "connectors": {
+        "instagram": "pending"
+      },
+      "attempts": 0,
+      "dry_run": false
+    },
+    {
+      "reel_id": "2026-11-28-double-tap-pay",
+      "topic_id": "double-tap-pay",
+      "scheduled_for": "2026-12-03T13:30:00Z",
+      "dir": "data/queue/2026-11-28-double-tap-pay",
+      "video": "reel.mp4",
+      "caption_file": "caption.txt",
+      "spec_file": "spec.json",
+      "remote_video_key": "autoreel/2026-11-28-double-tap-pay/reel.mp4",
+      "cover": "reel-cover.jpg",
+      "remote_cover_key": "autoreel/2026-11-28-double-tap-pay/cover.jpg",
+      "duration_s": 51.769999999999996,
+      "connectors": {
+        "instagram": "pending"
+      },
+      "attempts": 0,
+      "dry_run": false
+    },
+    {
+      "reel_id": "2026-11-28-last-item-100-buyers",
+      "topic_id": "last-item-100-buyers",
+      "scheduled_for": "2026-12-04T13:30:00Z",
+      "dir": "data/queue/2026-11-28-last-item-100-buyers",
+      "video": "reel.mp4",
+      "caption_file": "caption.txt",
+      "spec_file": "spec.json",
+      "remote_video_key": "autoreel/2026-11-28-last-item-100-buyers/reel.mp4",
+      "cover": "reel-cover.jpg",
+      "remote_cover_key": "autoreel/2026-11-28-last-item-100-buyers/cover.jpg",
+      "duration_s": 53.32,
+      "connectors": {
+        "instagram": "pending"
+      },
+      "attempts": 0,
+      "dry_run": false
     }
   ]
 }

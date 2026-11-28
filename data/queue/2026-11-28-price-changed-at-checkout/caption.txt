@@ -1,0 +1,7 @@
+The list said 499 rupees. Checkout said 549. Did the app lie?
+
+Not exactly. The list shows a saved copy of the price (a cache). It is fast, but it can be old. Checkout reads the live price, and if it differs, it asks you to confirm the new one.
+
+Ever been caught by a changed price at checkout? Tell us in the comments.
+
+#backend #caching #systemdesign #softwareengineering #programming

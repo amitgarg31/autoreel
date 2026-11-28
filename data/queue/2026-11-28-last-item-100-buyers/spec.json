@@ -1,0 +1,720 @@
+{
+  "spec_version": 1,
+  "topic_id": "last-item-100-buyers",
+  "title": "1 item left, 100 buyers",
+  "target_duration_s": 45,
+  "slides": [
+    {
+      "id": "hook",
+      "narration": "[excited] One phone left. A hundred people tap Buy. Who gets it?",
+      "steps": [
+        {
+          "cue": null,
+          "elements": [
+            {
+              "type": "heading",
+              "text": "1 phone. 100 buyers.",
+              "level": 2
+            }
+          ]
+        },
+        {
+          "cue": "tap Buy",
+          "elements": []
+        },
+        {
+          "cue": "Who gets it",
+          "elements": []
+        }
+      ],
+      "scene": {
+        "actors": [
+          {
+            "id": "ravi",
+            "icon": "customer",
+            "label": "Ravi",
+            "size": "medium"
+          },
+          {
+            "id": "meera",
+            "icon": "woman",
+            "label": "Meera",
+            "size": "medium"
+          },
+          {
+            "id": "more",
+            "icon": "man",
+            "label": "+98 more",
+            "size": "medium"
+          },
+          {
+            "id": "phone",
+            "icon": "phone",
+            "label": "Last phone",
+            "size": "medium"
+          }
+        ],
+        "beats": [
+          {
+            "place": [
+              {
+                "actor": "phone",
+                "col": 3,
+                "row": 1
+              },
+              {
+                "actor": "ravi",
+                "col": 1,
+                "row": 2
+              },
+              {
+                "actor": "meera",
+                "col": 3,
+                "row": 2
+              },
+              {
+                "actor": "more",
+                "col": 5,
+                "row": 2
+              }
+            ],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [
+              {
+                "actor": "ravi",
+                "text": "Buy!"
+              },
+              {
+                "actor": "more",
+                "text": "Buy! Buy!"
+              }
+            ],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "more",
+                "kind": "alert"
+              }
+            ],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "phone",
+                "kind": "question"
+              }
+            ],
+            "tag": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "trap",
+      "narration": "[serious] Two buyers both ask, any left? Both hear, yes, one. Both pay. Two sales, one phone.",
+      "steps": [
+        {
+          "cue": null,
+          "elements": [
+            {
+              "type": "heading",
+              "text": "Two buyers, one phone",
+              "level": 2
+            }
+          ]
+        },
+        {
+          "cue": "any left",
+          "elements": []
+        },
+        {
+          "cue": "yes, one",
+          "elements": []
+        },
+        {
+          "cue": "Both pay",
+          "elements": []
+        },
+        {
+          "cue": "Two sales",
+          "elements": [
+            {
+              "type": "callout",
+              "tone": "bad",
+              "title": "Oversold",
+              "text": "2 sales, 1 phone."
+            }
+          ]
+        }
+      ],
+      "scene": {
+        "actors": [
+          {
+            "id": "ravi",
+            "icon": "customer",
+            "label": "Ravi",
+            "size": "medium"
+          },
+          {
+            "id": "meera",
+            "icon": "woman",
+            "label": "Meera",
+            "size": "medium"
+          },
+          {
+            "id": "ledger",
+            "icon": "ledger",
+            "label": "Stock: 1",
+            "size": "medium"
+          }
+        ],
+        "beats": [
+          {
+            "place": [
+              {
+                "actor": "ravi",
+                "col": 1,
+                "row": 2
+              },
+              {
+                "actor": "ledger",
+                "col": 3,
+                "row": 2
+              },
+              {
+                "actor": "meera",
+                "col": 5,
+                "row": 2
+              }
+            ],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [
+              {
+                "actor": "ravi",
+                "text": "Any left?"
+              },
+              {
+                "actor": "meera",
+                "text": "Any left?"
+              }
+            ],
+            "carry": [],
+            "mark": [],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [
+              {
+                "actor": "ledger",
+                "text": "Yes, one."
+              }
+            ],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "ravi",
+                "kind": "good"
+              },
+              {
+                "actor": "meera",
+                "kind": "good"
+              }
+            ],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [],
+            "carry": [
+              {
+                "actor": "ravi",
+                "icon": "coin"
+              },
+              {
+                "actor": "meera",
+                "icon": "coin"
+              }
+            ],
+            "mark": [],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [
+              {
+                "actor": "ledger",
+                "text": "Sold twice!"
+              }
+            ],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "ledger",
+                "kind": "bad"
+              }
+            ],
+            "tag": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "why",
+      "narration": "Why? The shop checks the count, then updates it. In between, someone sneaks in.",
+      "steps": [
+        {
+          "cue": null,
+          "elements": []
+        },
+        {
+          "cue": "the count",
+          "elements": [
+            {
+              "type": "code",
+              "language": "sql",
+              "code": "SELECT stock FROM items WHERE id=7;\n-- both buyers see 1, both continue\nUPDATE items SET stock=0 WHERE id=7;",
+              "highlight_lines": [
+                2
+              ]
+            }
+          ]
+        },
+        {
+          "cue": "then updates it",
+          "elements": []
+        },
+        {
+          "cue": "In between",
+          "elements": []
+        },
+        {
+          "cue": "sneaks in",
+          "elements": []
+        }
+      ],
+      "scene": {
+        "actors": [
+          {
+            "id": "ravi",
+            "icon": "customer",
+            "label": "Ravi",
+            "size": "medium"
+          },
+          {
+            "id": "ledger",
+            "icon": "ledger",
+            "label": "Stock: 1",
+            "size": "medium"
+          },
+          {
+            "id": "meera",
+            "icon": "woman",
+            "label": "Meera",
+            "size": "medium"
+          }
+        ],
+        "beats": [
+          {
+            "place": [
+              {
+                "actor": "ravi",
+                "col": 1,
+                "row": 2
+              },
+              {
+                "actor": "ledger",
+                "col": 5,
+                "row": 2
+              }
+            ],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [
+              {
+                "actor": "ravi",
+                "text": "1 left. Mine!"
+              }
+            ],
+            "carry": [],
+            "mark": [],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [],
+            "carry": [
+              {
+                "actor": "ravi",
+                "icon": "coin"
+              }
+            ],
+            "mark": [],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "ledger",
+                "kind": "wait"
+              }
+            ],
+            "tag": []
+          },
+          {
+            "place": [
+              {
+                "actor": "meera",
+                "col": 3,
+                "row": 2
+              }
+            ],
+            "leave": [],
+            "say": [
+              {
+                "actor": "meera",
+                "text": "Me too!"
+              }
+            ],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "ledger",
+                "kind": "alert"
+              }
+            ],
+            "tag": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "think",
+      "narration": "[curious] How do you pick one winner? Pause and think. [pause] Check and subtract in one step.",
+      "steps": [
+        {
+          "cue": null,
+          "elements": [
+            {
+              "type": "callout",
+              "tone": "accent",
+              "title": "Interview question",
+              "text": "100 buyers, 1 phone. How do you let exactly one win?"
+            }
+          ]
+        },
+        {
+          "cue": "Pause and think",
+          "elements": [
+            {
+              "type": "text",
+              "text": "Pause and think.",
+              "tone": "muted",
+              "size": "small"
+            }
+          ]
+        },
+        {
+          "cue": "one step",
+          "elements": [
+            {
+              "type": "text",
+              "text": "Check and subtract in one step.",
+              "tone": "good",
+              "size": "body"
+            }
+          ]
+        }
+      ],
+      "scene": null
+    },
+    {
+      "id": "atomic",
+      "narration": "Fix one, atomic update. It checks and subtracts together. One row changed? You won. [pause] Zero? Sold out.",
+      "steps": [
+        {
+          "cue": null,
+          "elements": [
+            {
+              "type": "heading",
+              "text": "Atomic update",
+              "level": 2
+            }
+          ]
+        },
+        {
+          "cue": "checks and subtracts",
+          "elements": [
+            {
+              "type": "code",
+              "language": "sql",
+              "code": "UPDATE items\nSET stock = stock - 1\nWHERE id = 7 AND stock > 0;",
+              "highlight_lines": [
+                3
+              ]
+            }
+          ]
+        },
+        {
+          "cue": "You won",
+          "elements": [
+            {
+              "type": "text",
+              "text": "1 row changed: you got the phone",
+              "tone": "good",
+              "size": "body"
+            }
+          ]
+        },
+        {
+          "cue": "Zero",
+          "elements": [
+            {
+              "type": "text",
+              "text": "0 rows changed: sold out",
+              "tone": "bad",
+              "size": "body"
+            }
+          ]
+        }
+      ],
+      "scene": null
+    },
+    {
+      "id": "lock",
+      "narration": "[curious] Fix two: a guard at the door. One buyer walks in, the rest wait. That's a row lock.",
+      "steps": [
+        {
+          "cue": null,
+          "elements": []
+        },
+        {
+          "cue": "at the door",
+          "elements": []
+        },
+        {
+          "cue": "One buyer",
+          "elements": []
+        },
+        {
+          "cue": "the rest wait",
+          "elements": []
+        },
+        {
+          "cue": "row lock",
+          "elements": [
+            {
+              "type": "heading",
+              "text": "Row lock: check + subtract, one at a time",
+              "level": 2
+            }
+          ]
+        }
+      ],
+      "scene": {
+        "actors": [
+          {
+            "id": "ravi",
+            "icon": "customer",
+            "label": "Ravi",
+            "size": "medium"
+          },
+          {
+            "id": "meera",
+            "icon": "woman",
+            "label": "Meera",
+            "size": "medium"
+          },
+          {
+            "id": "guard",
+            "icon": "guard",
+            "label": "Guard",
+            "size": "medium"
+          }
+        ],
+        "beats": [
+          {
+            "place": [
+              {
+                "actor": "ravi",
+                "col": 1,
+                "row": 2
+              }
+            ],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [],
+            "tag": []
+          },
+          {
+            "place": [
+              {
+                "actor": "guard",
+                "col": 3,
+                "row": 2
+              }
+            ],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [],
+            "tag": []
+          },
+          {
+            "place": [
+              {
+                "actor": "ravi",
+                "col": 4,
+                "row": 2
+              }
+            ],
+            "leave": [],
+            "say": [
+              {
+                "actor": "guard",
+                "text": "One at a time."
+              }
+            ],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "ravi",
+                "kind": "good"
+              }
+            ],
+            "tag": []
+          },
+          {
+            "place": [
+              {
+                "actor": "meera",
+                "col": 1,
+                "row": 2
+              }
+            ],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "meera",
+                "kind": "wait"
+              }
+            ],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [],
+            "tag": [
+              {
+                "actor": "guard",
+                "text": "= row lock"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "takeaway",
+      "narration": "[confident] Check and subtract together. Atomic update or row lock, which would you pick? Comment below.",
+      "steps": [
+        {
+          "cue": null,
+          "elements": [
+            {
+              "type": "heading",
+              "text": "One step, one winner",
+              "level": 1
+            },
+            {
+              "type": "callout",
+              "tone": "good",
+              "title": null,
+              "text": "Check and subtract together."
+            }
+          ]
+        },
+        {
+          "cue": "or row lock",
+          "elements": [
+            {
+              "type": "text",
+              "text": "Atomic update or row lock?",
+              "tone": "accent",
+              "size": "body"
+            }
+          ]
+        },
+        {
+          "cue": "Comment below",
+          "elements": [
+            {
+              "type": "text",
+              "text": "Comment your pick",
+              "tone": "muted",
+              "size": "small"
+            }
+          ]
+        }
+      ],
+      "scene": null
+    }
+  ],
+  "caption": {
+    "text": "One phone left, 100 people tap Buy. Who gets it?\n\nIf the shop checks the stock and then updates it as two separate steps, two buyers can both see 1 left and both pay. The fix is to check and subtract together, with an atomic update or a row lock.\n\nAtomic update or row lock, which would you pick? Comment below.",
+    "hashtags": [
+      "#backend",
+      "#softwareengineering",
+      "#systemdesign",
+      "#sql",
+      "#codinginterview"
+    ]
+  },
+  "cover": {
+    "headline": "One phone, sold twice?",
+    "highlight": "sold twice",
+    "kicker": "BASICS · SELLING THE LAST ITEM"
+  }
+}

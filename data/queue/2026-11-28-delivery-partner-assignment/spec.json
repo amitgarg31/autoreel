@@ -1,0 +1,810 @@
+{
+  "spec_version": 1,
+  "topic_id": "delivery-partner-assignment",
+  "title": "How a delivery partner is chosen",
+  "target_duration_s": 52,
+  "slides": [
+    {
+      "id": "hook",
+      "narration": "[excited] Your biryani is cooking. But who carries it? The app must pick a rider, fast.",
+      "steps": [
+        {
+          "cue": null,
+          "elements": [
+            {
+              "type": "heading",
+              "text": "Who carries your biryani?",
+              "level": 1
+            }
+          ]
+        },
+        {
+          "cue": "who carries",
+          "elements": []
+        },
+        {
+          "cue": "pick a rider",
+          "elements": [
+            {
+              "type": "text",
+              "text": "The app needs a rider. Now.",
+              "tone": "accent",
+              "size": "body"
+            }
+          ]
+        }
+      ],
+      "scene": {
+        "actors": [
+          {
+            "id": "you",
+            "icon": "customer",
+            "label": "You",
+            "size": "medium"
+          },
+          {
+            "id": "chef",
+            "icon": "chef",
+            "label": "Restaurant",
+            "size": "medium"
+          },
+          {
+            "id": "rider",
+            "icon": "delivery-person",
+            "label": "Rider?",
+            "size": "medium"
+          }
+        ],
+        "beats": [
+          {
+            "place": [
+              {
+                "actor": "you",
+                "col": 1,
+                "row": 2
+              }
+            ],
+            "leave": [],
+            "say": [
+              {
+                "actor": "you",
+                "text": "One biryani please!"
+              }
+            ],
+            "carry": [],
+            "mark": [],
+            "tag": []
+          },
+          {
+            "place": [
+              {
+                "actor": "chef",
+                "col": 5,
+                "row": 2
+              }
+            ],
+            "leave": [],
+            "say": [],
+            "carry": [
+              {
+                "actor": "chef",
+                "icon": "plate"
+              }
+            ],
+            "mark": [],
+            "tag": []
+          },
+          {
+            "place": [
+              {
+                "actor": "rider",
+                "col": 3,
+                "row": 2
+              }
+            ],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "rider",
+                "kind": "question"
+              }
+            ],
+            "tag": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "find",
+      "narration": "It looks around the restaurant. Small circle, free riders only.",
+      "steps": [
+        {
+          "cue": null,
+          "elements": [
+            {
+              "type": "heading",
+              "text": "Step 1: Find riders",
+              "level": 2
+            }
+          ]
+        },
+        {
+          "cue": "restaurant",
+          "elements": []
+        },
+        {
+          "cue": "Small circle",
+          "elements": [
+            {
+              "type": "text",
+              "text": "Small circle around the restaurant",
+              "tone": "accent",
+              "size": "body"
+            }
+          ]
+        },
+        {
+          "cue": "free riders",
+          "elements": []
+        }
+      ],
+      "scene": {
+        "actors": [
+          {
+            "id": "chef",
+            "icon": "chef",
+            "label": "Restaurant",
+            "size": "medium"
+          },
+          {
+            "id": "r1",
+            "icon": "delivery-person",
+            "label": "Rider 1",
+            "size": "medium"
+          },
+          {
+            "id": "r2",
+            "icon": "delivery-person",
+            "label": "Rider 2",
+            "size": "medium"
+          }
+        ],
+        "beats": [
+          {
+            "place": [
+              {
+                "actor": "chef",
+                "col": 1,
+                "row": 2
+              }
+            ],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [],
+            "tag": [
+              {
+                "actor": "chef",
+                "text": "= pickup spot"
+              }
+            ]
+          },
+          {
+            "place": [
+              {
+                "actor": "r1",
+                "col": 3,
+                "row": 2
+              }
+            ],
+            "leave": [],
+            "say": [
+              {
+                "actor": "r1",
+                "text": "Free, 300 m away"
+              }
+            ],
+            "carry": [],
+            "mark": [],
+            "tag": []
+          },
+          {
+            "place": [
+              {
+                "actor": "r2",
+                "col": 5,
+                "row": 2
+              }
+            ],
+            "leave": [],
+            "say": [
+              {
+                "actor": "r2",
+                "text": "Free, 900 m away"
+              }
+            ],
+            "carry": [],
+            "mark": [],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "r1",
+                "kind": "good"
+              },
+              {
+                "actor": "r2",
+                "kind": "good"
+              }
+            ],
+            "tag": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "offer",
+      "narration": "Next, it sorts them by distance. The closest rider gets one offer, with a short timer.",
+      "steps": [
+        {
+          "cue": null,
+          "elements": [
+            {
+              "type": "heading",
+              "text": "Step 2: Offer the order",
+              "level": 2
+            }
+          ]
+        },
+        {
+          "cue": "by distance",
+          "elements": [
+            {
+              "type": "text",
+              "text": "Nearest first. One offer. Short timer.",
+              "tone": "accent",
+              "size": "body"
+            }
+          ]
+        },
+        {
+          "cue": "closest rider",
+          "elements": []
+        },
+        {
+          "cue": "one offer",
+          "elements": []
+        },
+        {
+          "cue": "short timer",
+          "elements": []
+        }
+      ],
+      "scene": {
+        "actors": [
+          {
+            "id": "chef",
+            "icon": "chef",
+            "label": "Restaurant",
+            "size": "medium"
+          },
+          {
+            "id": "r1",
+            "icon": "delivery-person",
+            "label": "Rider 1",
+            "size": "medium"
+          },
+          {
+            "id": "r2",
+            "icon": "delivery-person",
+            "label": "Rider 2",
+            "size": "medium"
+          }
+        ],
+        "beats": [
+          {
+            "place": [
+              {
+                "actor": "chef",
+                "col": 1,
+                "row": 2
+              },
+              {
+                "actor": "r1",
+                "col": 3,
+                "row": 2
+              },
+              {
+                "actor": "r2",
+                "col": 5,
+                "row": 2
+              }
+            ],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "r1",
+                "kind": "idea"
+              }
+            ],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [],
+            "tag": [
+              {
+                "actor": "r1",
+                "text": "= closest"
+              }
+            ]
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [
+              {
+                "actor": "r1",
+                "text": "New order! Accept?"
+              }
+            ],
+            "carry": [],
+            "mark": [],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "r1",
+                "kind": "wait"
+              }
+            ],
+            "tag": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "decline",
+      "narration": "Rider one declines. [curious] Pause and think. What now? [pause] Cancel? Wait? No. It tries the next rider.",
+      "steps": [
+        {
+          "cue": null,
+          "elements": [
+            {
+              "type": "heading",
+              "text": "Rider 1 declines. Now what?",
+              "level": 3
+            }
+          ]
+        },
+        {
+          "cue": "What now",
+          "elements": []
+        },
+        {
+          "cue": "Cancel",
+          "elements": []
+        },
+        {
+          "cue": "next rider",
+          "elements": [
+            {
+              "type": "text",
+              "text": "Offer it to the next rider.",
+              "tone": "good",
+              "size": "small"
+            }
+          ]
+        }
+      ],
+      "scene": {
+        "actors": [
+          {
+            "id": "chef",
+            "icon": "chef",
+            "label": "Restaurant",
+            "size": "medium"
+          },
+          {
+            "id": "r1",
+            "icon": "delivery-person",
+            "label": "Rider 1",
+            "size": "medium"
+          },
+          {
+            "id": "r2",
+            "icon": "delivery-person",
+            "label": "Rider 2",
+            "size": "medium"
+          }
+        ],
+        "beats": [
+          {
+            "place": [
+              {
+                "actor": "chef",
+                "col": 1,
+                "row": 2
+              },
+              {
+                "actor": "r1",
+                "col": 3,
+                "row": 2
+              },
+              {
+                "actor": "r2",
+                "col": 5,
+                "row": 2
+              }
+            ],
+            "leave": [],
+            "say": [
+              {
+                "actor": "r1",
+                "text": "No, sorry!"
+              }
+            ],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "r1",
+                "kind": "bad"
+              }
+            ],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "chef",
+                "kind": "question"
+              }
+            ],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [
+              {
+                "actor": "chef",
+                "text": "Cancel? Wait?"
+              }
+            ],
+            "carry": [],
+            "mark": [],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [
+              "r1"
+            ],
+            "say": [
+              {
+                "actor": "r2",
+                "text": "New order! Accept?"
+              }
+            ],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "r2",
+                "kind": "wait"
+              }
+            ],
+            "tag": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "timeout",
+      "narration": "Rider two ignores it? [pause] The timer runs out, and that counts as a no. Then rider three accepts.",
+      "steps": [
+        {
+          "cue": null,
+          "elements": [
+            {
+              "type": "text",
+              "text": "Offer sent. Timer ticking.",
+              "tone": "muted",
+              "size": "body"
+            }
+          ]
+        },
+        {
+          "cue": "timer runs out",
+          "elements": []
+        },
+        {
+          "cue": "counts as",
+          "elements": [
+            {
+              "type": "text",
+              "text": "Timeout = decline",
+              "tone": "bad",
+              "size": "body"
+            }
+          ]
+        },
+        {
+          "cue": "rider three",
+          "elements": [
+            {
+              "type": "text",
+              "text": "Next rider gets the offer.",
+              "tone": "accent",
+              "size": "body"
+            }
+          ]
+        },
+        {
+          "cue": "accepts",
+          "elements": []
+        }
+      ],
+      "scene": {
+        "actors": [
+          {
+            "id": "chef",
+            "icon": "chef",
+            "label": "Restaurant",
+            "size": "medium"
+          },
+          {
+            "id": "r2",
+            "icon": "delivery-person",
+            "label": "Rider 2",
+            "size": "medium"
+          },
+          {
+            "id": "r3",
+            "icon": "delivery-person",
+            "label": "Rider 3",
+            "size": "medium"
+          }
+        ],
+        "beats": [
+          {
+            "place": [
+              {
+                "actor": "chef",
+                "col": 1,
+                "row": 2
+              },
+              {
+                "actor": "r2",
+                "col": 3,
+                "row": 2
+              }
+            ],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "r2",
+                "kind": "wait"
+              }
+            ],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "r2",
+                "kind": "alert"
+              }
+            ],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "r2",
+                "kind": "bad"
+              }
+            ],
+            "tag": []
+          },
+          {
+            "place": [
+              {
+                "actor": "r3",
+                "col": 5,
+                "row": 2
+              }
+            ],
+            "leave": [
+              "r2"
+            ],
+            "say": [],
+            "carry": [],
+            "mark": [],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [
+              {
+                "actor": "r3",
+                "text": "Accepted!"
+              }
+            ],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "r3",
+                "kind": "good"
+              }
+            ],
+            "tag": [
+              {
+                "actor": "r3",
+                "text": "= your rider"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "code",
+      "narration": "In code, it's a loop. Offer, wait, move on. First yes wins. Make assign atomic, so no double-assign.",
+      "steps": [
+        {
+          "cue": null,
+          "elements": [
+            {
+              "type": "heading",
+              "text": "The retry loop",
+              "level": 2
+            }
+          ]
+        },
+        {
+          "cue": "Offer, wait",
+          "elements": [
+            {
+              "type": "code",
+              "language": "python",
+              "code": "for rider in ranked_riders:\n    if offer(rider, order, timeout=15):\n        assign(order, rider)\n        break\nelse:\n    widen_search(order)",
+              "highlight_lines": [
+                2,
+                3
+              ]
+            }
+          ]
+        },
+        {
+          "cue": "First yes wins",
+          "elements": [
+            {
+              "type": "text",
+              "text": "First yes wins.",
+              "tone": "good",
+              "size": "small"
+            }
+          ]
+        },
+        {
+          "cue": "atomic",
+          "elements": [
+            {
+              "type": "text",
+              "text": "assign() must be atomic.",
+              "tone": "accent",
+              "size": "small"
+            }
+          ]
+        }
+      ],
+      "scene": null
+    },
+    {
+      "id": "takeaway",
+      "narration": "[confident] Find riders. Offer one. Retry on a no. [curious] Ping everyone, or one at a time? Tell me below. Follow for more.",
+      "steps": [
+        {
+          "cue": null,
+          "elements": [
+            {
+              "type": "text",
+              "text": "1. Find riders near the restaurant",
+              "tone": "default",
+              "size": "body"
+            }
+          ]
+        },
+        {
+          "cue": "Retry on",
+          "elements": [
+            {
+              "type": "text",
+              "text": "2. Offer one at a time, retry on a no",
+              "tone": "good",
+              "size": "body"
+            }
+          ]
+        },
+        {
+          "cue": "Ping everyone",
+          "elements": [
+            {
+              "type": "callout",
+              "tone": "accent",
+              "title": "Tell me below",
+              "text": "Ping everyone, or one at a time?"
+            }
+          ]
+        },
+        {
+          "cue": "Follow for",
+          "elements": [
+            {
+              "type": "text",
+              "text": "Follow for more",
+              "tone": "muted",
+              "size": "small"
+            }
+          ]
+        }
+      ],
+      "scene": null
+    }
+  ],
+  "caption": {
+    "text": "Your biryani is cooking. But who will carry it?\n\nThe app finds free riders near the restaurant, sorts them by distance and sends one offer with a short timer to the closest. A no or a timeout moves the offer to the next rider, and the assign step must be atomic so an order is never assigned twice.\n\nPing everyone, or one at a time? Tell me below.",
+    "hashtags": [
+      "#softwareengineering",
+      "#backend",
+      "#systemdesign",
+      "#fooddelivery",
+      "#codinginterview"
+    ]
+  },
+  "cover": {
+    "headline": "Rider said no?",
+    "highlight": "said no",
+    "kicker": "BASICS · SWIGGY-STYLE"
+  }
+}

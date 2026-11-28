@@ -1,0 +1,788 @@
+{
+  "spec_version": 1,
+  "topic_id": "double-tap-pay",
+  "title": "How apps avoid charging you twice when you tap Pay twice",
+  "target_duration_s": 48,
+  "slides": [
+    {
+      "id": "hook",
+      "narration": "[excited] Slow network. You tap Pay. Nothing happens. You tap again. Paid twice?",
+      "steps": [
+        {
+          "cue": null,
+          "elements": []
+        },
+        {
+          "cue": "Nothing happens",
+          "elements": []
+        },
+        {
+          "cue": "tap again",
+          "elements": []
+        },
+        {
+          "cue": "Paid twice",
+          "elements": [
+            {
+              "type": "heading",
+              "text": "Charged twice?",
+              "level": 2
+            }
+          ]
+        }
+      ],
+      "scene": {
+        "actors": [
+          {
+            "id": "you",
+            "icon": "customer",
+            "label": "You",
+            "size": "medium"
+          },
+          {
+            "id": "cashier",
+            "icon": "office-worker",
+            "label": "Cashier",
+            "size": "medium"
+          }
+        ],
+        "beats": [
+          {
+            "place": [
+              {
+                "actor": "you",
+                "col": 1,
+                "row": 2
+              },
+              {
+                "actor": "cashier",
+                "col": 5,
+                "row": 2
+              }
+            ],
+            "leave": [],
+            "say": [
+              {
+                "actor": "you",
+                "text": "Pay!"
+              }
+            ],
+            "carry": [],
+            "mark": [],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "you",
+                "kind": "wait"
+              }
+            ],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [
+              {
+                "actor": "you",
+                "text": "Pay! Pay! Pay!"
+              }
+            ],
+            "carry": [],
+            "mark": [],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "you",
+                "kind": "question"
+              }
+            ],
+            "tag": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "problem",
+      "narration": "Both taps reached the shop. Only the reply was slow.",
+      "steps": [
+        {
+          "cue": null,
+          "elements": []
+        },
+        {
+          "cue": "Only the reply",
+          "elements": []
+        },
+        {
+          "cue": "was slow",
+          "elements": [
+            {
+              "type": "text",
+              "text": "Two taps. Two charges.",
+              "tone": "bad",
+              "size": "body"
+            }
+          ]
+        }
+      ],
+      "scene": {
+        "actors": [
+          {
+            "id": "you",
+            "icon": "customer",
+            "label": "You",
+            "size": "medium"
+          },
+          {
+            "id": "cashier",
+            "icon": "office-worker",
+            "label": "Cashier",
+            "size": "medium"
+          }
+        ],
+        "beats": [
+          {
+            "place": [
+              {
+                "actor": "you",
+                "col": 1,
+                "row": 2
+              },
+              {
+                "actor": "cashier",
+                "col": 5,
+                "row": 2
+              }
+            ],
+            "leave": [],
+            "say": [
+              {
+                "actor": "you",
+                "text": "Pay! Pay!"
+              },
+              {
+                "actor": "cashier",
+                "text": "Got it. Got it."
+              }
+            ],
+            "carry": [],
+            "mark": [],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "you",
+                "kind": "wait"
+              }
+            ],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [
+              {
+                "actor": "cashier",
+                "text": "Two orders. Charge both."
+              }
+            ],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "cashier",
+                "kind": "bad"
+              }
+            ],
+            "tag": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "idea",
+      "narration": "[curious] What if every payment carried a bill number, made before you tap? Both taps share it. That's an idempotency key.",
+      "steps": [
+        {
+          "cue": null,
+          "elements": []
+        },
+        {
+          "cue": "bill number",
+          "elements": []
+        },
+        {
+          "cue": "before you tap",
+          "elements": []
+        },
+        {
+          "cue": "Both taps",
+          "elements": []
+        },
+        {
+          "cue": "idempotency key",
+          "elements": [
+            {
+              "type": "text",
+              "text": "Idempotency key",
+              "tone": "accent",
+              "size": "body"
+            }
+          ]
+        }
+      ],
+      "scene": {
+        "actors": [
+          {
+            "id": "you",
+            "icon": "customer",
+            "label": "You",
+            "size": "medium"
+          },
+          {
+            "id": "slip",
+            "icon": "receipt",
+            "label": "Bill no.",
+            "size": "small"
+          },
+          {
+            "id": "cashier",
+            "icon": "office-worker",
+            "label": "Cashier",
+            "size": "medium"
+          }
+        ],
+        "beats": [
+          {
+            "place": [
+              {
+                "actor": "you",
+                "col": 1,
+                "row": 2
+              },
+              {
+                "actor": "cashier",
+                "col": 5,
+                "row": 2
+              }
+            ],
+            "leave": [],
+            "say": [
+              {
+                "actor": "you",
+                "text": "Pay!"
+              }
+            ],
+            "carry": [],
+            "mark": [],
+            "tag": []
+          },
+          {
+            "place": [
+              {
+                "actor": "slip",
+                "col": 3,
+                "row": 2
+              }
+            ],
+            "leave": [],
+            "say": [
+              {
+                "actor": "you",
+                "text": "Bill 8f2a"
+              }
+            ],
+            "carry": [],
+            "mark": [],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "you",
+                "kind": "idea"
+              }
+            ],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [
+              {
+                "actor": "you",
+                "text": "Bill 8f2a. Again."
+              }
+            ],
+            "carry": [],
+            "mark": [],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [],
+            "tag": [
+              {
+                "actor": "slip",
+                "text": "= unique key"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "server",
+      "narration": "New number? Write it down, then charge. Seen it? Same receipt, no charge.",
+      "steps": [
+        {
+          "cue": null,
+          "elements": []
+        },
+        {
+          "cue": "then charge",
+          "elements": []
+        },
+        {
+          "cue": "Seen it",
+          "elements": []
+        },
+        {
+          "cue": "Same receipt",
+          "elements": []
+        }
+      ],
+      "scene": {
+        "actors": [
+          {
+            "id": "you",
+            "icon": "customer",
+            "label": "You",
+            "size": "medium"
+          },
+          {
+            "id": "book",
+            "icon": "ledger",
+            "label": "Notebook",
+            "size": "medium"
+          },
+          {
+            "id": "cashier",
+            "icon": "office-worker",
+            "label": "Cashier",
+            "size": "medium"
+          }
+        ],
+        "beats": [
+          {
+            "place": [
+              {
+                "actor": "you",
+                "col": 1,
+                "row": 2
+              },
+              {
+                "actor": "book",
+                "col": 3,
+                "row": 2
+              },
+              {
+                "actor": "cashier",
+                "col": 5,
+                "row": 2
+              }
+            ],
+            "leave": [],
+            "say": [
+              {
+                "actor": "you",
+                "text": "Bill 8f2a"
+              }
+            ],
+            "carry": [],
+            "mark": [],
+            "tag": [
+              {
+                "actor": "cashier",
+                "text": "= server"
+              }
+            ]
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [
+              {
+                "actor": "cashier",
+                "text": "New number. Noted."
+              }
+            ],
+            "carry": [
+              {
+                "actor": "cashier",
+                "icon": "memo"
+              }
+            ],
+            "mark": [
+              {
+                "actor": "book",
+                "kind": "good"
+              }
+            ],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [
+              {
+                "actor": "you",
+                "text": "Bill 8f2a, again"
+              },
+              {
+                "actor": "cashier",
+                "text": "Seen it. No charge."
+              }
+            ],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "cashier",
+                "kind": "idea"
+              }
+            ],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [],
+            "carry": [
+              {
+                "actor": "cashier",
+                "icon": "receipt"
+              }
+            ],
+            "mark": [
+              {
+                "actor": "you",
+                "kind": "good"
+              }
+            ],
+            "tag": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "think",
+      "narration": "[curious] Pause and think. Two taps land together. Who stops the double charge? [pause] The notebook itself refuses. It allows one entry per number.",
+      "steps": [
+        {
+          "cue": null,
+          "elements": []
+        },
+        {
+          "cue": "land together",
+          "elements": []
+        },
+        {
+          "cue": "Who stops",
+          "elements": [
+            {
+              "type": "text",
+              "text": "Who stops the double charge?",
+              "tone": "accent",
+              "size": "body"
+            }
+          ]
+        },
+        {
+          "cue": "notebook itself",
+          "elements": []
+        },
+        {
+          "cue": "one entry",
+          "elements": [
+            {
+              "type": "text",
+              "text": "The notebook says no",
+              "tone": "good",
+              "size": "body"
+            }
+          ]
+        }
+      ],
+      "scene": {
+        "actors": [
+          {
+            "id": "you",
+            "icon": "customer",
+            "label": "You",
+            "size": "medium"
+          },
+          {
+            "id": "book",
+            "icon": "ledger",
+            "label": "Notebook",
+            "size": "medium"
+          },
+          {
+            "id": "cashier",
+            "icon": "office-worker",
+            "label": "Cashier",
+            "size": "medium"
+          }
+        ],
+        "beats": [
+          {
+            "place": [
+              {
+                "actor": "you",
+                "col": 1,
+                "row": 2
+              },
+              {
+                "actor": "book",
+                "col": 3,
+                "row": 2
+              },
+              {
+                "actor": "cashier",
+                "col": 5,
+                "row": 2
+              }
+            ],
+            "leave": [],
+            "say": [
+              {
+                "actor": "you",
+                "text": "Pay! Pay!"
+              }
+            ],
+            "carry": [],
+            "mark": [],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [
+              {
+                "actor": "cashier",
+                "text": "Two at once!"
+              }
+            ],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "cashier",
+                "kind": "alert"
+              }
+            ],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [
+              {
+                "actor": "cashier",
+                "text": "Charge both?"
+              }
+            ],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "cashier",
+                "kind": "question"
+              }
+            ],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [
+              {
+                "actor": "book",
+                "text": "One per number"
+              }
+            ],
+            "carry": [],
+            "mark": [],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "you",
+                "kind": "bad"
+              },
+              {
+                "actor": "book",
+                "kind": "good"
+              }
+            ],
+            "tag": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "code",
+      "narration": "[excited] One row inserted? Charge. Zero rows? Already seen. Skip.",
+      "steps": [
+        {
+          "cue": null,
+          "elements": [
+            {
+              "type": "heading",
+              "text": "The rule, in code",
+              "level": 2
+            },
+            {
+              "type": "code",
+              "language": "sql",
+              "code": "-- idem_key is the PRIMARY KEY\nINSERT INTO payments (idem_key, amount)\nVALUES ('k-8f2a', 499)\nON CONFLICT (idem_key) DO NOTHING;",
+              "highlight_lines": [
+                4
+              ]
+            }
+          ]
+        },
+        {
+          "cue": "Zero rows",
+          "elements": [
+            {
+              "type": "callout",
+              "tone": "accent",
+              "title": "0 rows inserted",
+              "text": "Already seen. Skip the charge and return the saved result."
+            }
+          ]
+        }
+      ],
+      "scene": null
+    },
+    {
+      "id": "takeaway",
+      "narration": "[confident] Same key, one charge. Retries stay safe. Table or memory, where would you keep keys? Tell me below.",
+      "steps": [
+        {
+          "cue": null,
+          "elements": [
+            {
+              "type": "heading",
+              "text": "Same key. One charge.",
+              "level": 2
+            }
+          ]
+        },
+        {
+          "cue": "Retries stay safe",
+          "elements": [
+            {
+              "type": "flow",
+              "direction": "horizontal",
+              "nodes": [
+                {
+                  "id": "a",
+                  "label": "Tap twice",
+                  "tone": "default"
+                },
+                {
+                  "id": "b",
+                  "label": "Same key",
+                  "tone": "accent"
+                },
+                {
+                  "id": "c",
+                  "label": "Charged once",
+                  "tone": "good"
+                }
+              ],
+              "edges": [
+                {
+                  "from": "a",
+                  "to": "b",
+                  "label": null
+                },
+                {
+                  "from": "b",
+                  "to": "c",
+                  "label": null
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "cue": "Table or memory",
+          "elements": [
+            {
+              "type": "text",
+              "text": "Table or memory?",
+              "tone": "accent",
+              "size": "body"
+            }
+          ]
+        },
+        {
+          "cue": "Tell me",
+          "elements": [
+            {
+              "type": "text",
+              "text": "Follow for more backend, explained.",
+              "tone": "muted",
+              "size": "small"
+            }
+          ]
+        }
+      ],
+      "scene": null
+    }
+  ],
+  "caption": {
+    "text": "You tap Pay on a slow network, nothing happens, so you tap again. Will you be charged twice?\n\nNot if the app is built well. Each payment carries a unique key, made before you tap. Both taps share it, and the server charges only once per key. This is called an idempotency key.\n\nTable or memory: where would you keep the keys? Tell us in the comments. More backend ideas at @techengglabs.",
+    "hashtags": [
+      "#backend",
+      "#softwareengineering",
+      "#systemdesign",
+      "#sql",
+      "#api"
+    ]
+  },
+  "cover": {
+    "headline": "Paid twice?",
+    "highlight": "twice",
+    "kicker": "PAYMENTS · RETRIES"
+  }
+}

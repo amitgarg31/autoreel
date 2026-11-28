@@ -1,0 +1,626 @@
+{
+  "spec_version": 1,
+  "topic_id": "price-changed-at-checkout",
+  "title": "Why the price changed at checkout",
+  "target_duration_s": 48,
+  "slides": [
+    {
+      "id": "hook",
+      "narration": "[excited] The list said 499 rupees. Checkout said 549. Did the app lie?",
+      "steps": [
+        {
+          "cue": null,
+          "elements": [
+            {
+              "type": "heading",
+              "text": "List: ₹499",
+              "level": 2
+            }
+          ]
+        },
+        {
+          "cue": "said 549",
+          "elements": [
+            {
+              "type": "text",
+              "text": "Checkout: ₹549",
+              "tone": "bad",
+              "size": "body"
+            }
+          ]
+        },
+        {
+          "cue": "app lie",
+          "elements": []
+        }
+      ],
+      "scene": {
+        "actors": [
+          {
+            "id": "you",
+            "icon": "customer",
+            "label": "You",
+            "size": "medium"
+          },
+          {
+            "id": "list",
+            "icon": "memo",
+            "label": "List price",
+            "size": "medium"
+          }
+        ],
+        "beats": [
+          {
+            "place": [
+              {
+                "actor": "you",
+                "col": 1,
+                "row": 2
+              },
+              {
+                "actor": "list",
+                "col": 3,
+                "row": 2
+              }
+            ],
+            "leave": [],
+            "say": [
+              {
+                "actor": "you",
+                "text": "Only 499? Nice!"
+              }
+            ],
+            "carry": [],
+            "mark": [],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [
+              {
+                "actor": "you",
+                "text": "Wait, 549?"
+              }
+            ],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "you",
+                "kind": "alert"
+              }
+            ],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "you",
+                "kind": "question"
+              }
+            ],
+            "tag": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "shop",
+      "narration": "Picture a shop. The poster says 499, printed this morning.",
+      "steps": [
+        {
+          "cue": null,
+          "elements": [
+            {
+              "type": "heading",
+              "text": "A shop poster",
+              "level": 2
+            }
+          ]
+        },
+        {
+          "cue": "says 499",
+          "elements": [
+            {
+              "type": "text",
+              "text": "Poster says ₹499",
+              "tone": "accent",
+              "size": "body"
+            }
+          ]
+        },
+        {
+          "cue": "this morning",
+          "elements": [
+            {
+              "type": "text",
+              "text": "Printed at 9 AM",
+              "tone": "muted",
+              "size": "small"
+            }
+          ]
+        }
+      ],
+      "scene": {
+        "actors": [
+          {
+            "id": "you",
+            "icon": "customer",
+            "label": "You",
+            "size": "medium"
+          },
+          {
+            "id": "poster",
+            "icon": "memo",
+            "label": "Poster",
+            "size": "medium"
+          }
+        ],
+        "beats": [
+          {
+            "place": [
+              {
+                "actor": "you",
+                "col": 1,
+                "row": 2
+              },
+              {
+                "actor": "poster",
+                "col": 3,
+                "row": 2
+              }
+            ],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [
+              {
+                "actor": "you",
+                "text": "Only 499!"
+              }
+            ],
+            "carry": [],
+            "mark": [],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "poster",
+                "kind": "wait"
+              }
+            ],
+            "tag": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "counter",
+      "narration": "But the cashier checks her live ledger instead. Today it's 549.",
+      "steps": [
+        {
+          "cue": null,
+          "elements": [
+            {
+              "type": "heading",
+              "text": "At the counter",
+              "level": 2
+            }
+          ]
+        },
+        {
+          "cue": "live ledger",
+          "elements": []
+        },
+        {
+          "cue": "it's 549",
+          "elements": [
+            {
+              "type": "text",
+              "text": "Live price: ₹549",
+              "tone": "bad",
+              "size": "body"
+            }
+          ]
+        }
+      ],
+      "scene": {
+        "actors": [
+          {
+            "id": "you",
+            "icon": "customer",
+            "label": "You",
+            "size": "medium"
+          },
+          {
+            "id": "cashier",
+            "icon": "office-worker",
+            "label": "Cashier",
+            "size": "medium"
+          },
+          {
+            "id": "ledger",
+            "icon": "ledger",
+            "label": "Live ledger",
+            "size": "medium"
+          }
+        ],
+        "beats": [
+          {
+            "place": [
+              {
+                "actor": "you",
+                "col": 1,
+                "row": 2
+              },
+              {
+                "actor": "cashier",
+                "col": 5,
+                "row": 2
+              }
+            ],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [],
+            "tag": []
+          },
+          {
+            "place": [
+              {
+                "actor": "ledger",
+                "col": 3,
+                "row": 2
+              }
+            ],
+            "leave": [],
+            "say": [
+              {
+                "actor": "cashier",
+                "text": "Let me check."
+              }
+            ],
+            "carry": [],
+            "mark": [],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [
+              {
+                "actor": "you",
+                "text": "549?!"
+              }
+            ],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "you",
+                "kind": "bad"
+              }
+            ],
+            "tag": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "names",
+      "narration": "The poster is a cache, a saved copy. It's fast, but stale. The ledger is the live price.",
+      "steps": [
+        {
+          "cue": null,
+          "elements": [
+            {
+              "type": "heading",
+              "text": "Two sources of price",
+              "level": 2
+            }
+          ]
+        },
+        {
+          "cue": "cache",
+          "elements": [
+            {
+              "type": "text",
+              "text": "Cache: fast, can be old",
+              "tone": "accent",
+              "size": "body"
+            }
+          ]
+        },
+        {
+          "cue": "but stale",
+          "elements": []
+        },
+        {
+          "cue": "live price",
+          "elements": [
+            {
+              "type": "text",
+              "text": "Live price: slower, always right",
+              "tone": "good",
+              "size": "body"
+            }
+          ]
+        }
+      ],
+      "scene": {
+        "actors": [
+          {
+            "id": "poster",
+            "icon": "memo",
+            "label": "Poster",
+            "size": "medium"
+          },
+          {
+            "id": "ledger",
+            "icon": "ledger",
+            "label": "Ledger",
+            "size": "medium"
+          }
+        ],
+        "beats": [
+          {
+            "place": [
+              {
+                "actor": "poster",
+                "col": 2,
+                "row": 2
+              },
+              {
+                "actor": "ledger",
+                "col": 4,
+                "row": 2
+              }
+            ],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [],
+            "tag": [
+              {
+                "actor": "poster",
+                "text": "= cache"
+              }
+            ]
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "poster",
+                "kind": "bad"
+              }
+            ],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [],
+            "tag": [
+              {
+                "actor": "ledger",
+                "text": "= live price"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "think",
+      "narration": "[curious] Why not show live prices on the list? Pause and think. [pause] Thousands browse, but only a few pay. So only checkout goes live.",
+      "steps": [
+        {
+          "cue": null,
+          "elements": [
+            {
+              "type": "heading",
+              "text": "Why not show live prices on every list?",
+              "level": 2
+            }
+          ]
+        },
+        {
+          "cue": "Pause and think",
+          "elements": [
+            {
+              "type": "text",
+              "text": "Take a guess first.",
+              "tone": "muted",
+              "size": "small"
+            }
+          ]
+        },
+        {
+          "cue": "few pay",
+          "elements": [
+            {
+              "type": "callout",
+              "tone": "good",
+              "title": "The answer",
+              "text": "Many browse. Few pay."
+            }
+          ]
+        },
+        {
+          "cue": "goes live",
+          "elements": [
+            {
+              "type": "text",
+              "text": "Fast list. Exact checkout.",
+              "tone": "accent",
+              "size": "body"
+            }
+          ]
+        }
+      ],
+      "scene": null
+    },
+    {
+      "id": "fix",
+      "narration": "So checkout reads the live price. If it differs, it stops and asks you.",
+      "steps": [
+        {
+          "cue": null,
+          "elements": [
+            {
+              "type": "heading",
+              "text": "The fix: re-check at pay",
+              "level": 2
+            }
+          ]
+        },
+        {
+          "cue": "live price",
+          "elements": [
+            {
+              "type": "code",
+              "language": "python",
+              "code": "def checkout(item_id, shown):\n    live = read_live_price(item_id)\n    if live != shown:\n        return confirm_new(live)\n    charge(item_id, live)",
+              "highlight_lines": [
+                2,
+                4
+              ]
+            }
+          ]
+        },
+        {
+          "cue": "stops and asks you",
+          "elements": [
+            {
+              "type": "callout",
+              "tone": "good",
+              "title": null,
+              "text": "Show the new price. Let them confirm."
+            }
+          ]
+        }
+      ],
+      "scene": null
+    },
+    {
+      "id": "takeaway",
+      "narration": "[confident] Saved copy to browse, live check to pay. Ever caught by a changed price? Comment below. Follow for more backend, explained.",
+      "steps": [
+        {
+          "cue": null,
+          "elements": [
+            {
+              "type": "heading",
+              "text": "Browse fast. Pay exact.",
+              "level": 1
+            }
+          ]
+        },
+        {
+          "cue": "live check",
+          "elements": [
+            {
+              "type": "flow",
+              "direction": "horizontal",
+              "nodes": [
+                {
+                  "id": "list",
+                  "label": "List: saved copy",
+                  "tone": "muted"
+                },
+                {
+                  "id": "live",
+                  "label": "Live price",
+                  "tone": "good"
+                },
+                {
+                  "id": "pay",
+                  "label": "Pay",
+                  "tone": "accent"
+                }
+              ],
+              "edges": [
+                {
+                  "from": "list",
+                  "to": "live",
+                  "label": null
+                },
+                {
+                  "from": "live",
+                  "to": "pay",
+                  "label": null
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "cue": "changed price",
+          "elements": [
+            {
+              "type": "callout",
+              "tone": "accent",
+              "title": null,
+              "text": "Ever been caught by a changed price?"
+            }
+          ]
+        },
+        {
+          "cue": "Follow for more",
+          "elements": [
+            {
+              "type": "text",
+              "text": "Follow for more backend, explained.",
+              "tone": "muted",
+              "size": "small"
+            }
+          ]
+        }
+      ],
+      "scene": null
+    }
+  ],
+  "caption": {
+    "text": "The list said 499 rupees. Checkout said 549. Did the app lie?\n\nNot exactly. The list shows a saved copy of the price (a cache). It is fast, but it can be old. Checkout reads the live price, and if it differs, it asks you to confirm the new one.\n\nEver been caught by a changed price at checkout? Tell us in the comments.",
+    "hashtags": [
+      "#backend",
+      "#caching",
+      "#systemdesign",
+      "#softwareengineering",
+      "#programming"
+    ]
+  },
+  "cover": {
+    "headline": "Price changed?!",
+    "highlight": "changed",
+    "kicker": "BASICS · CACHING"
+  }
+}

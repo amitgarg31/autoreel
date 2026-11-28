@@ -1,0 +1,7 @@
+One phone left, 100 people tap Buy. Who gets it?
+
+If the shop checks the stock and then updates it as two separate steps, two buyers can both see 1 left and both pay. The fix is to check and subtract together, with an atomic update or a row lock.
+
+Atomic update or row lock, which would you pick? Comment below.
+
+#backend #softwareengineering #systemdesign #sql #codinginterview

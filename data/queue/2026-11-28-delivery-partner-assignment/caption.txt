@@ -1,0 +1,7 @@
+Your biryani is cooking. But who will carry it?
+
+The app finds free riders near the restaurant, sorts them by distance and sends one offer with a short timer to the closest. A no or a timeout moves the offer to the next rider, and the assign step must be atomic so an order is never assigned twice.
+
+Ping everyone, or one at a time? Tell me below.
+
+#softwareengineering #backend #systemdesign #fooddelivery #codinginterview

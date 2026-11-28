@@ -1,0 +1,766 @@
+{
+  "spec_version": 1,
+  "topic_id": "http-request-and-response",
+  "title": "Request and response: every tap is a letter",
+  "target_duration_s": 48,
+  "slides": [
+    {
+      "id": "hook",
+      "narration": "[excited] You pull down to refresh. Spinner. Then, boom, your feed. You just mailed a letter, and the reply came back in milliseconds.",
+      "steps": [
+        {
+          "cue": null,
+          "elements": [
+            {
+              "type": "heading",
+              "text": "You just mailed a letter",
+              "level": 1
+            }
+          ]
+        },
+        {
+          "cue": "Spinner",
+          "elements": []
+        },
+        {
+          "cue": "mailed a letter",
+          "elements": []
+        },
+        {
+          "cue": "reply came back",
+          "elements": [
+            {
+              "type": "text",
+              "text": "Letter out. Reply back.",
+              "tone": "accent",
+              "size": "body"
+            }
+          ]
+        }
+      ],
+      "scene": {
+        "actors": [
+          {
+            "id": "me",
+            "icon": "customer",
+            "label": "You",
+            "size": "medium"
+          },
+          {
+            "id": "po",
+            "icon": "post-office",
+            "label": "Post office",
+            "size": "medium"
+          }
+        ],
+        "beats": [
+          {
+            "place": [
+              {
+                "actor": "me",
+                "col": 1,
+                "row": 2
+              }
+            ],
+            "leave": [],
+            "say": [
+              {
+                "actor": "me",
+                "text": "Pull to refresh"
+              }
+            ],
+            "carry": [],
+            "mark": [],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "me",
+                "kind": "wait"
+              }
+            ],
+            "tag": []
+          },
+          {
+            "place": [
+              {
+                "actor": "po",
+                "col": 4,
+                "row": 2
+              }
+            ],
+            "leave": [],
+            "say": [],
+            "carry": [
+              {
+                "actor": "me",
+                "icon": "envelope"
+              }
+            ],
+            "mark": [],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [
+              {
+                "actor": "po",
+                "text": "Here's your feed!"
+              }
+            ],
+            "carry": [
+              {
+                "actor": "po",
+                "icon": "incoming-envelope"
+              }
+            ],
+            "mark": [],
+            "tag": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "request",
+      "narration": "Your letter has two things. [pause] An address, and what you want. That's a request.",
+      "steps": [
+        {
+          "cue": null,
+          "elements": []
+        },
+        {
+          "cue": "An address",
+          "elements": [
+            {
+              "type": "text",
+              "text": "1. Address: where to go",
+              "tone": "default",
+              "size": "body"
+            }
+          ]
+        },
+        {
+          "cue": "what you want",
+          "elements": [
+            {
+              "type": "text",
+              "text": "2. What you want",
+              "tone": "default",
+              "size": "body"
+            }
+          ]
+        },
+        {
+          "cue": "a request",
+          "elements": []
+        }
+      ],
+      "scene": {
+        "actors": [
+          {
+            "id": "me",
+            "icon": "customer",
+            "label": "You",
+            "size": "medium"
+          },
+          {
+            "id": "letter",
+            "icon": "envelope",
+            "label": "Letter",
+            "size": "medium"
+          },
+          {
+            "id": "po",
+            "icon": "post-office",
+            "label": "Post office",
+            "size": "medium"
+          }
+        ],
+        "beats": [
+          {
+            "place": [
+              {
+                "actor": "me",
+                "col": 1,
+                "row": 2
+              },
+              {
+                "actor": "letter",
+                "col": 3,
+                "row": 2
+              },
+              {
+                "actor": "po",
+                "col": 5,
+                "row": 2
+              }
+            ],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [
+              {
+                "actor": "me",
+                "text": "To: 5 Main Street"
+              }
+            ],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "letter",
+                "kind": "idea"
+              }
+            ],
+            "tag": []
+          },
+          {
+            "place": [
+              {
+                "actor": "letter",
+                "col": 4,
+                "row": 2
+              }
+            ],
+            "leave": [],
+            "say": [
+              {
+                "actor": "me",
+                "text": "Please send my feed"
+              }
+            ],
+            "carry": [],
+            "mark": [],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [],
+            "tag": [
+              {
+                "actor": "letter",
+                "text": "= Request"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "think",
+      "narration": "What if the address doesn't exist? [curious] Pause and think. [pause] The post office still replies: sorry, nothing here.",
+      "steps": [
+        {
+          "cue": null,
+          "elements": [
+            {
+              "type": "text",
+              "text": "No such address. What comes back?",
+              "tone": "accent",
+              "size": "body"
+            }
+          ]
+        },
+        {
+          "cue": "Pause and think",
+          "elements": [
+            {
+              "type": "text",
+              "text": "Take a guess...",
+              "tone": "muted",
+              "size": "small"
+            }
+          ]
+        },
+        {
+          "cue": "still replies",
+          "elements": []
+        },
+        {
+          "cue": "nothing here",
+          "elements": [
+            {
+              "type": "text",
+              "text": "A reply anyway: not found",
+              "tone": "bad",
+              "size": "body"
+            }
+          ]
+        }
+      ],
+      "scene": {
+        "actors": [
+          {
+            "id": "me",
+            "icon": "customer",
+            "label": "You",
+            "size": "medium"
+          },
+          {
+            "id": "po",
+            "icon": "post-office",
+            "label": "Post office",
+            "size": "medium"
+          }
+        ],
+        "beats": [
+          {
+            "place": [
+              {
+                "actor": "me",
+                "col": 1,
+                "row": 2
+              },
+              {
+                "actor": "po",
+                "col": 4,
+                "row": 2
+              }
+            ],
+            "leave": [],
+            "say": [],
+            "carry": [
+              {
+                "actor": "me",
+                "icon": "envelope"
+              }
+            ],
+            "mark": [],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "po",
+                "kind": "question"
+              }
+            ],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [],
+            "carry": [
+              {
+                "actor": "po",
+                "icon": "incoming-envelope"
+              }
+            ],
+            "mark": [],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [
+              {
+                "actor": "po",
+                "text": "Sorry, nothing here"
+              }
+            ],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "me",
+                "kind": "idea"
+              }
+            ],
+            "tag": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "response",
+      "narration": "The reply has two parts too. [pause] A result: found or not found. And your stuff. That's the response.",
+      "steps": [
+        {
+          "cue": null,
+          "elements": []
+        },
+        {
+          "cue": "parts too",
+          "elements": []
+        },
+        {
+          "cue": "A result",
+          "elements": [
+            {
+              "type": "text",
+              "text": "1. Result: found or not found",
+              "tone": "default",
+              "size": "body"
+            }
+          ]
+        },
+        {
+          "cue": "your stuff",
+          "elements": [
+            {
+              "type": "text",
+              "text": "2. Your stuff: the feed",
+              "tone": "default",
+              "size": "body"
+            }
+          ]
+        },
+        {
+          "cue": "the response",
+          "elements": []
+        }
+      ],
+      "scene": {
+        "actors": [
+          {
+            "id": "me",
+            "icon": "customer",
+            "label": "You",
+            "size": "medium"
+          },
+          {
+            "id": "reply",
+            "icon": "incoming-envelope",
+            "label": "Reply",
+            "size": "medium"
+          },
+          {
+            "id": "po",
+            "icon": "post-office",
+            "label": "Post office",
+            "size": "medium"
+          }
+        ],
+        "beats": [
+          {
+            "place": [
+              {
+                "actor": "me",
+                "col": 1,
+                "row": 2
+              },
+              {
+                "actor": "po",
+                "col": 5,
+                "row": 2
+              }
+            ],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [],
+            "tag": []
+          },
+          {
+            "place": [
+              {
+                "actor": "reply",
+                "col": 3,
+                "row": 2
+              }
+            ],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [
+              {
+                "actor": "po",
+                "text": "Found it!"
+              }
+            ],
+            "carry": [],
+            "mark": [],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [],
+            "carry": [
+              {
+                "actor": "reply",
+                "icon": "package"
+              }
+            ],
+            "mark": [
+              {
+                "actor": "me",
+                "kind": "idea"
+              }
+            ],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "me",
+                "kind": "good"
+              }
+            ],
+            "tag": [
+              {
+                "actor": "reply",
+                "text": "= Response"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "loop",
+      "narration": "You tap. A letter goes out. The reply comes back. Your feed appears. Tap again? New letter.",
+      "steps": [
+        {
+          "cue": null,
+          "elements": []
+        },
+        {
+          "cue": "goes out",
+          "elements": [
+            {
+              "type": "text",
+              "text": "Out: the request",
+              "tone": "accent",
+              "size": "body"
+            }
+          ]
+        },
+        {
+          "cue": "comes back",
+          "elements": [
+            {
+              "type": "text",
+              "text": "Back: the response",
+              "tone": "good",
+              "size": "body"
+            }
+          ]
+        },
+        {
+          "cue": "feed appears",
+          "elements": []
+        },
+        {
+          "cue": "New letter",
+          "elements": [
+            {
+              "type": "text",
+              "text": "Every tap sends a new letter",
+              "tone": "muted",
+              "size": "small"
+            }
+          ]
+        }
+      ],
+      "scene": {
+        "actors": [
+          {
+            "id": "me",
+            "icon": "customer",
+            "label": "You",
+            "size": "medium"
+          },
+          {
+            "id": "po",
+            "icon": "post-office",
+            "label": "Post office",
+            "size": "medium"
+          }
+        ],
+        "beats": [
+          {
+            "place": [
+              {
+                "actor": "me",
+                "col": 1,
+                "row": 2
+              },
+              {
+                "actor": "po",
+                "col": 4,
+                "row": 2
+              }
+            ],
+            "leave": [],
+            "say": [
+              {
+                "actor": "me",
+                "text": "Open my feed"
+              }
+            ],
+            "carry": [],
+            "mark": [],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [],
+            "carry": [
+              {
+                "actor": "me",
+                "icon": "envelope"
+              }
+            ],
+            "mark": [],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [],
+            "carry": [
+              {
+                "actor": "po",
+                "icon": "incoming-envelope"
+              }
+            ],
+            "mark": [],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [
+              {
+                "actor": "me",
+                "text": "My feed!"
+              }
+            ],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "me",
+                "kind": "good"
+              }
+            ],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [
+              {
+                "actor": "po",
+                "text": "New letter? Sure!"
+              }
+            ],
+            "carry": [
+              {
+                "actor": "me",
+                "icon": "envelope"
+              }
+            ],
+            "mark": [],
+            "tag": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "takeaway",
+      "narration": "[confident] Every call is a letter out, a reply back. When an app breaks, request or response, which do you check first? Follow for more backend, explained.",
+      "steps": [
+        {
+          "cue": null,
+          "elements": [
+            {
+              "type": "heading",
+              "text": "Letter out, reply back",
+              "level": 2
+            }
+          ]
+        },
+        {
+          "cue": "letter out",
+          "elements": [
+            {
+              "type": "callout",
+              "tone": "accent",
+              "title": "Request",
+              "text": "Address + what you want"
+            }
+          ]
+        },
+        {
+          "cue": "reply back",
+          "elements": [
+            {
+              "type": "callout",
+              "tone": "good",
+              "title": "Response",
+              "text": "Result + your stuff"
+            }
+          ]
+        },
+        {
+          "cue": "request or response",
+          "elements": [
+            {
+              "type": "text",
+              "text": "Request or response? Tell us below.",
+              "tone": "muted",
+              "size": "small"
+            }
+          ]
+        },
+        {
+          "cue": "Follow for more",
+          "elements": [
+            {
+              "type": "text",
+              "text": "Follow for the next one",
+              "tone": "accent",
+              "size": "small"
+            }
+          ]
+        }
+      ],
+      "scene": null
+    }
+  ],
+  "caption": {
+    "text": "What actually happens when you pull down to refresh your feed?\n\nThink of it as mailing a letter. The request is an address plus what you want. The response is a result, found or not found, plus your stuff. Every tap sends a new letter.\n\nWhen an app breaks, which do you check first: the request or the response? Tell us below.",
+    "hashtags": [
+      "#backend",
+      "#programming",
+      "#http",
+      "#webdevelopment",
+      "#learntocode"
+    ]
+  },
+  "cover": {
+    "headline": "You mail 100 letters a day",
+    "highlight": "100",
+    "kicker": "BASICS · HTTP"
+  }
+}
