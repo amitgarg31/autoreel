@@ -1115,7 +1115,7 @@
     {
       "reel_id": "2026-11-28-http-request-and-response",
       "topic_id": "http-request-and-response",
-      "status": "queued",
+      "status": "published",
       "generated_at": "2026-11-28T00:48:35.181147Z",
       "model": "claude-sonnet-5-5",
       "fact_check": {
@@ -1128,7 +1128,13 @@
         "rounds": 2
       },
       "skip_reason": null,
-      "publications": {},
+      "publications": {
+        "instagram": {
+          "media_id": "18320635336303668",
+          "permalink": "https://www.instagram.com/reel/DgVywwiyyO3/",
+          "published_at": "2026-11-29T21:27:59.952019Z"
+        }
+      },
       "errors": [],
       "dry_run": false
     },
