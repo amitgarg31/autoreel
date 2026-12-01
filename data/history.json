@@ -1160,6 +1160,11 @@
           "at": "2026-12-01T04:08:47.739448Z",
           "stage": "publish:instagram",
           "message": "Instagram error 190/0: Error validating access token: You cannot access the app till you log in to www.instagram.com and follow the instructions given. (HTTP 400). Instagram is refusing this account or app; check the Meta app dashboard and the token (see connectors/instagram/README.md, 'When access is blocked')."
+        },
+        {
+          "at": "2026-12-01T06:00:50.075608Z",
+          "stage": "publish:instagram",
+          "message": "Instagram error 190/0: Error validating access token: You cannot access the app till you log in to www.instagram.com and follow the instructions given. (HTTP 400). Instagram is refusing this account or app; check the Meta app dashboard and the token (see connectors/instagram/README.md, 'When access is blocked')."
         }
       ],
       "dry_run": false
