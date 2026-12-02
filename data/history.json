@@ -1170,6 +1170,11 @@
           "at": "2026-12-01T09:03:44.285335Z",
           "stage": "publish:instagram",
           "message": "Instagram error 190/0: Error validating access token: You cannot access the app till you log in to www.instagram.com and follow the instructions given. (HTTP 400). Instagram is refusing this account or app; check the Meta app dashboard and the token (see connectors/instagram/README.md, 'When access is blocked')."
+        },
+        {
+          "at": "2026-12-02T11:58:31.580651Z",
+          "stage": "publish:instagram",
+          "message": "Instagram error 190/0: Error validating access token: Session key is malformed because of invalid user id. (HTTP 400). Instagram is refusing this account or app; check the Meta app dashboard and the token (see connectors/instagram/README.md, 'When access is blocked')."
         }
       ],
       "dry_run": false
