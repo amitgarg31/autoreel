@@ -71,6 +71,20 @@
               "description": "Concert tickets go live and the app puts you in a line with a number. The reel shows how a virtual waiting room lets in only as many people as the backend can serve, before checkout even starts.",
               "angle": "Admission control before checkout, not the CAPTCHA or seat hold",
               "source": "auto"
+            },
+            {
+              "id": "queue-crash-lost-spot",
+              "title": "Why a crash costs you your place in line",
+              "description": "You wait for the 12 noon ticket drop, the site crashes, and you rejoin behind lakhs of people. The reel shows how a virtual waiting room orders people by arrival time or by a random draw, and why a crash can reset that order.",
+              "angle": "Follow-up to the 'you are in a queue' reel: the queue itself failed. Sourced from the Coldplay/BookMyShow reports; the Medium analysis is weaker evidence.",
+              "source": "auto"
+            },
+            {
+              "id": "fantasy-team-lock-at-toss",
+              "title": "Why your fantasy team locks at the toss",
+              "description": "You try to change your captain a second after the deadline and the app says no. The reel shows how the server's clock decides the cutoff, not your phone's, and how it copes with a last-second rush of saves.",
+              "angle": "Unverified: needs a Dream11 engineering source.",
+              "source": "auto"
             }
           ]
         },
@@ -130,6 +144,13 @@
               "description": "You type a UPI ID and the receiver's name appears before any money moves. The reel shows the lookup request that travels through the UPI chain to the receiver's bank and comes back with a name.",
               "angle": "VPA resolution as a read-only call",
               "source": "auto"
+            },
+            {
+              "id": "why-upi-fails-at-midnight",
+              "title": "Why UPI fails around midnight",
+              "description": "You see 'bank maintenance 11:30 PM to 12:30 AM' and your payment fails. The reel shows end-of-day batch processing, cut-off windows, and why a bank's core system sometimes pauses.",
+              "angle": "Unverified: confirm with an NPCI or bank notice.",
+              "source": "auto"
             }
           ]
         },
@@ -173,6 +194,20 @@
               "title": "How the app knows it arrives Thursday",
               "description": "Show the nearest warehouse with stock, the cutoff time for today's truck, and the travel time adding up to a delivery date.",
               "angle": "Arrives Thursday"
+            },
+            {
+              "id": "map-dot-jumps-to-wrong-road",
+              "title": "Why your map dot jumps to the wrong road",
+              "description": "You are walking down a lane, but the blue dot hops onto the highway and then snaps back. The reel shows how GPS readings are noisy and map matching picks the most likely road.",
+              "angle": "GPS error plus map matching. Unverified: check a Google or Uber engineering post.",
+              "source": "auto"
+            },
+            {
+              "id": "item-unavailable-after-add-to-cart",
+              "title": "Why an item turns unavailable after you add it",
+              "description": "You add biryani or milk to the cart, and at checkout it says unavailable. The reel shows how the menu you browse is a cached copy, while real stock at the restaurant or dark store changes every minute.",
+              "angle": "Cached menu vs live stock sync. Unverified: needs a Swiggy or Instamart engineering source.",
+              "source": "auto"
             }
           ]
         },
@@ -241,6 +276,27 @@
               "title": "Why the app shows old data on weak network",
               "description": "You open the app in a lift and still see your last feed instead of a spinner. The reel shows the app showing saved data at once while it quietly fetches fresh data in the background.",
               "angle": "Stale-while-revalidate and local storage",
+              "source": "auto"
+            },
+            {
+              "id": "why-video-drops-to-360p",
+              "title": "Why video drops to 360p, then recovers",
+              "description": "Your reel or match goes blurry for a few seconds and then sharpens. The video is cut into small chunks at several qualities, and the player picks each next chunk based on how fast the last one downloaded.",
+              "angle": "Adaptive bitrate streaming. Unverified: check a Netflix tech blog or a DASH/HLS explainer.",
+              "source": "auto"
+            },
+            {
+              "id": "why-your-stream-is-behind-tv",
+              "title": "Why your phone is 40 seconds behind your friend",
+              "description": "Your friend shouts 'six!' before you see the ball leave the bat. The reel shows how chunked streaming has to buffer several segments before playing, which adds delay. This is separate from how crores watch one match.",
+              "angle": "Segment-based streaming latency. Unverified: check an HLS latency explainer or a Hotstar/JioCinema talk.",
+              "source": "auto"
+            },
+            {
+              "id": "why-app-logs-you-out",
+              "title": "Why your banking app logs you out",
+              "description": "You switch apps for a few minutes and come back to a login screen. The reel shows how short-lived access tokens, refresh tokens and idle timeouts keep a stolen session from lasting long.",
+              "angle": "Token expiry and idle timeout, not a general sessions-vs-JWT comparison. Unverified: check an OAuth refresh-token explainer.",
               "source": "auto"
             }
           ]
@@ -418,6 +474,20 @@
               "title": "Why some get in and others get 'server busy'",
               "description": "At the sale's first second, a few people load the page while the rest see an error. The reel shows how a server rejects extra requests early so the ones it accepts can still finish.",
               "angle": "Load shedding with a 503 or 429, told like a restaurant door",
+              "source": "auto"
+            },
+            {
+              "id": "market-open-915-freeze",
+              "title": "Why your stock app freezes at 9:15 AM",
+              "description": "The market opens and everyone taps Buy at once. The reel shows how orders pile into a queue at the broker and wait to be matched by the exchange's order-matching engine.",
+              "angle": "Unverified: needs a broker post-mortem or an NSE/SEBI note before scripting.",
+              "source": "auto"
+            },
+            {
+              "id": "results-day-website-crash",
+              "title": "Why result websites crash at the same minute",
+              "description": "Board results drop at 10 AM and the site won't load. The reel shows how everyone hitting one page overloads it, and how static pages on a CDN, mirror sites, SMS and DigiLocker spread the load.",
+              "angle": "Unverified: pair with a specific news report of a crash and the official mirror setup.",
               "source": "auto"
             }
           ]

@@ -198,6 +198,24 @@
       },
       "attempts": 0,
       "dry_run": false
+    },
+    {
+      "reel_id": "2026-12-05-debited-but-failed",
+      "topic_id": "debited-but-failed",
+      "scheduled_for": "2026-12-11T13:30:00Z",
+      "dir": "data/queue/2026-12-05-debited-but-failed",
+      "video": "reel.mp4",
+      "caption_file": "caption.txt",
+      "spec_file": "spec.json",
+      "remote_video_key": "autoreel/2026-12-05-debited-but-failed/reel.mp4",
+      "cover": "reel-cover.jpg",
+      "remote_cover_key": "autoreel/2026-12-05-debited-but-failed/cover.jpg",
+      "duration_s": 55.96,
+      "connectors": {
+        "instagram": "pending"
+      },
+      "attempts": 0,
+      "dry_run": false
     }
   ]
 }
