@@ -1,0 +1,831 @@
+{
+  "spec_version": 1,
+  "topic_id": "upi-payment-pending",
+  "title": "Why UPI says pending",
+  "target_duration_s": 50,
+  "slides": [
+    {
+      "id": "hook",
+      "narration": "[excited] You tap Pay. The app spins. Then it says pending. Not success. Not failed. [curious] Now what?",
+      "steps": [
+        {
+          "cue": null,
+          "elements": []
+        },
+        {
+          "cue": "spins",
+          "elements": []
+        },
+        {
+          "cue": "pending",
+          "elements": [
+            {
+              "type": "heading",
+              "text": "PENDING",
+              "level": 1
+            }
+          ]
+        },
+        {
+          "cue": "Now what",
+          "elements": [
+            {
+              "type": "text",
+              "text": "Money gone or not?",
+              "tone": "bad",
+              "size": "body"
+            }
+          ]
+        }
+      ],
+      "scene": {
+        "actors": [
+          {
+            "id": "you",
+            "icon": "customer",
+            "label": "You",
+            "size": "medium"
+          },
+          {
+            "id": "app",
+            "icon": "phone",
+            "label": "Your app",
+            "size": "medium"
+          },
+          {
+            "id": "shop",
+            "icon": "shop",
+            "label": "Chai stall",
+            "size": "medium"
+          }
+        ],
+        "beats": [
+          {
+            "place": [
+              {
+                "actor": "you",
+                "col": 1,
+                "row": 2
+              },
+              {
+                "actor": "app",
+                "col": 3,
+                "row": 2
+              },
+              {
+                "actor": "shop",
+                "col": 5,
+                "row": 2
+              }
+            ],
+            "leave": [],
+            "say": [
+              {
+                "actor": "you",
+                "text": "Pay ₹20 to chai stall"
+              }
+            ],
+            "carry": [],
+            "mark": [],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "app",
+                "kind": "wait"
+              }
+            ],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [
+              {
+                "actor": "app",
+                "text": "Pending..."
+              }
+            ],
+            "carry": [],
+            "mark": [],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "you",
+                "kind": "question"
+              }
+            ],
+            "tag": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "lost-reply",
+      "narration": "Sometimes the bank said yes. [pause] But the reply got lost on the way back.",
+      "steps": [
+        {
+          "cue": null,
+          "elements": [
+            {
+              "type": "heading",
+              "text": "Behind the spinner",
+              "level": 3
+            }
+          ]
+        },
+        {
+          "cue": "yes",
+          "elements": []
+        },
+        {
+          "cue": "reply got lost",
+          "elements": [
+            {
+              "type": "callout",
+              "tone": "bad",
+              "title": "Reply lost",
+              "text": "The bank may have answered. Your app never heard it."
+            }
+          ]
+        }
+      ],
+      "scene": {
+        "actors": [
+          {
+            "id": "app",
+            "icon": "phone",
+            "label": "Your app",
+            "size": "medium"
+          },
+          {
+            "id": "bank",
+            "icon": "bank",
+            "label": "Bank",
+            "size": "medium"
+          }
+        ],
+        "beats": [
+          {
+            "place": [
+              {
+                "actor": "app",
+                "col": 2,
+                "row": 2
+              },
+              {
+                "actor": "bank",
+                "col": 4,
+                "row": 2
+              }
+            ],
+            "leave": [],
+            "say": [
+              {
+                "actor": "app",
+                "text": "Pay ₹20?"
+              }
+            ],
+            "carry": [],
+            "mark": [],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [
+              {
+                "actor": "bank",
+                "text": "Yes, paid."
+              }
+            ],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "bank",
+                "kind": "good"
+              }
+            ],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [],
+            "carry": [
+              {
+                "actor": "bank",
+                "icon": "envelope"
+              }
+            ],
+            "mark": [
+              {
+                "actor": "app",
+                "kind": "question"
+              }
+            ],
+            "tag": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "timeout",
+      "narration": "[curious] The app times out. Should it say failed? Pause and think. [pause] No. It never heard the answer. So it says pending.",
+      "steps": [
+        {
+          "cue": null,
+          "elements": [
+            {
+              "type": "heading",
+              "text": "Timeout. Say 'failed'?",
+              "level": 3
+            }
+          ]
+        },
+        {
+          "cue": "Pause and think",
+          "elements": []
+        },
+        {
+          "cue": "answer",
+          "elements": [
+            {
+              "type": "callout",
+              "tone": "accent",
+              "title": null,
+              "text": "I stopped waiting. I don't know what happened."
+            }
+          ]
+        },
+        {
+          "cue": "says pending",
+          "elements": []
+        }
+      ],
+      "scene": {
+        "actors": [
+          {
+            "id": "you",
+            "icon": "customer",
+            "label": "You",
+            "size": "medium"
+          },
+          {
+            "id": "app",
+            "icon": "phone",
+            "label": "Your app",
+            "size": "medium"
+          }
+        ],
+        "beats": [
+          {
+            "place": [
+              {
+                "actor": "you",
+                "col": 2,
+                "row": 2
+              },
+              {
+                "actor": "app",
+                "col": 4,
+                "row": 2
+              }
+            ],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "app",
+                "kind": "wait"
+              }
+            ],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "you",
+                "kind": "question"
+              }
+            ],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [
+              {
+                "actor": "app",
+                "text": "I stopped waiting"
+              }
+            ],
+            "carry": [
+              {
+                "actor": "app",
+                "icon": "hourglass"
+              }
+            ],
+            "mark": [],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "app",
+                "kind": "wait"
+              }
+            ],
+            "tag": [
+              {
+                "actor": "app",
+                "text": "= PENDING"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "status-check",
+      "narration": "So the app sends a status check. Payment 4821, what happened? The bank looks it up and replies.",
+      "steps": [
+        {
+          "cue": null,
+          "elements": []
+        },
+        {
+          "cue": "status check",
+          "elements": [
+            {
+              "type": "code",
+              "language": "http",
+              "code": "GET /payments/4821/status",
+              "highlight_lines": [
+                1
+              ]
+            }
+          ]
+        },
+        {
+          "cue": "looks it up",
+          "elements": []
+        },
+        {
+          "cue": "replies",
+          "elements": [
+            {
+              "type": "text",
+              "text": "Status: SUCCESS",
+              "tone": "good",
+              "size": "body"
+            }
+          ]
+        }
+      ],
+      "scene": {
+        "actors": [
+          {
+            "id": "app",
+            "icon": "phone",
+            "label": "Your app",
+            "size": "medium"
+          },
+          {
+            "id": "bank",
+            "icon": "bank",
+            "label": "Bank",
+            "size": "medium"
+          }
+        ],
+        "beats": [
+          {
+            "place": [
+              {
+                "actor": "app",
+                "col": 2,
+                "row": 2
+              },
+              {
+                "actor": "bank",
+                "col": 4,
+                "row": 2
+              }
+            ],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "app",
+                "kind": "wait"
+              }
+            ],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [
+              {
+                "actor": "app",
+                "text": "Payment 4821?"
+              }
+            ],
+            "carry": [],
+            "mark": [],
+            "tag": [
+              {
+                "actor": "app",
+                "text": "= status check"
+              }
+            ]
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [],
+            "carry": [
+              {
+                "actor": "bank",
+                "icon": "ledger"
+              }
+            ],
+            "mark": [],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [
+              {
+                "actor": "bank",
+                "text": "Paid. Done."
+              }
+            ],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "bank",
+                "kind": "good"
+              }
+            ],
+            "tag": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "pending",
+      "narration": "Still no answer? [serious] It stays pending while checks continue.",
+      "steps": [
+        {
+          "cue": null,
+          "elements": []
+        },
+        {
+          "cue": "stays pending",
+          "elements": []
+        },
+        {
+          "cue": "checks continue",
+          "elements": [
+            {
+              "type": "text",
+              "text": "Pending becomes success or failed.",
+              "tone": "default",
+              "size": "small"
+            }
+          ]
+        }
+      ],
+      "scene": {
+        "actors": [
+          {
+            "id": "app",
+            "icon": "phone",
+            "label": "Your app",
+            "size": "medium"
+          },
+          {
+            "id": "bank",
+            "icon": "bank",
+            "label": "Bank",
+            "size": "medium"
+          }
+        ],
+        "beats": [
+          {
+            "place": [
+              {
+                "actor": "app",
+                "col": 2,
+                "row": 2
+              },
+              {
+                "actor": "bank",
+                "col": 4,
+                "row": 2
+              }
+            ],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "bank",
+                "kind": "wait"
+              }
+            ],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "app",
+                "kind": "wait"
+              }
+            ],
+            "tag": [
+              {
+                "actor": "app",
+                "text": "Still pending"
+              }
+            ]
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [],
+            "carry": [
+              {
+                "actor": "bank",
+                "icon": "magnifier"
+              }
+            ],
+            "mark": [
+              {
+                "actor": "bank",
+                "kind": "wait"
+              }
+            ],
+            "tag": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "reversal",
+      "narration": "If the chai stall never got paid, your money is reversed automatically. Your money comes back on its own.",
+      "steps": [
+        {
+          "cue": null,
+          "elements": []
+        },
+        {
+          "cue": "never got paid",
+          "elements": []
+        },
+        {
+          "cue": "reversed automatically",
+          "elements": []
+        },
+        {
+          "cue": "comes back",
+          "elements": [
+            {
+              "type": "callout",
+              "tone": "good",
+              "title": "Auto-reversal",
+              "text": "Debited? The money returns on its own, usually within a few working days."
+            }
+          ]
+        }
+      ],
+      "scene": {
+        "actors": [
+          {
+            "id": "you",
+            "icon": "customer",
+            "label": "You",
+            "size": "medium"
+          },
+          {
+            "id": "bank",
+            "icon": "bank",
+            "label": "Bank",
+            "size": "medium"
+          },
+          {
+            "id": "shop",
+            "icon": "shop",
+            "label": "Chai stall",
+            "size": "medium"
+          }
+        ],
+        "beats": [
+          {
+            "place": [
+              {
+                "actor": "you",
+                "col": 1,
+                "row": 2
+              },
+              {
+                "actor": "bank",
+                "col": 3,
+                "row": 2
+              },
+              {
+                "actor": "shop",
+                "col": 5,
+                "row": 2
+              }
+            ],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "bank",
+                "kind": "wait"
+              }
+            ],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [
+              {
+                "actor": "bank",
+                "text": "Final: not paid"
+              }
+            ],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "shop",
+                "kind": "bad"
+              }
+            ],
+            "tag": []
+          },
+          {
+            "place": [
+              {
+                "actor": "bank",
+                "col": 2,
+                "row": 2
+              }
+            ],
+            "leave": [],
+            "say": [
+              {
+                "actor": "bank",
+                "text": "Money back"
+              }
+            ],
+            "carry": [
+              {
+                "actor": "bank",
+                "icon": "coin"
+              }
+            ],
+            "mark": [],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "you",
+                "kind": "good"
+              }
+            ],
+            "tag": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "takeaway",
+      "narration": "[confident] Pending just means the answer is late. Don't pay twice. Your longest pending wait? Tell me below.",
+      "steps": [
+        {
+          "cue": null,
+          "elements": [
+            {
+              "type": "heading",
+              "text": "Pending = the answer is late",
+              "level": 2
+            }
+          ]
+        },
+        {
+          "cue": "answer is late",
+          "elements": [
+            {
+              "type": "flow",
+              "direction": "vertical",
+              "nodes": [
+                {
+                  "id": "t",
+                  "label": "Timeout: stop waiting",
+                  "tone": "muted"
+                },
+                {
+                  "id": "s",
+                  "label": "Status check: ask again",
+                  "tone": "accent"
+                },
+                {
+                  "id": "r",
+                  "label": "Reversal: money returns if failed",
+                  "tone": "good"
+                }
+              ],
+              "edges": [
+                {
+                  "from": "t",
+                  "to": "s",
+                  "label": null
+                },
+                {
+                  "from": "s",
+                  "to": "r",
+                  "label": null
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "cue": "pay twice",
+          "elements": [
+            {
+              "type": "text",
+              "text": "A second tap is a second payment.",
+              "tone": "bad",
+              "size": "small"
+            }
+          ]
+        },
+        {
+          "cue": "Tell me below",
+          "elements": [
+            {
+              "type": "text",
+              "text": "Longest pending wait? Comment below.",
+              "tone": "accent",
+              "size": "small"
+            }
+          ]
+        }
+      ],
+      "scene": null
+    }
+  ],
+  "caption": {
+    "text": "You tap Pay, the app spins, and then it says pending. Is your money gone or not?\n\nPending just means the answer is late. The bank may have said yes, but the reply got lost on the way back. The app stops waiting, asks for a status check, and if the payment failed, the money is reversed automatically. Don't pay twice, because a second tap is a second payment.\n\nWhat is your longest pending wait? Tell us in the comments.",
+    "hashtags": [
+      "#upi",
+      "#payments",
+      "#backend",
+      "#systemdesign",
+      "#softwareengineering"
+    ]
+  },
+  "cover": {
+    "headline": "Paid or not?",
+    "highlight": "not?",
+    "kicker": "PAYMENTS · UPI"
+  }
+}

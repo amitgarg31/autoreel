@@ -1,0 +1,7 @@
+Your food rider's dot moves on the map, and you never touch the screen. How?
+
+The rider's phone sends its location to the server every few seconds. The server pushes each new dot to your app over one connection that stays open. Polling every 2 seconds would mean 500K requests per second for 1M users.
+
+WebSocket or polling: which would you pick? Tell us in the comments.
+
+#backend #softwareengineering #systemdesign #websocket #programming

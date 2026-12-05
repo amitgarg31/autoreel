@@ -1,0 +1,7 @@
+You see two ticks, then they turn blue. But who told your phone?
+
+One grey tick means the server has your message. Two grey ticks mean their phone has it. Blue means their app opened your chat, not that they read every word.
+
+Read receipts on or off, which would you pick?
+
+#backend #softwareengineering #systemdesign #chatapps

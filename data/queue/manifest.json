@@ -108,6 +108,96 @@
       },
       "attempts": 0,
       "dry_run": false
+    },
+    {
+      "reel_id": "2026-12-05-one-outage-breaks-many-apps",
+      "topic_id": "one-outage-breaks-many-apps",
+      "scheduled_for": "2026-12-06T13:30:00Z",
+      "dir": "data/queue/2026-12-05-one-outage-breaks-many-apps",
+      "video": "reel.mp4",
+      "caption_file": "caption.txt",
+      "spec_file": "spec.json",
+      "remote_video_key": "autoreel/2026-12-05-one-outage-breaks-many-apps/reel.mp4",
+      "cover": "reel-cover.jpg",
+      "remote_cover_key": "autoreel/2026-12-05-one-outage-breaks-many-apps/cover.jpg",
+      "duration_s": 52.48,
+      "connectors": {
+        "instagram": "pending"
+      },
+      "attempts": 0,
+      "dry_run": false
+    },
+    {
+      "reel_id": "2026-12-05-live-rider-tracking",
+      "topic_id": "live-rider-tracking",
+      "scheduled_for": "2026-12-07T13:30:00Z",
+      "dir": "data/queue/2026-12-05-live-rider-tracking",
+      "video": "reel.mp4",
+      "caption_file": "caption.txt",
+      "spec_file": "spec.json",
+      "remote_video_key": "autoreel/2026-12-05-live-rider-tracking/reel.mp4",
+      "cover": "reel-cover.jpg",
+      "remote_cover_key": "autoreel/2026-12-05-live-rider-tracking/cover.jpg",
+      "duration_s": 48.04,
+      "connectors": {
+        "instagram": "pending"
+      },
+      "attempts": 0,
+      "dry_run": false
+    },
+    {
+      "reel_id": "2026-12-05-view-count-stuck-at-one",
+      "topic_id": "view-count-stuck-at-one",
+      "scheduled_for": "2026-12-08T13:30:00Z",
+      "dir": "data/queue/2026-12-05-view-count-stuck-at-one",
+      "video": "reel.mp4",
+      "caption_file": "caption.txt",
+      "spec_file": "spec.json",
+      "remote_video_key": "autoreel/2026-12-05-view-count-stuck-at-one/reel.mp4",
+      "cover": "reel-cover.jpg",
+      "remote_cover_key": "autoreel/2026-12-05-view-count-stuck-at-one/cover.jpg",
+      "duration_s": 46.839999999999996,
+      "connectors": {
+        "instagram": "pending"
+      },
+      "attempts": 0,
+      "dry_run": false
+    },
+    {
+      "reel_id": "2026-12-05-whatsapp-ticks",
+      "topic_id": "whatsapp-ticks",
+      "scheduled_for": "2026-12-09T13:30:00Z",
+      "dir": "data/queue/2026-12-05-whatsapp-ticks",
+      "video": "reel.mp4",
+      "caption_file": "caption.txt",
+      "spec_file": "spec.json",
+      "remote_video_key": "autoreel/2026-12-05-whatsapp-ticks/reel.mp4",
+      "cover": "reel-cover.jpg",
+      "remote_cover_key": "autoreel/2026-12-05-whatsapp-ticks/cover.jpg",
+      "duration_s": 52.2,
+      "connectors": {
+        "instagram": "pending"
+      },
+      "attempts": 0,
+      "dry_run": false
+    },
+    {
+      "reel_id": "2026-12-05-upi-payment-pending",
+      "topic_id": "upi-payment-pending",
+      "scheduled_for": "2026-12-10T13:30:00Z",
+      "dir": "data/queue/2026-12-05-upi-payment-pending",
+      "video": "reel.mp4",
+      "caption_file": "caption.txt",
+      "spec_file": "spec.json",
+      "remote_video_key": "autoreel/2026-12-05-upi-payment-pending/reel.mp4",
+      "cover": "reel-cover.jpg",
+      "remote_cover_key": "autoreel/2026-12-05-upi-payment-pending/cover.jpg",
+      "duration_s": 50.37,
+      "connectors": {
+        "instagram": "pending"
+      },
+      "attempts": 0,
+      "dry_run": false
     }
   ]
 }
