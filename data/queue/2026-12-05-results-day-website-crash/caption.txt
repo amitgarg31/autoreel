@@ -1,0 +1,7 @@
+Results go live at 10 AM, you hit refresh, and nothing loads. Why?
+
+The site is like one clerk facing a thousand students: too many requests at once, so the page won't load. The fix is to spread the crowd with copies of one ready page (a CDN), mirror sites, and other doors like SMS and DigiLocker.
+
+Which fixes your crash first: copies or more offices? Comment A (copies) or B (mirrors).
+
+#backend #systemdesign #cdn #webdev #softwareengineering

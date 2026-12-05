@@ -1457,6 +1457,26 @@
       "publications": {},
       "errors": [],
       "dry_run": false
+    },
+    {
+      "reel_id": "2026-12-05-results-day-website-crash",
+      "topic_id": "results-day-website-crash",
+      "status": "queued",
+      "generated_at": "2026-12-05T15:21:34.096599Z",
+      "model": "claude-sonnet-5-5",
+      "fact_check": {
+        "verdict": "approve",
+        "issues": 0
+      },
+      "review": {
+        "verdict": "revise",
+        "average": 7.9,
+        "rounds": 2
+      },
+      "skip_reason": null,
+      "publications": {},
+      "errors": [],
+      "dry_run": false
     }
   ]
 }
