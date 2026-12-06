@@ -1,9 +1,6 @@
 name: Refresh Instagram token
 
 on:
-  schedule:
-    # Long-lived tokens last 60 days; refreshing on the 1st of every month keeps a wide margin.
-    - cron: "0 5 1 * *"
   workflow_dispatch:
 
 permissions:

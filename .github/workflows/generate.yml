@@ -1,13 +1,6 @@
 name: Generate reels
 
 on:
-  schedule:
-    # Fridays 18:00 UTC: research new topics, then make reels for the empty slots in the next
-    # seven days (config/settings.yaml). Scheduled runs only fill empty slots, so the backup
-    # runs (GitHub can skip a scheduled run) make nothing when the first one worked.
-    - cron: "0 18 * * 5"
-    - cron: "0 22 * * 5"
-    - cron: "0 6 * * 6"
   workflow_dispatch:
     inputs:
       count:
