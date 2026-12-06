@@ -1,0 +1,692 @@
+{
+  "spec_version": 1,
+  "topic_id": "whatsapp-ticks",
+  "title": "What the blue ticks really mean",
+  "target_duration_s": 50,
+  "slides": [
+    {
+      "id": "hook",
+      "narration": "[excited] You sent it. Two ticks. Then... blue. But who told your phone?",
+      "steps": [
+        {
+          "cue": null,
+          "elements": [
+            {
+              "type": "text",
+              "text": "✓✓",
+              "tone": "muted",
+              "size": "body"
+            }
+          ]
+        },
+        {
+          "cue": "blue",
+          "elements": [
+            {
+              "type": "text",
+              "text": "✓✓  Blue!",
+              "tone": "accent",
+              "size": "body"
+            }
+          ]
+        },
+        {
+          "cue": "who told",
+          "elements": [
+            {
+              "type": "heading",
+              "text": "Who told your phone?",
+              "level": 2
+            }
+          ]
+        }
+      ],
+      "scene": {
+        "actors": [
+          {
+            "id": "you",
+            "icon": "person",
+            "label": "You",
+            "size": "medium"
+          },
+          {
+            "id": "friend",
+            "icon": "woman",
+            "label": "Friend",
+            "size": "medium"
+          }
+        ],
+        "beats": [
+          {
+            "place": [
+              {
+                "actor": "you",
+                "col": 1,
+                "row": 2
+              },
+              {
+                "actor": "friend",
+                "col": 5,
+                "row": 2
+              }
+            ],
+            "leave": [],
+            "say": [
+              {
+                "actor": "you",
+                "text": "Sent it!"
+              }
+            ],
+            "carry": [],
+            "mark": [],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "you",
+                "kind": "good"
+              }
+            ],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "you",
+                "kind": "question"
+              }
+            ],
+            "tag": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "one-tick",
+      "narration": "Hit send. Your message hits the server first, and it pings you back: got it. One grey tick.",
+      "steps": [
+        {
+          "cue": null,
+          "elements": []
+        },
+        {
+          "cue": "server first",
+          "elements": []
+        },
+        {
+          "cue": "got it",
+          "elements": []
+        },
+        {
+          "cue": "One grey tick",
+          "elements": [
+            {
+              "type": "text",
+              "text": "✓  Server has it",
+              "tone": "muted",
+              "size": "body"
+            }
+          ]
+        }
+      ],
+      "scene": {
+        "actors": [
+          {
+            "id": "you",
+            "icon": "person",
+            "label": "You",
+            "size": "medium"
+          },
+          {
+            "id": "server",
+            "icon": "post-office",
+            "label": "Server",
+            "size": "medium"
+          }
+        ],
+        "beats": [
+          {
+            "place": [
+              {
+                "actor": "you",
+                "col": 1,
+                "row": 2
+              },
+              {
+                "actor": "server",
+                "col": 3,
+                "row": 2
+              }
+            ],
+            "leave": [],
+            "say": [],
+            "carry": [
+              {
+                "actor": "you",
+                "icon": "envelope"
+              }
+            ],
+            "mark": [],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [],
+            "tag": [
+              {
+                "actor": "server",
+                "text": "= Server"
+              }
+            ]
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [
+              {
+                "actor": "server",
+                "text": "Got it!"
+              }
+            ],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "server",
+                "kind": "good"
+              }
+            ],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "you",
+                "kind": "good"
+              }
+            ],
+            "tag": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "two-ticks",
+      "narration": "Then it reaches their phone. That phone says, got it. Two grey ticks. Delivered, not read.",
+      "steps": [
+        {
+          "cue": null,
+          "elements": []
+        },
+        {
+          "cue": "phone says",
+          "elements": []
+        },
+        {
+          "cue": "Two grey ticks",
+          "elements": [
+            {
+              "type": "text",
+              "text": "✓✓  Their phone has it",
+              "tone": "muted",
+              "size": "body"
+            }
+          ]
+        },
+        {
+          "cue": "not read",
+          "elements": [
+            {
+              "type": "text",
+              "text": "Delivered, not read",
+              "tone": "accent",
+              "size": "body"
+            }
+          ]
+        }
+      ],
+      "scene": {
+        "actors": [
+          {
+            "id": "you",
+            "icon": "person",
+            "label": "You",
+            "size": "medium"
+          },
+          {
+            "id": "server",
+            "icon": "post-office",
+            "label": "Server",
+            "size": "medium"
+          },
+          {
+            "id": "friend",
+            "icon": "woman",
+            "label": "Friend",
+            "size": "medium"
+          }
+        ],
+        "beats": [
+          {
+            "place": [
+              {
+                "actor": "you",
+                "col": 1,
+                "row": 2
+              },
+              {
+                "actor": "server",
+                "col": 3,
+                "row": 2
+              },
+              {
+                "actor": "friend",
+                "col": 5,
+                "row": 2
+              }
+            ],
+            "leave": [],
+            "say": [],
+            "carry": [
+              {
+                "actor": "server",
+                "icon": "envelope"
+              }
+            ],
+            "mark": [],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [
+              {
+                "actor": "friend",
+                "text": "Got it!"
+              }
+            ],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "friend",
+                "kind": "good"
+              }
+            ],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [],
+            "tag": [
+              {
+                "actor": "friend",
+                "text": "= Their phone"
+              }
+            ]
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "friend",
+                "kind": "wait"
+              }
+            ],
+            "tag": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "pause",
+      "narration": "[curious] Pause and think. How does your phone know? [pause] Your friend just opened the chat.",
+      "steps": [
+        {
+          "cue": null,
+          "elements": [
+            {
+              "type": "callout",
+              "tone": "accent",
+              "title": "Pause and think",
+              "text": "How does your phone know?"
+            }
+          ]
+        },
+        {
+          "cue": "just opened",
+          "elements": [
+            {
+              "type": "text",
+              "text": "Your friend opens the chat",
+              "tone": "muted",
+              "size": "small"
+            }
+          ]
+        }
+      ],
+      "scene": {
+        "actors": [
+          {
+            "id": "you",
+            "icon": "person",
+            "label": "You",
+            "size": "medium"
+          },
+          {
+            "id": "server",
+            "icon": "post-office",
+            "label": "Server",
+            "size": "medium"
+          },
+          {
+            "id": "friend",
+            "icon": "woman",
+            "label": "Friend",
+            "size": "medium"
+          }
+        ],
+        "beats": [
+          {
+            "place": [
+              {
+                "actor": "you",
+                "col": 1,
+                "row": 2
+              },
+              {
+                "actor": "server",
+                "col": 3,
+                "row": 2
+              },
+              {
+                "actor": "friend",
+                "col": 5,
+                "row": 2
+              }
+            ],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "you",
+                "kind": "question"
+              }
+            ],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [
+              {
+                "actor": "friend",
+                "text": "Opens the chat"
+              }
+            ],
+            "carry": [],
+            "mark": [],
+            "tag": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "blue",
+      "narration": "Their app sends a note back: chat opened. The server forwards it to you. Ticks turn blue. [serious] Blue just means their app opened your chat. Not that they read every word.",
+      "steps": [
+        {
+          "cue": null,
+          "elements": []
+        },
+        {
+          "cue": "chat opened",
+          "elements": []
+        },
+        {
+          "cue": "forwards it",
+          "elements": []
+        },
+        {
+          "cue": "turn blue",
+          "elements": [
+            {
+              "type": "text",
+              "text": "✓✓  Blue",
+              "tone": "accent",
+              "size": "body"
+            }
+          ]
+        },
+        {
+          "cue": "opened your chat",
+          "elements": [
+            {
+              "type": "callout",
+              "tone": "muted",
+              "title": null,
+              "text": "Chat opened. Not proof they read every word."
+            }
+          ]
+        }
+      ],
+      "scene": {
+        "actors": [
+          {
+            "id": "you",
+            "icon": "person",
+            "label": "You",
+            "size": "medium"
+          },
+          {
+            "id": "server",
+            "icon": "post-office",
+            "label": "Server",
+            "size": "medium"
+          },
+          {
+            "id": "friend",
+            "icon": "woman",
+            "label": "Friend",
+            "size": "medium"
+          }
+        ],
+        "beats": [
+          {
+            "place": [
+              {
+                "actor": "you",
+                "col": 1,
+                "row": 2
+              },
+              {
+                "actor": "server",
+                "col": 3,
+                "row": 2
+              },
+              {
+                "actor": "friend",
+                "col": 5,
+                "row": 2
+              }
+            ],
+            "leave": [],
+            "say": [],
+            "carry": [
+              {
+                "actor": "friend",
+                "icon": "envelope"
+              }
+            ],
+            "mark": [],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [
+              {
+                "actor": "friend",
+                "text": "Chat opened!"
+              }
+            ],
+            "carry": [],
+            "mark": [],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [
+              {
+                "actor": "server",
+                "text": "Chat opened!"
+              }
+            ],
+            "carry": [
+              {
+                "actor": "server",
+                "icon": "envelope"
+              }
+            ],
+            "mark": [],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "you",
+                "kind": "good"
+              }
+            ],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [],
+            "tag": [
+              {
+                "actor": "friend",
+                "text": "= Their app"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "takeaway",
+      "narration": "[confident] Every tick is a receipt coming back. One tick, server. Two, their phone. Blue, chat opened. [curious] Read receipts on or off, which would you pick? Follow for more backend, explained.",
+      "steps": [
+        {
+          "cue": null,
+          "elements": [
+            {
+              "type": "heading",
+              "text": "Every tick is a receipt",
+              "level": 1
+            }
+          ]
+        },
+        {
+          "cue": "One tick",
+          "elements": [
+            {
+              "type": "text",
+              "text": "✓  Server",
+              "tone": "muted",
+              "size": "small"
+            }
+          ]
+        },
+        {
+          "cue": "their phone",
+          "elements": [
+            {
+              "type": "text",
+              "text": "✓✓  Their phone",
+              "tone": "muted",
+              "size": "small"
+            }
+          ]
+        },
+        {
+          "cue": "chat opened",
+          "elements": [
+            {
+              "type": "text",
+              "text": "✓✓  Blue: chat opened",
+              "tone": "accent",
+              "size": "small"
+            }
+          ]
+        },
+        {
+          "cue": "Read receipts",
+          "elements": [
+            {
+              "type": "callout",
+              "tone": "good",
+              "title": "Comment below",
+              "text": "Read receipts on or off?"
+            }
+          ]
+        },
+        {
+          "cue": "Follow for more",
+          "elements": [
+            {
+              "type": "text",
+              "text": "Follow for more backend, explained.",
+              "tone": "muted",
+              "size": "small"
+            }
+          ]
+        }
+      ],
+      "scene": null
+    }
+  ],
+  "caption": {
+    "text": "You see two ticks, then they turn blue. But who told your phone?\n\nOne grey tick means the server has your message. Two grey ticks mean their phone has it. Blue means their app opened your chat, not that they read every word.\n\nRead receipts on or off, which would you pick?",
+    "hashtags": [
+      "#backend",
+      "#softwareengineering",
+      "#systemdesign",
+      "#chatapps"
+    ]
+  },
+  "cover": {
+    "headline": "Who turns ticks blue?",
+    "highlight": "blue",
+    "kicker": "CHAT · RECEIPTS"
+  }
+}

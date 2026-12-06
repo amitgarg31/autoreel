@@ -1,0 +1,7 @@
+You tap the password reset link and it says expired. Why so strict?
+
+The link holds a secret token, like a spare key. A short timer (often ten minutes) makes old emails useless, and one use stops copies from working.
+
+Ten minutes or one hour: which expiry would you pick? Tell us below. More backend explainers from @techengglabs.
+
+#backend #softwareengineering #security #api #programming

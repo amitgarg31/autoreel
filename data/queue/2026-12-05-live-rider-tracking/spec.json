@@ -1,0 +1,793 @@
+{
+  "spec_version": 1,
+  "topic_id": "live-rider-tracking",
+  "title": "How the rider's dot moves live",
+  "target_duration_s": 52,
+  "slides": [
+    {
+      "id": "hook",
+      "narration": "[excited] Your rider's dot just moved. You never touched the screen. How?",
+      "steps": [
+        {
+          "cue": null,
+          "elements": [
+            {
+              "type": "heading",
+              "text": "The moving dot",
+              "level": 1
+            }
+          ]
+        },
+        {
+          "cue": "never touched",
+          "elements": [
+            {
+              "type": "text",
+              "text": "No refresh. No tap.",
+              "tone": "muted",
+              "size": "body"
+            }
+          ]
+        },
+        {
+          "cue": "How",
+          "elements": []
+        }
+      ],
+      "scene": {
+        "actors": [
+          {
+            "id": "you",
+            "icon": "customer",
+            "label": "You",
+            "size": "medium"
+          },
+          {
+            "id": "rider",
+            "icon": "delivery-person",
+            "label": "Rider",
+            "size": "medium"
+          }
+        ],
+        "beats": [
+          {
+            "place": [
+              {
+                "actor": "you",
+                "col": 1,
+                "row": 2
+              },
+              {
+                "actor": "rider",
+                "col": 5,
+                "row": 2
+              }
+            ],
+            "leave": [],
+            "say": [],
+            "carry": [
+              {
+                "actor": "rider",
+                "icon": "package"
+              }
+            ],
+            "mark": [],
+            "tag": []
+          },
+          {
+            "place": [
+              {
+                "actor": "rider",
+                "col": 4,
+                "row": 2
+              }
+            ],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "you",
+                "kind": "wait"
+              }
+            ],
+            "tag": []
+          },
+          {
+            "place": [
+              {
+                "actor": "rider",
+                "col": 3,
+                "row": 2
+              }
+            ],
+            "leave": [],
+            "say": [
+              {
+                "actor": "you",
+                "text": "How does it move?"
+              }
+            ],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "you",
+                "kind": "question"
+              }
+            ],
+            "tag": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "polling",
+      "narration": "Option one: your app asks every two seconds. That's polling, and at scale it floods the server.",
+      "steps": [
+        {
+          "cue": null,
+          "elements": [
+            {
+              "type": "heading",
+              "text": "Option 1: keep asking",
+              "level": 2
+            }
+          ]
+        },
+        {
+          "cue": "asks every",
+          "elements": [
+            {
+              "type": "text",
+              "text": "? ? ? ? ? ? ? ?",
+              "tone": "bad",
+              "size": "small"
+            }
+          ]
+        },
+        {
+          "cue": "That's polling",
+          "elements": []
+        },
+        {
+          "cue": "floods the server",
+          "elements": [
+            {
+              "type": "text",
+              "text": "1M users × every 2 seconds = 500K requests per second.",
+              "tone": "bad",
+              "size": "small"
+            }
+          ]
+        }
+      ],
+      "scene": {
+        "actors": [
+          {
+            "id": "you",
+            "icon": "customer",
+            "label": "You",
+            "size": "medium"
+          },
+          {
+            "id": "server",
+            "icon": "office-worker",
+            "label": "Server",
+            "size": "medium"
+          }
+        ],
+        "beats": [
+          {
+            "place": [
+              {
+                "actor": "you",
+                "col": 1,
+                "row": 2
+              },
+              {
+                "actor": "server",
+                "col": 4,
+                "row": 2
+              }
+            ],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [
+              {
+                "actor": "you",
+                "text": "Where is he now?"
+              },
+              {
+                "actor": "server",
+                "text": "Still moving."
+              }
+            ],
+            "carry": [],
+            "mark": [],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [],
+            "tag": [
+              {
+                "actor": "you",
+                "text": "= polling"
+              }
+            ]
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "server",
+                "kind": "alert"
+              }
+            ],
+            "tag": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "rider-sends",
+      "narration": "The rider's phone knows where it is. Every few seconds, it tells the server.",
+      "steps": [
+        {
+          "cue": null,
+          "elements": [
+            {
+              "type": "heading",
+              "text": "The rider's phone",
+              "level": 2
+            }
+          ]
+        },
+        {
+          "cue": "Every few seconds",
+          "elements": [
+            {
+              "type": "code",
+              "language": "json",
+              "code": "{\"lat\": 12.9716, \"lng\": 77.5946}",
+              "highlight_lines": [
+                1
+              ]
+            }
+          ]
+        },
+        {
+          "cue": "tells the server",
+          "elements": []
+        }
+      ],
+      "scene": {
+        "actors": [
+          {
+            "id": "you",
+            "icon": "customer",
+            "label": "You",
+            "size": "medium"
+          },
+          {
+            "id": "server",
+            "icon": "office-worker",
+            "label": "Server",
+            "size": "medium"
+          },
+          {
+            "id": "rider",
+            "icon": "delivery-person",
+            "label": "Rider",
+            "size": "medium"
+          }
+        ],
+        "beats": [
+          {
+            "place": [
+              {
+                "actor": "you",
+                "col": 1,
+                "row": 2
+              },
+              {
+                "actor": "server",
+                "col": 3,
+                "row": 2
+              },
+              {
+                "actor": "rider",
+                "col": 5,
+                "row": 2
+              }
+            ],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [
+              {
+                "actor": "rider",
+                "text": "12.97, 77.59"
+              }
+            ],
+            "carry": [],
+            "mark": [],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [],
+            "carry": [
+              {
+                "actor": "rider",
+                "icon": "envelope"
+              }
+            ],
+            "mark": [
+              {
+                "actor": "server",
+                "kind": "good"
+              }
+            ],
+            "tag": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "think",
+      "narration": "[curious] The server has the dot. How does it reach you? Pause and think. [pause] It pushes it down a line that stays open.",
+      "steps": [
+        {
+          "cue": null,
+          "elements": [
+            {
+              "type": "heading",
+              "text": "How does it reach you?",
+              "level": 2
+            }
+          ]
+        },
+        {
+          "cue": "Pause and think",
+          "elements": []
+        },
+        {
+          "cue": "stays open",
+          "elements": [
+            {
+              "type": "callout",
+              "tone": "good",
+              "title": null,
+              "text": "An open line. The server pushes each new dot."
+            }
+          ]
+        }
+      ],
+      "scene": {
+        "actors": [
+          {
+            "id": "you",
+            "icon": "customer",
+            "label": "You",
+            "size": "medium"
+          },
+          {
+            "id": "server",
+            "icon": "office-worker",
+            "label": "Server",
+            "size": "medium"
+          }
+        ],
+        "beats": [
+          {
+            "place": [
+              {
+                "actor": "you",
+                "col": 1,
+                "row": 2
+              },
+              {
+                "actor": "server",
+                "col": 3,
+                "row": 2
+              }
+            ],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "you",
+                "kind": "question"
+              }
+            ],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [
+              {
+                "actor": "server",
+                "text": "New dot for you!"
+              }
+            ],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "you",
+                "kind": "idea"
+              }
+            ],
+            "tag": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "websocket",
+      "narration": "[pause] One way is a WebSocket: a phone call nobody hangs up. Each new dot arrives right away.",
+      "steps": [
+        {
+          "cue": null,
+          "elements": []
+        },
+        {
+          "cue": "phone call",
+          "elements": [
+            {
+              "type": "heading",
+              "text": "WebSocket",
+              "level": 1
+            }
+          ]
+        },
+        {
+          "cue": "nobody hangs up",
+          "elements": [
+            {
+              "type": "text",
+              "text": "One connection, kept open.",
+              "tone": "good",
+              "size": "small"
+            }
+          ]
+        },
+        {
+          "cue": "arrives right away",
+          "elements": []
+        }
+      ],
+      "scene": {
+        "actors": [
+          {
+            "id": "you",
+            "icon": "customer",
+            "label": "You",
+            "size": "medium"
+          },
+          {
+            "id": "server",
+            "icon": "office-worker",
+            "label": "Server",
+            "size": "medium"
+          },
+          {
+            "id": "rider",
+            "icon": "delivery-person",
+            "label": "Rider",
+            "size": "medium"
+          }
+        ],
+        "beats": [
+          {
+            "place": [
+              {
+                "actor": "you",
+                "col": 1,
+                "row": 2
+              },
+              {
+                "actor": "server",
+                "col": 3,
+                "row": 2
+              },
+              {
+                "actor": "rider",
+                "col": 5,
+                "row": 2
+              }
+            ],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [],
+            "tag": [
+              {
+                "actor": "server",
+                "text": "= WebSocket"
+              }
+            ]
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [],
+            "carry": [
+              {
+                "actor": "rider",
+                "icon": "envelope"
+              }
+            ],
+            "mark": [],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [
+              {
+                "actor": "you",
+                "text": "It moved!"
+              }
+            ],
+            "carry": [
+              {
+                "actor": "server",
+                "icon": "envelope"
+              }
+            ],
+            "mark": [
+              {
+                "actor": "you",
+                "kind": "good"
+              }
+            ],
+            "tag": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "code",
+      "narration": "Your app needs just a few lines. Each message moves the dot.",
+      "steps": [
+        {
+          "cue": null,
+          "elements": [
+            {
+              "type": "heading",
+              "text": "Your app, in code",
+              "level": 2
+            }
+          ]
+        },
+        {
+          "cue": "few lines",
+          "elements": [
+            {
+              "type": "code",
+              "language": "javascript",
+              "code": "const ws = new WebSocket(url);\nws.onmessage = (e) => {\n  const p = JSON.parse(e.data);\n  moveDot(p.lat, p.lng);\n};",
+              "highlight_lines": [
+                4
+              ]
+            }
+          ]
+        },
+        {
+          "cue": "moves the dot",
+          "elements": [
+            {
+              "type": "text",
+              "text": "Smooth animation fills the gaps.",
+              "tone": "muted",
+              "size": "small"
+            }
+          ]
+        }
+      ],
+      "scene": null
+    },
+    {
+      "id": "recap",
+      "narration": "[confident] Rider phone sends, server pushes, your dot moves.",
+      "steps": [
+        {
+          "cue": null,
+          "elements": [
+            {
+              "type": "heading",
+              "text": "Push, don't pull",
+              "level": 2
+            }
+          ]
+        },
+        {
+          "cue": "pushes",
+          "elements": [
+            {
+              "type": "flow",
+              "direction": "horizontal",
+              "nodes": [
+                {
+                  "id": "rider",
+                  "label": "Rider phone",
+                  "tone": "default"
+                },
+                {
+                  "id": "server",
+                  "label": "Server",
+                  "tone": "accent"
+                },
+                {
+                  "id": "app",
+                  "label": "Your app",
+                  "tone": "good"
+                }
+              ],
+              "edges": [
+                {
+                  "from": "rider",
+                  "to": "server",
+                  "label": null
+                },
+                {
+                  "from": "server",
+                  "to": "app",
+                  "label": null
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "cue": "dot moves",
+          "elements": [
+            {
+              "type": "callout",
+              "tone": "good",
+              "title": "Live dot",
+              "text": "At scale, one open connection beats a million repeated questions."
+            }
+          ]
+        }
+      ],
+      "scene": null
+    },
+    {
+      "id": "question",
+      "narration": "[curious] Which would you pick? Follow for more backend, explained.",
+      "steps": [
+        {
+          "cue": null,
+          "elements": [
+            {
+              "type": "heading",
+              "text": "Your pick?",
+              "level": 1
+            }
+          ]
+        },
+        {
+          "cue": "Follow for more",
+          "elements": [
+            {
+              "type": "text",
+              "text": "Tell us in the comments.",
+              "tone": "accent",
+              "size": "body"
+            }
+          ]
+        }
+      ],
+      "scene": {
+        "actors": [
+          {
+            "id": "you",
+            "icon": "customer",
+            "label": "You",
+            "size": "medium"
+          },
+          {
+            "id": "server",
+            "icon": "office-worker",
+            "label": "Server",
+            "size": "medium"
+          }
+        ],
+        "beats": [
+          {
+            "place": [
+              {
+                "actor": "you",
+                "col": 2,
+                "row": 2
+              },
+              {
+                "actor": "server",
+                "col": 4,
+                "row": 2
+              }
+            ],
+            "leave": [],
+            "say": [
+              {
+                "actor": "you",
+                "text": "WebSocket or polling?"
+              }
+            ],
+            "carry": [],
+            "mark": [],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "you",
+                "kind": "question"
+              }
+            ],
+            "tag": []
+          }
+        ]
+      }
+    }
+  ],
+  "caption": {
+    "text": "Your food rider's dot moves on the map, and you never touch the screen. How?\n\nThe rider's phone sends its location to the server every few seconds. The server pushes each new dot to your app over one connection that stays open. Polling every 2 seconds would mean 500K requests per second for 1M users.\n\nWebSocket or polling: which would you pick? Tell us in the comments.",
+    "hashtags": [
+      "#backend",
+      "#softwareengineering",
+      "#systemdesign",
+      "#websocket",
+      "#programming"
+    ]
+  },
+  "cover": {
+    "headline": "Who moves the dot?",
+    "highlight": "moves",
+    "kicker": "BASICS · LIVE TRACKING"
+  }
+}

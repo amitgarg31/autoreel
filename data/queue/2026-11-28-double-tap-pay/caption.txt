@@ -1,0 +1,7 @@
+You tap Pay on a slow network, nothing happens, so you tap again. Will you be charged twice?
+
+Not if the app is built well. Each payment carries a unique key, made before you tap. Both taps share it, and the server charges only once per key. This is called an idempotency key.
+
+Table or memory: where would you keep the keys? Tell us in the comments. More backend ideas at @techengglabs.
+
+#backend #softwareengineering #systemdesign #sql #api

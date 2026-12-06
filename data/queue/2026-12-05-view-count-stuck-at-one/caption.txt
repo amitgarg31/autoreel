@@ -1,0 +1,7 @@
+Why does your new post show 1 view, then 40 after a refresh?
+
+It is not a bug. Readers use copies of the main data, and copying takes time, so the copy you read can still show the old count. This is replication lag, the price of handling millions of readers.
+
+Main book or copy for your own post?
+
+#backend #systemdesign #database #replication #softwareengineering

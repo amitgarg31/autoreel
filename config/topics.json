@@ -304,6 +304,27 @@
               "title": "Why the price changed at checkout",
               "description": "The list showed one price, checkout shows another. Show the cached price on the list vs the live price checked when you pay.",
               "angle": "a surprise at checkout"
+            },
+            {
+              "id": "concert-waiting-room",
+              "title": "The 'you are in a queue' screen",
+              "description": "Concert tickets go live and the app puts you in a line with a number. The reel shows how a virtual waiting room lets in only as many people as the backend can serve, before checkout even starts.",
+              "angle": "Admission control before checkout, not the CAPTCHA or seat hold",
+              "source": "auto"
+            },
+            {
+              "id": "queue-crash-lost-spot",
+              "title": "Why a crash costs you your place in line",
+              "description": "You wait for the 12 noon ticket drop, the site crashes, and you rejoin behind lakhs of people. The reel shows how a virtual waiting room orders people by arrival time or by a random draw, and why a crash can reset that order.",
+              "angle": "Follow-up to the 'you are in a queue' reel: the queue itself failed. Sourced from the Coldplay/BookMyShow reports; the Medium analysis is weaker evidence.",
+              "source": "auto"
+            },
+            {
+              "id": "fantasy-team-lock-at-toss",
+              "title": "Why your fantasy team locks at the toss",
+              "description": "You try to change your captain a second after the deadline and the app says no. The reel shows how the server's clock decides the cutoff, not your phone's, and how it copes with a last-second rush of saves.",
+              "angle": "Unverified: needs a Dream11 engineering source.",
+              "source": "auto"
             }
           ]
         },
@@ -335,6 +356,41 @@
               "title": "Tapping Pay twice",
               "description": "Show why tapping Pay twice on a slow network does not charge twice: the request carries a unique key the server remembers.",
               "angle": "the impatient double tap"
+            },
+            {
+              "id": "upi-payment-pending",
+              "title": "Why UPI says 'pending'",
+              "description": "You pay and the app neither succeeds nor fails. The reel shows the timeout, the status-check call and the later auto-reversal that settle a payment whose answer got lost.",
+              "angle": "The deferred-status state, not the debited-but-failed case",
+              "source": "auto"
+            },
+            {
+              "id": "refund-takes-5-7-days",
+              "title": "Why a refund takes 5-7 days",
+              "description": "The order was cancelled instantly but the money is not back. The reel shows how refunds travel through batch settlement cycles at the bank and card network instead of real-time rails.",
+              "angle": "Batch settlement vs instant rails",
+              "source": "auto"
+            },
+            {
+              "id": "fastag-toll-no-stop",
+              "title": "How FASTag pays without stopping",
+              "description": "The car rolls through the toll gate and the money is gone before you reach the barrier. The reel shows the tag read, the lookup of the linked bank account and the debit that completes after you've passed.",
+              "angle": "Read the tag first, debit asynchronously",
+              "source": "auto"
+            },
+            {
+              "id": "upi-name-check-before-pay",
+              "title": "Why the app shows the name before you pay",
+              "description": "You type a UPI ID and the receiver's name appears before any money moves. The reel shows the lookup request that travels through the UPI chain to the receiver's bank and comes back with a name.",
+              "angle": "VPA resolution as a read-only call",
+              "source": "auto"
+            },
+            {
+              "id": "why-upi-fails-at-midnight",
+              "title": "Why UPI fails around midnight",
+              "description": "You see 'bank maintenance 11:30 PM to 12:30 AM' and your payment fails. The reel shows end-of-day batch processing, cut-off windows, and why a bank's core system sometimes pauses.",
+              "angle": "Unverified: confirm with an NPCI or bank notice.",
+              "source": "auto"
             }
           ]
         },
@@ -378,6 +434,20 @@
               "title": "How the app knows it arrives Thursday",
               "description": "Show the nearest warehouse with stock, the cutoff time for today's truck, and the travel time adding up to a delivery date.",
               "angle": "Arrives Thursday"
+            },
+            {
+              "id": "map-dot-jumps-to-wrong-road",
+              "title": "Why your map dot jumps to the wrong road",
+              "description": "You are walking down a lane, but the blue dot hops onto the highway and then snaps back. The reel shows how GPS readings are noisy and map matching picks the most likely road.",
+              "angle": "GPS error plus map matching. Unverified: check a Google or Uber engineering post.",
+              "source": "auto"
+            },
+            {
+              "id": "item-unavailable-after-add-to-cart",
+              "title": "Why an item turns unavailable after you add it",
+              "description": "You add biryani or milk to the cart, and at checkout it says unavailable. The reel shows how the menu you browse is a cached copy, while real stock at the restaurant or dark store changes every minute.",
+              "angle": "Cached menu vs live stock sync. Unverified: needs a Swiggy or Instamart engineering source.",
+              "source": "auto"
             }
           ]
         },
@@ -433,6 +503,41 @@
               "title": "Why reset links expire",
               "description": "Show the reset link carrying a secret token that the server accepts only once and only for a few minutes.",
               "angle": "the forgot-password email"
+            },
+            {
+              "id": "otp-arrives-late",
+              "title": "Why your OTP sometimes arrives late",
+              "description": "The code is sent but your phone stays silent. The reel follows the SMS through the approved template check, the messaging aggregator and the mobile operator, and shows where retries and delays happen.",
+              "angle": "Delivery chain, not the login logic",
+              "source": "auto"
+            },
+            {
+              "id": "old-data-on-weak-network",
+              "title": "Why the app shows old data on weak network",
+              "description": "You open the app in a lift and still see your last feed instead of a spinner. The reel shows the app showing saved data at once while it quietly fetches fresh data in the background.",
+              "angle": "Stale-while-revalidate and local storage",
+              "source": "auto"
+            },
+            {
+              "id": "why-video-drops-to-360p",
+              "title": "Why video drops to 360p, then recovers",
+              "description": "Your reel or match goes blurry for a few seconds and then sharpens. The video is cut into small chunks at several qualities, and the player picks each next chunk based on how fast the last one downloaded.",
+              "angle": "Adaptive bitrate streaming. Unverified: check a Netflix tech blog or a DASH/HLS explainer.",
+              "source": "auto"
+            },
+            {
+              "id": "why-your-stream-is-behind-tv",
+              "title": "Why your phone is 40 seconds behind your friend",
+              "description": "Your friend shouts 'six!' before you see the ball leave the bat. The reel shows how chunked streaming has to buffer several segments before playing, which adds delay. This is separate from how crores watch one match.",
+              "angle": "Segment-based streaming latency. Unverified: check an HLS latency explainer or a Hotstar/JioCinema talk.",
+              "source": "auto"
+            },
+            {
+              "id": "why-app-logs-you-out",
+              "title": "Why your banking app logs you out",
+              "description": "You switch apps for a few minutes and come back to a login screen. The reel shows how short-lived access tokens, refresh tokens and idle timeouts keep a stolen session from lasting long.",
+              "angle": "Token expiry and idle timeout, not a general sessions-vs-JWT comparison. Unverified: check an OAuth refresh-token explainer.",
+              "source": "auto"
             }
           ]
         }
@@ -546,6 +651,13 @@
               "title": "What is a cache?",
               "description": "Milk in your fridge vs a trip to the supermarket: a cache keeps what you need often close by.",
               "angle": "fridge vs supermarket"
+            },
+            {
+              "id": "view-count-stuck-at-one",
+              "title": "Why your new post shows 1 view, then fixes itself",
+              "description": "You post a reel and the count or comments look wrong, then correct themselves. The reel shows how writes go to one copy of the data while reads come from copies that are a few seconds behind.",
+              "angle": "Replication lag and read replicas, starting from a moment the viewer has seen",
+              "source": "auto"
             }
           ]
         },
@@ -589,6 +701,34 @@
               "title": "Why timeouts matter",
               "description": "Waiting on a friend who never picks up: a timeout is deciding when to hang up and try again.",
               "angle": "phone call that never gets answered"
+            },
+            {
+              "id": "one-outage-breaks-many-apps",
+              "title": "Why one outage breaks many apps",
+              "description": "Food, trading and chat apps all fail in the same hour. The reel shows how many apps lean on one cloud region, DNS layer or vendor, so a single failure spreads along the shared dependency.",
+              "angle": "Shared dependencies, explained with a city's single power grid",
+              "source": "auto"
+            },
+            {
+              "id": "server-busy-load-shedding",
+              "title": "Why some get in and others get 'server busy'",
+              "description": "At the sale's first second, a few people load the page while the rest see an error. The reel shows how a server rejects extra requests early so the ones it accepts can still finish.",
+              "angle": "Load shedding with a 503 or 429, told like a restaurant door",
+              "source": "auto"
+            },
+            {
+              "id": "market-open-915-freeze",
+              "title": "Why your stock app freezes at 9:15 AM",
+              "description": "The market opens and everyone taps Buy at once. The reel shows how orders pile into a queue at the broker and wait to be matched by the exchange's order-matching engine.",
+              "angle": "Unverified: needs a broker post-mortem or an NSE/SEBI note before scripting.",
+              "source": "auto"
+            },
+            {
+              "id": "results-day-website-crash",
+              "title": "Why result websites crash at the same minute",
+              "description": "Board results drop at 10 AM and the site won't load. The reel shows how everyone hitting one page overloads it, and how static pages on a CDN, mirror sites, SMS and DigiLocker spread the load.",
+              "angle": "Unverified: pair with a specific news report of a crash and the official mirror setup.",
+              "source": "auto"
             }
           ]
         }

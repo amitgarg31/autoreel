@@ -1,0 +1,823 @@
+{
+  "spec_version": 1,
+  "topic_id": "results-day-website-crash",
+  "title": "Why result websites crash at the same minute",
+  "target_duration_s": 50,
+  "slides": [
+    {
+      "id": "hook",
+      "narration": "[excited] Results drop at 10 AM. You hit refresh. Nothing loads. Why?",
+      "steps": [
+        {
+          "cue": null,
+          "elements": [
+            {
+              "type": "heading",
+              "text": "10:00 AM",
+              "level": 1
+            }
+          ]
+        },
+        {
+          "cue": "hit refresh",
+          "elements": []
+        },
+        {
+          "cue": "Nothing loads",
+          "elements": [
+            {
+              "type": "text",
+              "text": "Page not loading",
+              "tone": "bad",
+              "size": "body"
+            }
+          ]
+        },
+        {
+          "cue": "Why",
+          "elements": []
+        }
+      ],
+      "scene": {
+        "actors": [
+          {
+            "id": "student",
+            "icon": "student",
+            "label": "You",
+            "size": "large"
+          }
+        ],
+        "beats": [
+          {
+            "place": [
+              {
+                "actor": "student",
+                "col": 3,
+                "row": 2
+              }
+            ],
+            "leave": [],
+            "say": [
+              {
+                "actor": "student",
+                "text": "Results are out!"
+              }
+            ],
+            "carry": [],
+            "mark": [],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [
+              {
+                "actor": "student",
+                "text": "Refresh!"
+              }
+            ],
+            "carry": [
+              {
+                "actor": "student",
+                "icon": "phone"
+              }
+            ],
+            "mark": [],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "student",
+                "kind": "bad"
+              }
+            ],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "student",
+                "kind": "question"
+              }
+            ],
+            "tag": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "office",
+      "narration": "One clerk. At ten, a thousand students rush in.",
+      "steps": [
+        {
+          "cue": null,
+          "elements": [
+            {
+              "type": "heading",
+              "text": "One school office",
+              "level": 2
+            }
+          ]
+        },
+        {
+          "cue": "thousand",
+          "elements": []
+        },
+        {
+          "cue": "rush in",
+          "elements": [
+            {
+              "type": "text",
+              "text": "1 clerk. 1,000 questions.",
+              "tone": "bad",
+              "size": "body"
+            }
+          ]
+        }
+      ],
+      "scene": {
+        "actors": [
+          {
+            "id": "clerk",
+            "icon": "office-worker",
+            "label": "Clerk",
+            "size": "large"
+          },
+          {
+            "id": "crowd",
+            "icon": "crowd",
+            "label": "Students",
+            "size": "large"
+          }
+        ],
+        "beats": [
+          {
+            "place": [
+              {
+                "actor": "clerk",
+                "col": 4,
+                "row": 2
+              }
+            ],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [],
+            "tag": []
+          },
+          {
+            "place": [
+              {
+                "actor": "crowd",
+                "col": 2,
+                "row": 2
+              }
+            ],
+            "leave": [],
+            "say": [
+              {
+                "actor": "crowd",
+                "text": "Marks please!"
+              }
+            ],
+            "carry": [],
+            "mark": [],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "clerk",
+                "kind": "alert"
+              }
+            ],
+            "tag": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "why",
+      "narration": "[serious] One at a time. The line grows. He collapses. That's the server.",
+      "steps": [
+        {
+          "cue": null,
+          "elements": []
+        },
+        {
+          "cue": "line grows",
+          "elements": []
+        },
+        {
+          "cue": "collapses",
+          "elements": [
+            {
+              "type": "text",
+              "text": "Line grows. Clerk collapses.",
+              "tone": "bad",
+              "size": "small"
+            }
+          ]
+        },
+        {
+          "cue": "the server",
+          "elements": [
+            {
+              "type": "text",
+              "text": "Too many requests. Site won't load.",
+              "tone": "bad",
+              "size": "small"
+            }
+          ]
+        }
+      ],
+      "scene": {
+        "actors": [
+          {
+            "id": "clerk",
+            "icon": "office-worker",
+            "label": "Clerk",
+            "size": "large"
+          },
+          {
+            "id": "crowd",
+            "icon": "crowd",
+            "label": "Students",
+            "size": "large"
+          }
+        ],
+        "beats": [
+          {
+            "place": [
+              {
+                "actor": "clerk",
+                "col": 4,
+                "row": 2
+              },
+              {
+                "actor": "crowd",
+                "col": 2,
+                "row": 2
+              }
+            ],
+            "leave": [],
+            "say": [
+              {
+                "actor": "clerk",
+                "text": "One at a time!"
+              }
+            ],
+            "carry": [],
+            "mark": [],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "crowd",
+                "kind": "wait"
+              }
+            ],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "clerk",
+                "kind": "alert"
+              }
+            ],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [],
+            "tag": [
+              {
+                "actor": "clerk",
+                "text": "= server"
+              },
+              {
+                "actor": "crowd",
+                "text": "= your taps"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "think",
+      "narration": "[curious] How do you serve a million at once? [pause] Don't send everyone to one clerk.",
+      "steps": [
+        {
+          "cue": null,
+          "elements": []
+        },
+        {
+          "cue": "at once",
+          "elements": [
+            {
+              "type": "heading",
+              "text": "Pause. Think.",
+              "level": 1
+            }
+          ]
+        },
+        {
+          "cue": "to one clerk",
+          "elements": [
+            {
+              "type": "text",
+              "text": "Many places, not one.",
+              "tone": "good",
+              "size": "small"
+            }
+          ]
+        }
+      ],
+      "scene": {
+        "actors": [
+          {
+            "id": "clerk",
+            "icon": "office-worker",
+            "label": "Clerk",
+            "size": "large"
+          },
+          {
+            "id": "crowd",
+            "icon": "crowd",
+            "label": "Students",
+            "size": "large"
+          }
+        ],
+        "beats": [
+          {
+            "place": [
+              {
+                "actor": "clerk",
+                "col": 4,
+                "row": 2
+              },
+              {
+                "actor": "crowd",
+                "col": 2,
+                "row": 2
+              }
+            ],
+            "leave": [],
+            "say": [
+              {
+                "actor": "crowd",
+                "text": "A million of us!"
+              }
+            ],
+            "carry": [],
+            "mark": [],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "crowd",
+                "kind": "question"
+              }
+            ],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "clerk",
+                "kind": "idea"
+              }
+            ],
+            "tag": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "copies",
+      "narration": "Fix one: print the list once, pin copies everywhere. [pause] That's a CDN.",
+      "steps": [
+        {
+          "cue": null,
+          "elements": [
+            {
+              "type": "heading",
+              "text": "Fix one: print once",
+              "level": 2
+            }
+          ]
+        },
+        {
+          "cue": "pin copies",
+          "elements": []
+        },
+        {
+          "cue": "a CDN",
+          "elements": [
+            {
+              "type": "text",
+              "text": "Copies of one ready page, near you",
+              "tone": "good",
+              "size": "small"
+            }
+          ]
+        }
+      ],
+      "scene": {
+        "actors": [
+          {
+            "id": "clerk",
+            "icon": "office-worker",
+            "label": "Clerk",
+            "size": "medium"
+          },
+          {
+            "id": "board",
+            "icon": "memo",
+            "label": "Board",
+            "size": "medium"
+          },
+          {
+            "id": "student",
+            "icon": "student",
+            "label": "You",
+            "size": "medium"
+          }
+        ],
+        "beats": [
+          {
+            "place": [
+              {
+                "actor": "clerk",
+                "col": 1,
+                "row": 2
+              }
+            ],
+            "leave": [],
+            "say": [
+              {
+                "actor": "clerk",
+                "text": "Printed once"
+              }
+            ],
+            "carry": [
+              {
+                "actor": "clerk",
+                "icon": "memo"
+              }
+            ],
+            "mark": [],
+            "tag": []
+          },
+          {
+            "place": [
+              {
+                "actor": "board",
+                "col": 3,
+                "row": 2
+              }
+            ],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [],
+            "tag": []
+          },
+          {
+            "place": [
+              {
+                "actor": "student",
+                "col": 5,
+                "row": 2
+              }
+            ],
+            "leave": [],
+            "say": [
+              {
+                "actor": "student",
+                "text": "Found my marks!"
+              }
+            ],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "student",
+                "kind": "good"
+              }
+            ],
+            "tag": [
+              {
+                "actor": "board",
+                "text": "= CDN"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "offices",
+      "narration": "Fix two: more offices. Half the crowd goes there. [pause] That's a mirror site.",
+      "steps": [
+        {
+          "cue": null,
+          "elements": [
+            {
+              "type": "heading",
+              "text": "Fix two: more offices",
+              "level": 2
+            }
+          ]
+        },
+        {
+          "cue": "crowd goes",
+          "elements": []
+        },
+        {
+          "cue": "mirror site",
+          "elements": [
+            {
+              "type": "text",
+              "text": "Same page, served from a second place",
+              "tone": "good",
+              "size": "small"
+            }
+          ]
+        }
+      ],
+      "scene": {
+        "actors": [
+          {
+            "id": "office",
+            "icon": "office",
+            "label": "Second office",
+            "size": "medium"
+          },
+          {
+            "id": "crowd",
+            "icon": "crowd",
+            "label": "Students",
+            "size": "medium"
+          }
+        ],
+        "beats": [
+          {
+            "place": [
+              {
+                "actor": "office",
+                "col": 4,
+                "row": 2
+              }
+            ],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [],
+            "tag": []
+          },
+          {
+            "place": [
+              {
+                "actor": "crowd",
+                "col": 2,
+                "row": 2
+              }
+            ],
+            "leave": [],
+            "say": [
+              {
+                "actor": "crowd",
+                "text": "Half come here"
+              }
+            ],
+            "carry": [],
+            "mark": [],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "office",
+                "kind": "good"
+              }
+            ],
+            "tag": [
+              {
+                "actor": "office",
+                "text": "= mirror site"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "doors",
+      "narration": "Fix three: other doors. SMS texts your marks. DigiLocker keeps a copy.",
+      "steps": [
+        {
+          "cue": null,
+          "elements": [
+            {
+              "type": "heading",
+              "text": "Fix three: other doors",
+              "level": 2
+            }
+          ]
+        },
+        {
+          "cue": "SMS texts",
+          "elements": []
+        },
+        {
+          "cue": "DigiLocker keeps",
+          "elements": []
+        }
+      ],
+      "scene": {
+        "actors": [
+          {
+            "id": "sms",
+            "icon": "phone",
+            "label": "SMS",
+            "size": "medium"
+          },
+          {
+            "id": "locker",
+            "icon": "locked-with-key",
+            "label": "Locker",
+            "size": "medium"
+          }
+        ],
+        "beats": [
+          {
+            "place": [
+              {
+                "actor": "sms",
+                "col": 2,
+                "row": 2
+              }
+            ],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [],
+            "carry": [
+              {
+                "actor": "sms",
+                "icon": "envelope"
+              }
+            ],
+            "mark": [
+              {
+                "actor": "sms",
+                "kind": "good"
+              }
+            ],
+            "tag": [
+              {
+                "actor": "sms",
+                "text": "= SMS alert"
+              }
+            ]
+          },
+          {
+            "place": [
+              {
+                "actor": "locker",
+                "col": 4,
+                "row": 2
+              }
+            ],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "locker",
+                "kind": "good"
+              }
+            ],
+            "tag": [
+              {
+                "actor": "locker",
+                "text": "= DigiLocker"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "takeaway",
+      "narration": "[confident] One counter, too many people. Spread them out. [curious] Which fixes your crash first: copies or more offices? Comment A or B. Follow for more.",
+      "steps": [
+        {
+          "cue": null,
+          "elements": [
+            {
+              "type": "heading",
+              "text": "One counter. Too many people.",
+              "level": 2
+            }
+          ]
+        },
+        {
+          "cue": "Spread them out",
+          "elements": [
+            {
+              "type": "callout",
+              "tone": "good",
+              "title": "Spread the crowd",
+              "text": "Copies, more offices, other doors."
+            }
+          ]
+        },
+        {
+          "cue": "Which fixes",
+          "elements": [
+            {
+              "type": "text",
+              "text": "Which fixes your crash first?",
+              "tone": "accent",
+              "size": "body"
+            }
+          ]
+        },
+        {
+          "cue": "Comment A",
+          "elements": [
+            {
+              "type": "text",
+              "text": "A: Copies / B: Mirrors",
+              "tone": "accent",
+              "size": "body"
+            }
+          ]
+        }
+      ],
+      "scene": null
+    }
+  ],
+  "caption": {
+    "text": "Results go live at 10 AM, you hit refresh, and nothing loads. Why?\n\nThe site is like one clerk facing a thousand students: too many requests at once, so the page won't load. The fix is to spread the crowd with copies of one ready page (a CDN), mirror sites, and other doors like SMS and DigiLocker.\n\nWhich fixes your crash first: copies or more offices? Comment A (copies) or B (mirrors).",
+    "hashtags": [
+      "#backend",
+      "#systemdesign",
+      "#cdn",
+      "#webdev",
+      "#softwareengineering"
+    ]
+  },
+  "cover": {
+    "headline": "Results site down?",
+    "highlight": "down",
+    "kicker": "BASICS · HANDLING CROWDS"
+  }
+}

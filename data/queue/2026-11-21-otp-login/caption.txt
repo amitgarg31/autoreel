@@ -1,0 +1,7 @@
+What is your app doing while you wait for that login code?
+
+The server picks six random digits, saves a scrambled copy with a five minute timer, and texts you the real code. When you type it, the server checks the clock and compares. After five wrong tries, the code dies.
+
+How long should an OTP live: two minutes or ten? Tell us in the comments.
+
+#backend #softwareengineering #systemdesign #authentication #otp

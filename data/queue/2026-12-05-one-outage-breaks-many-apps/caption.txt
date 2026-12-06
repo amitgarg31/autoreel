@@ -1,0 +1,7 @@
+Why do a food app, a trading app and a chat app all go down in the same hour?
+
+Often they all rely on one shared thing, like shops in a city that depend on one power plant. In the reel, that plant is a cloud region. If it fails, every app with no backup for it fails too, so you see many outages at once.
+
+Backup region or fallback mode, which would you build first? Tell us in the comments.
+
+#backend #systemdesign #softwareengineering #cloud #outage

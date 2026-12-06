@@ -1,0 +1,554 @@
+{
+  "spec_version": 1,
+  "topic_id": "upi-name-check-before-pay",
+  "title": "Why the app shows the name before you pay",
+  "target_duration_s": 49,
+  "slides": [
+    {
+      "id": "hook",
+      "narration": "[excited] You typed one wrong letter. Your money goes to a stranger. Unless... a name pops up first. How?",
+      "steps": [
+        {
+          "cue": null,
+          "elements": [
+            {
+              "type": "heading",
+              "text": "Name before you pay",
+              "level": 1
+            }
+          ]
+        },
+        {
+          "cue": "stranger",
+          "elements": []
+        },
+        {
+          "cue": "name pops up",
+          "elements": []
+        },
+        {
+          "cue": "How",
+          "elements": [
+            {
+              "type": "text",
+              "text": "No money has moved yet.",
+              "tone": "muted",
+              "size": "body"
+            }
+          ]
+        }
+      ],
+      "scene": {
+        "actors": [
+          {
+            "id": "you",
+            "icon": "customer",
+            "label": "You",
+            "size": "medium"
+          },
+          {
+            "id": "phone",
+            "icon": "phone",
+            "label": "Phone",
+            "size": "medium"
+          }
+        ],
+        "beats": [
+          {
+            "place": [
+              {
+                "actor": "you",
+                "col": 1,
+                "row": 2
+              },
+              {
+                "actor": "phone",
+                "col": 3,
+                "row": 2
+              }
+            ],
+            "leave": [],
+            "say": [
+              {
+                "actor": "you",
+                "text": "ashaa@upi"
+              }
+            ],
+            "carry": [],
+            "mark": [],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "you",
+                "kind": "alert"
+              }
+            ],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [
+              {
+                "actor": "phone",
+                "text": "Ravi Menon"
+              }
+            ],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "phone",
+                "kind": "good"
+              }
+            ],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "you",
+                "kind": "question"
+              }
+            ],
+            "tag": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "problem",
+      "narration": "[serious] Mistype one letter, and your money could land with a stranger. Getting it back is hard.",
+      "steps": [
+        {
+          "cue": null,
+          "elements": []
+        },
+        {
+          "cue": "your money",
+          "elements": []
+        },
+        {
+          "cue": "a stranger",
+          "elements": []
+        },
+        {
+          "cue": "Getting it back",
+          "elements": []
+        },
+        {
+          "cue": "is hard",
+          "elements": [
+            {
+              "type": "text",
+              "text": "One typo, wrong person.",
+              "tone": "bad",
+              "size": "body"
+            }
+          ]
+        }
+      ],
+      "scene": {
+        "actors": [
+          {
+            "id": "you",
+            "icon": "customer",
+            "label": "You",
+            "size": "medium"
+          },
+          {
+            "id": "phone",
+            "icon": "phone",
+            "label": "Phone",
+            "size": "medium"
+          },
+          {
+            "id": "stranger",
+            "icon": "man",
+            "label": "Stranger",
+            "size": "medium"
+          }
+        ],
+        "beats": [
+          {
+            "place": [
+              {
+                "actor": "you",
+                "col": 1,
+                "row": 2
+              },
+              {
+                "actor": "phone",
+                "col": 3,
+                "row": 2
+              }
+            ],
+            "leave": [],
+            "say": [
+              {
+                "actor": "you",
+                "text": "pay ashaa@upi"
+              }
+            ],
+            "carry": [],
+            "mark": [],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [],
+            "carry": [
+              {
+                "actor": "you",
+                "icon": "coin"
+              }
+            ],
+            "mark": [],
+            "tag": []
+          },
+          {
+            "place": [
+              {
+                "actor": "stranger",
+                "col": 5,
+                "row": 2
+              }
+            ],
+            "leave": [],
+            "say": [],
+            "carry": [
+              {
+                "actor": "stranger",
+                "icon": "coin"
+              }
+            ],
+            "mark": [],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [
+              {
+                "actor": "phone",
+                "text": "₹ gone"
+              }
+            ],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "phone",
+                "kind": "bad"
+              }
+            ],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [
+              {
+                "actor": "you",
+                "text": "Wait, who is that?"
+              }
+            ],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "you",
+                "kind": "alert"
+              }
+            ],
+            "tag": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "fix",
+      "narration": "So the app asks first. A tiny question goes through the UPI network: who owns this ID? [pause] The bank replies with the name.",
+      "steps": [
+        {
+          "cue": null,
+          "elements": [
+            {
+              "type": "heading",
+              "text": "Ask first, pay later",
+              "level": 2
+            }
+          ]
+        },
+        {
+          "cue": "tiny question",
+          "elements": []
+        },
+        {
+          "cue": "UPI network",
+          "elements": []
+        },
+        {
+          "cue": "bank replies",
+          "elements": [
+            {
+              "type": "text",
+              "text": "The name comes back.",
+              "tone": "good",
+              "size": "body"
+            }
+          ]
+        }
+      ],
+      "scene": {
+        "actors": [
+          {
+            "id": "phone",
+            "icon": "phone",
+            "label": "Your app",
+            "size": "medium"
+          },
+          {
+            "id": "courier",
+            "icon": "delivery-person",
+            "label": "Messenger",
+            "size": "medium"
+          },
+          {
+            "id": "bank",
+            "icon": "bank",
+            "label": "Bank",
+            "size": "medium"
+          }
+        ],
+        "beats": [
+          {
+            "place": [
+              {
+                "actor": "phone",
+                "col": 1,
+                "row": 2
+              },
+              {
+                "actor": "bank",
+                "col": 5,
+                "row": 2
+              }
+            ],
+            "leave": [],
+            "say": [
+              {
+                "actor": "phone",
+                "text": "Who owns ashaa@upi?"
+              }
+            ],
+            "carry": [],
+            "mark": [],
+            "tag": []
+          },
+          {
+            "place": [
+              {
+                "actor": "courier",
+                "col": 3,
+                "row": 2
+              }
+            ],
+            "leave": [],
+            "say": [],
+            "carry": [
+              {
+                "actor": "courier",
+                "icon": "envelope"
+              }
+            ],
+            "mark": [],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [],
+            "tag": [
+              {
+                "actor": "courier",
+                "text": "= UPI network"
+              }
+            ]
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [
+              {
+                "actor": "bank",
+                "text": "Ravi Menon"
+              }
+            ],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "bank",
+                "kind": "good"
+              }
+            ],
+            "tag": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "think",
+      "narration": "[curious] Pause and think: does the lookup move any money? Take a quick guess. [pause] No. It's a read-only call. Safe to repeat.",
+      "steps": [
+        {
+          "cue": null,
+          "elements": [
+            {
+              "type": "heading",
+              "text": "Pause and think",
+              "level": 2
+            },
+            {
+              "type": "text",
+              "text": "Does the lookup move any money?",
+              "tone": "accent",
+              "size": "body"
+            }
+          ]
+        },
+        {
+          "cue": "any money",
+          "elements": [
+            {
+              "type": "text",
+              "text": "Yes or no?",
+              "tone": "muted",
+              "size": "body"
+            }
+          ]
+        },
+        {
+          "cue": "quick guess",
+          "elements": [
+            {
+              "type": "text",
+              "text": "Guess before the answer.",
+              "tone": "muted",
+              "size": "small"
+            }
+          ]
+        },
+        {
+          "cue": "read-only call",
+          "elements": [
+            {
+              "type": "callout",
+              "tone": "good",
+              "title": "Read-only",
+              "text": "It only reads a name. Nothing is debited or changed."
+            }
+          ]
+        },
+        {
+          "cue": "Safe to repeat",
+          "elements": [
+            {
+              "type": "text",
+              "text": "Ask twice, nothing changes.",
+              "tone": "muted",
+              "size": "body"
+            }
+          ]
+        }
+      ],
+      "scene": null
+    },
+    {
+      "id": "takeaway",
+      "narration": "[confident] A name check is a read-only question, asked before money moves. Typos get caught free. Be honest: do you read the name before you tap Pay? Yes or no, comment below. Follow for more backend, explained.",
+      "steps": [
+        {
+          "cue": null,
+          "elements": [
+            {
+              "type": "heading",
+              "text": "Name first, money second",
+              "level": 2
+            }
+          ]
+        },
+        {
+          "cue": "read-only question",
+          "elements": [
+            {
+              "type": "callout",
+              "tone": "good",
+              "title": "Lookup = read-only",
+              "text": "No debit, no change, safe to repeat."
+            }
+          ]
+        },
+        {
+          "cue": "caught free",
+          "elements": [
+            {
+              "type": "text",
+              "text": "Typo can be caught before Pay.",
+              "tone": "good",
+              "size": "body"
+            }
+          ]
+        },
+        {
+          "cue": "read the name",
+          "elements": [
+            {
+              "type": "text",
+              "text": "Read the name. Then tap Pay.",
+              "tone": "accent",
+              "size": "body"
+            }
+          ]
+        },
+        {
+          "cue": "comment below",
+          "elements": [
+            {
+              "type": "text",
+              "text": "Yes or no? Comment below.",
+              "tone": "muted",
+              "size": "body"
+            }
+          ]
+        }
+      ],
+      "scene": null
+    }
+  ],
+  "caption": {
+    "text": "One wrong letter in a UPI ID, and your money could go to a stranger. How does the app stop that?\n\nBefore you pay, the app sends a small read-only question through the UPI network: who owns this ID? The bank replies with the name. Nothing is debited or changed, so a typo can be caught before you tap Pay.\n\nBe honest: do you read the name before you tap Pay? Yes or no, comment below.",
+    "hashtags": [
+      "#upi",
+      "#backend",
+      "#payments",
+      "#systemdesign",
+      "#softwareengineering"
+    ]
+  },
+  "cover": {
+    "headline": "Wrong person paid?",
+    "highlight": "Wrong",
+    "kicker": "UPI LOOKUP"
+  }
+}

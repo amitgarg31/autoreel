@@ -1,0 +1,7 @@
+What actually happens when you pull down to refresh your feed?
+
+Think of it as mailing a letter. The request is an address plus what you want. The response is a result, found or not found, plus your stuff. Every tap sends a new letter.
+
+When an app breaks, which do you check first: the request or the response? Tell us below.
+
+#backend #programming #http #webdevelopment #learntocode

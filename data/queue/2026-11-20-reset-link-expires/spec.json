@@ -1,0 +1,832 @@
+{
+  "spec_version": 1,
+  "topic_id": "reset-link-expires",
+  "title": "Why reset links expire",
+  "target_duration_s": 48,
+  "slides": [
+    {
+      "id": "hook",
+      "narration": "[excited] You forgot your password. You tap the email link. Expired! Why so strict?",
+      "steps": [
+        {
+          "cue": null,
+          "elements": []
+        },
+        {
+          "cue": "email link",
+          "elements": []
+        },
+        {
+          "cue": "Expired",
+          "elements": [
+            {
+              "type": "text",
+              "text": "Reset link expired",
+              "tone": "bad",
+              "size": "body"
+            }
+          ]
+        },
+        {
+          "cue": "so strict",
+          "elements": []
+        }
+      ],
+      "scene": {
+        "actors": [
+          {
+            "id": "you",
+            "icon": "customer",
+            "label": "You",
+            "size": "medium"
+          },
+          {
+            "id": "gate",
+            "icon": "guard",
+            "label": "Gatekeeper",
+            "size": "medium"
+          }
+        ],
+        "beats": [
+          {
+            "place": [
+              {
+                "actor": "you",
+                "col": 1,
+                "row": 2
+              }
+            ],
+            "leave": [],
+            "say": [
+              {
+                "actor": "you",
+                "text": "I forgot my password!"
+              }
+            ],
+            "carry": [],
+            "mark": [],
+            "tag": []
+          },
+          {
+            "place": [
+              {
+                "actor": "gate",
+                "col": 4,
+                "row": 2
+              }
+            ],
+            "leave": [],
+            "say": [
+              {
+                "actor": "you",
+                "text": "Opening the link"
+              }
+            ],
+            "carry": [
+              {
+                "actor": "you",
+                "icon": "envelope"
+              }
+            ],
+            "mark": [],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [
+              {
+                "actor": "gate",
+                "text": "Link expired."
+              }
+            ],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "gate",
+                "kind": "bad"
+              }
+            ],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "you",
+                "kind": "question"
+              }
+            ],
+            "tag": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "catch",
+      "narration": "[pause] Here's the catch. That link is a secret token.",
+      "steps": [
+        {
+          "cue": null,
+          "elements": []
+        },
+        {
+          "cue": "token",
+          "elements": [
+            {
+              "type": "code",
+              "language": "http",
+              "code": "GET /reset?token=9f3a7c21e4b8d60a5c1f…",
+              "highlight_lines": [
+                1
+              ]
+            }
+          ]
+        }
+      ],
+      "scene": {
+        "actors": [
+          {
+            "id": "you",
+            "icon": "customer",
+            "label": "You",
+            "size": "medium"
+          },
+          {
+            "id": "mail",
+            "icon": "envelope",
+            "label": "Reset link",
+            "size": "medium"
+          }
+        ],
+        "beats": [
+          {
+            "place": [
+              {
+                "actor": "you",
+                "col": 1,
+                "row": 2
+              }
+            ],
+            "leave": [],
+            "say": [
+              {
+                "actor": "you",
+                "text": "Got the reset email."
+              }
+            ],
+            "carry": [],
+            "mark": [],
+            "tag": []
+          },
+          {
+            "place": [
+              {
+                "actor": "mail",
+                "col": 3,
+                "row": 2
+              }
+            ],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [],
+            "tag": [
+              {
+                "actor": "mail",
+                "text": "= token"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "key",
+      "narration": "A spare key. Anyone who finds the email can use it.",
+      "steps": [
+        {
+          "cue": null,
+          "elements": []
+        },
+        {
+          "cue": "who finds",
+          "elements": []
+        },
+        {
+          "cue": "use it",
+          "elements": [
+            {
+              "type": "text",
+              "text": "Whoever holds it gets in",
+              "tone": "bad",
+              "size": "body"
+            }
+          ]
+        }
+      ],
+      "scene": {
+        "actors": [
+          {
+            "id": "you",
+            "icon": "customer",
+            "label": "You",
+            "size": "medium"
+          },
+          {
+            "id": "mail",
+            "icon": "envelope",
+            "label": "Reset link",
+            "size": "medium"
+          },
+          {
+            "id": "thief",
+            "icon": "detective",
+            "label": "Stranger",
+            "size": "medium"
+          }
+        ],
+        "beats": [
+          {
+            "place": [
+              {
+                "actor": "you",
+                "col": 1,
+                "row": 2
+              },
+              {
+                "actor": "mail",
+                "col": 3,
+                "row": 2
+              }
+            ],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [],
+            "tag": [
+              {
+                "actor": "mail",
+                "text": "= token"
+              }
+            ]
+          },
+          {
+            "place": [
+              {
+                "actor": "thief",
+                "col": 5,
+                "row": 2
+              }
+            ],
+            "leave": [],
+            "say": [
+              {
+                "actor": "thief",
+                "text": "Mine now."
+              }
+            ],
+            "carry": [],
+            "mark": [],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "mail",
+                "kind": "alert"
+              }
+            ],
+            "tag": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "timer",
+      "narration": "So the key gets a timer. [pause] Often ten minutes, then it's dead.",
+      "steps": [
+        {
+          "cue": null,
+          "elements": []
+        },
+        {
+          "cue": "a timer",
+          "elements": [
+            {
+              "type": "heading",
+              "text": "10:00",
+              "level": 1
+            }
+          ]
+        },
+        {
+          "cue": "ten minutes",
+          "elements": []
+        },
+        {
+          "cue": "it's dead",
+          "elements": [
+            {
+              "type": "text",
+              "text": "0:00 and the link is rejected",
+              "tone": "bad",
+              "size": "body"
+            }
+          ]
+        }
+      ],
+      "scene": {
+        "actors": [
+          {
+            "id": "you",
+            "icon": "customer",
+            "label": "You",
+            "size": "medium"
+          },
+          {
+            "id": "gate",
+            "icon": "guard",
+            "label": "Gatekeeper",
+            "size": "medium"
+          },
+          {
+            "id": "timer",
+            "icon": "hourglass",
+            "label": "10 min",
+            "size": "medium"
+          }
+        ],
+        "beats": [
+          {
+            "place": [
+              {
+                "actor": "you",
+                "col": 1,
+                "row": 2
+              },
+              {
+                "actor": "gate",
+                "col": 3,
+                "row": 2
+              }
+            ],
+            "leave": [],
+            "say": [],
+            "carry": [
+              {
+                "actor": "gate",
+                "icon": "envelope"
+              }
+            ],
+            "mark": [],
+            "tag": [
+              {
+                "actor": "gate",
+                "text": "= server"
+              }
+            ]
+          },
+          {
+            "place": [
+              {
+                "actor": "timer",
+                "col": 5,
+                "row": 2
+              }
+            ],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "timer",
+                "kind": "wait"
+              }
+            ],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [
+              {
+                "actor": "timer",
+                "text": "Ticking..."
+              }
+            ],
+            "carry": [],
+            "mark": [],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [
+              {
+                "actor": "gate",
+                "text": "Too old."
+              }
+            ],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "timer",
+                "kind": "bad"
+              },
+              {
+                "actor": "you",
+                "kind": "bad"
+              }
+            ],
+            "tag": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "once",
+      "narration": "[curious] Why can't the link work twice? Pause and think. [pause] Once you reset, the server marks it used. Replays get rejected.",
+      "steps": [
+        {
+          "cue": null,
+          "elements": [
+            {
+              "type": "text",
+              "text": "Why can't the same link work twice?",
+              "tone": "accent",
+              "size": "body"
+            }
+          ]
+        },
+        {
+          "cue": "Pause and think",
+          "elements": []
+        },
+        {
+          "cue": "marks it used",
+          "elements": [
+            {
+              "type": "callout",
+              "tone": "good",
+              "title": null,
+              "text": "Token marked as used after your reset."
+            }
+          ]
+        },
+        {
+          "cue": "get rejected",
+          "elements": [
+            {
+              "type": "text",
+              "text": "Replay: rejected",
+              "tone": "bad",
+              "size": "body"
+            }
+          ]
+        }
+      ],
+      "scene": {
+        "actors": [
+          {
+            "id": "you",
+            "icon": "customer",
+            "label": "You",
+            "size": "medium"
+          },
+          {
+            "id": "gate",
+            "icon": "guard",
+            "label": "Gatekeeper",
+            "size": "medium"
+          },
+          {
+            "id": "thief",
+            "icon": "detective",
+            "label": "Stranger",
+            "size": "medium"
+          }
+        ],
+        "beats": [
+          {
+            "place": [
+              {
+                "actor": "you",
+                "col": 1,
+                "row": 2
+              },
+              {
+                "actor": "gate",
+                "col": 3,
+                "row": 2
+              },
+              {
+                "actor": "thief",
+                "col": 5,
+                "row": 2
+              }
+            ],
+            "leave": [],
+            "say": [],
+            "carry": [
+              {
+                "actor": "thief",
+                "icon": "envelope"
+              }
+            ],
+            "mark": [
+              {
+                "actor": "thief",
+                "kind": "question"
+              }
+            ],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "you",
+                "kind": "question"
+              }
+            ],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [
+              {
+                "actor": "gate",
+                "text": "Marked as used."
+              }
+            ],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "gate",
+                "kind": "good"
+              }
+            ],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [
+              {
+                "actor": "gate",
+                "text": "Rejected."
+              }
+            ],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "thief",
+                "kind": "bad"
+              }
+            ],
+            "tag": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "checks",
+      "narration": "Each attempt runs three checks. Real? Fresh? Unused? All pass, you're in.",
+      "steps": [
+        {
+          "cue": null,
+          "elements": []
+        },
+        {
+          "cue": "Real",
+          "elements": [
+            {
+              "type": "text",
+              "text": "Real token ✓",
+              "tone": "good",
+              "size": "body"
+            }
+          ]
+        },
+        {
+          "cue": "Fresh",
+          "elements": [
+            {
+              "type": "text",
+              "text": "Fresh, not expired ✓",
+              "tone": "good",
+              "size": "body"
+            }
+          ]
+        },
+        {
+          "cue": "Unused",
+          "elements": [
+            {
+              "type": "text",
+              "text": "Unused, not already redeemed ✓",
+              "tone": "good",
+              "size": "body"
+            }
+          ]
+        },
+        {
+          "cue": "you're in",
+          "elements": []
+        }
+      ],
+      "scene": {
+        "actors": [
+          {
+            "id": "you",
+            "icon": "customer",
+            "label": "You",
+            "size": "medium"
+          },
+          {
+            "id": "gate",
+            "icon": "guard",
+            "label": "Gatekeeper",
+            "size": "medium"
+          }
+        ],
+        "beats": [
+          {
+            "place": [
+              {
+                "actor": "you",
+                "col": 1,
+                "row": 2
+              },
+              {
+                "actor": "gate",
+                "col": 4,
+                "row": 2
+              }
+            ],
+            "leave": [],
+            "say": [],
+            "carry": [
+              {
+                "actor": "you",
+                "icon": "envelope"
+              }
+            ],
+            "mark": [],
+            "tag": [
+              {
+                "actor": "gate",
+                "text": "= server"
+              }
+            ]
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "gate",
+                "kind": "good"
+              }
+            ],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "gate",
+                "kind": "good"
+              }
+            ],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "gate",
+                "kind": "good"
+              }
+            ],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [
+              {
+                "actor": "gate",
+                "text": "Come in."
+              }
+            ],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "you",
+                "kind": "good"
+              }
+            ],
+            "tag": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "takeaway",
+      "narration": "[confident] One-time key, short life. The timer kills old emails. One use kills copies. [curious] Ten minutes or one hour, which expiry would you pick? Tell me below. Follow for more.",
+      "steps": [
+        {
+          "cue": null,
+          "elements": [
+            {
+              "type": "heading",
+              "text": "One-time key. Short life.",
+              "level": 1
+            }
+          ]
+        },
+        {
+          "cue": "old emails",
+          "elements": [
+            {
+              "type": "callout",
+              "tone": "good",
+              "title": "Timer",
+              "text": "Old emails turn useless."
+            }
+          ]
+        },
+        {
+          "cue": "kills copies",
+          "elements": [
+            {
+              "type": "callout",
+              "tone": "good",
+              "title": "One use",
+              "text": "Copies stop working once it's used."
+            }
+          ]
+        },
+        {
+          "cue": "which expiry",
+          "elements": [
+            {
+              "type": "text",
+              "text": "10 minutes or 1 hour?",
+              "tone": "accent",
+              "size": "body"
+            }
+          ]
+        },
+        {
+          "cue": "Follow for more",
+          "elements": [
+            {
+              "type": "text",
+              "text": "Follow for more backend, explained.",
+              "tone": "muted",
+              "size": "small"
+            }
+          ]
+        }
+      ],
+      "scene": null
+    }
+  ],
+  "caption": {
+    "text": "You tap the password reset link and it says expired. Why so strict?\n\nThe link holds a secret token, like a spare key. A short timer (often ten minutes) makes old emails useless, and one use stops copies from working.\n\nTen minutes or one hour: which expiry would you pick? Tell us below. More backend explainers from @techengglabs.",
+    "hashtags": [
+      "#backend",
+      "#softwareengineering",
+      "#security",
+      "#api",
+      "#programming"
+    ]
+  },
+  "cover": {
+    "headline": "Link expired?",
+    "highlight": "expired?",
+    "kicker": "RESET LINKS · TOKENS"
+  }
+}

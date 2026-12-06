@@ -1,0 +1,7 @@
+You land, switch your phone on, and 40 messages appear. Where were they waiting?
+
+They were not lost. The server held them in a queue just for you, then delivered them oldest first when your phone reconnected. It deletes a message only after your phone replies with an ack, a small "got it".
+
+How long should the server wait? Tell us in the comments.
+
+#backend #softwareengineering #systemdesign #messagequeue #chatapps

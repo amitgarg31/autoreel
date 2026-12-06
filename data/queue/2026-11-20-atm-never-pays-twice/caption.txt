@@ -1,0 +1,7 @@
+Your ATM froze, gave no cash, and then your phone said "debited"?
+
+The bank and the ATM are far apart, and the line between them can drop. So the bank logs the debit first with a reference number, then tells the ATM to dispense. If the cash definitely failed, it reverses that same reference once.
+
+Ever had a failed debit come back?
+
+#backend #softwareengineering #systemdesign #payments #atm

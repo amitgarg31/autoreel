@@ -1,0 +1,687 @@
+{
+  "spec_version": 1,
+  "topic_id": "waiting-list-moves-up",
+  "title": "How a waiting list moves up",
+  "target_duration_s": 52,
+  "slides": [
+    {
+      "id": "hook",
+      "narration": "[excited] Your ticket says WL 12. Eleven people ahead. Will you ever board?",
+      "steps": [
+        {
+          "cue": null,
+          "elements": [
+            {
+              "type": "heading",
+              "text": "WL 12",
+              "level": 1
+            }
+          ]
+        },
+        {
+          "cue": "Eleven people",
+          "elements": [
+            {
+              "type": "text",
+              "text": "11 people ahead of you",
+              "tone": "muted",
+              "size": "body"
+            }
+          ]
+        },
+        {
+          "cue": "ever board",
+          "elements": [
+            {
+              "type": "text",
+              "text": "Will you get a seat?",
+              "tone": "accent",
+              "size": "body"
+            }
+          ]
+        }
+      ],
+      "scene": {
+        "actors": [
+          {
+            "id": "you",
+            "icon": "customer",
+            "label": "You",
+            "size": "medium"
+          },
+          {
+            "id": "line",
+            "icon": "crowd",
+            "label": "Waiting",
+            "size": "medium"
+          },
+          {
+            "id": "seat",
+            "icon": "train",
+            "label": "Train seat",
+            "size": "medium"
+          }
+        ],
+        "beats": [
+          {
+            "place": [
+              {
+                "actor": "you",
+                "col": 1,
+                "row": 2
+              }
+            ],
+            "leave": [],
+            "say": [
+              {
+                "actor": "you",
+                "text": "WL 12?"
+              }
+            ],
+            "carry": [],
+            "mark": [],
+            "tag": []
+          },
+          {
+            "place": [
+              {
+                "actor": "line",
+                "col": 3,
+                "row": 2
+              }
+            ],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [],
+            "tag": []
+          },
+          {
+            "place": [
+              {
+                "actor": "seat",
+                "col": 5,
+                "row": 2
+              }
+            ],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "you",
+                "kind": "question"
+              }
+            ],
+            "tag": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "line",
+      "narration": "It's just a line. Whoever booked first stands closest to the seat. That's a queue.",
+      "steps": [
+        {
+          "cue": null,
+          "elements": []
+        },
+        {
+          "cue": "booked first",
+          "elements": []
+        },
+        {
+          "cue": "queue",
+          "elements": [
+            {
+              "type": "text",
+              "text": "Queue: first in, first out.",
+              "tone": "accent",
+              "size": "body"
+            }
+          ]
+        }
+      ],
+      "scene": {
+        "actors": [
+          {
+            "id": "you",
+            "icon": "customer",
+            "label": "You",
+            "size": "medium"
+          },
+          {
+            "id": "line",
+            "icon": "crowd",
+            "label": "Waiting",
+            "size": "medium"
+          },
+          {
+            "id": "seat",
+            "icon": "train",
+            "label": "Train seat",
+            "size": "medium"
+          }
+        ],
+        "beats": [
+          {
+            "place": [
+              {
+                "actor": "you",
+                "col": 1,
+                "row": 2
+              },
+              {
+                "actor": "line",
+                "col": 3,
+                "row": 2
+              },
+              {
+                "actor": "seat",
+                "col": 5,
+                "row": 2
+              }
+            ],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [
+              {
+                "actor": "line",
+                "text": "I booked first"
+              }
+            ],
+            "carry": [],
+            "mark": [],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [],
+            "tag": [
+              {
+                "actor": "line",
+                "text": "= queue"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "cancel",
+      "narration": "Now a confirmed passenger cancels. A seat opens. The front gets it.",
+      "steps": [
+        {
+          "cue": null,
+          "elements": []
+        },
+        {
+          "cue": "cancels",
+          "elements": []
+        },
+        {
+          "cue": "seat opens",
+          "elements": []
+        },
+        {
+          "cue": "gets it",
+          "elements": [
+            {
+              "type": "text",
+              "text": "Front of the line is promoted",
+              "tone": "good",
+              "size": "body"
+            }
+          ]
+        }
+      ],
+      "scene": {
+        "actors": [
+          {
+            "id": "you",
+            "icon": "customer",
+            "label": "You",
+            "size": "medium"
+          },
+          {
+            "id": "line",
+            "icon": "crowd",
+            "label": "Waiting",
+            "size": "medium"
+          },
+          {
+            "id": "other",
+            "icon": "woman",
+            "label": "Passenger",
+            "size": "medium"
+          },
+          {
+            "id": "seat",
+            "icon": "train",
+            "label": "Free seat",
+            "size": "medium"
+          }
+        ],
+        "beats": [
+          {
+            "place": [
+              {
+                "actor": "you",
+                "col": 1,
+                "row": 2
+              },
+              {
+                "actor": "line",
+                "col": 3,
+                "row": 2
+              },
+              {
+                "actor": "other",
+                "col": 5,
+                "row": 2
+              }
+            ],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "other",
+                "kind": "bad"
+              }
+            ],
+            "tag": []
+          },
+          {
+            "place": [
+              {
+                "actor": "seat",
+                "col": 5,
+                "row": 2
+              }
+            ],
+            "leave": [
+              "other"
+            ],
+            "say": [],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "seat",
+                "kind": "idea"
+              }
+            ],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [],
+            "carry": [
+              {
+                "actor": "line",
+                "icon": "ticket"
+              }
+            ],
+            "mark": [
+              {
+                "actor": "line",
+                "kind": "good"
+              }
+            ],
+            "tag": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "number",
+      "narration": "[curious] Why does your number drop? WL 12 means eleven people ahead. One leaves, you're WL 11.",
+      "steps": [
+        {
+          "cue": null,
+          "elements": []
+        },
+        {
+          "cue": "eleven people ahead",
+          "elements": [
+            {
+              "type": "text",
+              "text": "WL 12 = 11 ahead + you",
+              "tone": "default",
+              "size": "small"
+            }
+          ]
+        },
+        {
+          "cue": "One leaves",
+          "elements": []
+        },
+        {
+          "cue": "WL 11",
+          "elements": [
+            {
+              "type": "text",
+              "text": "10 ahead + you = WL 11",
+              "tone": "good",
+              "size": "small"
+            }
+          ]
+        }
+      ],
+      "scene": {
+        "actors": [
+          {
+            "id": "you",
+            "icon": "customer",
+            "label": "You",
+            "size": "medium"
+          },
+          {
+            "id": "line",
+            "icon": "crowd",
+            "label": "Waiting",
+            "size": "medium"
+          },
+          {
+            "id": "leaver",
+            "icon": "man",
+            "label": "Person ahead",
+            "size": "medium"
+          }
+        ],
+        "beats": [
+          {
+            "place": [
+              {
+                "actor": "you",
+                "col": 1,
+                "row": 2
+              },
+              {
+                "actor": "line",
+                "col": 3,
+                "row": 2
+              },
+              {
+                "actor": "leaver",
+                "col": 5,
+                "row": 2
+              }
+            ],
+            "leave": [],
+            "say": [
+              {
+                "actor": "you",
+                "text": "WL 12"
+              }
+            ],
+            "carry": [],
+            "mark": [],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "line",
+                "kind": "idea"
+              }
+            ],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [
+              "leaver"
+            ],
+            "say": [],
+            "carry": [],
+            "mark": [],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "you",
+                "kind": "good"
+              }
+            ],
+            "tag": [
+              {
+                "actor": "you",
+                "text": "WL 11"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "think",
+      "narration": "[curious] Pause and think. One cancel, do we rewrite all eleven numbers? [pause]",
+      "steps": [
+        {
+          "cue": null,
+          "elements": [
+            {
+              "type": "callout",
+              "tone": "accent",
+              "title": "Pause and think",
+              "text": "One cancel, do we rewrite all 11 numbers?"
+            }
+          ]
+        },
+        {
+          "cue": "rewrite all eleven",
+          "elements": [
+            {
+              "type": "text",
+              "text": "11 writes for one cancel?",
+              "tone": "muted",
+              "size": "small"
+            }
+          ]
+        }
+      ],
+      "scene": null
+    },
+    {
+      "id": "answer",
+      "narration": "No. Store booked_at, then count who's ahead.",
+      "steps": [
+        {
+          "cue": null,
+          "elements": [
+            {
+              "type": "callout",
+              "tone": "good",
+              "title": "No",
+              "text": "Store booked_at, the booking time."
+            }
+          ]
+        },
+        {
+          "cue": "count who's ahead",
+          "elements": [
+            {
+              "type": "text",
+              "text": "WL number = people ahead of you + 1",
+              "tone": "accent",
+              "size": "body"
+            }
+          ]
+        }
+      ],
+      "scene": null
+    },
+    {
+      "id": "code",
+      "narration": "[curious] Here's the promote step. Grab the oldest waiting booking. Two cancels at once? Locked rows get skipped.",
+      "steps": [
+        {
+          "cue": null,
+          "elements": [
+            {
+              "type": "code",
+              "language": "sql",
+              "code": "-- PostgreSQL, inside the cancel txn\nUPDATE bookings SET status='CONFIRMED'\nWHERE id = (\n  SELECT id FROM bookings\n  WHERE status='WL' AND train_id = 12",
+              "highlight_lines": []
+            }
+          ]
+        },
+        {
+          "cue": "oldest waiting booking",
+          "elements": [
+            {
+              "type": "code",
+              "language": "sql",
+              "code": "  ORDER BY booked_at LIMIT 1\n  FOR UPDATE SKIP LOCKED);",
+              "highlight_lines": [
+                1,
+                2
+              ]
+            },
+            {
+              "type": "text",
+              "text": "Oldest first, by booking time.",
+              "tone": "accent",
+              "size": "small"
+            }
+          ]
+        },
+        {
+          "cue": "Locked rows",
+          "elements": [
+            {
+              "type": "callout",
+              "tone": "good",
+              "title": null,
+              "text": "Parallel cancels never promote the same person."
+            }
+          ]
+        }
+      ],
+      "scene": null
+    },
+    {
+      "id": "takeaway",
+      "narration": "[confident] WL, then confirmed. Keep the order, promote the front. Count it or store it? Tell me in the comments. Follow for more backend, explained.",
+      "steps": [
+        {
+          "cue": null,
+          "elements": [
+            {
+              "type": "flow",
+              "direction": "horizontal",
+              "nodes": [
+                {
+                  "id": "wl",
+                  "label": "WL 12",
+                  "tone": "bad"
+                },
+                {
+                  "id": "cnf",
+                  "label": "Confirmed",
+                  "tone": "good"
+                }
+              ],
+              "edges": [
+                {
+                  "from": "wl",
+                  "to": "cnf",
+                  "label": null
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "cue": "promote the front",
+          "elements": [
+            {
+              "type": "callout",
+              "tone": "accent",
+              "title": null,
+              "text": "Keep the order. Promote the front."
+            }
+          ]
+        },
+        {
+          "cue": "Count it",
+          "elements": [
+            {
+              "type": "text",
+              "text": "Count it or store it?",
+              "tone": "muted",
+              "size": "small"
+            }
+          ]
+        },
+        {
+          "cue": "the comments",
+          "elements": [
+            {
+              "type": "text",
+              "text": "Tell me in the comments.",
+              "tone": "default",
+              "size": "small"
+            }
+          ]
+        },
+        {
+          "cue": "more backend",
+          "elements": [
+            {
+              "type": "text",
+              "text": "Follow for more backend, explained.",
+              "tone": "accent",
+              "size": "small"
+            }
+          ]
+        }
+      ],
+      "scene": null
+    }
+  ],
+  "caption": {
+    "text": "Your ticket says WL 12. Will you ever get a seat?\n\nA waiting list is a queue: first booked, first promoted. When one person cancels, you do not rewrite every number. Store booked_at, then count who is ahead: WL number = people ahead of you + 1.\n\nCount it or store it? Tell us in the comments.",
+    "hashtags": [
+      "#backend",
+      "#softwareengineering",
+      "#systemdesign",
+      "#sql",
+      "#queue"
+    ]
+  },
+  "cover": {
+    "headline": "Stuck at WL 12?",
+    "highlight": "WL 12",
+    "kicker": "BOOKING · QUEUES"
+  }
+}

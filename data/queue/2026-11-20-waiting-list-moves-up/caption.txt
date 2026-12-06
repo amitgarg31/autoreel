@@ -1,0 +1,7 @@
+Your ticket says WL 12. Will you ever get a seat?
+
+A waiting list is a queue: first booked, first promoted. When one person cancels, you do not rewrite every number. Store booked_at, then count who is ahead: WL number = people ahead of you + 1.
+
+Count it or store it? Tell us in the comments.
+
+#backend #softwareengineering #systemdesign #sql #queue

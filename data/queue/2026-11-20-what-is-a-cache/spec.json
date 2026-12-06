@@ -1,0 +1,813 @@
+{
+  "spec_version": 1,
+  "topic_id": "what-is-a-cache",
+  "title": "What is a cache? Fridge vs supermarket",
+  "target_duration_s": 48,
+  "slides": [
+    {
+      "id": "hook",
+      "narration": "[excited] Out of milk again? Nope, not a drop left.",
+      "steps": [
+        {
+          "cue": null,
+          "elements": [
+            {
+              "type": "heading",
+              "text": "Out of milk?",
+              "level": 1
+            }
+          ]
+        },
+        {
+          "cue": "Nope",
+          "elements": []
+        },
+        {
+          "cue": "a drop",
+          "elements": [
+            {
+              "type": "text",
+              "text": "Carton: empty",
+              "tone": "bad",
+              "size": "body"
+            }
+          ]
+        }
+      ],
+      "scene": {
+        "actors": [
+          {
+            "id": "you",
+            "icon": "customer",
+            "label": "You",
+            "size": "large"
+          }
+        ],
+        "beats": [
+          {
+            "place": [
+              {
+                "actor": "you",
+                "col": 3,
+                "row": 2
+              }
+            ],
+            "leave": [],
+            "say": [
+              {
+                "actor": "you",
+                "text": "Milk, please!"
+              }
+            ],
+            "carry": [],
+            "mark": [],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [
+              {
+                "actor": "you",
+                "text": "Nope."
+              }
+            ],
+            "carry": [],
+            "mark": [],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "you",
+                "kind": "alert"
+              }
+            ],
+            "tag": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "drive",
+      "narration": "[curious] Do you drive to the supermarket every single time? Of course not.",
+      "steps": [
+        {
+          "cue": null,
+          "elements": [
+            {
+              "type": "heading",
+              "text": "Drive there. Every time?",
+              "level": 2
+            }
+          ]
+        },
+        {
+          "cue": "supermarket",
+          "elements": []
+        },
+        {
+          "cue": "Of course not",
+          "elements": []
+        }
+      ],
+      "scene": {
+        "actors": [
+          {
+            "id": "you",
+            "icon": "customer",
+            "label": "You",
+            "size": "medium"
+          },
+          {
+            "id": "shop",
+            "icon": "mall",
+            "label": "Supermarket",
+            "size": "medium"
+          }
+        ],
+        "beats": [
+          {
+            "place": [
+              {
+                "actor": "you",
+                "col": 2,
+                "row": 2
+              }
+            ],
+            "leave": [],
+            "say": [
+              {
+                "actor": "you",
+                "text": "Drive there?"
+              }
+            ],
+            "carry": [],
+            "mark": [],
+            "tag": []
+          },
+          {
+            "place": [
+              {
+                "actor": "shop",
+                "col": 4,
+                "row": 2
+              }
+            ],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "you",
+                "kind": "question"
+              }
+            ],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [
+              {
+                "actor": "you",
+                "text": "Not again!"
+              }
+            ],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "shop",
+                "kind": "bad"
+              }
+            ],
+            "tag": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "problem",
+      "narration": "[serious] Every trip eats twenty minutes. Drive there, find milk, drive back. Ten glasses, ten trips.",
+      "steps": [
+        {
+          "cue": null,
+          "elements": [
+            {
+              "type": "text",
+              "text": "20 minutes per trip",
+              "tone": "bad",
+              "size": "body"
+            }
+          ]
+        },
+        {
+          "cue": "Drive there",
+          "elements": []
+        },
+        {
+          "cue": "drive back",
+          "elements": []
+        },
+        {
+          "cue": "ten trips",
+          "elements": [
+            {
+              "type": "text",
+              "text": "10 glasses = 10 trips",
+              "tone": "bad",
+              "size": "body"
+            }
+          ]
+        }
+      ],
+      "scene": {
+        "actors": [
+          {
+            "id": "you",
+            "icon": "customer",
+            "label": "You",
+            "size": "medium"
+          },
+          {
+            "id": "shop",
+            "icon": "mall",
+            "label": "Supermarket",
+            "size": "medium"
+          }
+        ],
+        "beats": [
+          {
+            "place": [
+              {
+                "actor": "you",
+                "col": 1,
+                "row": 2
+              },
+              {
+                "actor": "shop",
+                "col": 5,
+                "row": 2
+              }
+            ],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "you",
+                "kind": "wait"
+              }
+            ],
+            "tag": []
+          },
+          {
+            "place": [
+              {
+                "actor": "you",
+                "col": 4,
+                "row": 2
+              }
+            ],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [],
+            "tag": []
+          },
+          {
+            "place": [
+              {
+                "actor": "you",
+                "col": 1,
+                "row": 2
+              }
+            ],
+            "leave": [],
+            "say": [],
+            "carry": [
+              {
+                "actor": "you",
+                "icon": "milk"
+              }
+            ],
+            "mark": [],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [
+              {
+                "actor": "you",
+                "text": "Again?"
+              }
+            ],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "you",
+                "kind": "alert"
+              }
+            ],
+            "tag": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "fix",
+      "narration": "[curious] So you keep a few cartons in the fridge. Next glass? Just a few steps away.",
+      "steps": [
+        {
+          "cue": null,
+          "elements": []
+        },
+        {
+          "cue": "in the fridge",
+          "elements": [
+            {
+              "type": "heading",
+              "text": "Stock the fridge",
+              "level": 2
+            }
+          ]
+        },
+        {
+          "cue": "Next glass",
+          "elements": []
+        },
+        {
+          "cue": "steps away",
+          "elements": [
+            {
+              "type": "text",
+              "text": "Close by = fast",
+              "tone": "good",
+              "size": "body"
+            }
+          ]
+        }
+      ],
+      "scene": {
+        "actors": [
+          {
+            "id": "you",
+            "icon": "customer",
+            "label": "You",
+            "size": "medium"
+          },
+          {
+            "id": "fridge",
+            "icon": "ice",
+            "label": "Fridge",
+            "size": "medium"
+          },
+          {
+            "id": "shop",
+            "icon": "mall",
+            "label": "Supermarket",
+            "size": "medium"
+          }
+        ],
+        "beats": [
+          {
+            "place": [
+              {
+                "actor": "shop",
+                "col": 1,
+                "row": 2
+              },
+              {
+                "actor": "you",
+                "col": 3,
+                "row": 2
+              }
+            ],
+            "leave": [],
+            "say": [
+              {
+                "actor": "you",
+                "text": "Buy a few cartons"
+              }
+            ],
+            "carry": [
+              {
+                "actor": "you",
+                "icon": "milk"
+              }
+            ],
+            "mark": [],
+            "tag": []
+          },
+          {
+            "place": [
+              {
+                "actor": "fridge",
+                "col": 5,
+                "row": 2
+              }
+            ],
+            "leave": [
+              "shop"
+            ],
+            "say": [],
+            "carry": [],
+            "mark": [],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [
+              {
+                "actor": "you",
+                "text": "Thirsty!"
+              }
+            ],
+            "carry": [],
+            "mark": [],
+            "tag": []
+          },
+          {
+            "place": [
+              {
+                "actor": "you",
+                "col": 4,
+                "row": 2
+              }
+            ],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "fridge",
+                "kind": "good"
+              }
+            ],
+            "tag": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "name",
+      "narration": "That fridge? [pause] That's a cache. Small, close, for things you need often. The supermarket is the database.",
+      "steps": [
+        {
+          "cue": null,
+          "elements": []
+        },
+        {
+          "cue": "cache",
+          "elements": [
+            {
+              "type": "heading",
+              "text": "Fridge = cache",
+              "level": 2
+            }
+          ]
+        },
+        {
+          "cue": "need often",
+          "elements": [
+            {
+              "type": "text",
+              "text": "Small. Close. Fast.",
+              "tone": "good",
+              "size": "body"
+            }
+          ]
+        },
+        {
+          "cue": "database",
+          "elements": [
+            {
+              "type": "text",
+              "text": "Big. Far. Slower.",
+              "tone": "muted",
+              "size": "body"
+            }
+          ]
+        }
+      ],
+      "scene": {
+        "actors": [
+          {
+            "id": "you",
+            "icon": "customer",
+            "label": "You",
+            "size": "medium"
+          },
+          {
+            "id": "fridge",
+            "icon": "ice",
+            "label": "Fridge",
+            "size": "medium"
+          },
+          {
+            "id": "shop",
+            "icon": "mall",
+            "label": "Supermarket",
+            "size": "medium"
+          }
+        ],
+        "beats": [
+          {
+            "place": [
+              {
+                "actor": "you",
+                "col": 1,
+                "row": 2
+              },
+              {
+                "actor": "fridge",
+                "col": 3,
+                "row": 2
+              },
+              {
+                "actor": "shop",
+                "col": 5,
+                "row": 2
+              }
+            ],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "fridge",
+                "kind": "question"
+              }
+            ],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [],
+            "tag": [
+              {
+                "actor": "fridge",
+                "text": "= cache"
+              }
+            ]
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "fridge",
+                "kind": "idea"
+              }
+            ],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [],
+            "tag": [
+              {
+                "actor": "shop",
+                "text": "= database"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "think",
+      "narration": "[curious] What if the milk goes sour? Pause and think. [pause] Time's up. You bin it, then fetch fresh milk.",
+      "steps": [
+        {
+          "cue": null,
+          "elements": [
+            {
+              "type": "heading",
+              "text": "Milk goes sour. Now what?",
+              "level": 2
+            }
+          ]
+        },
+        {
+          "cue": "Pause and think",
+          "elements": []
+        },
+        {
+          "cue": "bin it",
+          "elements": [
+            {
+              "type": "text",
+              "text": "Bin the old copy",
+              "tone": "bad",
+              "size": "small"
+            }
+          ]
+        },
+        {
+          "cue": "fetch fresh milk",
+          "elements": [
+            {
+              "type": "text",
+              "text": "Fetch a fresh one",
+              "tone": "good",
+              "size": "small"
+            }
+          ]
+        }
+      ],
+      "scene": {
+        "actors": [
+          {
+            "id": "you",
+            "icon": "customer",
+            "label": "You",
+            "size": "medium"
+          },
+          {
+            "id": "fridge",
+            "icon": "ice",
+            "label": "Fridge",
+            "size": "medium"
+          },
+          {
+            "id": "shop",
+            "icon": "mall",
+            "label": "Supermarket",
+            "size": "medium"
+          }
+        ],
+        "beats": [
+          {
+            "place": [
+              {
+                "actor": "you",
+                "col": 1,
+                "row": 2
+              },
+              {
+                "actor": "fridge",
+                "col": 3,
+                "row": 2
+              },
+              {
+                "actor": "shop",
+                "col": 5,
+                "row": 2
+              }
+            ],
+            "leave": [],
+            "say": [
+              {
+                "actor": "you",
+                "text": "It smells off!"
+              }
+            ],
+            "carry": [
+              {
+                "actor": "fridge",
+                "icon": "milk"
+              }
+            ],
+            "mark": [
+              {
+                "actor": "fridge",
+                "kind": "alert"
+              }
+            ],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "you",
+                "kind": "question"
+              }
+            ],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [
+              {
+                "actor": "you",
+                "text": "Bin it!"
+              }
+            ],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "fridge",
+                "kind": "bad"
+              }
+            ],
+            "tag": []
+          },
+          {
+            "place": [
+              {
+                "actor": "you",
+                "col": 4,
+                "row": 2
+              }
+            ],
+            "leave": [],
+            "say": [],
+            "carry": [
+              {
+                "actor": "you",
+                "icon": "milk"
+              }
+            ],
+            "mark": [],
+            "tag": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "takeaway",
+      "narration": "[confident] A cache keeps what you use often close by. Small, fast, refreshed now and then. What would you cache in real life? Follow for more backend, explained.",
+      "steps": [
+        {
+          "cue": null,
+          "elements": [
+            {
+              "type": "heading",
+              "text": "Keep it close",
+              "level": 1
+            }
+          ]
+        },
+        {
+          "cue": "close by",
+          "elements": [
+            {
+              "type": "callout",
+              "tone": "good",
+              "title": null,
+              "text": "A cache is small, close and fast."
+            }
+          ]
+        },
+        {
+          "cue": "refreshed",
+          "elements": [
+            {
+              "type": "callout",
+              "tone": "muted",
+              "title": null,
+              "text": "Old copies go stale, so refresh them."
+            }
+          ]
+        },
+        {
+          "cue": "real life",
+          "elements": [
+            {
+              "type": "text",
+              "text": "What would you cache?",
+              "tone": "accent",
+              "size": "body"
+            }
+          ]
+        }
+      ],
+      "scene": null
+    }
+  ],
+  "caption": {
+    "text": "Why do you keep milk in the fridge instead of driving to the supermarket for every glass?\n\nThat fridge is a cache: a small, close, fast place for things you use often. The supermarket is the database: big, far and slower. Old copies go stale, so you refresh them.\n\nWhat would you cache in real life? Tell us in the comments. More backend basics at @techengglabs.",
+    "hashtags": [
+      "#backend",
+      "#softwareengineering",
+      "#caching",
+      "#systemdesign",
+      "#programming"
+    ]
+  },
+  "cover": {
+    "headline": "Milk run, 10 times?",
+    "highlight": "10 times",
+    "kicker": "BASICS · CACHING"
+  }
+}

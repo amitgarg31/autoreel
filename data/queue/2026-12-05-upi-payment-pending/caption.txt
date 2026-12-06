@@ -1,0 +1,7 @@
+You tap Pay, the app spins, and then it says pending. Is your money gone or not?
+
+Pending just means the answer is late. The bank may have said yes, but the reply got lost on the way back. The app stops waiting, asks for a status check, and if the payment failed, the money is reversed automatically. Don't pay twice, because a second tap is a second payment.
+
+What is your longest pending wait? Tell us in the comments.
+
+#upi #payments #backend #systemdesign #softwareengineering

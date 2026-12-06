@@ -1,0 +1,7 @@
+One wrong letter in a UPI ID, and your money could go to a stranger. How does the app stop that?
+
+Before you pay, the app sends a small read-only question through the UPI network: who owns this ID? The bank replies with the name. Nothing is debited or changed, so a typo can be caught before you tap Pay.
+
+Be honest: do you read the name before you tap Pay? Yes or no, comment below.
+
+#upi #backend #payments #systemdesign #softwareengineering

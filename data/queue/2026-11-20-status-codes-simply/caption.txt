@@ -1,0 +1,5 @@
+What does a courier have in common with a server? Both can reply with just a number.
+Think of a parcel: 200 means delivered, 404 means the address does not exist, 403 means the place exists but a guard blocks the door, and 500 means the shop broke down. Read the first digit: 2xx worked, 4xx your fault, 5xx theirs.
+404 or 500: which do you see more? Tell us in the comments.
+
+#backend #programming #http #statuscodes #webdev

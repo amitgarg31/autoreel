@@ -647,7 +647,7 @@
     {
       "reel_id": "2026-11-13-what-is-an-api",
       "topic_id": "what-is-an-api",
-      "status": "queued",
+      "status": "published",
       "generated_at": "2026-11-13T22:59:24.589296Z",
       "model": "claude-sonnet-5-5",
       "fact_check": {
@@ -660,7 +660,13 @@
         "rounds": 2
       },
       "skip_reason": null,
-      "publications": {},
+      "publications": {
+        "instagram": {
+          "media_id": "18360452065171984",
+          "permalink": "https://www.instagram.com/reel/Dfu5CRfEnTA/",
+          "published_at": "2026-11-14T18:52:30.766207Z"
+        }
+      },
       "errors": [],
       "dry_run": false
     },
@@ -686,7 +692,7 @@
     {
       "reel_id": "2026-11-13-what-is-a-database",
       "topic_id": "what-is-a-database",
-      "status": "queued",
+      "status": "published",
       "generated_at": "2026-11-13T22:59:24.589296Z",
       "model": "claude-sonnet-5-5",
       "fact_check": {
@@ -699,7 +705,13 @@
         "rounds": 2
       },
       "skip_reason": null,
-      "publications": {},
+      "publications": {
+        "instagram": {
+          "media_id": "17910767244668222",
+          "permalink": "https://www.instagram.com/reel/Dfxh-3cAEyf/",
+          "published_at": "2026-11-15T19:28:41.842775Z"
+        }
+      },
       "errors": [],
       "dry_run": false
     },
@@ -726,7 +738,7 @@
     {
       "reel_id": "2026-11-13-what-is-a-cdn",
       "topic_id": "what-is-a-cdn",
-      "status": "queued",
+      "status": "published",
       "generated_at": "2026-11-13T22:59:24.589296Z",
       "model": "claude-sonnet-5-5",
       "fact_check": {
@@ -739,7 +751,13 @@
         "rounds": 2
       },
       "skip_reason": null,
-      "publications": {},
+      "publications": {
+        "instagram": {
+          "media_id": "18655612168015452",
+          "permalink": "https://www.instagram.com/reel/Df28Xh3gCLt/",
+          "published_at": "2026-11-17T21:55:27.631664Z"
+        }
+      },
       "errors": [],
       "dry_run": false
     },
@@ -766,7 +784,7 @@
     {
       "reel_id": "2026-11-14-client-and-server",
       "topic_id": "client-and-server",
-      "status": "queued",
+      "status": "published",
       "generated_at": "2026-11-14T02:11:46.205665Z",
       "model": "claude-sonnet-5-5",
       "fact_check": {
@@ -779,7 +797,13 @@
         "rounds": 2
       },
       "skip_reason": null,
-      "publications": {},
+      "publications": {
+        "instagram": {
+          "media_id": "18108601040205330",
+          "permalink": "https://www.instagram.com/reel/Df8FClfj-6J/",
+          "published_at": "2026-11-19T21:47:28.909858Z"
+        }
+      },
       "errors": [],
       "dry_run": false
     },
@@ -805,11 +829,539 @@
     {
       "reel_id": "2026-11-14-search-guesses",
       "topic_id": "search-guesses",
-      "status": "queued",
+      "status": "published",
       "generated_at": "2026-11-14T16:23:00.781640Z",
       "model": "claude-sonnet-5-5",
       "fact_check": {
         "verdict": "fix",
+        "issues": 2
+      },
+      "review": {
+        "verdict": "revise",
+        "average": 6.9,
+        "rounds": 2
+      },
+      "skip_reason": null,
+      "publications": {
+        "instagram": {
+          "media_id": "17878543701637142",
+          "permalink": "https://www.instagram.com/reel/Df0fNheDt1s/",
+          "published_at": "2026-11-16T23:02:35.003622Z"
+        }
+      },
+      "errors": [],
+      "dry_run": false
+    },
+    {
+      "reel_id": "2026-11-14-what-is-json",
+      "topic_id": "what-is-json",
+      "status": "published",
+      "generated_at": "2026-11-14T16:23:00.781640Z",
+      "model": "claude-sonnet-5-5",
+      "fact_check": {
+        "verdict": "approve",
+        "issues": 0
+      },
+      "review": {
+        "verdict": "revise",
+        "average": 7.4,
+        "rounds": 2
+      },
+      "skip_reason": null,
+      "publications": {
+        "instagram": {
+          "media_id": "17887225392626503",
+          "permalink": "https://www.instagram.com/reel/Df5ezV5jhPZ/",
+          "published_at": "2026-11-18T21:34:48.360781Z"
+        }
+      },
+      "errors": [],
+      "dry_run": false
+    },
+    {
+      "reel_id": "2026-11-14-cab-matching",
+      "topic_id": "cab-matching",
+      "status": "published",
+      "generated_at": "2026-11-14T16:23:00.781640Z",
+      "model": "claude-sonnet-5-5",
+      "fact_check": {
+        "verdict": "fix",
+        "issues": 4
+      },
+      "review": {
+        "verdict": "revise",
+        "average": 7.3,
+        "rounds": 2
+      },
+      "skip_reason": null,
+      "publications": {
+        "instagram": {
+          "media_id": "17920496814541805",
+          "permalink": "https://www.instagram.com/reel/Df-oA_-DG-a/",
+          "published_at": "2026-11-20T21:31:17.484141Z"
+        }
+      },
+      "errors": [],
+      "dry_run": false
+    },
+    {
+      "reel_id": "2026-11-14-what-is-rate-limiting",
+      "topic_id": "what-is-rate-limiting",
+      "status": "published",
+      "generated_at": "2026-11-14T16:23:00.781640Z",
+      "model": "claude-sonnet-5-5",
+      "fact_check": {
+        "verdict": "approve",
+        "issues": 2
+      },
+      "review": {
+        "verdict": "revise",
+        "average": 7.6,
+        "rounds": 2
+      },
+      "skip_reason": null,
+      "publications": {
+        "instagram": {
+          "media_id": "18104717624549014",
+          "permalink": "https://www.instagram.com/reel/DgBECSkkimM/",
+          "published_at": "2026-11-21T20:14:56.852641Z"
+        }
+      },
+      "errors": [],
+      "dry_run": false
+    },
+    {
+      "reel_id": "2026-11-20-reset-link-expires",
+      "topic_id": "reset-link-expires",
+      "status": "published",
+      "generated_at": "2026-11-20T23:28:30.020434Z",
+      "model": "claude-sonnet-5-5",
+      "fact_check": {
+        "verdict": "approve",
+        "issues": 2
+      },
+      "review": {
+        "verdict": "revise",
+        "average": 7.6,
+        "rounds": 2
+      },
+      "skip_reason": null,
+      "publications": {
+        "instagram": {
+          "media_id": "18113512091227891",
+          "permalink": "https://www.instagram.com/reel/DgDqexRj-jR/",
+          "published_at": "2026-11-22T20:29:17.684191Z"
+        }
+      },
+      "errors": [],
+      "dry_run": false
+    },
+    {
+      "reel_id": "2026-11-20-what-is-a-cache",
+      "topic_id": "what-is-a-cache",
+      "status": "published",
+      "generated_at": "2026-11-20T23:28:30.020434Z",
+      "model": "claude-sonnet-5-5",
+      "fact_check": {
+        "verdict": "approve",
+        "issues": 0
+      },
+      "review": {
+        "verdict": "revise",
+        "average": 7.7,
+        "rounds": 2
+      },
+      "skip_reason": null,
+      "publications": {
+        "instagram": {
+          "media_id": "18100398893663957",
+          "permalink": "https://www.instagram.com/reel/DgGvm4REb9d/",
+          "published_at": "2026-11-24T01:11:48.108968Z"
+        }
+      },
+      "errors": [],
+      "dry_run": false
+    },
+    {
+      "reel_id": "2026-11-20-atm-never-pays-twice",
+      "topic_id": "atm-never-pays-twice",
+      "status": "published",
+      "generated_at": "2026-11-20T23:28:30.020434Z",
+      "model": "claude-sonnet-5-5",
+      "fact_check": {
+        "verdict": "fix",
+        "issues": 4
+      },
+      "review": {
+        "verdict": "pass",
+        "average": 8.3,
+        "rounds": 2
+      },
+      "skip_reason": null,
+      "publications": {
+        "instagram": {
+          "media_id": "18112715621096128",
+          "permalink": "https://www.instagram.com/reel/DgJHPoYExV4/",
+          "published_at": "2026-11-24T23:16:51.934335Z"
+        }
+      },
+      "errors": [],
+      "dry_run": false
+    },
+    {
+      "reel_id": "2026-11-20-status-codes-simply",
+      "topic_id": "status-codes-simply",
+      "status": "published",
+      "generated_at": "2026-11-20T23:28:30.020434Z",
+      "model": "claude-sonnet-5-5",
+      "fact_check": {
+        "verdict": "approve",
+        "issues": 0
+      },
+      "review": {
+        "verdict": "revise",
+        "average": 7.4,
+        "rounds": 2
+      },
+      "skip_reason": null,
+      "publications": {
+        "instagram": {
+          "media_id": "18017934635988698",
+          "permalink": "https://www.instagram.com/reel/DgLoRBXP87U/",
+          "published_at": "2026-11-25T22:43:51.945647Z"
+        }
+      },
+      "errors": [],
+      "dry_run": false
+    },
+    {
+      "reel_id": "2026-11-20-waiting-list-moves-up",
+      "topic_id": "waiting-list-moves-up",
+      "status": "published",
+      "generated_at": "2026-11-20T23:28:30.020434Z",
+      "model": "claude-sonnet-5-5",
+      "fact_check": {
+        "verdict": "fix",
+        "issues": 3
+      },
+      "review": {
+        "verdict": "revise",
+        "average": 7.3,
+        "rounds": 2
+      },
+      "skip_reason": null,
+      "publications": {
+        "instagram": {
+          "media_id": "18103129040445458",
+          "permalink": "https://www.instagram.com/reel/DgOL9r_pjnE/",
+          "published_at": "2026-11-26T22:34:15.244212Z"
+        }
+      },
+      "errors": [],
+      "dry_run": false
+    },
+    {
+      "reel_id": "2026-11-20-what-is-a-load-balancer",
+      "topic_id": "what-is-a-load-balancer",
+      "status": "published",
+      "generated_at": "2026-11-20T23:28:30.020434Z",
+      "model": "claude-sonnet-5-5",
+      "fact_check": {
+        "verdict": "fix",
+        "issues": 2
+      },
+      "review": {
+        "verdict": "revise",
+        "average": 7.4,
+        "rounds": 2
+      },
+      "skip_reason": null,
+      "publications": {
+        "instagram": {
+          "media_id": "18472680406185218",
+          "permalink": "https://www.instagram.com/reel/DgQu_gHoxek/",
+          "published_at": "2026-11-27T22:18:47.452422Z"
+        }
+      },
+      "errors": [],
+      "dry_run": false
+    },
+    {
+      "reel_id": "2026-11-21-otp-login",
+      "topic_id": "otp-login",
+      "status": "published",
+      "generated_at": "2026-11-21T14:24:43.676428Z",
+      "model": "claude-sonnet-5-5",
+      "fact_check": {
+        "verdict": "fix",
+        "issues": 3
+      },
+      "review": {
+        "verdict": "revise",
+        "average": 7.7,
+        "rounds": 2
+      },
+      "skip_reason": null,
+      "publications": {
+        "instagram": {
+          "media_id": "18069811508716669",
+          "permalink": "https://www.instagram.com/reel/DgTMretBUrN/",
+          "published_at": "2026-11-28T21:16:43.313467Z"
+        }
+      },
+      "errors": [],
+      "dry_run": false
+    },
+    {
+      "reel_id": "2026-11-28-http-request-and-response",
+      "topic_id": "http-request-and-response",
+      "status": "published",
+      "generated_at": "2026-11-28T00:48:35.181147Z",
+      "model": "claude-sonnet-5-5",
+      "fact_check": {
+        "verdict": "approve",
+        "issues": 1
+      },
+      "review": {
+        "verdict": "revise",
+        "average": 7.6,
+        "rounds": 2
+      },
+      "skip_reason": null,
+      "publications": {
+        "instagram": {
+          "media_id": "18320635336303668",
+          "permalink": "https://www.instagram.com/reel/DgVywwiyyO3/",
+          "published_at": "2026-11-29T21:27:59.952019Z"
+        }
+      },
+      "errors": [],
+      "dry_run": false
+    },
+    {
+      "reel_id": "2026-11-28-delivery-partner-assignment",
+      "topic_id": "delivery-partner-assignment",
+      "status": "queued",
+      "generated_at": "2026-11-28T00:48:35.181147Z",
+      "model": "claude-sonnet-5-5",
+      "fact_check": {
+        "verdict": "fix",
+        "issues": 4
+      },
+      "review": {
+        "verdict": "revise",
+        "average": 7.1,
+        "rounds": 2
+      },
+      "skip_reason": null,
+      "publications": {},
+      "errors": [
+        {
+          "at": "2026-12-01T04:08:47.739448Z",
+          "stage": "publish:instagram",
+          "message": "Instagram error 190/0: Error validating access token: You cannot access the app till you log in to www.instagram.com and follow the instructions given. (HTTP 400). Instagram is refusing this account or app; check the Meta app dashboard and the token (see connectors/instagram/README.md, 'When access is blocked')."
+        },
+        {
+          "at": "2026-12-01T06:00:50.075608Z",
+          "stage": "publish:instagram",
+          "message": "Instagram error 190/0: Error validating access token: You cannot access the app till you log in to www.instagram.com and follow the instructions given. (HTTP 400). Instagram is refusing this account or app; check the Meta app dashboard and the token (see connectors/instagram/README.md, 'When access is blocked')."
+        },
+        {
+          "at": "2026-12-01T09:03:44.285335Z",
+          "stage": "publish:instagram",
+          "message": "Instagram error 190/0: Error validating access token: You cannot access the app till you log in to www.instagram.com and follow the instructions given. (HTTP 400). Instagram is refusing this account or app; check the Meta app dashboard and the token (see connectors/instagram/README.md, 'When access is blocked')."
+        },
+        {
+          "at": "2026-12-02T11:58:31.580651Z",
+          "stage": "publish:instagram",
+          "message": "Instagram error 190/0: Error validating access token: Session key is malformed because of invalid user id. (HTTP 400). Instagram is refusing this account or app; check the Meta app dashboard and the token (see connectors/instagram/README.md, 'When access is blocked')."
+        },
+        {
+          "at": "2026-12-02T13:13:41.494166Z",
+          "stage": "publish:instagram",
+          "message": "Instagram error 190/0: Error validating access token: Session key is malformed because of invalid user id. (HTTP 400). Instagram is refusing this account or app; check the Meta app dashboard and the token (see connectors/instagram/README.md, 'When access is blocked')."
+        },
+        {
+          "at": "2026-12-02T15:45:36.585871Z",
+          "stage": "publish:instagram",
+          "message": "Instagram error 190/0: Error validating access token: Session key is malformed because of invalid user id. (HTTP 400). Instagram is refusing this account or app; check the Meta app dashboard and the token (see connectors/instagram/README.md, 'When access is blocked')."
+        },
+        {
+          "at": "2026-12-03T16:03:08.096888Z",
+          "stage": "publish:instagram",
+          "message": "Instagram error 190/0: Error validating access token: Session key is malformed because of invalid user id. (HTTP 400). Instagram is refusing this account or app; check the Meta app dashboard and the token (see connectors/instagram/README.md, 'When access is blocked')."
+        },
+        {
+          "at": "2026-12-03T17:27:11.045414Z",
+          "stage": "publish:instagram",
+          "message": "Instagram error 190/0: Error validating access token: Session key is malformed because of invalid user id. (HTTP 400). Instagram is refusing this account or app; check the Meta app dashboard and the token (see connectors/instagram/README.md, 'When access is blocked')."
+        },
+        {
+          "at": "2026-12-03T20:18:15.958980Z",
+          "stage": "publish:instagram",
+          "message": "Instagram error 190/0: Error validating access token: Session key is malformed because of invalid user id. (HTTP 400). Instagram is refusing this account or app; check the Meta app dashboard and the token (see connectors/instagram/README.md, 'When access is blocked')."
+        },
+        {
+          "at": "2026-12-04T21:36:12.450988Z",
+          "stage": "publish:instagram",
+          "message": "Instagram error 190/0: Error validating access token: Session key is malformed because of invalid user id. (HTTP 400). Instagram is refusing this account or app; check the Meta app dashboard and the token (see connectors/instagram/README.md, 'When access is blocked')."
+        },
+        {
+          "at": "2026-12-04T22:42:28.806757Z",
+          "stage": "publish:instagram",
+          "message": "Instagram error 190/0: Error validating access token: Session key is malformed because of invalid user id. (HTTP 400). Instagram is refusing this account or app; check the Meta app dashboard and the token (see connectors/instagram/README.md, 'When access is blocked')."
+        },
+        {
+          "at": "2026-12-05T02:01:58.210896Z",
+          "stage": "publish:instagram",
+          "message": "Instagram error 190/0: Error validating access token: Session key is malformed because of invalid user id. (HTTP 400). Instagram is refusing this account or app; check the Meta app dashboard and the token (see connectors/instagram/README.md, 'When access is blocked')."
+        },
+        {
+          "at": "2026-12-05T21:27:38.933852Z",
+          "stage": "publish:instagram",
+          "message": "Instagram error 190/0: Error validating access token: Session key is malformed because of invalid user id. (HTTP 400). Instagram is refusing this account or app; check the Meta app dashboard and the token (see connectors/instagram/README.md, 'When access is blocked')."
+        },
+        {
+          "at": "2026-12-05T22:27:04.711526Z",
+          "stage": "publish:instagram",
+          "message": "Instagram error 190/0: Error validating access token: Session key is malformed because of invalid user id. (HTTP 400). Instagram is refusing this account or app; check the Meta app dashboard and the token (see connectors/instagram/README.md, 'When access is blocked')."
+        },
+        {
+          "at": "2026-12-06T01:10:09.201659Z",
+          "stage": "publish:instagram",
+          "message": "Instagram error 190/0: Error validating access token: Session key is malformed because of invalid user id. (HTTP 400). Instagram is refusing this account or app; check the Meta app dashboard and the token (see connectors/instagram/README.md, 'When access is blocked')."
+        }
+      ],
+      "dry_run": false
+    },
+    {
+      "reel_id": "2026-11-28-price-changed-at-checkout",
+      "topic_id": "price-changed-at-checkout",
+      "status": "queued",
+      "generated_at": "2026-11-28T00:48:35.181147Z",
+      "model": "claude-sonnet-5-5",
+      "fact_check": {
+        "verdict": "approve",
+        "issues": 2
+      },
+      "review": {
+        "verdict": "pass",
+        "average": 8.1,
+        "rounds": 1
+      },
+      "skip_reason": null,
+      "publications": {},
+      "errors": [],
+      "dry_run": false
+    },
+    {
+      "reel_id": "2026-11-28-messages-while-offline",
+      "topic_id": "messages-while-offline",
+      "status": "queued",
+      "generated_at": "2026-11-28T00:48:35.181147Z",
+      "model": "claude-sonnet-5-5",
+      "fact_check": {
+        "verdict": "approve",
+        "issues": 0
+      },
+      "review": {
+        "verdict": "revise",
+        "average": 7.7,
+        "rounds": 2
+      },
+      "skip_reason": null,
+      "publications": {},
+      "errors": [],
+      "dry_run": false
+    },
+    {
+      "reel_id": "2026-11-28-double-tap-pay",
+      "topic_id": "double-tap-pay",
+      "status": "queued",
+      "generated_at": "2026-11-28T00:48:35.181147Z",
+      "model": "claude-sonnet-5-5",
+      "fact_check": {
+        "verdict": "fix",
+        "issues": 1
+      },
+      "review": {
+        "verdict": "pass",
+        "average": 8.3,
+        "rounds": 2
+      },
+      "skip_reason": null,
+      "publications": {},
+      "errors": [],
+      "dry_run": false
+    },
+    {
+      "reel_id": "2026-11-28-last-item-100-buyers",
+      "topic_id": "last-item-100-buyers",
+      "status": "queued",
+      "generated_at": "2026-11-28T00:48:35.181147Z",
+      "model": "claude-sonnet-5-5",
+      "fact_check": {
+        "verdict": "fix",
+        "issues": 2
+      },
+      "review": {
+        "verdict": "pass",
+        "average": 8.0,
+        "rounds": 2
+      },
+      "skip_reason": null,
+      "publications": {},
+      "errors": [],
+      "dry_run": false
+    },
+    {
+      "reel_id": "2026-11-28-upi-name-check-before-pay",
+      "topic_id": "upi-name-check-before-pay",
+      "status": "queued",
+      "generated_at": "2026-11-28T15:14:22.795825Z",
+      "model": "claude-sonnet-5-5",
+      "fact_check": {
+        "verdict": "fix",
+        "issues": 1
+      },
+      "review": {
+        "verdict": "revise",
+        "average": 7.1,
+        "rounds": 2
+      },
+      "skip_reason": null,
+      "publications": {},
+      "errors": [],
+      "dry_run": false
+    },
+    {
+      "reel_id": "2026-12-05-one-outage-breaks-many-apps",
+      "topic_id": "one-outage-breaks-many-apps",
+      "status": "queued",
+      "generated_at": "2026-12-05T00:20:55.480970Z",
+      "model": "claude-sonnet-5-5",
+      "fact_check": {
+        "verdict": "approve",
+        "issues": 0
+      },
+      "review": {
+        "verdict": "revise",
+        "average": 7.9,
+        "rounds": 2
+      },
+      "skip_reason": null,
+      "publications": {},
+      "errors": [],
+      "dry_run": false
+    },
+    {
+      "reel_id": "2026-12-05-live-rider-tracking",
+      "topic_id": "live-rider-tracking",
+      "status": "queued",
+      "generated_at": "2026-12-05T00:20:55.480970Z",
+      "model": "claude-sonnet-5-5",
+      "fact_check": {
+        "verdict": "approve",
         "issues": 2
       },
       "review": {
@@ -823,14 +1375,73 @@
       "dry_run": false
     },
     {
-      "reel_id": "2026-11-14-what-is-json",
-      "topic_id": "what-is-json",
+      "reel_id": "2026-12-05-view-count-stuck-at-one",
+      "topic_id": "view-count-stuck-at-one",
       "status": "queued",
-      "generated_at": "2026-11-14T16:23:00.781640Z",
+      "generated_at": "2026-12-05T00:20:55.480970Z",
+      "model": "claude-sonnet-5-5",
+      "fact_check": {
+        "verdict": "approve",
+        "issues": 2
+      },
+      "review": {
+        "verdict": "revise",
+        "average": 7.7,
+        "rounds": 2
+      },
+      "skip_reason": null,
+      "publications": {},
+      "errors": [],
+      "dry_run": false
+    },
+    {
+      "reel_id": "2026-12-05-whatsapp-ticks",
+      "topic_id": "whatsapp-ticks",
+      "status": "queued",
+      "generated_at": "2026-12-05T00:20:55.480970Z",
       "model": "claude-sonnet-5-5",
       "fact_check": {
         "verdict": "approve",
         "issues": 0
+      },
+      "review": {
+        "verdict": "revise",
+        "average": 7.0,
+        "rounds": 2
+      },
+      "skip_reason": null,
+      "publications": {},
+      "errors": [],
+      "dry_run": false
+    },
+    {
+      "reel_id": null,
+      "topic_id": "server-busy-load-shedding",
+      "status": "failed",
+      "generated_at": "2026-12-05T00:20:55.480970Z",
+      "model": null,
+      "fact_check": null,
+      "review": null,
+      "skip_reason": null,
+      "publications": {},
+      "errors": [
+        {
+          "at": "2026-12-05T00:20:55.480970Z",
+          "stage": "script",
+          "message": "no valid ReelSpec after 4 attempts: slide 'name', step 3: content is 710px tall but only 704px fit; cut text or split the slide"
+        }
+      ],
+      "dry_run": false
+    },
+    {
+      "reel_id": "2026-12-05-upi-payment-pending",
+      "topic_id": "upi-payment-pending",
+      "status": "queued",
+      "generated_at": "2026-12-05T00:20:55.480970Z",
+      "model": "claude-sonnet-5-5",
+      "fact_check": {
+        "verdict": "fix",
+        "issues": 3
       },
       "review": {
         "verdict": "revise",
@@ -843,18 +1454,18 @@
       "dry_run": false
     },
     {
-      "reel_id": "2026-11-14-cab-matching",
-      "topic_id": "cab-matching",
+      "reel_id": "2026-12-05-debited-but-failed",
+      "topic_id": "debited-but-failed",
       "status": "queued",
-      "generated_at": "2026-11-14T16:23:00.781640Z",
+      "generated_at": "2026-12-05T03:31:02.795562Z",
       "model": "claude-sonnet-5-5",
       "fact_check": {
-        "verdict": "fix",
-        "issues": 4
+        "verdict": "approve",
+        "issues": 0
       },
       "review": {
         "verdict": "revise",
-        "average": 7.3,
+        "average": 7.6,
         "rounds": 2
       },
       "skip_reason": null,
@@ -863,18 +1474,18 @@
       "dry_run": false
     },
     {
-      "reel_id": "2026-11-14-what-is-rate-limiting",
-      "topic_id": "what-is-rate-limiting",
+      "reel_id": "2026-12-05-results-day-website-crash",
+      "topic_id": "results-day-website-crash",
       "status": "queued",
-      "generated_at": "2026-11-14T16:23:00.781640Z",
+      "generated_at": "2026-12-05T15:21:34.096599Z",
       "model": "claude-sonnet-5-5",
       "fact_check": {
         "verdict": "approve",
-        "issues": 2
+        "issues": 0
       },
       "review": {
         "verdict": "revise",
-        "average": 7.6,
+        "average": 7.9,
         "rounds": 2
       },
       "skip_reason": null,

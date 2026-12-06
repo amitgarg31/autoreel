@@ -1,0 +1,816 @@
+{
+  "spec_version": 1,
+  "topic_id": "view-count-stuck-at-one",
+  "title": "Why your new post shows 1 view, then fixes itself",
+  "target_duration_s": 50,
+  "slides": [
+    {
+      "id": "hook",
+      "narration": "[excited] You post a reel. One view? Refresh. Now forty. Did the app lie?",
+      "steps": [
+        {
+          "cue": null,
+          "elements": []
+        },
+        {
+          "cue": "Refresh",
+          "elements": []
+        },
+        {
+          "cue": "forty",
+          "elements": [
+            {
+              "type": "text",
+              "text": "1 view, then 40 views",
+              "tone": "good",
+              "size": "body"
+            }
+          ]
+        },
+        {
+          "cue": "app lie",
+          "elements": []
+        }
+      ],
+      "scene": {
+        "actors": [
+          {
+            "id": "you",
+            "icon": "person",
+            "label": "You",
+            "size": "large"
+          },
+          {
+            "id": "app",
+            "icon": "phone",
+            "label": "Reel app",
+            "size": "medium"
+          }
+        ],
+        "beats": [
+          {
+            "place": [
+              {
+                "actor": "you",
+                "col": 2,
+                "row": 2
+              },
+              {
+                "actor": "app",
+                "col": 4,
+                "row": 2
+              }
+            ],
+            "leave": [],
+            "say": [
+              {
+                "actor": "you",
+                "text": "Only one view?"
+              }
+            ],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "you",
+                "kind": "question"
+              }
+            ],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [
+              {
+                "actor": "you",
+                "text": "Refresh..."
+              }
+            ],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "app",
+                "kind": "wait"
+              }
+            ],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [
+              {
+                "actor": "app",
+                "text": "40 views"
+              }
+            ],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "you",
+                "kind": "alert"
+              }
+            ],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [
+              {
+                "actor": "you",
+                "text": "Did it lie?"
+              }
+            ],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "you",
+                "kind": "question"
+              }
+            ],
+            "tag": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "main-book",
+      "narration": "Picture a library with one main book. Posts get written there.",
+      "steps": [
+        {
+          "cue": null,
+          "elements": []
+        },
+        {
+          "cue": "main book",
+          "elements": [
+            {
+              "type": "text",
+              "text": "One main book",
+              "tone": "accent",
+              "size": "body"
+            }
+          ]
+        },
+        {
+          "cue": "written there",
+          "elements": []
+        }
+      ],
+      "scene": {
+        "actors": [
+          {
+            "id": "you",
+            "icon": "person",
+            "label": "You",
+            "size": "medium"
+          },
+          {
+            "id": "ledger",
+            "icon": "ledger",
+            "label": "Main book",
+            "size": "large"
+          }
+        ],
+        "beats": [
+          {
+            "place": [
+              {
+                "actor": "you",
+                "col": 1,
+                "row": 2
+              },
+              {
+                "actor": "ledger",
+                "col": 4,
+                "row": 2
+              }
+            ],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "ledger",
+                "kind": "idea"
+              }
+            ],
+            "tag": []
+          },
+          {
+            "place": [
+              {
+                "actor": "you",
+                "col": 2,
+                "row": 2
+              }
+            ],
+            "leave": [],
+            "say": [
+              {
+                "actor": "you",
+                "text": "New post!"
+              }
+            ],
+            "carry": [
+              {
+                "actor": "you",
+                "icon": "memo"
+              }
+            ],
+            "mark": [],
+            "tag": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "copies",
+      "narration": "Millions are reading, so we make copy books. Readers use those.",
+      "steps": [
+        {
+          "cue": null,
+          "elements": []
+        },
+        {
+          "cue": "copy books",
+          "elements": []
+        },
+        {
+          "cue": "use those",
+          "elements": [
+            {
+              "type": "text",
+              "text": "Readers use the copies",
+              "tone": "good",
+              "size": "body"
+            }
+          ]
+        }
+      ],
+      "scene": {
+        "actors": [
+          {
+            "id": "crowd",
+            "icon": "customer",
+            "label": "Readers",
+            "size": "medium"
+          },
+          {
+            "id": "ledger",
+            "icon": "ledger",
+            "label": "Main book",
+            "size": "medium"
+          },
+          {
+            "id": "copy",
+            "icon": "notebook",
+            "label": "Copy book",
+            "size": "medium"
+          }
+        ],
+        "beats": [
+          {
+            "place": [
+              {
+                "actor": "crowd",
+                "col": 1,
+                "row": 2
+              },
+              {
+                "actor": "ledger",
+                "col": 3,
+                "row": 2
+              }
+            ],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "crowd",
+                "kind": "alert"
+              }
+            ],
+            "tag": []
+          },
+          {
+            "place": [
+              {
+                "actor": "copy",
+                "col": 5,
+                "row": 2
+              }
+            ],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [],
+            "tag": [
+              {
+                "actor": "copy",
+                "text": "= replica"
+              }
+            ]
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [
+              {
+                "actor": "crowd",
+                "text": "Reading the copy"
+              }
+            ],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "copy",
+                "kind": "good"
+              }
+            ],
+            "tag": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "catch",
+      "narration": "[serious] The catch: copying takes time. Your post hit the main book. The copy hasn't heard.",
+      "steps": [
+        {
+          "cue": null,
+          "elements": []
+        },
+        {
+          "cue": "main book",
+          "elements": []
+        },
+        {
+          "cue": "hasn't heard",
+          "elements": [
+            {
+              "type": "text",
+              "text": "Copy: not yet",
+              "tone": "bad",
+              "size": "body"
+            }
+          ]
+        }
+      ],
+      "scene": {
+        "actors": [
+          {
+            "id": "you",
+            "icon": "person",
+            "label": "You",
+            "size": "medium"
+          },
+          {
+            "id": "ledger",
+            "icon": "ledger",
+            "label": "Main book",
+            "size": "medium"
+          },
+          {
+            "id": "copy",
+            "icon": "notebook",
+            "label": "Copy book",
+            "size": "medium"
+          }
+        ],
+        "beats": [
+          {
+            "place": [
+              {
+                "actor": "you",
+                "col": 1,
+                "row": 2
+              },
+              {
+                "actor": "ledger",
+                "col": 3,
+                "row": 2
+              },
+              {
+                "actor": "copy",
+                "col": 5,
+                "row": 2
+              }
+            ],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "copy",
+                "kind": "wait"
+              }
+            ],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [],
+            "carry": [
+              {
+                "actor": "ledger",
+                "icon": "envelope"
+              }
+            ],
+            "mark": [
+              {
+                "actor": "ledger",
+                "kind": "good"
+              }
+            ],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [
+              {
+                "actor": "copy",
+                "text": "No news yet"
+              }
+            ],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "copy",
+                "kind": "wait"
+              }
+            ],
+            "tag": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "lag",
+      "narration": "You read the old copy. One view. Then it catches up. [pause] That's replication lag.",
+      "steps": [
+        {
+          "cue": null,
+          "elements": []
+        },
+        {
+          "cue": "One view",
+          "elements": []
+        },
+        {
+          "cue": "catches up",
+          "elements": []
+        },
+        {
+          "cue": "replication lag",
+          "elements": [
+            {
+              "type": "text",
+              "text": "Replication lag",
+              "tone": "accent",
+              "size": "body"
+            }
+          ]
+        }
+      ],
+      "scene": {
+        "actors": [
+          {
+            "id": "you",
+            "icon": "person",
+            "label": "You",
+            "size": "medium"
+          },
+          {
+            "id": "copy",
+            "icon": "notebook",
+            "label": "Copy book",
+            "size": "large"
+          }
+        ],
+        "beats": [
+          {
+            "place": [
+              {
+                "actor": "you",
+                "col": 2,
+                "row": 2
+              },
+              {
+                "actor": "copy",
+                "col": 4,
+                "row": 2
+              }
+            ],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [],
+            "tag": [
+              {
+                "actor": "copy",
+                "text": "= replica"
+              }
+            ]
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [
+              {
+                "actor": "copy",
+                "text": "Copy: 1 view"
+              }
+            ],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "copy",
+                "kind": "bad"
+              }
+            ],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [
+              {
+                "actor": "copy",
+                "text": "Copy: 40"
+              }
+            ],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "copy",
+                "kind": "good"
+              }
+            ],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "you",
+                "kind": "idea"
+              }
+            ],
+            "tag": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "think",
+      "narration": "[curious] Pause and think. How do you see your own post at once? [pause]",
+      "steps": [
+        {
+          "cue": null,
+          "elements": [
+            {
+              "type": "text",
+              "text": "How do you see your own post at once?",
+              "tone": "accent",
+              "size": "body"
+            }
+          ]
+        },
+        {
+          "cue": "at once",
+          "elements": [
+            {
+              "type": "heading",
+              "text": "3… 2… 1…",
+              "level": 1
+            }
+          ]
+        }
+      ],
+      "scene": {
+        "actors": [
+          {
+            "id": "you",
+            "icon": "person",
+            "label": "You",
+            "size": "medium"
+          },
+          {
+            "id": "bubble",
+            "icon": "thought",
+            "label": "Thinking",
+            "size": "medium"
+          }
+        ],
+        "beats": [
+          {
+            "place": [
+              {
+                "actor": "you",
+                "col": 2,
+                "row": 2
+              },
+              {
+                "actor": "bubble",
+                "col": 4,
+                "row": 2
+              }
+            ],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "you",
+                "kind": "question"
+              }
+            ],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [
+              {
+                "actor": "you",
+                "text": "Hmm..."
+              }
+            ],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "bubble",
+                "kind": "wait"
+              }
+            ],
+            "tag": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "answer",
+      "narration": "[confident] Ask the main book. It has your newest post.",
+      "steps": [
+        {
+          "cue": null,
+          "elements": [
+            {
+              "type": "text",
+              "text": "Ask the main book",
+              "tone": "accent",
+              "size": "body"
+            }
+          ]
+        },
+        {
+          "cue": "newest post",
+          "elements": [
+            {
+              "type": "text",
+              "text": "Main book = your latest post",
+              "tone": "good",
+              "size": "body"
+            }
+          ]
+        }
+      ],
+      "scene": {
+        "actors": [
+          {
+            "id": "you",
+            "icon": "person",
+            "label": "You",
+            "size": "medium"
+          },
+          {
+            "id": "ledger",
+            "icon": "ledger",
+            "label": "Main book",
+            "size": "large"
+          }
+        ],
+        "beats": [
+          {
+            "place": [
+              {
+                "actor": "you",
+                "col": 2,
+                "row": 2
+              },
+              {
+                "actor": "ledger",
+                "col": 4,
+                "row": 2
+              }
+            ],
+            "leave": [],
+            "say": [
+              {
+                "actor": "you",
+                "text": "Main book, please"
+              }
+            ],
+            "carry": [],
+            "mark": [],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [
+              {
+                "actor": "ledger",
+                "text": "Here's your post"
+              }
+            ],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "ledger",
+                "kind": "good"
+              }
+            ],
+            "tag": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "takeaway",
+      "narration": "[confident] Not a bug, a trade. Main book or copy for your own post? Follow for more backend, explained.",
+      "steps": [
+        {
+          "cue": null,
+          "elements": [
+            {
+              "type": "callout",
+              "tone": "good",
+              "title": "Not a bug",
+              "text": "Lag is the price of handling millions of readers."
+            }
+          ]
+        },
+        {
+          "cue": "Main book or copy",
+          "elements": [
+            {
+              "type": "heading",
+              "text": "Main book or copy?",
+              "level": 1
+            },
+            {
+              "type": "text",
+              "text": "for your own post?",
+              "tone": "accent",
+              "size": "body"
+            }
+          ]
+        },
+        {
+          "cue": "Follow for more",
+          "elements": [
+            {
+              "type": "text",
+              "text": "Follow for more backend, explained.",
+              "tone": "muted",
+              "size": "small"
+            }
+          ]
+        }
+      ],
+      "scene": null
+    }
+  ],
+  "caption": {
+    "text": "Why does your new post show 1 view, then 40 after a refresh?\n\nIt is not a bug. Readers use copies of the main data, and copying takes time, so the copy you read can still show the old count. This is replication lag, the price of handling millions of readers.\n\nMain book or copy for your own post?",
+    "hashtags": [
+      "#backend",
+      "#systemdesign",
+      "#database",
+      "#replication",
+      "#softwareengineering"
+    ]
+  },
+  "cover": {
+    "headline": "1 view, then 40?",
+    "highlight": "1 view",
+    "kicker": "BASICS · DATA COPIES"
+  }
+}

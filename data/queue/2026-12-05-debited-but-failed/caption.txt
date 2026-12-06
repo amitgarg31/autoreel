@@ -1,0 +1,7 @@
+Your bank says debited, but the app says failed. So where is your money?
+
+The app asked the bank for the payment, the bank took it, and the reply got lost. The app gave up: that is a timeout. A good app shows pending, then reconciliation compares the app's records with the bank's and gives a final answer: finish the order or refund it.
+
+Did your refund arrive fast? Tell us below. Follow @techengglabs for more backend, explained.
+
+#backend #payments #systemdesign #softwareengineering #upi

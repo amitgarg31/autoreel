@@ -1,0 +1,836 @@
+{
+  "spec_version": 1,
+  "topic_id": "one-outage-breaks-many-apps",
+  "title": "Why one outage breaks many apps",
+  "target_duration_s": 50,
+  "slides": [
+    {
+      "id": "hook",
+      "narration": "[excited] Pizza app down. Trading app down. Chat app down. [curious] Same hour. Why?",
+      "steps": [
+        {
+          "cue": null,
+          "elements": []
+        },
+        {
+          "cue": "Trading app",
+          "elements": []
+        },
+        {
+          "cue": "Chat app",
+          "elements": []
+        },
+        {
+          "cue": "Same hour",
+          "elements": [
+            {
+              "type": "heading",
+              "text": "Same hour. Why?",
+              "level": 1
+            }
+          ]
+        }
+      ],
+      "scene": {
+        "actors": [
+          {
+            "id": "food",
+            "icon": "restaurant",
+            "label": "Food app",
+            "size": "medium"
+          },
+          {
+            "id": "trade",
+            "icon": "bank",
+            "label": "Trading app",
+            "size": "medium"
+          },
+          {
+            "id": "chat",
+            "icon": "phone",
+            "label": "Chat app",
+            "size": "medium"
+          }
+        ],
+        "beats": [
+          {
+            "place": [
+              {
+                "actor": "food",
+                "col": 1,
+                "row": 2
+              }
+            ],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "food",
+                "kind": "bad"
+              }
+            ],
+            "tag": []
+          },
+          {
+            "place": [
+              {
+                "actor": "trade",
+                "col": 3,
+                "row": 2
+              }
+            ],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "trade",
+                "kind": "bad"
+              }
+            ],
+            "tag": []
+          },
+          {
+            "place": [
+              {
+                "actor": "chat",
+                "col": 5,
+                "row": 2
+              }
+            ],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "chat",
+                "kind": "bad"
+              }
+            ],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "food",
+                "kind": "question"
+              },
+              {
+                "actor": "trade",
+                "kind": "question"
+              },
+              {
+                "actor": "chat",
+                "kind": "question"
+              }
+            ],
+            "tag": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "city",
+      "narration": "Picture a city with one power plant. Pizza shop, bank, phone shop, all plugged into it. [serious] Then the plant trips. Every shop goes dark.",
+      "steps": [
+        {
+          "cue": null,
+          "elements": []
+        },
+        {
+          "cue": "Pizza shop",
+          "elements": []
+        },
+        {
+          "cue": "bank",
+          "elements": []
+        },
+        {
+          "cue": "phone shop",
+          "elements": []
+        },
+        {
+          "cue": "plant trips",
+          "elements": []
+        },
+        {
+          "cue": "Every shop",
+          "elements": [
+            {
+              "type": "text",
+              "text": "Different shops. One shared plant.",
+              "tone": "bad",
+              "size": "body"
+            }
+          ]
+        }
+      ],
+      "scene": {
+        "actors": [
+          {
+            "id": "plant",
+            "icon": "factory",
+            "label": "Power plant",
+            "size": "medium"
+          },
+          {
+            "id": "pizza",
+            "icon": "restaurant",
+            "label": "Pizza shop",
+            "size": "medium"
+          },
+          {
+            "id": "bank",
+            "icon": "bank",
+            "label": "Bank",
+            "size": "medium"
+          },
+          {
+            "id": "phone",
+            "icon": "phone",
+            "label": "Phone shop",
+            "size": "medium"
+          }
+        ],
+        "beats": [
+          {
+            "place": [
+              {
+                "actor": "plant",
+                "col": 3,
+                "row": 1
+              }
+            ],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [],
+            "tag": []
+          },
+          {
+            "place": [
+              {
+                "actor": "pizza",
+                "col": 1,
+                "row": 2
+              }
+            ],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [],
+            "tag": []
+          },
+          {
+            "place": [
+              {
+                "actor": "bank",
+                "col": 3,
+                "row": 2
+              }
+            ],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [],
+            "tag": []
+          },
+          {
+            "place": [
+              {
+                "actor": "phone",
+                "col": 5,
+                "row": 2
+              }
+            ],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "plant",
+                "kind": "alert"
+              }
+            ],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "pizza",
+                "kind": "bad"
+              },
+              {
+                "actor": "bank",
+                "kind": "bad"
+              },
+              {
+                "actor": "phone",
+                "kind": "bad"
+              }
+            ],
+            "tag": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "mapping",
+      "narration": "Apps work the same way. Food, trading and chat apps often rent computers in one cloud region. That's the power plant.",
+      "steps": [
+        {
+          "cue": null,
+          "elements": []
+        },
+        {
+          "cue": "trading and chat",
+          "elements": []
+        },
+        {
+          "cue": "rent computers",
+          "elements": []
+        },
+        {
+          "cue": "cloud region",
+          "elements": []
+        },
+        {
+          "cue": "power plant",
+          "elements": [
+            {
+              "type": "callout",
+              "tone": "accent",
+              "title": "Power plant = cloud region",
+              "text": "One region. Many apps lean on it."
+            }
+          ]
+        }
+      ],
+      "scene": {
+        "actors": [
+          {
+            "id": "pizza",
+            "icon": "restaurant",
+            "label": "Pizza shop",
+            "size": "medium"
+          },
+          {
+            "id": "bank",
+            "icon": "bank",
+            "label": "Bank",
+            "size": "medium"
+          },
+          {
+            "id": "phone",
+            "icon": "phone",
+            "label": "Phone shop",
+            "size": "medium"
+          }
+        ],
+        "beats": [
+          {
+            "place": [
+              {
+                "actor": "pizza",
+                "col": 1,
+                "row": 1
+              },
+              {
+                "actor": "bank",
+                "col": 3,
+                "row": 1
+              },
+              {
+                "actor": "phone",
+                "col": 5,
+                "row": 1
+              }
+            ],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [],
+            "tag": [
+              {
+                "actor": "pizza",
+                "text": "= food app"
+              },
+              {
+                "actor": "bank",
+                "text": "= trading app"
+              },
+              {
+                "actor": "phone",
+                "text": "= chat app"
+              }
+            ]
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [],
+            "carry": [
+              {
+                "actor": "pizza",
+                "icon": "desktop"
+              },
+              {
+                "actor": "bank",
+                "icon": "desktop"
+              },
+              {
+                "actor": "phone",
+                "icon": "desktop"
+              }
+            ],
+            "mark": [],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "bank",
+                "kind": "idea"
+              }
+            ],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "phone",
+                "kind": "idea"
+              }
+            ],
+            "tag": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "think",
+      "narration": "[curious] Pause and think. The plant dies. How does your shop stay lit? Take two seconds. [pause] A backup plant in another city.",
+      "steps": [
+        {
+          "cue": null,
+          "elements": [
+            {
+              "type": "text",
+              "text": "Plant dies. How does the shop stay lit?",
+              "tone": "accent",
+              "size": "body"
+            }
+          ]
+        },
+        {
+          "cue": "plant dies",
+          "elements": []
+        },
+        {
+          "cue": "stay lit",
+          "elements": []
+        },
+        {
+          "cue": "backup plant",
+          "elements": []
+        },
+        {
+          "cue": "another city",
+          "elements": [
+            {
+              "type": "callout",
+              "tone": "good",
+              "title": null,
+              "text": "A second cloud region that can take over, if you design for it."
+            }
+          ]
+        }
+      ],
+      "scene": {
+        "actors": [
+          {
+            "id": "plant",
+            "icon": "factory",
+            "label": "Power plant",
+            "size": "medium"
+          },
+          {
+            "id": "shop",
+            "icon": "restaurant",
+            "label": "Pizza shop",
+            "size": "medium"
+          },
+          {
+            "id": "backup",
+            "icon": "factory",
+            "label": "Backup plant",
+            "size": "medium"
+          }
+        ],
+        "beats": [
+          {
+            "place": [
+              {
+                "actor": "plant",
+                "col": 1,
+                "row": 1
+              },
+              {
+                "actor": "shop",
+                "col": 3,
+                "row": 1
+              }
+            ],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "plant",
+                "kind": "alert"
+              }
+            ],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "shop",
+                "kind": "question"
+              }
+            ],
+            "tag": []
+          },
+          {
+            "place": [
+              {
+                "actor": "backup",
+                "col": 5,
+                "row": 1
+              }
+            ],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [
+              {
+                "actor": "shop",
+                "text": "Lights stay on!"
+              }
+            ],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "shop",
+                "kind": "good"
+              }
+            ],
+            "tag": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "name",
+      "narration": "[confident] That's a shared dependency.",
+      "steps": [
+        {
+          "cue": null,
+          "elements": [
+            {
+              "type": "heading",
+              "text": "Shared dependency",
+              "level": 2
+            }
+          ]
+        }
+      ],
+      "scene": {
+        "actors": [
+          {
+            "id": "plant",
+            "icon": "factory",
+            "label": "Power plant",
+            "size": "small"
+          },
+          {
+            "id": "pizza",
+            "icon": "restaurant",
+            "label": "Pizza shop",
+            "size": "small"
+          },
+          {
+            "id": "bank",
+            "icon": "bank",
+            "label": "Bank",
+            "size": "small"
+          },
+          {
+            "id": "phone",
+            "icon": "phone",
+            "label": "Phone shop",
+            "size": "small"
+          }
+        ],
+        "beats": [
+          {
+            "place": [
+              {
+                "actor": "plant",
+                "col": 3,
+                "row": 1
+              },
+              {
+                "actor": "pizza",
+                "col": 1,
+                "row": 2
+              },
+              {
+                "actor": "bank",
+                "col": 3,
+                "row": 2
+              },
+              {
+                "actor": "phone",
+                "col": 5,
+                "row": 2
+              }
+            ],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "plant",
+                "kind": "bad"
+              }
+            ],
+            "tag": [
+              {
+                "actor": "plant",
+                "text": "= dependency"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "spread",
+      "narration": "Many apps lean on one thing, so one failure spreads.",
+      "steps": [
+        {
+          "cue": null,
+          "elements": [
+            {
+              "type": "callout",
+              "tone": "bad",
+              "title": null,
+              "text": "One region fails"
+            }
+          ]
+        },
+        {
+          "cue": "one thing",
+          "elements": [
+            {
+              "type": "callout",
+              "tone": "bad",
+              "title": null,
+              "text": "Every app with no backup for it fails"
+            }
+          ]
+        },
+        {
+          "cue": "failure spreads",
+          "elements": [
+            {
+              "type": "callout",
+              "tone": "default",
+              "title": null,
+              "text": "You see many outages at once"
+            }
+          ]
+        }
+      ],
+      "scene": null
+    },
+    {
+      "id": "takeaway",
+      "narration": "[confident] One plant, one blackout. Ask what your app can't live without. Backup region or fallback, which first? Follow for more.",
+      "steps": [
+        {
+          "cue": null,
+          "elements": [
+            {
+              "type": "heading",
+              "text": "One plant, one blackout",
+              "level": 2
+            }
+          ]
+        },
+        {
+          "cue": "can't live without",
+          "elements": [
+            {
+              "type": "text",
+              "text": "List what your app can't live without.",
+              "tone": "accent",
+              "size": "small"
+            }
+          ]
+        },
+        {
+          "cue": "which first",
+          "elements": [
+            {
+              "type": "callout",
+              "tone": "good",
+              "title": null,
+              "text": "Backup region or fallback mode?"
+            }
+          ]
+        }
+      ],
+      "scene": {
+        "actors": [
+          {
+            "id": "plant",
+            "icon": "factory",
+            "label": "Power plant",
+            "size": "small"
+          },
+          {
+            "id": "app",
+            "icon": "phone",
+            "label": "Your app",
+            "size": "small"
+          }
+        ],
+        "beats": [
+          {
+            "place": [
+              {
+                "actor": "plant",
+                "col": 2,
+                "row": 1
+              },
+              {
+                "actor": "app",
+                "col": 4,
+                "row": 1
+              }
+            ],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "plant",
+                "kind": "bad"
+              }
+            ],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "app",
+                "kind": "question"
+              }
+            ],
+            "tag": [
+              {
+                "actor": "plant",
+                "text": "= dependency"
+              }
+            ]
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "app",
+                "kind": "idea"
+              }
+            ],
+            "tag": []
+          }
+        ]
+      }
+    }
+  ],
+  "caption": {
+    "text": "Why do a food app, a trading app and a chat app all go down in the same hour?\n\nOften they all rely on one shared thing, like shops in a city that depend on one power plant. In the reel, that plant is a cloud region. If it fails, every app with no backup for it fails too, so you see many outages at once.\n\nBackup region or fallback mode, which would you build first? Tell us in the comments.",
+    "hashtags": [
+      "#backend",
+      "#systemdesign",
+      "#softwareengineering",
+      "#cloud",
+      "#outage"
+    ]
+  },
+  "cover": {
+    "headline": "Why did everything die?",
+    "highlight": "everything",
+    "kicker": "OUTAGES"
+  }
+}

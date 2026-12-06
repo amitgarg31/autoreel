@@ -1,0 +1,757 @@
+{
+  "spec_version": 1,
+  "topic_id": "what-is-a-load-balancer",
+  "title": "What is a load balancer?",
+  "target_duration_s": 45,
+  "slides": [
+    {
+      "id": "hook",
+      "narration": "[excited] Salary day. A hundred people rush into one bank. Only one counter is open. The clerk panics.",
+      "steps": [
+        {
+          "cue": null,
+          "elements": [
+            {
+              "type": "heading",
+              "text": "One counter. 100 people.",
+              "level": 2
+            }
+          ]
+        },
+        {
+          "cue": "rush into",
+          "elements": []
+        },
+        {
+          "cue": "Only one counter",
+          "elements": []
+        },
+        {
+          "cue": "clerk panics",
+          "elements": [
+            {
+              "type": "text",
+              "text": "One counter drowns.",
+              "tone": "bad",
+              "size": "body"
+            }
+          ]
+        }
+      ],
+      "scene": {
+        "actors": [
+          {
+            "id": "crowd",
+            "icon": "crowd",
+            "label": "Customers",
+            "size": "medium"
+          },
+          {
+            "id": "c1",
+            "icon": "office-worker",
+            "label": "Counter 1",
+            "size": "medium"
+          }
+        ],
+        "beats": [
+          {
+            "place": [
+              {
+                "actor": "crowd",
+                "col": 1,
+                "row": 2
+              },
+              {
+                "actor": "c1",
+                "col": 5,
+                "row": 2
+              }
+            ],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [],
+            "tag": []
+          },
+          {
+            "place": [
+              {
+                "actor": "crowd",
+                "col": 4,
+                "row": 2
+              }
+            ],
+            "leave": [],
+            "say": [
+              {
+                "actor": "crowd",
+                "text": "Me first!"
+              }
+            ],
+            "carry": [],
+            "mark": [],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "c1",
+                "kind": "wait"
+              }
+            ],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "c1",
+                "kind": "alert"
+              }
+            ],
+            "tag": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "problem",
+      "narration": "So the bank opens a second counter. [curious] But who decides who goes where? Everyone still piles onto counter one.",
+      "steps": [
+        {
+          "cue": null,
+          "elements": []
+        },
+        {
+          "cue": "second counter",
+          "elements": []
+        },
+        {
+          "cue": "who decides",
+          "elements": [
+            {
+              "type": "text",
+              "text": "Who sends people where?",
+              "tone": "accent",
+              "size": "body"
+            }
+          ]
+        },
+        {
+          "cue": "piles onto",
+          "elements": [
+            {
+              "type": "text",
+              "text": "Counter 2 sits idle.",
+              "tone": "bad",
+              "size": "body"
+            }
+          ]
+        }
+      ],
+      "scene": {
+        "actors": [
+          {
+            "id": "crowd",
+            "icon": "crowd",
+            "label": "Customers",
+            "size": "small"
+          },
+          {
+            "id": "c1",
+            "icon": "office-worker",
+            "label": "Counter 1",
+            "size": "small"
+          },
+          {
+            "id": "c2",
+            "icon": "office-worker",
+            "label": "Counter 2",
+            "size": "small"
+          }
+        ],
+        "beats": [
+          {
+            "place": [
+              {
+                "actor": "crowd",
+                "col": 1,
+                "row": 2
+              },
+              {
+                "actor": "c1",
+                "col": 3,
+                "row": 2
+              }
+            ],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [],
+            "tag": []
+          },
+          {
+            "place": [
+              {
+                "actor": "c2",
+                "col": 5,
+                "row": 2
+              }
+            ],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "crowd",
+                "kind": "question"
+              }
+            ],
+            "tag": []
+          },
+          {
+            "place": [
+              {
+                "actor": "crowd",
+                "col": 2,
+                "row": 2
+              }
+            ],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "c1",
+                "kind": "bad"
+              },
+              {
+                "actor": "c2",
+                "kind": "wait"
+              }
+            ],
+            "tag": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "guard",
+      "narration": "Enter the guard. He points each customer to an open counter. Nobody drowns.",
+      "steps": [
+        {
+          "cue": null,
+          "elements": [
+            {
+              "type": "heading",
+              "text": "Enter the guard",
+              "level": 2
+            }
+          ]
+        },
+        {
+          "cue": "points each",
+          "elements": []
+        },
+        {
+          "cue": "open counter",
+          "elements": []
+        },
+        {
+          "cue": "Nobody drowns",
+          "elements": [
+            {
+              "type": "text",
+              "text": "Nobody drowns.",
+              "tone": "good",
+              "size": "body"
+            }
+          ]
+        }
+      ],
+      "scene": {
+        "actors": [
+          {
+            "id": "crowd",
+            "icon": "crowd",
+            "label": "Customers",
+            "size": "small"
+          },
+          {
+            "id": "guard",
+            "icon": "guard",
+            "label": "Guard",
+            "size": "small"
+          },
+          {
+            "id": "c1",
+            "icon": "office-worker",
+            "label": "Counter 1",
+            "size": "small"
+          },
+          {
+            "id": "c2",
+            "icon": "office-worker",
+            "label": "Counter 2",
+            "size": "small"
+          }
+        ],
+        "beats": [
+          {
+            "place": [
+              {
+                "actor": "crowd",
+                "col": 1,
+                "row": 2
+              },
+              {
+                "actor": "guard",
+                "col": 3,
+                "row": 2
+              },
+              {
+                "actor": "c1",
+                "col": 4,
+                "row": 2
+              },
+              {
+                "actor": "c2",
+                "col": 5,
+                "row": 2
+              }
+            ],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [
+              {
+                "actor": "guard",
+                "text": "This way, please!"
+              }
+            ],
+            "carry": [],
+            "mark": [],
+            "tag": []
+          },
+          {
+            "place": [
+              {
+                "actor": "crowd",
+                "col": 2,
+                "row": 2
+              }
+            ],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "c1",
+                "kind": "good"
+              },
+              {
+                "actor": "c2",
+                "kind": "good"
+              }
+            ],
+            "tag": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "names",
+      "narration": "Tech names now. [pause] The guard is a load balancer. Counters are servers. The crowd is your users.",
+      "steps": [
+        {
+          "cue": null,
+          "elements": [
+            {
+              "type": "heading",
+              "text": "Meet the tech names",
+              "level": 2
+            }
+          ]
+        },
+        {
+          "cue": "guard",
+          "elements": []
+        },
+        {
+          "cue": "Counters",
+          "elements": []
+        },
+        {
+          "cue": "crowd",
+          "elements": []
+        }
+      ],
+      "scene": {
+        "actors": [
+          {
+            "id": "crowd",
+            "icon": "crowd",
+            "label": "Customers",
+            "size": "small"
+          },
+          {
+            "id": "guard",
+            "icon": "guard",
+            "label": "Guard",
+            "size": "small"
+          },
+          {
+            "id": "c1",
+            "icon": "office-worker",
+            "label": "Counter 1",
+            "size": "small"
+          },
+          {
+            "id": "c2",
+            "icon": "office-worker",
+            "label": "Counter 2",
+            "size": "small"
+          }
+        ],
+        "beats": [
+          {
+            "place": [
+              {
+                "actor": "crowd",
+                "col": 1,
+                "row": 2
+              },
+              {
+                "actor": "guard",
+                "col": 3,
+                "row": 2
+              },
+              {
+                "actor": "c1",
+                "col": 4,
+                "row": 2
+              },
+              {
+                "actor": "c2",
+                "col": 5,
+                "row": 2
+              }
+            ],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [],
+            "tag": [
+              {
+                "actor": "guard",
+                "text": "= LB"
+              }
+            ]
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [],
+            "tag": [
+              {
+                "actor": "c1",
+                "text": "= Server"
+              },
+              {
+                "actor": "c2",
+                "text": "= Server"
+              }
+            ]
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [],
+            "tag": [
+              {
+                "actor": "crowd",
+                "text": "= Users"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "think",
+      "narration": "Pause and think. [curious] What if a clerk goes home sick? [pause] The guard spots it, and stops sending people there.",
+      "steps": [
+        {
+          "cue": null,
+          "elements": [
+            {
+              "type": "callout",
+              "tone": "accent",
+              "title": "Pause and think",
+              "text": "One clerk goes home sick. Now what?"
+            }
+          ]
+        },
+        {
+          "cue": "goes home sick",
+          "elements": []
+        },
+        {
+          "cue": "sending people",
+          "elements": [
+            {
+              "type": "text",
+              "text": "The sick counter gets skipped.",
+              "tone": "good",
+              "size": "small"
+            }
+          ]
+        }
+      ],
+      "scene": {
+        "actors": [
+          {
+            "id": "crowd",
+            "icon": "crowd",
+            "label": "Customers",
+            "size": "small"
+          },
+          {
+            "id": "guard",
+            "icon": "guard",
+            "label": "Guard",
+            "size": "small"
+          },
+          {
+            "id": "c1",
+            "icon": "office-worker",
+            "label": "Counter 1",
+            "size": "small"
+          },
+          {
+            "id": "c2",
+            "icon": "office-worker",
+            "label": "Counter 2",
+            "size": "small"
+          }
+        ],
+        "beats": [
+          {
+            "place": [
+              {
+                "actor": "crowd",
+                "col": 1,
+                "row": 2
+              },
+              {
+                "actor": "guard",
+                "col": 3,
+                "row": 2
+              },
+              {
+                "actor": "c1",
+                "col": 4,
+                "row": 2
+              },
+              {
+                "actor": "c2",
+                "col": 5,
+                "row": 2
+              }
+            ],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [],
+            "tag": []
+          },
+          {
+            "place": [],
+            "leave": [],
+            "say": [],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "c1",
+                "kind": "bad"
+              }
+            ],
+            "tag": []
+          },
+          {
+            "place": [
+              {
+                "actor": "crowd",
+                "col": 2,
+                "row": 2
+              }
+            ],
+            "leave": [],
+            "say": [
+              {
+                "actor": "guard",
+                "text": "Counter two!"
+              }
+            ],
+            "carry": [],
+            "mark": [
+              {
+                "actor": "c1",
+                "kind": "bad"
+              },
+              {
+                "actor": "c2",
+                "kind": "good"
+              }
+            ],
+            "tag": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "takeaway",
+      "narration": "[confident] A load balancer shares the load, so no server drowns. More counters or a faster clerk, which would you pick? Follow for more backend, explained.",
+      "steps": [
+        {
+          "cue": null,
+          "elements": [
+            {
+              "type": "heading",
+              "text": "Share the load",
+              "level": 1
+            }
+          ]
+        },
+        {
+          "cue": "the load",
+          "elements": [
+            {
+              "type": "flow",
+              "direction": "horizontal",
+              "nodes": [
+                {
+                  "id": "u",
+                  "label": "Users",
+                  "tone": "default"
+                },
+                {
+                  "id": "lb",
+                  "label": "Load balancer",
+                  "tone": "accent"
+                },
+                {
+                  "id": "s",
+                  "label": "Servers",
+                  "tone": "good"
+                }
+              ],
+              "edges": [
+                {
+                  "from": "u",
+                  "to": "lb",
+                  "label": null
+                },
+                {
+                  "from": "lb",
+                  "to": "s",
+                  "label": null
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "cue": "server drowns",
+          "elements": [
+            {
+              "type": "text",
+              "text": "No single server drowns.",
+              "tone": "good",
+              "size": "small"
+            }
+          ]
+        },
+        {
+          "cue": "faster clerk",
+          "elements": [
+            {
+              "type": "text",
+              "text": "More counters or a faster clerk? Tell me below.",
+              "tone": "accent",
+              "size": "small"
+            }
+          ]
+        },
+        {
+          "cue": "Follow for",
+          "elements": [
+            {
+              "type": "text",
+              "text": "Follow for more.",
+              "tone": "muted",
+              "size": "small"
+            }
+          ]
+        }
+      ],
+      "scene": null
+    }
+  ],
+  "caption": {
+    "text": "What happens when 100 people rush into a bank and only one counter is open?\n\nA load balancer is like a guard who points each customer to an open counter. It shares the load across servers, so no single server drowns. If one server goes down, it stops sending users there.\n\nMore counters or a faster clerk, which would you pick? Tell us in the comments.",
+    "hashtags": [
+      "#backend",
+      "#systemdesign",
+      "#loadbalancer",
+      "#softwareengineering",
+      "#programming"
+    ]
+  },
+  "cover": {
+    "headline": "100 people, 1 counter",
+    "highlight": "100",
+    "kicker": "BASICS · LOAD BALANCER"
+  }
+}
